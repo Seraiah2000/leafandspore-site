@@ -1,0 +1,251 @@
+{
+ "chanterelle": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/4748080",
+  "attr": "(c) Alan Rockefeller, some rights reserved (CC BY)"
+ },
+ "black_trumpet": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/146999876",
+  "attr": "(c) Alan Rockefeller, some rights reserved (CC BY)"
+ },
+ "hedgehog": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/147003719",
+  "attr": "(c) Alan Rockefeller, some rights reserved (CC BY)"
+ },
+ "lions_mane": {
+  "by": "Theo Summer",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/250214044",
+  "attr": "no rights reserved"
+ },
+ "king_bolete": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/89624454",
+  "attr": "(c) Alan Rockefeller, some rights reserved (CC BY)"
+ },
+ "morel": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/5888264",
+  "attr": "(c) Alan Rockefeller, some rights reserved (CC BY)"
+ },
+ "trees": {
+  "coast_live_oak": {
+   "by": "Henrik Kibak",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/136185510",
+   "attr": "(c) Henrik Kibak, some rights reserved (CC BY)"
+  },
+  "tanoak": {
+   "by": "Adam J. Searcy",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/183048525",
+   "attr": "(c) Adam J. Searcy, some rights reserved (CC BY)"
+  },
+  "madrone": {
+   "by": "Amelia Tauber",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/230908181",
+   "attr": "(c) Amelia Tauber, some rights reserved (CC BY)"
+  },
+  "monterey_pine": {
+   "by": "Henrik Kibak",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/197437420",
+   "attr": "(c) Henrik Kibak, some rights reserved (CC BY)"
+  },
+  "bishop_pine": {
+   "by": "Uki D. Lucas",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/14249745",
+   "attr": "(c) Uki D. Lucas, some rights reserved (CC BY)"
+  },
+  "redwood": {
+   "by": "karangattu",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/66493789",
+   "attr": "no rights reserved"
+  },
+  "douglas_fir": {
+   "by": "Miguel Vieira",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/16370494",
+   "attr": "(c) Miguel Vieira, some rights reserved (CC BY)"
+  },
+  "white_fir": {
+   "by": "Rachel Allingham",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/351874101",
+   "attr": "(c) Rachel Allingham, some rights reserved (CC BY)"
+  },
+  "ponderosa_pine": {
+   "by": "Jim Morefield",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/28988090",
+   "attr": "(c) Jim Morefield, some rights reserved (CC BY)"
+  },
+  "jeffrey_pine": {
+   "by": "Mark Pollock",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/301109685"
+  },
+  "sugar_pine": {
+   "by": "Troi Perkins",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/312752946"
+  },
+  "red_fir": {
+   "by": "Ben Hayden",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/131581632"
+  },
+  "black_oak": {
+   "by": "Justin",
+   "license": "CC BY 4.0",
+   "obs": "http://www.inaturalist.org/observations/143924"
+  },
+  "sitka_spruce": {
+   "by": "Andrew Conboy",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/244403356"
+  },
+  "western_hemlock": {
+   "by": "Peter Brastow",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/181613482"
+  },
+  "shore_pine": {
+   "by": "Charles Swift",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/26849214"
+  }
+ },
+ "look": {
+  "jackolantern": {
+   "by": "Pen37fd",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/193970609"
+  },
+  "false_morel": {
+   "by": "Christian Kahle",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/22103341"
+  },
+  "verpa": {
+   "by": "Oleg Kosterin",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/72066890"
+  },
+  "red_bolete": {
+   "by": "Ken-ichi Ueda",
+   "license": "CC BY 4.0",
+   "obs": "http://www.inaturalist.org/observations/35261"
+  },
+  "false_chanterelle": {
+   "by": "Teemu Kurppa",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/176640067"
+  },
+  "death_cap": {
+   "by": "Andy Kleinhesselink",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/197463930"
+  },
+  "destroying_angel": {
+   "by": "Erica Krimmel",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/74378972"
+  },
+  "woolly_chanterelle": {
+   "by": "Tom Norton",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/15697417"
+  },
+  "bitter_bolete": {
+   "by": "Mandy Hackney",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/62686542"
+  },
+  "galerina": {
+   "by": "Alan Rockefeller",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/67633731"
+  },
+  "smiths_amanita": {
+   "by": "jerryn",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/199801218"
+  },
+  "yellow_milkcap": {
+   "by": "Jeremiah Degenhardt",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/19918002"
+  },
+  "angel_wings": {
+   "by": "Tom Norton",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/245716506"
+  },
+  "dyers_polypore": {
+   "by": "Kieran Roy Powell",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/189571766"
+  }
+ },
+ "pacific_golden": {
+  "by": "Mandy Hackney",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/69223121"
+ },
+ "white_chanterelle": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/136752911"
+ },
+ "spring_king": {
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/120607788"
+ },
+ "candy_cap": {
+  "by": "Isaac Krone",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/196381746"
+ },
+ "chicken": {
+  "by": "Justin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/34894876"
+ },
+ "yellowfoot": {
+  "by": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/38286302"
+ },
+ "matsutake": {
+  "by": "Matt Berger",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/31856875"
+ },
+ "oyster": {
+  "by": "Katja Schulz",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/21968122"
+ },
+ "lobster": {
+  "by": "Mandy Hackney",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/174956274"
+ },
+ "cauliflower": {
+  "by": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/70076234"
+ }
+}
