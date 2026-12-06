@@ -93,37 +93,104 @@
   "jeffrey_pine": {
    "by": "Mark Pollock",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/301109685"
+   "obs": "https://www.inaturalist.org/observations/301109685",
+   "attr": "(c) Mark Pollock, some rights reserved (CC BY)"
   },
   "sugar_pine": {
    "by": "Troi Perkins",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/312752946"
+   "obs": "https://www.inaturalist.org/observations/312752946",
+   "attr": "(c) Troi Perkins, some rights reserved (CC BY)"
   },
   "red_fir": {
    "by": "Ben Hayden",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/131581632"
+   "obs": "https://www.inaturalist.org/observations/131581632",
+   "attr": "(c) Ben Hayden, some rights reserved (CC BY)"
   },
   "black_oak": {
    "by": "Justin",
    "license": "CC BY 4.0",
-   "obs": "http://www.inaturalist.org/observations/143924"
+   "obs": "http://www.inaturalist.org/observations/143924",
+   "attr": "(c) Justin, some rights reserved (CC BY)"
   },
   "sitka_spruce": {
    "by": "Andrew Conboy",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/244403356"
+   "obs": "https://www.inaturalist.org/observations/244403356",
+   "attr": "(c) Andrew Conboy, some rights reserved (CC BY)"
   },
   "western_hemlock": {
    "by": "Peter Brastow",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/181613482"
+   "obs": "https://www.inaturalist.org/observations/181613482",
+   "attr": "(c) Peter Brastow, some rights reserved (CC BY)"
   },
   "shore_pine": {
    "by": "Charles Swift",
    "license": "CC BY 4.0",
-   "obs": "https://www.inaturalist.org/observations/26849214"
+   "obs": "https://www.inaturalist.org/observations/26849214",
+   "attr": "(c) Charles Swift, some rights reserved (CC BY)"
+  },
+  "white_oak": {
+   "by": "sophia_herrmeyer",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/15775921",
+   "attr": "(c) sophia_herrmeyer, some rights reserved (CC BY)"
+  },
+  "red_oak": {
+   "by": "Joseph Savage",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/8477937",
+   "attr": "(c) Joseph Savage, no rights reserved (CC0)"
+  },
+  "sugar_maple": {
+   "by": "naturalist charlie",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/1949481",
+   "attr": "(c) naturalist charlie, some rights reserved (CC BY)"
+  },
+  "american_beech": {
+   "by": "Deana Tempest Thomas",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/241724096",
+   "attr": "(c) Deana Tempest Thomas, some rights reserved (CC BY)"
+  },
+  "american_elm": {
+   "by": "Tom Norton",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/152069762",
+   "attr": "(c) Tom Norton, some rights reserved (CC BY)"
+  },
+  "white_ash": {
+   "by": "Raven Dandridge",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/73696720",
+   "attr": "(c) Raven Dandridge, no rights reserved (CC0)"
+  },
+  "tulip_tree": {
+   "by": "natepow",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/84443213",
+   "attr": "(c) natepow, no rights reserved (CC0)"
+  },
+  "quaking_aspen": {
+   "by": "Ed Alverson",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/45563475",
+   "attr": "(c) Ed Alverson, some rights reserved (CC BY)"
+  },
+  "eastern_white_pine": {
+   "by": "Brian White",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/42605335",
+   "attr": "(c) Brian White, some rights reserved (CC BY)"
+  },
+  "eastern_hemlock": {
+   "by": "agbelliveau",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/18843594",
+   "attr": "(c) agbelliveau, no rights reserved (CC0)"
   }
  },
  "look": {
@@ -196,6 +263,21 @@
    "by": "Kieran Roy Powell",
    "license": "CC BY 4.0",
    "obs": "https://www.inaturalist.org/observations/189571766"
+  },
+  "eastern_jackolantern": {
+   "by": "Rorey",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/325426059"
+  },
+  "destroying_angel_east": {
+   "by": "cgmayers",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/88022511"
+  },
+  "black_staining_polypore": {
+   "by": "Annie Weissman",
+   "license": "CC BY 4.0",
+   "obs": "https://www.inaturalist.org/observations/56050057"
   }
  },
  "pacific_golden": {
@@ -247,5 +329,11 @@
   "by": "Ken-ichi Ueda",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/70076234"
+ },
+ "hen": {
+  "by": "Bethany Teigen",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/61887392",
+  "attr": "(c) Bethany Teigen, no rights reserved (CC0)"
  }
 }

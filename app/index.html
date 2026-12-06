@@ -497,7 +497,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       <p class="muted" style="margin-top:8px" data-region="Darker means more finds that time of year in {r}. Tap a name to open its guide.">Darker means more finds that time of year on the Central Coast. Tap a name to open its guide.</p>
       <div class="cal" id="cal"></div>
     </div>
-    <div class="block">
+    <div class="block" id="learntrees">
       <p class="eyebrow">Practice on any walk</p><h2>Learn the trees</h2>
       <p class="muted" style="margin-top:8px">Sixteen trees cover every mushroom in this guide, from the coast to the mountains. You can learn them any time of year, rain or not.</p>
       <div class="actions"><button class="btn primary" id="quizbtn">Practice: name that tree</button></div>
@@ -722,6 +722,26 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       <p class="muted" style="margin:0"><b>Death caps</b> (<i>Amanita phalloides</i>) are here too, mostly under planted street and park trees in cities. Greenish-yellow to olive cap, white gills, a ring and a sac-like cup at the base. If you're not sure, don't eat it.</p>
     </div>
     </div>
+    <div data-state="Michigan|Wisconsin|Minnesota|Illinois|Indiana|Ohio" hidden>
+    <h2 class="h3 sh" style="margin-top:26px"><svg class="sic" aria-hidden="true"><use href="#sic-amanita"/></svg>The deadly ones here</h2>
+    <p class="muted" style="margin-top:6px">These cause the worst poisonings around the Great Lakes. Learn them before you learn the edibles.</p>
+    <div class="pair side" style="align-items:start;margin-top:14px">
+      <figure><img src="look/destroying_angel_east.jpg" alt="Eastern destroying angel" loading="lazy"><figcaption class="bad">Destroying angel <a data-cr="destroying_angel_east" target="_blank" rel="noopener"></a></figcaption></figure>
+      <p class="muted" style="margin:0">The <b>eastern destroying angel</b> (<i>Amanita bisporigera</i>) is pure white, with white gills, a skirt-like ring on the stem and a sac-like cup at the base, often hidden in the soil. It grows in hardwood and mixed forest from summer into fall and destroys the liver. Symptoms start 6 to 24 hours after eating, then seem to ease before the damage shows. Dig up the base of any white mushroom you pick, and never eat one you can't name.</p>
+    </div>
+    <div class="pair side" style="align-items:start;margin-top:14px">
+      <figure><img src="look/false_morel.jpg" alt="False morel" loading="lazy"><figcaption class="bad">False morel <a data-cr="false_morel" target="_blank" rel="noopener"></a></figcaption></figure>
+      <p class="muted" style="margin:0"><b>False morels</b> (<i>Gyromitra</i>) come up in spring in the same woods as morels. Brain-like, wrinkled lobes instead of honeycomb pits, and chambered or cottony inside. Their toxin can kill. Cut every morel in half: a true morel is hollow from the tip of the cap to the bottom of the stem, and the cap is joined to the stem.</p>
+    </div>
+    <div class="pair side" style="align-items:start;margin-top:14px">
+      <figure><img src="look/eastern_jackolantern.jpg" alt="Eastern jack-o'-lantern" loading="lazy"><figcaption class="bad">Jack-o'-lantern <a data-cr="eastern_jackolantern" target="_blank" rel="noopener"></a></figcaption></figure>
+      <p class="muted" style="margin:0">The <b>eastern jack-o'-lantern</b> (<i>Omphalotus illudens</i>) grows in bright orange clusters on stumps and buried roots, often at the base of oaks, in summer and fall. People mistake it for chanterelles and chicken of the woods. It has sharp, true gills and causes hours of severe vomiting. Chanterelles have blunt ridges and grow from the ground, one or a few at a time.</p>
+    </div>
+    <div class="pair side" style="align-items:start;margin-top:14px">
+      <figure><img src="look/galerina.jpg" alt="Deadly galerina" loading="lazy"><figcaption class="bad">Deadly galerina <a data-cr="galerina" target="_blank" rel="noopener"></a></figcaption></figure>
+      <p class="muted" style="margin:0"><b>Deadly galerinas</b> are small brown mushrooms on rotting wood, with true gills, rusty-brown spores and usually a thin ring on the stem. They carry the same toxin as the destroying angel. Never eat a little brown mushroom from wood.</p>
+    </div>
+    </div>
         <svg class="lrule" aria-hidden="true"><use href="#lino-rule"/></svg>
     <h2 class="h3 sh"><svg class="sic" aria-hidden="true"><use href="#sic-lens"/></svg>The rest of the list</h2>
     <ul style="margin-top:8px"><li><b>Morels</b> have poisonous lookalikes, false morels, and must be cooked thoroughly.</li><li><b>Boletes:</b> some are poisonous, especially red- or orange-pored ones. Never assume a bolete is a king.</li><li><b>Black trumpets, hedgehogs and lion's mane</b> have no dangerous lookalikes commonly reported here, but check every find against its guide.</li></ul>
@@ -732,6 +752,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <p class="muted" style="margin-top:6px" data-state="California">Being allowed to walk somewhere isn't the same as being allowed to pick there. State parks ban it unless a park posts an exception: Salt Point allows 2 pounds a day, and Gaviota has a small open area. Point Reyes allows 2 gallons a day. East Bay Regional Parks, Midpen, several county park systems and many Bay Area water and open-space districts ban it everywhere. National forests usually allow small personal amounts, but limits and permits differ by forest. Every spot in the app shows its rule. When in doubt, ask whoever manages the land.</p>
     <p class="muted" style="margin-top:6px" data-state="Oregon" hidden>Being allowed to walk somewhere isn't the same as being allowed to pick there. Oregon state parks allow up to 5 gallons per person per day for your own use unless signs say otherwise. Most national forests allow about 1 gallon a day without a permit; more needs one, and matsutake have their own rules. Oregon state forests allow personal picking without a permit. Wildlife areas, city and county parks and land trusts vary. Every spot in the app shows its rule. When in doubt, ask whoever manages the land.</p>
     <p class="muted" style="margin-top:6px" data-state="Washington" hidden>Being allowed to walk somewhere isn't the same as being allowed to pick there. Washington state parks allow up to 2 gallons of edible mushrooms per person per day, never for sale. Olympic National Park allows 1 quart a day and Mount Rainier 1 gallon. National forest limits differ a lot: some need a free permit, some allow several gallons a day. DNR state land allows personal picking without a permit. Every spot in the app shows its rule. When in doubt, ask whoever manages the land.</p>
+    <p class="muted" style="margin-top:6px" data-state="Michigan|Wisconsin|Minnesota|Illinois|Indiana|Ohio" hidden>Being allowed to walk somewhere isn't the same as being allowed to pick there. State parks and state land in Michigan, Wisconsin, Minnesota, Indiana and Ohio allow picking mushrooms for your own use, never for sale, though nature preserves and some natural areas don't. Illinois DNR sites allow it during site hours, but not in dedicated nature preserves or while hunting is open there (spring turkey season: no picking until 1 p.m.). Most national forests allow small personal amounts. Sleeping Bear Dunes and Pictured Rocks allow personal picking; Indiana Dunes and Cuyahoga Valley don't. County and city parks and forest preserves vary. Every spot in the app shows its rule. When in doubt, ask whoever manages the land.</p>
     <p class="small" style="margin-top:20px">Data: GBIF observers (iNaturalist and herbaria), USGS LANDFIRE and PAD-US, gridMET (UC Merced). Photos: iNaturalist contributors, credited on each photo. Town and ZIP lookup: US Census Bureau.</p>
         <svg class="lrule" aria-hidden="true"><use href="#lino-rule"/></svg>
     <h2 class="h3 sh"><svg class="sic" aria-hidden="true"><use href="#sic-basket"/></svg>Before your first trip</h2>
@@ -1369,6 +1390,118 @@ Object.assign(window.REGION_TREES, (() => {
            wa_olympic: west, wa_puget: west, wa_southwest: west, wa_east: east };
 })());
 
+
+/* Great Lakes & Midwest (PROTOCOL_GREAT_LAKES.md). DRAFT from published sources; not yet reviewed by a mycologist. */
+Object.assign(window.INFO, {
+  hen: {
+    level: 'easy', levelText: 'Beginner-friendly: no deadly lookalikes here',
+    checks: [
+      'A big rosette of many small, gray-brown, spoon- or fan-shaped caps, all from one branched base.',
+      'Underneath each cap: tiny white pores. No gills.',
+      'White inside, and it doesn\'t turn black where you handle or cut it.',
+      'At the base of an oak (sometimes another hardwood), living or dead.'
+    ],
+    lookalikes: [
+      { name: 'Black-staining polypore', bad: false, tell: 'Bigger, thicker, paler caps that bruise black within minutes of handling. Not dangerous, but tough.' },
+      { name: "Berkeley's polypore", bad: false, tell: 'Fewer, much larger cream caps with angular pores. Not dangerous; tough and bitter when old.' }
+    ],
+    where: 'At the base of oaks, living or dead, and sometimes other hardwoods. Late summer through fall. It often comes back to the same tree year after year, so note where you found it.',
+    picking: 'Cut it at the base with a knife. Young, firm, gray ones are best; check the folds for bugs and leaves.'
+  }
+});
+Object.assign(window.MORE, {
+  hen: { trees: [],
+    warnings: ['Cook it thoroughly, and eat a small amount the first time, as with any new wild mushroom.', 'Skip ones next to busy roads or treated lawns.'],
+    deeper: ['Spore print: white.', 'Also sold as maitake (Grifola frondosa). It lives on oak roots, which is why it returns to the same tree.', 'The map sees oak-rich forest, not single trees, so use it to pick the woods, then check the base of every big oak.'] }
+});
+Object.assign(window.COOK, {
+  hen: { cook: 'Tear into pieces and roast or sauté until the edges crisp. Great in soups, stir-fries and on pizza.',
+    keep: 'About a week in the fridge. Cook, then freeze; it also dries well.' }
+});
+Object.assign(window.LOOKIMG, { 'Black-staining polypore': 'black_staining_polypore', "Eastern jack-o'-lantern": 'eastern_jackolantern', 'Destroying angel (eastern)': 'destroying_angel_east' });
+
+
+/* Great Lakes trees (EXPANSION.md). DRAFT from published sources; for review with the rest. */
+Object.assign(window.TREES, {
+  white_oak: { name: 'White oak', latin: 'Quercus alba', tag: 'Chanterelles, black trumpets and hen of the woods.',
+    how: ['Leaves 5–9 inches with rounded lobes and no bristle tips.', 'Pale gray bark in flat, scaly plates, often looking flaky.', 'Acorns about an inch long in a warty, bowl-shaped cap; they ripen in one year.', 'A broad crown with big spreading limbs in the open, tall and straight in the forest.'],
+    confuse: [['Bur oak', 'Bigger leaves with a deep middle notch, and acorns in a fringed, mossy cup.'], ['Red oak', 'Pointed lobes with bristle tips and darker, ridged bark.']],
+    where: 'Upland hardwood forest across the region except the far north, often with hickory and red oak.' },
+  red_oak: { name: 'Northern red oak', latin: 'Quercus rubra', tag: "Hen of the woods, chicken and lion's mane.",
+    how: ['Leaves 5–8 inches with 7 to 11 pointed lobes, each ending in a fine bristle.', 'Bark with long, flat-topped ridges that look like ski tracks running up the trunk.', 'Big acorns with a shallow, saucer-like cap; they take two years to ripen.', 'Leaves turn red to brown in fall.'],
+    confuse: [['Pin oak', 'Smaller, more deeply cut leaves and lower branches that droop.'], ['White oak', 'Rounded lobes without bristles and pale, scaly bark.']],
+    where: 'Common in hardwood and mixed forest throughout the region, north to Minnesota and the Upper Peninsula.' },
+  sugar_maple: { name: 'Sugar maple', latin: 'Acer saccharum', tag: "Lion's mane, and beech-maple woods.",
+    how: ['Leaves with 5 lobes, smooth edges and a few big teeth, set opposite each other on the twig.', 'Clear sap from a broken leaf stalk (Norway maple has milky sap).', 'Winged seeds in pairs that ripen in fall.', 'Gray bark that breaks into long, irregular plates on older trees.'],
+    confuse: [['Norway maple', 'Milky sap in the leaf stalk; a planted street tree.'], ['Red maple', 'Smaller leaves with toothed edges, and red twigs and buds.']],
+    where: 'Rich, moist upland forest throughout the region, often with American beech.' },
+  american_beech: { name: 'American beech', latin: 'Fagus grandifolia', tag: "Hedgehogs, black trumpets and lion's mane.",
+    how: ['Smooth, light gray bark that stays smooth even on big old trees.', 'Leaves 2–5 inches with straight, parallel veins, each ending in a small tooth.', 'Long, thin, sharp-pointed buds.', 'Young trees often keep dry tan leaves through winter.'],
+    confuse: [['Ironwood (blue beech)', 'A small tree with smooth gray bark that looks fluted, like muscle.'], ['Red oak', 'Lobed leaves and ridged bark.']],
+    where: 'Moist upland forest, mostly with sugar maple. Common in Michigan, Ohio, Indiana and eastern Wisconsin; rare or absent in Minnesota and western Illinois.' },
+  american_elm: { name: 'American elm', latin: 'Ulmus americana', tag: 'Dying elms are classic morel spots.',
+    how: ['Lopsided leaf base: one side starts lower on the stalk than the other.', 'Leaves 4–6 inches with double-toothed edges, rough on top.', 'A tall vase shape: the trunk splits into upright limbs that arch outward.', 'Dead elms shed their bark in big slabs.'],
+    confuse: [['Slippery elm', 'Leaves very rough, like sandpaper, and slimy inner bark.'], ['Hackberry', 'Warty, corky bark and leaves with three main veins from the base.']],
+    where: 'River bottoms, floodplains and old fields across the region. Most big elms died of Dutch elm disease; morel hunters check around dead and dying ones in spring, especially when the bark is just starting to slip.' },
+  white_ash: { name: 'White ash', latin: 'Fraxinus americana', tag: 'Dead and dying ash for spring morels.',
+    how: ['Compound leaves of 5 to 9 leaflets, set opposite each other on the twig.', 'Bark with tight, diamond-shaped ridges, like netting.', 'Leaflet undersides pale, almost whitish.', 'Many ash trees are dying from the emerald ash borer, with D-shaped exit holes in the bark.'],
+    confuse: [['Green ash', 'Leaflets green underneath; mostly in wet bottomlands.'], ['Hickory', 'Compound leaves too, but set alternately, and nuts instead of winged seeds.']],
+    where: 'Upland and slope forest across the region. The emerald ash borer has killed huge numbers of ash trees, and morel hunters check around dying ones in spring.' },
+  tulip_tree: { name: 'Tulip tree', latin: 'Liriodendron tulipifera', tag: 'Morels in the southern woods.',
+    how: ['Leaves with four lobes and a squared-off, notched tip, like a tulip.', 'A tall, very straight trunk with no low branches.', 'Green-and-orange tulip-shaped flowers high in the crown in late spring.', 'Smooth bark on young trees, deeply furrowed on old ones.'],
+    confuse: [['Sweetgum', 'Star-shaped leaves and spiky seed balls.'], ['Sycamore', 'Patchy white and tan peeling bark, and big maple-like leaves.']],
+    where: 'Rich, moist forest in southern Michigan, Indiana, Ohio and southern Illinois. Not in the north.' },
+  quaking_aspen: { name: 'Quaking aspen', latin: 'Populus tremuloides', tag: 'Northern morel woods.',
+    how: ['Round leaves with fine teeth and a flattened leaf stalk, so they flutter in the slightest breeze.', 'Smooth, pale greenish-white bark with black scars.', 'Grows in clones: many trunks from one root system, all turning gold together.', 'Fast-growing in clearings, old burns and logged land.'],
+    confuse: [['Bigtooth aspen', 'Bigger leaves with large, coarse teeth.'], ['Paper birch', 'Chalk-white bark that peels in papery strips.']],
+    where: 'The northern forests of Minnesota, Wisconsin and Michigan, and scattered farther south.' },
+  eastern_white_pine: { name: 'Eastern white pine', latin: 'Pinus strobus', tag: 'The soft-needled pine of the north woods.',
+    how: ['Soft, thin needles 3–5 inches long, in bundles of five.', 'Long, slender cones, 4–8 inches, with no prickles.', 'Branches in level tiers; old trees have a ragged, windswept top.', 'Smooth gray-green bark when young, dark and furrowed when old.'],
+    confuse: [['Red pine', 'Longer needles in bundles of two that snap cleanly, and reddish, platy bark.'], ['Eastern hemlock', 'Short, flat single needles with two white lines underneath.']],
+    where: 'Northern Minnesota, Wisconsin and Michigan, with scattered stands farther south, often on sandy soil.' },
+  eastern_hemlock: { name: 'Eastern hemlock', latin: 'Tsuga canadensis', tag: 'Cool, shady ravines for hedgehogs.',
+    how: ['Short, flat needles, about half an inch, with two white lines underneath.', 'Tiny cones, under an inch, hanging from the branch tips.', 'A drooping top and graceful, feathery branches.', 'Deep shade underneath; often on north slopes and along streams.'],
+    confuse: [['Balsam fir', 'Upright cones, longer needles and resin blisters on the bark.'], ['Yew', 'Pointed needles that are green on both sides, and red berry-like fruits.']],
+    where: 'Cool, moist ravines and north slopes, mostly in Michigan, northern Wisconsin and the hills of southeast Ohio.' }
+});
+(() => {
+  const N = { morel: ['quaking_aspen', 'american_elm', 'white_ash'], chicken: ['red_oak'], hen: ['red_oak'], lions_mane: ['sugar_maple', 'american_beech'],
+              black_trumpet: ['red_oak', 'american_beech'], hedgehog: ['eastern_hemlock', 'american_beech', 'eastern_white_pine'], chanterelle: ['red_oak', 'american_beech'] };
+  const S = { morel: ['american_elm', 'white_ash', 'tulip_tree'], chicken: ['white_oak', 'red_oak'], hen: ['white_oak', 'red_oak'], lions_mane: ['american_beech', 'sugar_maple', 'red_oak'],
+              black_trumpet: ['white_oak', 'american_beech'], hedgehog: ['american_beech', 'red_oak', 'eastern_hemlock'], chanterelle: ['white_oak', 'american_beech'] };
+  const noBeech = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.filter(t => t !== 'american_beech' && t !== 'eastern_hemlock')]).map(([k, v]) => [k, v.length ? v : ['red_oak']]));
+  const noTulip = o => Object.assign({}, o, { morel: o.morel.filter(t => t !== 'tulip_tree') });
+  Object.assign(window.REGION_TREES, {
+    mi_up: N, mi_north: N, wi_north: N, mn_north: Object.assign(noBeech(N), { morel: N.morel }),
+    mi_south: S, in_north: S, in_south: S, oh_north: S, oh_southeast: S, il_south: S,
+    il_north: noTulip(S), wi_south: noTulip(S), mn_south: noTulip(noBeech(S))
+  });
+})();
+/* Great Lakes & Midwest wording (Michigan, Wisconsin, Minnesota, Illinois, Indiana, Ohio). Replaces only the fields listed.
+   For mycologist review along with the rest. */
+window.GL_STATES = ['Michigan', 'Wisconsin', 'Minnesota', 'Illinois', 'Indiana', 'Ohio'];
+const EJACK = { name: "Eastern jack-o'-lantern", bad: true, tell: 'Bright orange with sharp, true gills, in tight clusters on stumps and buried roots, often at the base of oaks. Poisonous.' };
+window.GL = {
+  morel: { where: 'A spring mushroom here, from mid-April in the south to late May up north: around dying elms, ash and old apple trees, and in river-bottom woods with sycamore and cottonwood. Many hunters start when lilacs bloom and mayapples open.',
+    trees: [] },
+  chicken: { where: 'On oaks and other hardwoods, living or dead: orange shelves on trunks and logs, or a pale rosette at the base of an oak. Summer into fall.',
+    checks: [null, null, null, 'On a living or dead hardwood tree, log or stump, usually oak.'],
+    lookalikes: [EJACK, { name: "Dyer's polypore", bad: false, tell: 'Brown, velvety and fuzzy, usually at the base of conifers. Tough and not edible.' }],
+    deeper: [null, 'Here it is mostly Laetiporus sulphureus (orange shelves, yellow pores) and L. cincinnatus (white pores, rosettes at the base of oaks).'],
+    trees: [] },
+  lions_mane: { latin: 'Hericium species', where: 'On dead and wounded hardwoods such as beech, maple, oak and birch, sometimes high on the trunk. Late summer through fall. Its cousins, bear\'s head and comb tooth, are pooled in the map and are edible too.',
+    trees: [] },
+  black_trumpet: { latin: 'Craterellus fallax', where: 'In moss and leaf litter under oaks and beech, often on slopes and along streams, mostly July through September. They blend into the leaves, so go slowly.',
+    trees: [] },
+  hedgehog: { where: 'On the ground under hardwoods and hemlock (oak, beech, maple), often in mossy spots. Summer into fall.',
+    trees: [] },
+  chanterelle: { latin: 'Cantharellus (eastern golden chanterelles)',
+    where: 'On the ground under oaks and beech in hardwood forest, June through September, often a week or two after good summer rain.',
+    checks: [null, 'Growing out of the ground under hardwoods like oak and beech. Not out of a stump or log.', null, null],
+    lookalikes: [EJACK, { name: 'False chanterelle', bad: false, tell: 'Orange with thin, crowded true gills, often on rotting wood or wood chips. Not worth eating.' }],
+    deeper: [null, 'Several eastern golden chanterelles are pooled here (Cantharellus flavus, C. phasmatis, C. lateritius and relatives). In testing, habitat didn\'t predict them better than timing alone, so there\'s no map for them here.'],
+    trees: [] }
+};
 /* Northwest wording (Oregon, Washington). Replaces only the fields listed; the rest of each guide is shared.
    For mycologist review along with the rest (see the review doc). */
 window.NW = {
@@ -1413,12 +1546,14 @@ window.TREES_NW = {
   madrone: { where: 'Dry, rocky slopes west of the Cascades, from southern Oregon up to Puget Sound.' }
 };
 function treeT(t){ const st = window.CUR_STATE || 'California';
-  return st !== 'California' && window.TREES_NW[t] ? Object.assign({}, window.TREES[t], window.TREES_NW[t]) : window.TREES[t]; }
+  return st !== 'California' && !window.GL_STATES.includes(st) && window.TREES_NW[t] ? Object.assign({}, window.TREES[t], window.TREES_NW[t]) : window.TREES[t]; }
 function guideText(k, state){
-  const base = INFO[k], more = MORE[k] || {}, nw = state && state !== 'California' ? (window.NW[k] || {}) : {};
+  const base = INFO[k], more = MORE[k] || {}, gl = state && window.GL_STATES.includes(state),
+        nw = gl ? (window.GL[k] || {}) : state && state !== 'California' ? (window.NW[k] || {}) : {};
   const mix = (a, b) => b ? a.map((x, i) => b[i] || x) : a;
-  return { inf: base && Object.assign({}, base, nw.where ? { where: nw.where } : {}, nw.checks ? { checks: mix(base.checks, nw.checks) } : {}),
-           mo: Object.assign({}, more, nw.deeper && more.deeper ? { deeper: mix(more.deeper, nw.deeper) } : {}) };
+  return { inf: base && Object.assign({}, base, nw.where ? { where: nw.where } : {}, nw.checks ? { checks: mix(base.checks, nw.checks) } : {},
+                                      nw.latin ? { latin: nw.latin } : {}, nw.lookalikes ? { lookalikes: nw.lookalikes } : {}),
+           mo: Object.assign({}, more, nw.deeper && more.deeper ? { deeper: mix(more.deeper, nw.deeper) } : {}, nw.trees ? { trees: nw.trees } : {}) };
 }
 
 </script>
@@ -1426,8 +1561,9 @@ function guideText(k, state){
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LATIN = {pacific_golden:'Cantharellus formosus and C. cascadensis', white_chanterelle:'Cantharellus subalbidus', yellowfoot:'Craterellus tubaeformis', candy_cap:'Lactarius rubidus and L. rufulus', chicken:'Laetiporus species', lobster:'Hypomyces lactifluorum on its host', cauliflower:'Sparassis radicata', spring_king:'Boletus rex-veris', oyster:'Pleurotus species', matsutake:'Tricholoma murrillianum', chanterelle:'Cantharellus californicus', black_trumpet:'Craterellus calicornucopioides', hedgehog:'Hydnum species', lions_mane:'Hericium erinaceus', king_bolete:'Boletus edulis and relatives', morel:'Morchella, wild non-fire species'};
-const ORDER = ['chanterelle','pacific_golden','white_chanterelle','yellowfoot','black_trumpet','hedgehog','candy_cap','lobster','cauliflower','lions_mane','chicken','oyster','king_bolete','spring_king','morel'];
+const LATIN = {hen:'Grifola frondosa', pacific_golden:'Cantharellus formosus and C. cascadensis', white_chanterelle:'Cantharellus subalbidus', yellowfoot:'Craterellus tubaeformis', candy_cap:'Lactarius rubidus and L. rufulus', chicken:'Laetiporus species', lobster:'Hypomyces lactifluorum on its host', cauliflower:'Sparassis radicata', spring_king:'Boletus rex-veris', oyster:'Pleurotus species', matsutake:'Tricholoma murrillianum', chanterelle:'Cantharellus californicus', black_trumpet:'Craterellus calicornucopioides', hedgehog:'Hydnum species', lions_mane:'Hericium erinaceus', king_bolete:'Boletus edulis and relatives', morel:'Morchella, wild non-fire species'};
+const ORDER = ['chanterelle','pacific_golden','white_chanterelle','yellowfoot','black_trumpet','hedgehog','candy_cap','lobster','cauliflower','lions_mane','chicken','hen','oyster','king_bolete','spring_king','morel'];
+const latinOf = k => { const st = REG && REG.state; return (st && window.GL_STATES.includes(st) && window.GL[k] && window.GL[k].latin) || LATIN[k] || ''; };
 // Guides for oyster and matsutake are written but not shown: oysters failed their map test and matsutake locations are hidden in public records (PROTOCOL_STAGE3_SPECIES.md).
 let TOWNS = [['Santa Cruz',36.974,-122.031],['Monterey',36.600,-121.894],['San Luis Obispo',35.283,-120.660],['Santa Barbara',34.420,-119.698],['San Jose',37.338,-121.886],['Big Sur',36.270,-121.807],['Paso Robles',35.627,-120.691],['Half Moon Bay',37.463,-122.428],['Santa Maria',34.953,-120.436],['Salinas',36.678,-121.655],['Hollister',36.853,-121.402],['Cambria',35.564,-121.081],['Lompoc',34.639,-120.458],['Watsonville',36.910,-121.757],
   ['Aptos',36.977,-121.899],['Scotts Valley',37.051,-122.015],['Felton',37.051,-122.073],['Ben Lomond',37.089,-122.082],['Boulder Creek',37.126,-122.122],['Los Gatos',37.227,-121.975],['Palo Alto',37.442,-122.143],['Woodside',37.430,-122.254],['Pescadero',37.255,-122.383],['Gilroy',37.006,-121.568],['Morgan Hill',37.130,-121.654],['Carmel',36.555,-121.923],['Atascadero',35.489,-120.671],['Morro Bay',35.366,-120.849],['Arroyo Grande',35.118,-120.591],['Solvang',34.596,-120.138],['Goleta',34.436,-119.828]];
@@ -1441,7 +1577,8 @@ const RULE = [['Likely private land: ask the owner','warn'],['Picking usually no
   ['1 gallon a day, no permit','ok'],['1 gallon a day, no permit','ok'],['Under 1 gallon a day, no permit','ok'],['Check forest rules: limits vary','warn'],
   ['1 gallon per species a year','warn'],['Free permit required','warn'],['5 gallons a day, free','ok'],['3 gallons a day, no permit','ok'],
   ['Permit needed over 5 gallons a year','warn'],['Personal use OK, no permit','ok'],['Personal use OK, no permit','ok'],['Small personal amounts OK','ok'],['Free permit required','warn'],
-  ['Picking allowed: 5 gallons a day','ok'],['Check the wildlife area rules','warn'],['Check park rules: often banned','warn']];
+  ['Picking allowed: 5 gallons a day','ok'],['Check the wildlife area rules','warn'],['Check park rules: often banned','warn'],
+  ['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Small personal amounts OK','ok'],['Allowed, with hunting-hour limits','warn'],['Personal picking allowed','ok'],['Check property rules','warn'],['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Picking allowed in daylight','ok'],['Personal picking allowed','ok'],['Small personal amounts OK','ok'],['Personal picking allowed','ok'],['Small personal amounts usually OK','ok'],['Morels by hand, personal use','ok'],['Picking allowed: 1 gallon a day','ok'],['Picking not allowed','no'],['Picking not allowed','no']];
 const BANNED = [1, 3, 4, 11, 12];
 const ACCESS = {OA:'Open to the public', RA:'Restricted access', XA:'Closed to the public', UK:'Access unknown'};
 const LANDC = {OA:'#3f8a57', RA:'#c99a37', XA:'#b0533f', UK:'#8b9187'};
@@ -1525,7 +1662,7 @@ let front = $('#ph1'), back = $('#ph2');
 function setSpecies(k, first){
   SP = k; const mp = MAPPED(k); if (typeof legend === 'function' && G && mp) legend();
   document.querySelectorAll('#rail button').forEach(b => b.setAttribute('aria-checked', b.dataset.sp === k));
-  $('#spname').textContent = S().name; $('#splatin').textContent = LATIN[k] || '';
+  $('#spname').textContent = S().name; $('#splatin').textContent = latinOf(k);
   if ($('#mapsp').options.length && mp) $('#mapsp').value = k;
   $('#whereblk').hidden = $('#hoodblk').hidden = !mp; $('#nomap').hidden = mp;
   if (!mp) $('#nomapt').textContent = noMapText(k);
@@ -2388,8 +2525,8 @@ function offSeason(ks){
     when = `${dd <= 10 ? 'early' : dd <= 20 ? 'mid-' : 'late'}${dd <= 10 || dd > 20 ? ' ' : ''}${dt.toLocaleDateString(undefined, {month: 'long'})}`; }
   return `<div class="offs" style="padding:8px 0 20px"><h3>Nothing's in season this week</h3>
     <p>${nx ? `Next up: <b>${esc(G.sp[nx[0]].name.toLowerCase())}</b>, usually from ${when}. Check back after the first big rains.` : 'None of the mushrooms in this guide turn up this time of year.'}</p>
-    <p>Meanwhile, learn the trees. You can spot them all year, long before the mushrooms come up.</p>
-    <div class="mini"><button class="btn primary" id="offquiz">Practice: name that tree</button><button class="btn" id="offtrees">Tree profiles</button></div></div>`;
+    ${treesHere() ? `<p>Meanwhile, learn the trees. You can spot them all year, long before the mushrooms come up.</p>
+    <div class="mini"><button class="btn primary" id="offquiz">Practice: name that tree</button><button class="btn" id="offtrees">Tree profiles</button></div>` : ''}</div>`;
 }
 /* Season-start note (information only, never touches ratings). Shows when, near the chosen town,
    the last 3 weeks brought at least 2" of rain while the rest of the season since Sept. 1 brought
@@ -2561,7 +2698,9 @@ $('#nearme').addEventListener('click', () => {
   }, err => geoError(err, m), { timeout: 10000, maximumAge: 300000 });
 });
 
-const treesFor = k => ((REG && window.REGION_TREES[REG.id] || {})[k]) || (MORE[k] && MORE[k].trees) || [];
+/* West Coast tree profiles don't apply in the Great Lakes yet (EXPANSION.md: TREES_GL still to write). */
+const treesHere = () => !(REG && window.GL_STATES.includes(REG.state));
+const treesFor = k => !treesHere() ? (((REG && window.REGION_TREES[REG.id]) || {})[k] || []) : ((REG && window.REGION_TREES[REG.id] || {})[k]) || (MORE[k] && MORE[k].trees) || [];
 let treeFrom = 'guide';
 function showTree(t, from){
   const T = treeT(t); if (!T) return; treeFrom = from || 'guide'; CUR_TREE = t;
@@ -2652,6 +2791,7 @@ function initRegion(g, ter){
   $('#reportsafety').innerHTML = reportLink('Report a problem or a wrong picking rule', `Region: ${REG ? REG.name : ''}\n\nWhat's wrong:\n`);
   const st = (REG && REG.state) || 'California'; window.CUR_STATE = st;
   document.querySelectorAll('[data-state]').forEach(e => { e.hidden = !e.dataset.state.split('|').includes(st); });
+  if ($('#learntrees')) $('#learntrees').hidden = !treesHere();
   if (REG){ TOWNS = REG.towns; LABELS = TOWNS.slice(0, 14);
     shadow.src = REG.shadow; light.src = REG.light; }
   else { shadow.src = 'relief_shadow.webp'; light.src = 'relief_light.webp'; }
@@ -2689,7 +2829,7 @@ function noMapText(k){
     : `${PLURAL[k] || g.name} are found in the ${n} region, but the map couldn't beat timing alone when it was tested on seasons it had never seen, so it isn't shown here.`;
   return `${why} The season chart above still comes from real local finds. Use it with the guide below: learn the trees, check the signs, and look where the guide describes. A new map gets one more test after the 2026–27 season.`;
 }
-function wideName() { return REG && REG.state && REG.state !== 'California' ? 'Oregon and Washington' : 'statewide'; }
+function wideName() { return REG && REG.state && REG.state !== 'California' ? (window.GL_STATES.includes(REG.state) ? 'the Great Lakes region' : 'Oregon and Washington') : 'statewide'; }
 /* ---------- community finds (recent iNaturalist observations) ----------
    Website build: asks iNaturalist live, so the feed is always current. Where live requests aren't allowed
    (the claude.ai viewer) or there's no signal, it falls back to the saved snapshot in finds/<region>.json. */
