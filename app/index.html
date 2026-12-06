@@ -121,11 +121,16 @@ ol.entries{list-style:none;margin:8px 0 0;padding:0}
 .mapwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .mapbar{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .mapbar>*{pointer-events:auto}
+.basesw{display:flex;align-self:flex-start;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:3px;box-shadow:0 2px 10px #0002}
+.basesw button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);min-height:38px;padding:0 12px;border-radius:9px;cursor:pointer}
+.basesw button[aria-pressed=true]{background:var(--forestbg);color:#fff}
+.mapattr{position:absolute;left:8px;bottom:6px;z-index:2;font-size:11px;color:#fff;background:#0007;padding:2px 8px;border-radius:99px;text-decoration:none}
+.mapattr[hidden]{display:none}
 .zoom{display:grid;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;font-size:20px;box-shadow:0 2px 10px #0001}
 .mapsp select{min-height:44px;margin-bottom:8px;font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink);padding:0 0 12px}
-.legend .pin{width:18px;height:18px;border-radius:50%;background:var(--forestbg,#21382b);color:#fff;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center;font-style:normal}
+.legend .pin{width:18px;height:18px;border-radius:50%;background:#d9952a;color:#1b2a1f;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center;font-style:normal}
 .maptoggles{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 4px);border:1px solid var(--rule)}.legend .lnote{color:var(--muted);flex-basis:100%}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 
@@ -515,7 +520,8 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
   <div class="col"><div class="legend" id="legend"></div></div>
   <div class="mapwrap" id="mapwrap">
     <canvas id="map" aria-label="Shaded relief map of your region. Drag to move, pinch or use the buttons to zoom, tap an area for details. Each species guide lists the best places as text."></canvas>
-    <div class="mapbar"><span></span><div class="zoom"><button id="zhome" aria-label="Back to your town">◎</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show the whole area">⤢</button></div></div>
+    <a class="mapattr" id="mapattr" href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener">Imagery: USGS The National Map</a>
+    <div class="mapbar"><div class="basesw" role="group" aria-label="Map background"><button id="b-sat" aria-pressed="true">Satellite</button><button id="b-ter" aria-pressed="false">Terrain</button></div><div class="zoom"><button id="zhome" aria-label="Back to your town">◎</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show the whole area">⤢</button></div></div>
   </div>
   <div class="col maptoggles"><label class="sw"><input type="checkbox" id="shadeban" checked> Hatch places that ban picking</label><label class="sw"><input type="checkbox" id="showtrips" checked> Show my field notes</label></div>
   <details class="maplist plus" id="maplistwrap" open><summary id="maplisthead">Top places near you</summary><p class="small" style="margin:0 0 8px">The numbers match the pins on the map. Ranked by habitat, then distance, on public land that's open to everyone and allows picking, within 45 km.</p><ol id="maplist"></ol></details>
@@ -1752,6 +1758,36 @@ $('#bkin').addEventListener('change', async e => {
 const cv = $('#map'), ctx = cv.getContext('2d'), shadow = new Image(), light = new Image();
 shadow.onload = light.onload = () => drawMap();   // images are set per region in initRegion
 let Z = 1, PX = 0, PY = 0;
+let BASE = 'sat'; try { BASE = localStorage.getItem('ls_base') || 'sat'; } catch (e) {}
+/* Satellite background: USGS The National Map imagery (public domain), drawn into the map's own projection tile by tile.
+   Online only; offline the shaded relief underneath shows through. */
+const TILES = new Map(); let tileRAF = 0;
+const TILEURL = (z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/${z}/${y}/${x}`;
+function tile(z, x, y){
+  const key = z + '/' + x + '/' + y; let t = TILES.get(key);
+  if (!t){ t = new Image(); t.crossOrigin = 'anonymous'; t.onload = () => { if (!tileRAF) tileRAF = requestAnimationFrame(() => { tileRAF = 0; drawMap(); }); }; t.onerror = () => { t.bad = true; }; t.src = TILEURL(z, x, y); TILES.set(key, t);
+    if (TILES.size > 600){ const first = TILES.keys().next().value; TILES.delete(first); } }
+  return t;
+}
+const t2lon = (x, z) => x / 2 ** z * 360 - 180, t2lat = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / 2 ** z))) * 180 / Math.PI;
+const lon2t = (lo, z) => (lo + 180) / 360 * 2 ** z, lat2t = (la, z) => (1 - Math.log(Math.tan(la * Math.PI / 180) + 1 / Math.cos(la * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
+function drawTiles(g, dpr){
+  const r = g.r, lonA = g.b.lon[0] + (0 - g.ox) / (g.k * g.s), lonB = g.b.lon[0] + (r.width - g.ox) / (g.k * g.s);
+  const latA = g.b.lat[1] - (0 - g.oy) / g.s, latB = g.b.lat[1] - (r.height - g.oy) / g.s;
+  const z = Math.max(5, Math.min(16, Math.round(Math.log2(g.k * g.s * dpr * 360 / 256))));
+  const x0 = Math.floor(lon2t(lonA, z)), x1 = Math.floor(lon2t(lonB, z)), y0 = Math.floor(lat2t(Math.min(85, latA), z)), y1 = Math.floor(lat2t(Math.max(-85, latB), z));
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 120) return;
+  ctx.imageSmoothingEnabled = true;
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++){
+    const X0 = g.X(t2lon(x, z)), X1 = g.X(t2lon(x + 1, z)), Y0 = g.Y(t2lat(y, z)), Y1 = g.Y(t2lat(y + 1, z));
+    const t = tile(z, x, y);
+    if (t.complete && t.naturalWidth){ ctx.drawImage(t, X0, Y0, X1 - X0 + .6, Y1 - Y0 + .6); continue; }
+    for (let up = 1; up <= 4; up++){   /* until it loads, stretch a cached lower-zoom tile */
+      const pz = z - up, f = 2 ** up, px = Math.floor(x / f), py = Math.floor(y / f), p = TILES.get(pz + '/' + px + '/' + py);
+      if (p && p.complete && p.naturalWidth){ const sw = 256 / f; ctx.drawImage(p, (x - px * f) * sw, (y - py * f) * sw, sw, sw, X0, Y0, X1 - X0 + .6, Y1 - Y0 + .6); break; }
+    }
+  }
+}
 function legend(){
   const items = mode === 'hab' ? [['#d9952a','Excellent habitat'],['#efcd8a','Good']]
     : mode === 'land' ? [['#3f8a57','Open'],['#c99a37','Restricted'],['#b0533f','Closed']]
@@ -1817,22 +1853,31 @@ function drawMap(){
   if (G.outline){ ctx.fillStyle = LAND; for (const ring of G.outline){ ctx.beginPath(); ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.closePath(); ctx.fill(); } }
   const surf = surface();
   const x0 = g.X(g.b.lon[0]), y0 = g.Y(g.b.lat[1]), ww = g.X(g.b.lon[1]) - x0, hh = g.Y(g.b.lat[0]) - y0;
+  const SAT = BASE === 'sat';
+  if (SAT){
+    ctx.save(); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = dark ? '#0d1a20' : '#1d3440'; ctx.fillRect(0, 0, r.width, r.height); ctx.restore();
+    ctx.save();
+    if (G.outline){ ctx.beginPath(); for (const ring of G.outline) ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.clip(); }
+    if (shadow.complete && shadow.naturalWidth){ ctx.globalAlpha = .6; ctx.drawImage(shadow, x0, y0, ww, hh); ctx.globalAlpha = 1; }
+    drawTiles(g, dpr); ctx.restore();
+  }
+  $('#mapattr').hidden = !SAT;
   ctx.save();
   if (G.outline){ ctx.beginPath(); for (const ring of G.outline) ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.clip(); }
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  ctx.globalAlpha = mode === 'hab' ? .9 : .78; ctx.drawImage(surf, x0, y0, ww, hh); ctx.globalAlpha = 1;
-  if (shadow.complete && shadow.naturalWidth){ ctx.globalAlpha = dark ? .95 : .62; ctx.drawImage(shadow, x0, y0, ww, hh); }
-  if (light.complete && light.naturalWidth){ ctx.globalAlpha = dark ? .38 : .5; ctx.drawImage(light, x0, y0, ww, hh); }
+  ctx.globalAlpha = SAT ? (mode === 'hab' ? .74 : .66) : mode === 'hab' ? .9 : .78; ctx.drawImage(surf, x0, y0, ww, hh); ctx.globalAlpha = 1;
+  if (!SAT && shadow.complete && shadow.naturalWidth){ ctx.globalAlpha = dark ? .95 : .62; ctx.drawImage(shadow, x0, y0, ww, hh); }
+  if (!SAT && light.complete && light.naturalWidth){ ctx.globalAlpha = dark ? .38 : .5; ctx.drawImage(light, x0, y0, ww, hh); }
   ctx.globalAlpha = 1;
   if (mode === 'hab' && $('#shadeban').checked){
     const hc = document.createElement('canvas'); hc.width = cv.width; hc.height = cv.height; const h = hc.getContext('2d'); h.setTransform(dpr,0,0,dpr,0,0);
     h.imageSmoothingEnabled = true; h.drawImage(banMask(), x0, y0, ww, hh);
-    h.globalCompositeOperation = 'source-in'; h.strokeStyle = dark ? '#e8ece4' : '#1b1f1a'; h.lineWidth = 1.2; h.globalAlpha = dark ? .26 : .34; h.beginPath();
+    h.globalCompositeOperation = 'source-in'; h.strokeStyle = SAT || dark ? '#f2f4ee' : '#1b1f1a'; h.lineWidth = SAT ? 1.6 : 1.2; h.globalAlpha = SAT ? .55 : dark ? .26 : .34; h.beginPath();
     for (let d = -r.height; d < r.width; d += 8){ h.moveTo(d, r.height); h.lineTo(d + r.height, 0); } h.stroke();
     ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(hc, 0, 0); ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   ctx.restore();
-  if (G.outline){ ctx.strokeStyle = ink; ctx.globalAlpha = .25; ctx.lineWidth = 1; for (const ring of G.outline){ ctx.beginPath(); ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.closePath(); ctx.stroke(); } ctx.globalAlpha = 1; }
+  if (G.outline){ ctx.strokeStyle = SAT ? '#ffffff' : ink; ctx.globalAlpha = SAT ? .4 : .25; ctx.lineWidth = 1; for (const ring of G.outline){ ctx.beginPath(); ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.closePath(); ctx.stroke(); } ctx.globalAlpha = 1; }
   if (G.burns && SP === 'morel'){
     ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6; ctx.strokeStyle = '#b0533f'; ctx.fillStyle = 'rgba(176,83,63,.14)';
     for (const f of G.burns) for (const ring of f.rings){ ctx.beginPath(); ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.closePath(); ctx.fill(); ctx.stroke(); }
@@ -1841,22 +1886,26 @@ function drawMap(){
   if ($('#showtrips').checked) for (const t of trips){ const x = g.X(t.cell_lon), y = g.Y(t.cell_lat); ctx.lineWidth = 2; ctx.strokeStyle = '#1b1f1a'; ctx.fillStyle = t.result === 'found' ? '#d9952a' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.font = 'italic 500 15px Newsreader, Georgia, serif'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
   const placed = [], list = Z > 2.2 ? TOWNS : LABELS;
+  { const T = homeRef(), hx = g.X(T[2]), hy = g.Y(T[1]); placed.push([hx - 12, hy - 12, T[0] === 'you' ? 52 : 24, 24]); }
+  if (mode === 'hab') MAPTOP.forEach(({c}) => { const px = g.X(c[0]), py = g.Y(c[1]); placed.push([px - 16, py - 16, 32, 32]); });
+  const LBL = SAT ? '#ffffff' : ink, HALO = SAT ? '#0d140fcc' : sheet;
   for (const t of list){
     const x = g.X(t[2]), y = g.Y(t[1]); if (x < -60 || y < -20 || x > r.width + 60 || y > r.height + 20) continue;
     const tw = ctx.measureText(t[0]).width, left = x + tw + 12 > r.width, bx = [left ? x-tw-12 : x+6, y-10, tw+8, 20];
     if (placed.some(p => bx[0] < p[0]+p[2] && p[0] < bx[0]+bx[2] && bx[1] < p[1]+p[3] && p[1] < bx[1]+bx[3])) continue;
     placed.push(bx);
-    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
-    ctx.lineWidth = 3.5; ctx.strokeStyle = sheet; ctx.globalAlpha = .9; ctx.strokeText(t[0], bx[0]+4, y); ctx.globalAlpha = 1; ctx.fillText(t[0], bx[0]+4, y);
+    ctx.fillStyle = LBL; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
+    ctx.lineWidth = SAT ? 4 : 3.5; ctx.strokeStyle = HALO; ctx.globalAlpha = .9; ctx.strokeText(t[0], bx[0]+4, y); ctx.globalAlpha = 1; ctx.fillStyle = LBL; ctx.fillText(t[0], bx[0]+4, y);
   }
   { const T = homeRef(), x = g.X(T[2]), y = g.Y(T[1]);
     ctx.fillStyle = '#21382b'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
-    if (T[0] === 'you'){ ctx.font = '600 13px "Instrument Sans", system-ui, sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = sheet; ctx.strokeText('You', x + 11, y); ctx.fillStyle = ink; ctx.fillText('You', x + 11, y); } }
+    if (T[0] === 'you'){ ctx.font = '600 13px "Instrument Sans", system-ui, sans-serif'; ctx.lineWidth = 3.5; ctx.strokeStyle = sheet; ctx.strokeStyle = HALO; ctx.strokeText('You', x + 11, y); ctx.fillStyle = LBL; ctx.fillText('You', x + 11, y); } }
   if (mode === 'hab') MAPTOP.forEach(({c}, n) => {   /* numbered pins for the top places */
     const x = g.X(c[0]), y = g.Y(c[1]); if (x < -12 || y < -12 || x > r.width + 12 || y > r.height + 12) return;
-    ctx.fillStyle = '#21382b'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = '700 11.5px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(n + 1), x, y + .5); ctx.textAlign = 'start';
+    ctx.save(); ctx.shadowColor = '#0008'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2; ctx.fillStyle = '#d9952a'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#1b2a1f'; ctx.font = '700 14px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(n + 1), x, y + 1); ctx.textAlign = 'start';
   });
   if (sel !== null){ const c = G.cells[sel]; ctx.lineWidth = 2.5; ctx.strokeStyle = ink; ctx.beginPath(); ctx.arc(g.X(c[0]), g.Y(c[1]), 11, 0, 7); ctx.stroke(); }
 }
@@ -1893,6 +1942,9 @@ $('#shadeban').addEventListener('change', () => { legend(); drawMap(); });
 for (const [id, m] of [['#m-hab','hab'],['#m-land','land'],['#m-rain','rain']]) $(id).addEventListener('click', () => {
   mode = m; for (const x of ['#m-hab','#m-land','#m-rain']) $(x).setAttribute('aria-pressed', x === id); legend(); drawMap(); });
 $('#showtrips').addEventListener('change', drawMap);
+function setBase(b){ BASE = b; try { localStorage.setItem('ls_base', b); } catch (e) {} $('#b-sat').setAttribute('aria-pressed', b === 'sat'); $('#b-ter').setAttribute('aria-pressed', b !== 'sat'); drawMap(); }
+$('#b-sat').addEventListener('click', () => setBase('sat')); $('#b-ter').addEventListener('click', () => setBase('relief'));
+setBase(BASE);
 new ResizeObserver(drawMap).observe($('#mapwrap'));
 
 /* ---------- prefs + welcome ---------- */
