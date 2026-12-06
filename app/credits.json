@@ -191,6 +191,12 @@
    "license": "CC0",
    "obs": "https://www.inaturalist.org/observations/18843594",
    "attr": "(c) agbelliveau, no rights reserved (CC0)"
+  },
+  "red_spruce": {
+   "by": "Daniel Estabrooks",
+   "license": "CC0",
+   "obs": "https://www.inaturalist.org/observations/233005701",
+   "attr": "no rights reserved"
   }
  },
  "look": {
