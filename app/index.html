@@ -343,6 +343,33 @@ dialog.welcome{margin:auto;border-radius:22px;max-width:520px}
 .homegrid{display:flex;flex-direction:column}
 .hmain,.hside{display:contents}
 .hmain .hhero{order:0}.hside .hnear{order:2}.hmain .rainnote{order:3}.hmain #h-list{order:4}.hmain .later{order:5}.hside .tripcard{order:6}.hside .hfoot{order:7}
+/* learning path */
+.hmain #h-learn{order:1}.hside .hfinds{order:1}
+.lcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;margin:0 0 22px;background:var(--sheet);border:1px solid var(--rule);border-radius:20px}
+.lcard img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
+.lcard h3{margin:0;font:500 22px/1.2 Newsreader,Georgia,serif}.lcard p{margin:4px 0 0}.lcard .eyebrow{margin:0 0 2px;font-size:15px}
+.lcard .mini{grid-column:1/-1;margin-top:2px}.lcard .mini .btn{flex:1 1 160px;justify-content:center}
+.lbar{height:6px;border-radius:99px;background:var(--rule);overflow:hidden;margin:16px 0 6px}.lbar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.lpath{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.lpath button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--rule);border-radius:16px;min-height:44px}
+.lpath button:hover{border-color:var(--gold)}.lpath button:focus-visible{outline:2px solid var(--goldink);outline-offset:2px}
+.lpath img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block}
+.lpath b{display:block;font-weight:600;line-height:1.25}.lpath span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.lpath .st{font-size:13.5px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap}
+.lpath .done .st{color:var(--ok)}.lpath .next{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}.lpath .next .st{color:var(--goldink)}
+.lpath .locked{opacity:.6}
+.lhead{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 4px}
+.lhead img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block}
+.lsteps{list-style:none;padding:0;margin:8px 0 0;counter-reset:ls}
+.lsteps>li{counter-increment:ls;padding:26px 0 4px;border-top:1px solid var(--rule);margin-top:22px}
+.lsteps>li>h2{font-size:26px}.lsteps>li>h2::before{content:"Step " counter(ls);display:block;font:italic 400 16px/1.3 Newsreader,Georgia,serif;color:var(--muted);margin-bottom:4px}
+.lpass{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ok)}
+.qpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.qpics.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qpics button{all:unset;cursor:pointer;border:2px solid transparent;border-radius:14px;overflow:hidden;display:block}
+.qpics button:focus-visible{outline:2px solid var(--goldink);outline-offset:2px}
+.qpics img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:12px}
+.qpics small{display:block;padding:6px 4px 2px;font-size:13px;font-weight:600;min-height:1.3em}
+.qpics button.right{border-color:var(--ok)}.qpics button.wrong{border-color:var(--no)}
 .rainnote{background:var(--land);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .rainnote b.t{display:block;font:500 21px/1.25 Newsreader,serif;margin-bottom:4px}.rainnote p{margin:0}.rainnote .small{margin-top:6px}.rainnote .why>summary{min-height:44px;margin:0}.rainnote .why>summary.small{margin:0}
 .copybox{width:100%;min-height:150px;margin-top:10px;font:14px/1.45 "Instrument Sans",system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet,transparent);color:inherit}
@@ -450,6 +477,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
           <div class="cond" id="h-cond"></div>
         </div>
         <div class="rainnote" id="h-banner" role="status" hidden></div>
+        <div class="lcard" id="h-learn" hidden></div>
         <h2 class="sr">Mushrooms to look for now</h2><div id="h-list"><p class="small" id="h-load" role="status" style="margin:0 0 8px">Loading the maps…</p><div class="skel"></div><div class="skel"></div></div>
         <p class="later" id="h-later"></p>
       </div>
@@ -490,6 +518,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <p class="eyebrow" data-region="{n} mapped in {r}">Six on the Central Coast</p>
     <h1 class="h2">Species</h1>
     <p class="muted" style="margin-top:8px">How to recognize each one, what it gets mistaken for, and where to look.</p>
+    <div class="lcard" id="sp-learn" style="margin:22px 0 4px" hidden></div>
     <h2 class="sr">The mushrooms</h2><div class="idx" id="sp-idx"></div>
     <p class="small" id="notmapped" hidden style="margin-top:14px"></p>
     <div class="block" style="margin-top:30px">
@@ -504,6 +533,19 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       <div class="trees" id="treeidx"></div>
     </div>
   </div>
+</section>
+
+<section class="page" id="p-learn" aria-label="Learning path" hidden>
+  <div class="col" style="padding-top:22px;padding-bottom:40px" id="l-path">
+    <button class="link" type="button" id="lback" style="padding-left:0">← Species</button>
+    <p class="eyebrow" style="margin-top:10px">Start here</p>
+    <h1 class="h2">Learn one mushroom at a time</h1>
+    <p class="muted" style="margin-top:10px">Start with the ones that are hardest to mix up. Each lesson covers the trees to look under, the four checks and the lookalikes, then a short quiz. Pass it and the next one opens.</p>
+    <div id="l-prog"></div>
+    <h2 class="sr">Lessons</h2><ol class="lpath" id="l-list"></ol>
+    <p class="draft" style="margin-top:26px">Lessons use the same draft field notes as the guides. Not yet reviewed by a mycologist, so get your first finds checked in person.</p>
+  </div>
+  <div class="col" style="padding-top:22px;padding-bottom:40px" id="l-lesson" hidden></div>
 </section>
 
 <section class="page" id="p-guide" aria-label="Species guide" hidden>
@@ -663,6 +705,13 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <div class="jfilt" id="j-filt" role="group" aria-label="Which notes to show"></div>
     <div id="trips"></div>
     <div id="scorecard"></div>
+    <div id="sharecard" class="jshare" hidden></div>
+<style>
+.jshare{margin-top:26px;padding:18px 18px 16px;border:1px solid var(--rule);border-radius:14px}
+.jshare h3{margin:0 0 6px}.jshare p{margin:6px 0 0}.jshare .mini{margin-top:12px}
+.jshare .on{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--goldink)}
+.sharechk{align-items:flex-start}.sharechk input{width:22px;height:22px;flex:none;margin:1px 2px 0 0;accent-color:#d9952a}.sharechk small{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:400}
+</style>
     <div id="backup" hidden class="jbackup">
       <h3>Back up your journal</h3>
       <p class="small" style="margin:4px 0 10px">Your notes live only in this browser. Save a backup file now and then, so clearing your browser or switching phones doesn't lose them.</p>
@@ -670,7 +719,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       <input type="file" id="bkin" accept="application/json,.json" class="sr"></div>
       <p class="small" id="bkmsg" role="status" style="margin:8px 0 0"></p>
     </div>
-    <p class="small" style="margin-top:24px">Only the general area of a trip is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share.</p>
+    <p class="small" style="margin-top:24px">Only the general area of a trip is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share, including trips you share with Leaf &amp; Spore.</p>
   </div>
 </section>
 
@@ -776,6 +825,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <p>Leaf &amp; Spore doesn't give medical advice. If someone may have eaten a poisonous mushroom, call Poison Help at 1-800-222-1222, or 911 in an emergency.</p>
     <h2>Your data</h2>
     <p>There's no account. Your town, settings, journal entries and pins stay on your device. If you use your location, it's used on your device to find the nearest town and is not sent to us.</p>
+    <p id="terms-share">Trip sharing is optional and off until you turn it on in the Journal. A shared trip includes only the mushroom, the date, what happened, how many, the 2 km map square and a random code for your device. It never includes your notes, photos, private pins, place names, name or email. Leaf &amp; Spore (BeanChair LLC) uses shared trips to build and test its maps, including in paid features, and never publishes them one by one. Stopping sharing in the Journal asks us to delete everything sent from that device.</p>
     <h2>Data and photos</h2>
     <p>Find records come from GBIF (iNaturalist observers and herbaria, used under their licenses). Habitat and land data come from USGS LANDFIRE and PAD-US, weather from gridMET, and towns and ZIP codes from the US Census Bureau. Photos are by iNaturalist contributors and credited on each photo.</p>
     <h2>No warranty</h2>
@@ -789,6 +839,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
 
 <nav class="tabbar" aria-label="Sections" id="tabbar"></nav>
 <dialog id="quiz" aria-label="Tree practice"><div class="sheet quiz" id="qbody"></div></dialog>
+<dialog id="lquiz" aria-label="Lesson quiz"><div class="sheet quiz" id="lqbody"></div></dialog>
 <div id="gtip" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dtitle"><div class="sheet" id="dbody"></div></dialog>
 <dialog id="welcome" class="welcome" aria-labelledby="wtitle"><div class="sheet">
@@ -1509,9 +1560,10 @@ window.NE_STATES = ['Pennsylvania', 'New York', 'New Jersey', 'Connecticut', 'Rh
 window.EAST_STATES = window.GL_STATES.concat(window.NE_STATES);
 window.NE = {
   morel: { where: 'A spring mushroom here, from mid-April in Pennsylvania and New Jersey to late May in northern New England: around dying elms, ash and old apple trees, in old orchards, and in river-bottom woods with sycamore and cottonwood.' },
+  hen: { deeper: [null, null, 'In testing here, habitat didn\'t predict it clearly better than timing alone, so there\'s no map for it in the Northeast. Look in oak woods in early fall and check the base of every big oak.'] },
   hedgehog: { where: 'On the ground under hemlock, beech, oak and spruce, often in moss along streams. Summer into fall.' },
   chanterelle: { where: 'On the ground under oaks, beech and hemlock, June through September, often a week or two after good summer rain.',
-    deeper: [null, 'Several eastern golden chanterelles are pooled here (Cantharellus flavus, C. phasmatis, C. lateritius and relatives).'],
+    deeper: [null, 'Several eastern golden chanterelles are pooled here (Cantharellus flavus, C. phasmatis, C. lateritius and relatives). In testing, habitat didn\'t predict them better than timing alone, so there\'s no map for them here.'],
     checks: [null, 'Growing out of the ground under trees like oak, beech and hemlock. Not out of a stump or log.', null, null] },
   lobster: { where: 'Under hemlock, pine, beech and oak, where the Russula and Lactarius mushrooms it grows on are common. Mid-summer into early fall.',
     checks: [null, null, null, 'Growing from the ground under conifers or hardwoods, often half-buried in leaves or needles.'] },
@@ -1687,17 +1739,17 @@ $('#tabbar').innerHTML = navHTML(); $('#topnav').innerHTML = TABS.map(([k,l]) =>
    Plain #name only (ASCII letters, digits, hyphens). The back button walks through them. */
 let CUR_TREE = null, ROUTING = false;
 const slug = k => String(k).replace(/_/g, '-'), unslug = h => String(h).replace(/-/g, '_');
-const PAGES = ['home', 'species', 'map', 'finds', 'notes', 'safety', 'terms'];
-function hashFor(k){ return k === 'guide' ? 'guide-' + slug(SP) : k === 'tree' ? 'tree-' + slug(CUR_TREE || '') : k; }
+const PAGES = ['home', 'species', 'map', 'finds', 'notes', 'safety', 'terms', 'learn'];
+function hashFor(k){ return k === 'guide' ? 'guide-' + slug(SP) : k === 'tree' ? 'tree-' + slug(CUR_TREE || '') : k === 'learn' && LESSON ? 'learn-' + slug(LESSON) : k; }
 function setHash(h, replace){
   if (ROUTING || location.hash.slice(1) === h) return;
   try { history[replace ? 'replaceState' : 'pushState'](null, '', '#' + h); } catch (e) { try { location.hash = h; } catch (e2) {} }
 }
 function go(k){
   if ((k === 'map' || k === 'home') && G && !MAPPED(SP)) setSpecies(firstMapped());
-  const tt = { species: 'Species', map: 'Map', finds: 'Community finds', notes: 'Journal', safety: 'Safety', terms: 'Terms and safety notice' }[k] || (k === 'guide' && G && S() ? S().name : '');
+  const tt = { species: 'Species', map: 'Map', finds: 'Community finds', notes: 'Journal', safety: 'Safety', terms: 'Terms and safety notice', learn: 'Learning path' }[k] || (k === 'guide' && G && S() ? S().name : '');
   document.title = tt ? `${tt} – Leaf & Spore` : 'Leaf & Spore';
-  const tab = k === 'guide' || k === 'tree' ? 'species' : k;
+  const tab = k === 'guide' || k === 'tree' || k === 'learn' ? 'species' : k;
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('section.page').forEach(s => s.hidden = s.id !== 'p-' + k);
   window.scrollTo({top: 0}); if (k === 'map') requestAnimationFrame(drawMap); if (k === 'finds') loadFinds();
@@ -1711,6 +1763,8 @@ function route(){
   ROUTING = true;
   try {
     if (!h) { if ($('#p-home').hidden) go('home'); }
+    else if (h === 'learn') { LESSON = null; showPath(); }
+    else if (h.startsWith('learn-') && G && G.sp[unslug(h.slice(6))]) showLesson(unslug(h.slice(6)));
     else if (PAGES.includes(h)) go(h);
     else if (h.startsWith('guide-') && GS(unslug(h.slice(6)))) { setSpecies(unslug(h.slice(6))); go('guide'); }
     else if (h.startsWith('tree-') && TREES[unslug(h.slice(5))]) showTree(unslug(h.slice(5)), 'species');
@@ -1995,6 +2049,7 @@ function logForm(i, preset, ed){
       <label class="lab" for="tpin" style="margin-top:10px">${GEO_OK ? 'Or paste' : 'Paste'} coordinates from your maps app</label><input id="tpin" inputmode="decimal" placeholder="37.0412, -122.0613" autocomplete="off" value="${ed && Array.isArray(ed.pin) ? ed.pin.join(', ') : ''}">
       <p class="small" id="pinmsg" role="status" style="margin:6px 0 0"></p></details>
     <label class="lab" for="tn">Notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="tn" maxlength="1000" placeholder="Trees, ground, how fresh they were, who you went with">${ed ? esc(ed.notes || '') : ''}</textarea>
+    ${shareReady() ? `<label class="choice sharechk"><input type="checkbox" id="tshare"${(ed ? ed.shared : shareOn()) ? ' checked' : ''}><span>Share this trip with Leaf &amp; Spore<small>Sends the mushroom, date, what happened and the 2 km map square, to help build and test the maps (including paid features). Never your notes, photo, pin or the place name.</small></span></label>` : ''}
     <div class="actions"><button class="btn primary" type="submit">${ed ? 'Save changes' : 'Save note'}</button><button class="link" type="button" id="tcancel">Cancel</button></div>
     <p id="tmsg" role="status" class="muted"></p></form>`;
   const showWhere = () => { if (fixed) return; const el = $('#wv');
@@ -2045,12 +2100,82 @@ function logForm(i, preset, ed){
       rec.pin = [Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5];
     }
     const id = ed ? ed.id : 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); $('#tmsg').textContent = ed ? 'Saved.' : 'Saved to your journal.'; setTimeout(() => $('#dlg').close(), 900); }
+    const shareIt = !!($('#tshare') && $('#tshare').checked), wasShared = !!(ed && ed.shared);
+    if (shareIt) rec.shared = true; else delete rec.shared;
+    const afterSave = () => { if (shareIt) shareTrip(id, rec); else if (wasShared) shareTrip(id, rec, true); };
+    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); afterSave(); $('#tmsg').textContent = ed ? 'Saved.' : 'Saved to your journal.'; setTimeout(() => $('#dlg').close(), 900); }
     catch (err) {
-      if (photo){ try { await DB.collection('trips').doc(id).set(rec); $('#tmsg').textContent = "Saved, but the photo was too big to keep."; setTimeout(() => $('#dlg').close(), 1800); return; } catch (e2) {} }
+      if (photo){ try { await DB.collection('trips').doc(id).set(rec); afterSave(); $('#tmsg').textContent = "Saved, but the photo was too big to keep."; setTimeout(() => $('#dlg').close(), 1800); return; } catch (e2) {} }
       $('#tmsg').textContent = "Couldn't save. Please try again."; if (b) b.disabled = false; }
   });
 }
+/* ---------- optional trip sharing: Leaf & Spore's own find data (SHARING.md) ----------
+   Off until the person turns it on. Sends the mushroom, date, result, amount and the 2 km map square only:
+   never notes, photos, pins or place names. Goes to an insert-only Supabase table (supabase/trip_reports.sql).
+   Hidden entirely until SHARE.url and SHARE.key are filled in. */
+const SHARE = { url: '', key: '' };
+const SHARE_V = 1;   // consent wording version; bump when the wording in the Journal card or the Terms changes
+const shareReady = () => !!(SHARE.url && SHARE.key);
+const shareOn = () => { try { return localStorage.getItem('ls_share') === 'on'; } catch (e) { return false; } };
+function shareDevice(){
+  try { let d = localStorage.getItem('ls_dev');
+    if (!d){ d = (crypto.randomUUID && crypto.randomUUID()) || ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); localStorage.setItem('ls_dev', d); }
+    return d; } catch (e) { return ''; }
+}
+function shareQueue(rows){ try { const q = JSON.parse(localStorage.getItem('ls_share_out') || '[]'); q.push(...rows); localStorage.setItem('ls_share_out', JSON.stringify(q.slice(-1000))); } catch (e) {} }
+let SHARE_BUSY = false;
+async function shareFlush(){
+  if (!shareReady() || SHARE_BUSY || navigator.onLine === false) return;
+  let q; try { q = JSON.parse(localStorage.getItem('ls_share_out') || '[]'); } catch (e) { return; }
+  if (!q.length) return;
+  SHARE_BUSY = true;
+  try {
+    for (const t of ['trip_reports', 'share_stops']){
+      const part = q.filter(r => r.t === t).map(({t: _, ...r}) => r);
+      if (!part.length) continue;
+      const x = await fetch(`${SHARE.url}/rest/v1/${t}`, { method: 'POST', body: JSON.stringify(part),
+        headers: { apikey: SHARE.key, Authorization: 'Bearer ' + SHARE.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' } });
+      if (!x.ok) throw new Error(x.status);
+      q = q.filter(r => r.t !== t); localStorage.setItem('ls_share_out', JSON.stringify(q));
+    }
+  } catch (e) { /* stays queued; retried on the next save, visit or reconnect */ } finally { SHARE_BUSY = false; }
+}
+function shareRow(id, rec, withdrawn){
+  return { t: 'trip_reports', report_id: String(id).slice(0, 64), device_id: shareDevice(), rev: Date.now(), consent_v: SHARE_V,
+    species: rec.species || 'chanterelle', obs_date: rec.date, result: withdrawn ? 'withdrawn' : rec.result, amount: rec.amount || null,
+    cell_lon: typeof rec.cell_lon === 'number' ? rec.cell_lon : null, cell_lat: typeof rec.cell_lat === 'number' ? rec.cell_lat : null,
+    region: REG ? REG.id : null, habitat_pct: typeof rec.habitat_pct === 'number' ? rec.habitat_pct : null, model: rec.model ? String(rec.model).slice(0, 40) : null };
+}
+function shareTrip(id, rec, withdrawn){ if (!shareReady() || (!withdrawn && typeof rec.cell_lon !== 'number')) return; shareQueue([shareRow(id, rec, withdrawn)]); shareFlush(); }
+function renderShare(){
+  const box = $('#sharecard'); if (!box) return;
+  if (!shareReady() || !DB){ box.hidden = true; return; }
+  box.hidden = false;
+  const on = shareOn(), back = trips.filter(t => !t.shared && t.result !== 'blocked' && typeof t.cell_lon === 'number');
+  box.innerHTML = `<h3>Help make the maps better</h3>
+    <p class="small">Public records only show where mushrooms were found, never the trips that came up empty. Your "found it" and "found none" notes fill that gap and make the maps more accurate for everyone.</p>
+    <p class="small"><b>What's shared:</b> the mushroom, the date, what happened, how many and the 2 km map square, plus a random code for this device. <b>Never:</b> your notes, photos, private pins, the place name, or your name or email.</p>
+    <p class="small">Shared trips go to Leaf &amp; Spore (BeanChair LLC), which uses them to build and test its maps, including in paid features. They're never published one by one. With sharing on, each new note is shared unless you untick it.</p>
+    <div class="mini">${on ? `<span class="on">Sharing is on</span>${back.length ? `<button class="btn" type="button" id="shareback">Also share my ${back.length} earlier note${back.length === 1 ? '' : 's'}</button>` : ''}<button class="link" type="button" id="shareoff">Stop sharing and delete what I've sent</button>`
+      : '<button class="btn primary" type="button" id="shareon">Turn on sharing</button>'}</div>
+    <p class="small" id="sharemsg" role="status"></p>`;
+  const set = v => { try { localStorage.setItem('ls_share', v); } catch (e) {} };
+  if ($('#shareon')) $('#shareon').addEventListener('click', () => { set('on'); renderShare(); $('#sharemsg').textContent = 'Thank you. New notes will be shared unless you untick them.'; });
+  if ($('#shareback')) $('#shareback').addEventListener('click', async e => {
+    e.target.disabled = true; let n = 0;
+    for (const t of back){ const {id, ...rec} = t; rec.shared = true; try { await DB.collection('trips').doc(id).set(rec); shareQueue([shareRow(id, rec)]); n++; } catch (err) {} }
+    shareFlush(); $('#sharemsg').textContent = `Shared ${n} earlier note${n === 1 ? '' : 's'}. Thank you.`;
+  });
+  if ($('#shareoff')) $('#shareoff').addEventListener('click', e => {
+    const b = e.target;
+    if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to stop and delete'; setTimeout(() => { delete b.dataset.armed; b.textContent = "Stop sharing and delete what I've sent"; }, 3000); return; }
+    set('off'); shareQueue([{ t: 'share_stops', device_id: shareDevice() }]); shareFlush();
+    for (const t of trips.filter(x => x.shared)){ const {id, ...rec} = t; delete rec.shared; DB.collection('trips').doc(id).set(rec).catch(() => {}); }
+    renderShare(); $('#sharemsg').textContent = "Sharing is off. We'll delete the trips this device sent.";
+  });
+}
+window.addEventListener('online', () => shareFlush());
+setTimeout(shareFlush, 4000);
 function localDB(){
   const KEY = 'ls_trips_v1'; let subs = [];
   try { localStorage.setItem('ls_t', '1'); localStorage.removeItem('ls_t'); } catch (e) { return null; }
@@ -2070,7 +2195,7 @@ function showOnMap(t){
   requestAnimationFrame(() => { centerOn(t.cell_lat, t.cell_lon, 7); drawMap(); });
 }
 function renderTrips(){
-  drawMap();
+  drawMap(); renderShare();
   const by = [...trips].sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.created).localeCompare(String(a.created)));
   const found = trips.filter(x => x.result === 'found');
   /* header photo: your latest photo, else the latest thing you found or looked for */
@@ -2125,7 +2250,7 @@ function renderTrips(){
   $('#trips').querySelectorAll('[data-jed]').forEach(b => b.addEventListener('click', () => newNote(byId(b.dataset.jed))));
   $('#trips').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
     if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to delete'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Delete'; }, 3000); return; }
-    try { await DB.collection('trips').doc(b.dataset.del).delete(); } catch (e) { b.textContent = "Couldn't delete"; }
+    try { const tt = byId(b.dataset.del); await DB.collection('trips').doc(b.dataset.del).delete(); if (tt && tt.shared) shareTrip(tt.id, tt, true); } catch (e) { b.textContent = "Couldn't delete"; }
   }));
   /* does the map hold up? habitat bands vs. what you found */
   const t = trips.filter(x => x.result !== 'blocked' && typeof x.habitat_pct === 'number');
@@ -2671,6 +2796,7 @@ function renderHome(){
   $('#offtrees')?.addEventListener('click', () => { go('species'); setTimeout(() => $('#treeidx').scrollIntoView({block: 'start'}), 30); });
   $('#h-list').querySelectorAll('[data-spot]').forEach(b => b.addEventListener('click', () => { const [k, i] = b.dataset.spot.split('|'); setSpecies(k); detail(+i, b); }));
   $('#p-home').querySelectorAll('[data-guide]').forEach(b => b.addEventListener('click', () => { setSpecies(b.dataset.guide); go('guide'); }));
+  learnCard($('#h-learn'), true);
 }
 
 /* ---------- species index ---------- */
@@ -2772,7 +2898,7 @@ function showTree(t, from){
   const cr = CR.trees && CR.trees[t];
   $('#tcredit').textContent = cr ? `Photo: ${cr.by} · ${cr.license}` : ''; if (cr) $('#tcredit').href = cr.obs;
   $('#tname').textContent = T.name; $('#tlatin').textContent = T.latin; $('#ttag').textContent = T.tag;
-  $('#tback').textContent = treeFrom === 'guide' ? '← ' + S().name : '← Back';
+  $('#tback').textContent = treeFrom === 'guide' ? '← ' + S().name : treeFrom === 'learn' && LESSON ? '← ' + G.sp[LESSON].name + ' lesson' : '← Back';
   const sp = ORDER.filter(k => GS(k) && treesFor(k).includes(t));
   $('#tbody').innerHTML = `${T.note ? `<div class="block wide" style="border-top:0;padding-bottom:0"><p class="treenote">${esc(T.note)}</p></div>` : ''}
     <div class="block"${T.note ? '' : ' style="border-top:0"'}><h2>How to know it</h2><ol class="checks">${T.how.map(h => `<li><span>${gl(h)}</span></li>`).join('')}</ol></div>
@@ -2786,12 +2912,179 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tree]'); if (t){ showTree(t.dataset.tree, t.dataset.from || 'guide'); return; }
   const k = e.target.closest('#tbody [data-sp]'); if (k){ setSpecies(k.dataset.sp); go('guide'); }
 });
-$('#tback').addEventListener('click', () => go(treeFrom === 'guide' ? 'guide' : 'species'));
+$('#tback').addEventListener('click', () => go(treeFrom === 'guide' ? 'guide' : treeFrom === 'learn' ? 'learn' : 'species'));
 function renderIndex(){
   $('#sp-idx').innerHTML = ORDER.filter(k => GS(k)).map(k => { const r = GS(k).season[NOWW], lv = LV[INFO[k].level];
     return `<button data-k="${k}"><img src="thumbs/${k}.jpg" alt="" loading="lazy"><h3>${esc(GS(k).name)}</h3><span class="lvl ${INFO[k].level}">${lv[0]} ${lv[1]}</span><span class="muted">${r >= .8 ? 'Peak season now' : r >= .4 ? 'In season now' : r >= .15 ? edgeWord(k) : 'Out of season'}</span>${k === FOCUS() ? '<span class="mypick">Your pick</span>' : ''}</button>`; }).join('');
   $('#sp-idx').querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { setSpecies(b.dataset.k); go('guide'); }));
+  learnCard($('#sp-learn'), false);
+  if (!$('#p-learn').hidden) LESSON ? showLesson(LESSON, true) : showPath(true);
 }
+/* ---------- learning path ----------
+   One mushroom at a time, easiest to tell apart first. Each lesson: trees, the four checks, lookalikes, a short quiz.
+   Passing the quiz opens the next lesson (for "I'm new to this"; everyone else can open any lesson).
+   Progress stays on this device (localStorage ls_learn_v1: { species: { passed: 'YYYY-MM-DD', field: 'YYYY-MM-DD' } }). */
+var LESSON = null, LP = {};
+try { LP = JSON.parse(localStorage.getItem('ls_learn_v1') || '{}') || {}; } catch (e) { LP = {}; }
+function saveLP(){ try { localStorage.setItem('ls_learn_v1', JSON.stringify(LP)); } catch (e) {} }
+const today_ = () => new Date().toISOString().slice(0, 10);
+const linf = k => guideText(k, REG && REG.state);
+function pathKeys(){
+  if (!G) return [];
+  const ks = ORDER.filter(k => G.sp[k] && INFO[k] && linf(k).inf);
+  return [...ks.filter(k => INFO[k].level === 'easy'), ...ks.filter(k => INFO[k].level !== 'easy')];
+}
+const learned = k => !!(LP[k] && LP[k].passed);
+const nextLesson = () => pathKeys().find(k => !learned(k)) || null;
+function lessonOpen(k){
+  if (PREF.level !== 'new' || learned(k)) return true;
+  const p = pathKeys(), i = p.indexOf(k);
+  return i <= 0 || learned(p[i - 1]);
+}
+function peakMonth(k){ const sea = G.sp[k].season, pk = sea.indexOf(Math.max(...sea)); return new Date(G.season.week_start[pk] + 'T12:00:00').toLocaleDateString(undefined, {month: 'long'}); }
+function timingLine(k){
+  const r = G.sp[k].season[NOWW];
+  if (r >= .4) return "It's in season now, so this is a good week to learn it and go look.";
+  if (r >= .15) return edgeWord(k) === 'Early in the season' ? `Starting to come up. Finds usually peak in ${peakMonth(k)}.` : `Still turning up, but the peak was usually in ${peakMonth(k)}.`;
+  return `Out of season now. Finds usually peak in ${peakMonth(k)}, so there's time to learn it first.`;
+}
+function learnCard(box, home){
+  if (!box) return;
+  const p = pathKeys();
+  if (!G || !p.length || (home && PREF.level === 'pro')){ box.hidden = true; return; }
+  box.hidden = false;
+  const n = p.filter(learned).length, k = nextLesson();
+  if (!k){
+    box.innerHTML = `<i class="stamp" aria-hidden="true" style="width:64px;height:64px"></i><div><p class="eyebrow">Learning path</p><h3>You've learned all ${p.length}</h3>
+      <p class="small">Every mushroom mapped here. Keep getting finds checked in person, and review a lesson before each one's season.</p></div>
+      <div class="mini"><button class="btn" type="button" data-lpath>Review the lessons</button></div>`;
+  } else {
+    const started = n > 0 || (LP[k] && LP[k].opened);
+    box.innerHTML = `<img src="thumbs/${k}.jpg" alt="" loading="lazy"><div><p class="eyebrow">${n ? `Learning path · ${n} of ${p.length} learned` : 'Start here'}</p>
+      <h3>${n ? 'Next' : 'Your first mushroom'}: ${esc(G.sp[k].name.toLowerCase())}</h3><p class="small">${esc(timingLine(k))}</p></div>
+      <div class="mini"><button class="btn primary" type="button" data-lesson="${k}">${started ? 'Continue the lesson' : 'Start the lesson'}</button><button class="btn" type="button" data-lpath>See the whole path</button></div>`;
+  }
+  box.querySelectorAll('[data-lesson]').forEach(b => b.addEventListener('click', () => showLesson(b.dataset.lesson)));
+  box.querySelectorAll('[data-lpath]').forEach(b => b.addEventListener('click', () => { LESSON = null; showPath(); }));
+}
+function showPath(stay){
+  if (!G) return;
+  LESSON = null;
+  const p = pathKeys(), n = p.filter(learned).length, nx = nextLesson();
+  $('#l-prog').innerHTML = `<div class="lbar" aria-hidden="true"><i style="width:${p.length ? Math.round(100 * n / p.length) : 0}%"></i></div>
+    <p class="small" style="margin:0">${n} of ${p.length} learned${REG ? ' · ' + esc(REG.name) : ''}</p>`;
+  $('#l-list').innerHTML = p.map((k, i) => {
+    const done = learned(k), open = lessonOpen(k), cls = done ? 'done' : k === nx ? 'next' : open ? '' : 'locked';
+    const st = done ? (LP[k].field ? '✓ Learned · found' : '✓ Learned') : k === nx ? (LP[k] && LP[k].opened ? 'Continue' : 'Start') : open ? 'Open' : 'Locked';
+    return `<li><button type="button" class="${cls}" data-lesson="${k}"><img src="thumbs/${k}.jpg" alt="" loading="lazy">
+      <div><b>${i + 1}. ${esc(G.sp[k].name)}</b><span class="lvl ${INFO[k].level}">${LV[INFO[k].level][0]} ${esc(linf(k).inf.levelText)}</span></div><span class="st">${st}</span></button></li>`;
+  }).join('');
+  $('#l-list').querySelectorAll('[data-lesson]').forEach(b => b.addEventListener('click', () => showLesson(b.dataset.lesson)));
+  $('#l-path').hidden = false; $('#l-lesson').hidden = true;
+  if (!stay) go('learn');
+}
+function showLesson(k, stay){
+  if (!G || !G.sp[k]) return showPath(stay);
+  LESSON = k;
+  const p = pathKeys(), i = p.indexOf(k), s = G.sp[k], { inf, mo } = linf(k);
+  if (!inf) return showPath(stay);
+  if (!stay){ LP[k] = Object.assign({}, LP[k], { opened: LP[k] && LP[k].opened || today_() }); saveLP(); }
+  const box = $('#l-lesson'), open = lessonOpen(k), prev = p[i - 1], nxt = p[i + 1], trees = treesFor(k);
+  const looks = inf.lookalikes || [];
+  box.innerHTML = `<button class="link" type="button" id="lpback" style="padding-left:0">← The learning path</button>
+    <div class="lhead"><img src="thumbs/${k}.jpg" alt="Photo of ${esc(s.name)}"><div>
+      <p class="eyebrow" style="margin:0 0 2px">Lesson ${i + 1} of ${p.length}</p><h1 class="h2">${esc(s.name)}</h1>
+      <p style="margin:6px 0 0"><span class="lvl ${INFO[k].level}">${LV[INFO[k].level][0]} ${esc(inf.levelText)}</span></p></div></div>
+    <p class="muted" style="margin:10px 0 0">${esc(timingLine(k))}</p>
+    ${!open ? `<div class="treenote" style="margin-top:18px">This lesson builds on the ${esc(G.sp[prev].name.toLowerCase())} one. <button class="link" type="button" data-lesson="${prev}" style="padding:0">Do that one first</button>, or read on.</div>` : ''}
+    <ol class="lsteps">
+      ${trees.length ? `<li><h2>Learn the tree first</h2><p class="muted" style="margin-top:8px">You can spot these all year, long before the mushrooms come up. Find the tree, then look underneath.</p>
+        <div class="trees">${trees.map(t => `<button type="button" data-tree="${t}" data-from="learn"><img src="trees/${t}.jpg" alt="" loading="lazy"><div><b>${esc(treeT(t).name)}</b><span><i>${esc(treeT(t).latin)}</i></span></div></button>`).join('')}</div></li>` : ''}
+      <li><h2>Check all four</h2><p class="muted" style="margin-top:8px">Every one, every time, before it goes in your basket.</p>
+        <ol class="checks">${inf.checks.map(t => `<li><span>${gl(t)}</span></li>`).join('')}</ol></li>
+      <li><h2>Don't confuse it with</h2>
+        ${mo.warnings ? `<div class="danger" role="note"><h3>Read this first</h3><ul>${mo.warnings.map(w => `<li>${gl(w)}</li>`).join('')}</ul></div>` : ''}
+        <div class="looks">${looks.map(l => { const im = LOOKIMG[l.name];
+          return `<div class="look"><b><i class="dot ${l.bad ? 'no' : 'ok'}"></i>${esc(l.name)}${l.bad ? ' <span class="muted" style="font-weight:400">· poisonous</span>' : ''}</b>
+          ${im ? `<div class="pair"><figure><img src="thumbs/${k}.jpg" alt="${esc(s.name)}" loading="lazy"><figcaption>${esc(s.name)}</figcaption></figure><figure><img src="look/${im}.jpg" alt="${esc(l.name)}" loading="lazy"><figcaption class="${l.bad ? 'bad' : ''}">${esc(l.name)}</figcaption></figure></div>` : ''}
+          <p>${gl(l.tell)}</p></div>`; }).join('')}</div></li>
+      <li><h2>Quick check</h2>
+        <p class="muted" style="margin-top:8px">${learned(k) ? `<span class="lpass">✓ Passed</span> Take it again any time.` : `A few questions on telling it apart. Get them all right to finish the lesson${nxt ? ' and open the next one' : ''}.`}</p>
+        <div class="mini"><button class="btn${learned(k) ? '' : ' primary'}" type="button" id="lqgo">${learned(k) ? 'Take it again' : 'Take the quiz'}</button></div></li>
+      <li><h2>Go find one</h2>
+        <p class="muted" style="margin-top:8px">${esc(timingLine(k))} Bring this lesson with you and go through the four checks with the mushroom in your hand.</p>
+        <div class="mini"><button class="btn" type="button" id="lwhere">Where to look near you</button><button class="btn" type="button" id="lguide">Full field guide</button></div>
+        <p style="margin:16px 0 0">${LP[k] && LP[k].field ? `<span class="lpass">✓ You found one</span> <button class="link" type="button" id="lfield" style="padding:0 0 0 8px">Undo</button>` : `<button class="link" type="button" id="lfield" style="padding-left:0">I found one and it passed all four checks</button>`}</p>
+        <p class="small" style="margin-top:8px">Even then, get your first finds checked in person by someone experienced, like a local mushroom club, before you eat any.</p></li>
+    </ol>
+    ${nxt && learned(k) ? `<div class="mini" style="margin-top:30px"><button class="btn primary" type="button" data-lesson="${nxt}">Next lesson: ${esc(G.sp[nxt].name.toLowerCase())} →</button></div>` : ''}`;
+  box.querySelectorAll('[data-lesson]').forEach(b => b.addEventListener('click', () => showLesson(b.dataset.lesson)));
+  $('#lpback').addEventListener('click', () => showPath());
+  $('#lqgo').addEventListener('click', () => { LQ = null; lquizNext(); $('#lquiz').showModal(); });
+  $('#lwhere').addEventListener('click', () => { setSpecies(k); go('guide'); setTimeout(() => $('#whereblk:not([hidden])') ? $('#go-title').scrollIntoView({block: 'start'}) : null, 40); });
+  $('#lguide').addEventListener('click', () => { setSpecies(k); go('guide'); });
+  $('#lfield').addEventListener('click', () => { const r = Object.assign({}, LP[k]); if (r.field) delete r.field; else r.field = today_(); LP[k] = r; saveLP(); showLesson(k, true); });
+  $('#l-path').hidden = true; box.hidden = false;
+  if (!stay) go('learn');
+}
+
+/* lesson quiz: picture questions plus "is this lookalike poisonous?", and one rule question. All right = passed. */
+let LQ = null;
+const shuf = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+function lquizQs(k){
+  const s = G.sp[k], { inf } = linf(k), qs = [], nm = s.name.toLowerCase();
+  const twin = g => [['chanterelle', 'pacific_golden', 'white_chanterelle'], ['king_bolete', 'spring_king']].find(t => t.includes(g)) || [g];
+  const others = shuf(pathKeys().filter(x => !twin(k).includes(x))).slice(0, 2);
+  if (others.length) qs.push({ q: `Which one is a ${nm}?`, pics: shuf([k, ...others].map(x => ({ v: x, src: `thumbs/${x}.jpg`, cap: G.sp[x].name }))), a: k,
+    why: inf.checks[0] });
+  (inf.lookalikes || []).forEach(l => {
+    const im = LOOKIMG[l.name];
+    if (im) qs.push({ q: `One is a ${nm}, the other is ${l.name.toLowerCase()}. Which is the ${nm}?`, pics: shuf([{ v: k, src: `thumbs/${k}.jpg`, cap: s.name }, { v: 'x', src: `look/${im}.jpg`, cap: l.name }]), a: k, why: l.tell });
+    if (l.bad) qs.push({ q: `${l.name}: what do you need to know?`, opts: shuf(['It\'s poisonous', 'It\'s safe once cooked', 'It\'s safe in small amounts']), a: 'It\'s poisonous', why: l.tell });
+  });
+  const tr = treesFor(k), wrong = shuf(localTrees().filter(t => !tr.includes(t))).slice(0, 2);
+  if (tr.length && wrong.length === 2){ const t = shuf(tr)[0];
+    qs.push({ q: `Which tree should you look under for a ${nm} here?`, opts: shuf([t, ...wrong].map(x => treeT(x).name)), a: treeT(t).name,
+      why: `Look under ${tr.map(x => treeT(x).name.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1')}. Learn the tree and you know where to start.` }); }
+  qs.push({ q: `Three of the four checks look right, but you can't tell on the fourth. What now?`,
+    opts: shuf(['Leave it out, or get it checked in person', 'Cook it well and it\'s fine', 'Eat a small piece to test it']), a: 'Leave it out, or get it checked in person',
+    why: "If any check fails or isn't clear, it doesn't go in the basket. Cooking doesn't make a poisonous mushroom safe, and neither does eating a small amount." });
+  return qs;
+}
+function lquizNext(){
+  const k = LESSON; if (!k) return;
+  if (!LQ){ LQ = { qs: lquizQs(k), i: 0, right: 0 }; }
+  const body = $('#lqbody'), Q = LQ.qs[LQ.i], head = `<div class="sheethead"><div class="grab"></div><button class="sheetx" type="button" aria-label="Close">×</button></div>`;
+  if (!Q){
+    const all = LQ.right === LQ.qs.length, p = pathKeys(), nxt = p[p.indexOf(k) + 1];
+    if (all){ LP[k] = Object.assign({}, LP[k], { passed: LP[k] && LP[k].passed || today_() }); saveLP(); }
+    body.innerHTML = head + `<p class="eyebrow">${LQ.right} of ${LQ.qs.length}</p><h2>${all ? 'Lesson learned' : 'Almost'}</h2>
+      <p class="muted">${all ? (nxt ? `The ${esc(G.sp[nxt].name.toLowerCase())} lesson is open.` : "That's the last lesson here.") + ' Next step: find one and go through the four checks in person.' : 'Look over the checks and lookalikes again, then have another go. You need all of them right to finish.'}</p>
+      <div class="actions">${all && nxt ? `<button class="btn primary" type="button" id="lqnext">Next lesson</button>` : `<button class="btn${all ? '' : ' primary'}" type="button" id="lqagain">${all ? 'Back to the lesson' : 'Try again'}</button>`}<button class="link" type="button" id="lqclose">Close</button></div>`;
+    $('#lqnext')?.addEventListener('click', () => { $('#lquiz').close(); showLesson(nxt); });
+    $('#lqagain')?.addEventListener('click', () => { if (all){ $('#lquiz').close(); return; } LQ = null; lquizNext(); });
+    $('#lqclose').addEventListener('click', () => $('#lquiz').close());
+    showLesson(k, true); learnCard($('#h-learn'), true); learnCard($('#sp-learn'), false);
+    return;
+  }
+  body.innerHTML = head + `<p class="eyebrow">Question ${LQ.i + 1} of ${LQ.qs.length}</p><h2 style="margin-bottom:12px;font-size:24px">${esc(Q.q)}</h2>
+    ${Q.pics ? `<div class="qpics${Q.pics.length === 3 ? ' three' : ''}">${Q.pics.map((o, j) => `<button type="button" data-o="${esc(o.v)}" data-j="${j}" aria-label="Photo ${j + 1}"><img src="${o.src}" alt="Photo ${j + 1}"><small></small></button>`).join('')}</div>`
+      : `<div class="opts">${Q.opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+    <p id="lqfb" role="status" style="margin:12px 0 0"></p><div class="actions"><button class="btn primary" type="button" id="lqn" hidden>Next</button><button class="link" type="button" id="lqx">Close</button></div>`;
+  let done = false;
+  body.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
+    if (done) return; done = true;
+    const ok = b.dataset.o === Q.a; if (ok) LQ.right++;
+    body.querySelectorAll('[data-o]').forEach(x => { x.classList.add(x.dataset.o === Q.a ? 'right' : x === b ? 'wrong' : 'x');
+      if (Q.pics){ const o = Q.pics[+x.dataset.j]; x.querySelector('small').textContent = o.cap; x.querySelector('img').alt = o.cap; } });
+    $('#lqfb').innerHTML = `<b>${ok ? 'Yes.' : 'Not quite.'}</b> ${gl(Q.why)}`;
+    LQ.i++; $('#lqn').hidden = false; $('#lqn').textContent = LQ.i === LQ.qs.length ? 'See how you did' : 'Next'; $('#lqn').focus();
+  }));
+  $('#lqn').addEventListener('click', lquizNext);
+  $('#lqx').addEventListener('click', () => $('#lquiz').close());
+}
+$('#lback').addEventListener('click', () => go('species'));
+
 $('#backidx').addEventListener('click', () => go('species'));
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.jump === 'looks' ? '#idsec .looks' : '#' + b.dataset.jump); if (!t) return; const h = b.dataset.jump === 'looks' ? t.previousElementSibling : t.closest('.block') || t; h.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }));
 
