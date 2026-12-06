@@ -2643,7 +2643,7 @@ async function switchRegion(rid){
   initRegion(g, ter);
   for (const k of ['death_cap', 'jackolantern']){ const c = CR.look && CR.look[k], a = $('#cr-' + k); if (c && a){ a.textContent = `Photo: ${c.by}, ${c.license}`; a.href = c.obs; } }
   document.querySelectorAll('[data-cr]').forEach(a => { const c = CR.look && CR.look[a.dataset.cr]; if (c){ a.textContent = `Photo: ${c.by}, ${c.license}`; a.href = c.obs; } });
-  try { if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => { $('#offline').hidden = false; $('#nosig').hidden = true; }).catch(() => {}); } catch (e) {}
+  try { if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(reg => { reg.update().catch(() => {}); if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__lsReloaded){ window.__lsReloaded = 1; location.reload(); } }); $('#offline').hidden = false; $('#nosig').hidden = true; }).catch(() => {}); } catch (e) {}
   if (location.hash.length > 1) route();
   ROUTING_INIT = false;
   let seen = false; try { seen = !!localStorage.getItem('ls_prefs_v1'); } catch (e) {}
