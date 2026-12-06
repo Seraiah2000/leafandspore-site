@@ -455,6 +455,18 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       </div>
       <section class="hside" aria-label="Conditions and basics">
         <p class="small hnear" style="margin:-4px 0 18px"><button class="chipbtn" id="nearme"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Use my location</button> <span id="nearmsg"></span></p>
+        <div class="hfinds" id="h-finds" hidden>
+<style>
+.hfinds{margin:0 0 30px}
+.hfinds h3{margin:0 0 10px}
+.hfrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.hfrow a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--land)}
+.hfrow img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+          <p class="eyebrow" style="margin:0">From the community</p><h3>Found near you lately</h3>
+          <ul class="hfrow" id="h-frow"></ul>
+          <button class="chipbtn" type="button" data-tab="finds">See all recent finds</button>
+        </div>
         <div class="hcal" id="h-calwrap"><p class="eyebrow" style="margin:0">September to August</p><h3>The season at a glance</h3><div class="cal compact" id="h-cal"></div></div>
         <details class="tripcard" id="h-trip"><summary><h3>Your first trip: the basics</h3></summary><div id="h-tripbody"></div></details>
         <div class="hfoot">
@@ -580,6 +592,58 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
   </div>
   <div class="col maptoggles"><label class="sw"><input type="checkbox" id="shadeban" checked> Hatch places that ban picking</label><label class="sw"><input type="checkbox" id="showtrips" checked> Show my field notes</label></div>
   <details class="maplist plus" id="maplistwrap" open><summary id="maplisthead">Top places near you</summary><p class="small" style="margin:0 0 8px">The numbers match the pins on the map. Ranked by habitat, then distance, on public land that's open to everyone and allows picking, within 45 km.</p><ol id="maplist"></ol></details>
+</section>
+
+<section class="page" id="p-finds" aria-label="Community finds" hidden>
+<style>
+.fhead{padding-top:26px}
+.ffil{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.ffil button[aria-pressed=true]{background:var(--forestbg);border-color:var(--forestbg);color:#f4f2ec}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:16px 0 8px;padding:0;list-style:none}
+@media(min-width:700px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fcard{display:block;color:inherit;text-decoration:none;border-radius:12px}
+.fph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--land)}
+.fph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.fcard:hover .fph img{transform:scale(1.03)}
+.fbadge{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(20,26,22,.78);color:#f4f2ec;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fbadge.id{background:rgba(217,149,42,.92);color:#1b1f1a}
+.fbadge.bad{left:auto;right:8px;background:#a23a2a;color:#fff}
+.fname{font:500 18px/1.2 Newsreader,Georgia,serif;margin:9px 0 1px}
+.fsci{font-style:italic;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.fmeta{font-size:13.5px;color:var(--muted);margin-top:3px}
+.fby{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.fgo{font-size:13.5px;font-weight:600;color:var(--goldink);margin-top:5px;display:inline-block}
+.fguide{display:inline-flex;margin-top:4px;min-height:36px;padding:0 12px;font-size:13px}
+.fjoin{background:var(--forestbg);color:#f4f2ec;border-radius:16px;padding:22px 22px 20px;margin:30px 0 0}
+.fjoin h2{color:#f4f2ec;font-size:27px}
+.fjoin p{margin:8px 0 0;color:#dfe6dc}
+.fjoin .btn{background:#d9952a;border-color:#d9952a;color:#1b1f1a;margin-top:16px}
+.fsafe{border-left:3px solid var(--no);padding:4px 0 4px 14px;margin:26px 0 0}
+.fsafe p{margin:4px 0 0}
+.fempty{padding:30px 0;color:var(--muted)}
+</style>
+  <div class="col fhead">
+    <p class="eyebrow" id="f-eyebrow">Recent finds from iNaturalist</p>
+    <h1 class="h2">Community finds</h1>
+    <p class="muted" style="margin-top:8px" id="f-intro">What people near you have photographed in the last few weeks. Tap any find to see more photos, leave a comment or help with the ID on iNaturalist.</p>
+    <div class="ffil" role="group" aria-label="Show">
+      <button class="chipbtn" data-ff="all" aria-pressed="true">All finds</button>
+      <button class="chipbtn" data-ff="ok" aria-pressed="false">Confirmed IDs</button>
+      <button class="chipbtn" data-ff="id" aria-pressed="false">Help ID these</button>
+    </div>
+    <ul class="fgrid" id="f-grid"><li class="fempty" role="status">Loading recent finds…</li></ul>
+    <div class="fjoin">
+      <h2>Found something? Share it</h2>
+      <p>Post your photos on iNaturalist. It's free, and people there will help name what you found. Finds from your area can show up here.</p>
+      <a class="btn" href="https://www.inaturalist.org/observations/upload" target="_blank" rel="noopener">Post your find on iNaturalist</a>
+      <p class="small" style="color:#cbd5c8;margin-top:12px">Tip: iNaturalist blurs the location for anyone else when you set a find to "obscured", so your spot stays yours.</p>
+    </div>
+    <div class="fsafe">
+      <h3>A confirmed ID isn't a go-ahead to eat</h3>
+      <p class="small">"Confirmed" means a few people agreed from photos. Photos can't show everything an ID needs, and deadly species turn up in these feeds every week. Get anything you plan to eat checked in person by someone qualified.</p>
+    </div>
+    <p class="small" id="f-foot" style="margin:22px 0 30px">Photos are shared by iNaturalist users under open licenses and credited on each find. Only the nearest town is shown, never the exact spot.</p>
+  </div>
 </section>
 
 <section class="page" id="p-notes" aria-label="Journal" hidden>
@@ -1414,6 +1478,7 @@ function land(i){ const a = G.access?.cells[i]; if (!a || a[1] < 0) return null;
 const TABS = [['home','Today','<path fill-rule="evenodd" d="M16.56 11.92 L16.48 13.09 L15.99 14.27 L15.15 15.25 L14.19 15.97 L13.09 16.35 L11.98 16.68 L10.72 16.38 L9.73 16.09 L8.77 15.23 L8.13 14.19 L7.64 13.14 L7.31 11.91 L7.51 10.89 L7.94 9.72 L8.78 8.72 L9.71 7.91 L10.70 7.49 L12.04 7.38 L13.15 7.58 L14.29 7.97 L15.32 8.80 L15.92 9.72 L16.45 10.90Z M14.45 11.96 L14.26 12.96 L13.48 13.93 L12.46 14.34 L11.37 14.37 L10.56 13.89 L9.91 13.00 L9.64 12.02 L9.85 10.95 L10.57 10.21 L11.46 9.69 L12.45 9.70 L13.53 10.22 L14.23 10.92Z M18.10 13.36 L19.17 13.06 L20.35 12.73 L21.48 12.64 L20.38 12.13 L19.33 11.90 L18.15 11.41Z M15.41 17.36 L16.63 17.94 L17.65 18.41 L17.23 17.31 L16.93 15.93Z M10.60 18.07 L10.86 19.28 L11.20 20.38 L11.31 21.56 L11.78 20.49 L12.30 19.40 L12.58 18.27Z M6.77 15.30 L6.24 16.62 L5.66 17.78 L6.75 17.24 L7.90 16.86Z M5.76 10.58 L4.65 10.85 L3.53 11.07 L2.30 11.34 L3.43 11.78 L4.53 12.28 L5.78 12.49Z M8.54 6.69 L7.41 6.06 L6.38 5.68 L6.73 6.77 L7.08 7.90Z M13.28 5.81 L13.15 4.64 L12.71 3.68 L12.58 2.33 L12.20 3.42 L11.81 4.76 L11.51 5.80Z M17.21 8.57 L17.77 7.51 L18.44 6.36 L17.18 6.67 L16.08 7.29Z"/>'],
   ['species','Species','<path fill-rule="evenodd" d="M1.91 10.70 L2.25 9.19 L2.62 7.78 L3.41 6.43 L4.22 5.47 L5.35 4.71 L6.76 3.90 L8.04 3.50 L9.42 2.89 L10.63 2.60 L12.10 2.51 L13.72 2.82 L15.23 2.94 L16.54 3.47 L17.63 4.01 L19.06 4.79 L20.03 5.57 L20.71 6.69 L21.43 7.84 L22.11 8.98 L22.17 10.54 L21.19 10.91 L19.93 11.45 L19.12 12.12 L17.83 12.51 L17.08 12.78 L15.89 12.99 L14.86 13.01 L14.22 13.35 L13.22 13.51 L12.38 13.52 L11.37 13.28 L10.07 13.23 L8.96 13.20 L7.87 12.96 L6.76 12.88 L5.77 12.44 L4.81 12.22 L3.74 11.79 L2.77 11.17Z M12.23 12.99 L11.13 12.53 L10.00 12.09 L8.90 11.60 L7.83 11.14 L6.71 10.66 L5.62 10.21 L4.49 9.72 L4.27 10.27 L5.43 10.69 L6.54 11.12 L7.69 11.52 L8.80 11.94 L9.92 12.37 L11.04 12.77 L12.17 13.21Z M12.26 13.05 L11.30 12.33 L10.30 11.70 L9.34 10.98 L8.32 10.32 L7.34 9.63 L7.01 10.16 L8.08 10.78 L9.06 11.37 L10.12 11.95 L11.15 12.60 L12.13 13.20Z M12.27 13.05 L11.63 11.96 L10.90 10.83 L10.25 9.72 L9.73 10.06 L10.56 11.07 L11.34 12.12 L12.10 13.14Z M12.28 13.15 L13.04 12.15 L13.87 11.13 L14.62 10.06 L14.13 9.75 L13.46 10.81 L12.80 11.97 L12.14 13.03Z M12.23 13.20 L13.28 12.58 L14.27 11.94 L15.33 11.36 L16.31 10.78 L17.37 10.17 L17.01 9.67 L16.03 10.34 L15.08 10.99 L14.11 11.70 L13.11 12.33 L12.15 13.01Z M12.21 13.16 L13.33 12.75 L14.47 12.34 L15.62 11.93 L16.73 11.50 L17.85 11.08 L18.97 10.66 L20.12 10.28 L19.87 9.72 L18.81 10.17 L17.70 10.66 L16.58 11.15 L15.47 11.60 L14.38 12.10 L13.26 12.57 L12.18 13.02Z M3.19 9.06 L4.27 9.05 L5.38 9.12 L6.51 9.07 L7.61 9.15 L8.80 9.15 L9.85 9.11 L10.97 9.15 L12.07 9.16 L13.19 9.22 L14.37 9.19 L15.41 9.24 L16.53 9.19 L17.61 9.21 L18.77 9.23 L19.86 9.24 L20.95 9.23 L20.96 8.74 L19.84 8.71 L18.76 8.75 L17.67 8.79 L16.58 8.81 L15.46 8.84 L14.31 8.80 L13.26 8.79 L12.12 8.85 L10.94 8.88 L9.91 8.87 L8.79 8.90 L7.61 8.88 L6.54 8.93 L5.46 8.94 L4.32 8.95 L3.22 8.94Z M10.54 12.99 L10.60 13.93 L10.61 14.88 L10.68 15.64 L10.60 16.43 L10.42 17.02 L10.31 17.90 L10.02 18.52 L9.81 19.02 L9.55 19.63 L9.10 20.14 L9.67 20.51 L10.19 20.99 L10.71 21.06 L11.34 21.26 L12.06 21.30 L12.69 21.15 L13.20 21.09 L13.93 20.93 L14.40 20.61 L14.69 20.34 L14.56 19.88 L14.33 19.18 L14.11 18.57 L13.95 17.80 L13.94 17.09 L13.89 16.51 L13.62 15.61 L13.81 14.91 L13.74 13.90 L12.11 13.64Z"/>'],
   ['map','Map','<path fill-rule="evenodd" d="M2.76 6.19 L3.59 6.01 L5.17 5.43 L6.24 4.74 L7.35 4.67 L8.74 4.16 L9.94 4.29 L10.69 4.65 L12.01 5.28 L13.33 5.70 L14.33 6.12 L15.38 6.42 L16.40 6.04 L17.68 5.62 L19.06 4.87 L20.04 4.37 L21.46 4.09 L21.23 4.94 L21.41 6.30 L21.35 7.28 L21.44 8.32 L21.31 9.65 L21.60 10.86 L21.57 11.92 L21.28 12.96 L21.60 14.29 L21.32 15.12 L21.40 16.54 L21.36 17.49 L20.27 18.27 L18.88 18.36 L17.73 19.01 L16.68 19.39 L15.53 20.11 L14.27 19.47 L13.34 19.12 L12.14 18.68 L10.74 18.51 L9.64 18.20 L8.60 17.46 L7.28 18.04 L6.27 18.76 L4.84 18.99 L3.67 19.73 L2.44 19.80 L2.41 18.82 L2.78 17.90 L2.70 16.82 L2.79 15.39 L2.46 14.53 L2.71 12.99 L2.67 12.01 L2.54 10.86 L2.45 9.58 L2.50 8.60 L2.80 7.37Z M8.56 5.17 L8.48 6.37 L8.51 7.47 L8.41 8.62 L8.43 9.80 L8.39 10.89 L8.44 11.99 L8.37 13.21 L8.39 14.27 L8.30 15.42 L8.37 16.58 L8.90 16.64 L8.84 15.44 L8.88 14.33 L8.79 13.20 L8.78 12.02 L8.73 10.93 L8.80 9.77 L8.78 8.57 L8.69 7.48 L8.75 6.39 L8.67 5.18Z M15.31 7.40 L15.34 8.51 L15.31 9.70 L15.29 10.85 L15.25 11.94 L15.20 13.09 L15.23 14.20 L15.15 15.41 L15.14 16.48 L15.10 17.67 L15.11 18.85 L15.71 18.85 L15.63 17.62 L15.60 16.52 L15.64 15.37 L15.57 14.23 L15.59 13.12 L15.58 11.99 L15.56 10.78 L15.56 9.66 L15.51 8.53 L15.51 7.37Z M5.53 16.20 L5.37 16.59 L5.03 16.73 L4.63 16.59 L4.47 16.21 L4.59 15.83 L5.00 15.62 L5.36 15.81Z M6.75 13.59 L6.57 13.98 L6.19 14.17 L5.78 14.00 L5.67 13.58 L5.84 13.22 L6.22 13.04 L6.58 13.20Z M7.58 11.01 L7.38 11.38 L6.99 11.52 L6.59 11.41 L6.44 11.03 L6.60 10.60 L7.00 10.43 L7.38 10.64Z M11.17 10.42 L11.00 10.81 L10.63 10.95 L10.22 10.76 L10.06 10.40 L10.23 10.02 L10.59 9.82 L11.01 9.99Z M13.35 12.59 L13.18 13.00 L12.83 13.14 L12.42 12.98 L12.25 12.59 L12.39 12.19 L12.78 12.07 L13.19 12.19Z M18.17 11.83 L17.99 12.17 L17.58 12.33 L17.20 12.16 L17.03 11.79 L17.22 11.43 L17.61 11.24 L17.98 11.41Z M19.14 8.99 L18.96 9.38 L18.63 9.53 L18.21 9.40 L18.07 8.98 L18.20 8.60 L18.59 8.45 L19.02 8.63Z"/>'],
+  ['finds','Finds','<path fill-rule="evenodd" d="M4.2 3.4 L8.1 3.6 L12.3 3.4 L16.2 3.6 L19.9 3.5 L21.5 5.2 L21.3 8.4 L21.5 11.8 L21.4 15.0 L19.8 16.6 L15.1 16.4 L10.6 16.6 L6.4 20.8 L6.9 16.5 L4.1 16.4 L2.5 14.9 L2.7 11.6 L2.5 8.2 L2.6 5.1Z M4.9 5.0 L9.2 5.2 L13.6 5.0 L19.2 5.1 L19.9 5.8 L19.7 10.1 L19.8 14.3 L19.1 15.0 L14.4 14.8 L10.0 14.9 L8.4 16.6 L8.6 14.9 L4.8 14.8 L4.1 14.2 L4.3 9.9 L4.2 5.7Z M7.6 11.0 C8.1 7.5 15.9 7.4 16.4 11.0Z M11.0 11.0 L13.0 11.0 L13.3 13.6 L10.7 13.6Z"/>'],
   ['notes','Journal','<path fill-rule="evenodd" d="M5.29 2.69 L6.36 2.97 L7.66 2.72 L8.69 3.02 L9.85 2.68 L11.09 2.87 L12.28 2.63 L13.17 2.94 L14.44 2.98 L15.20 2.71 L16.13 3.56 L17.41 4.64 L18.29 5.44 L19.16 6.38 L18.89 7.66 L19.20 8.50 L19.04 9.87 L18.88 10.90 L18.84 11.96 L18.89 13.27 L19.07 14.24 L18.79 15.43 L19.08 16.51 L18.92 17.65 L19.13 18.94 L18.81 19.89 L18.95 21.22 L17.93 21.02 L16.59 21.29 L15.56 21.10 L14.38 21.40 L13.25 21.23 L12.14 21.16 L11.23 21.42 L9.87 21.07 L8.90 21.07 L7.45 21.38 L6.50 21.34 L5.36 21.37 L5.38 19.90 L5.19 18.92 L5.46 17.93 L5.22 16.65 L5.34 15.45 L5.24 14.20 L5.41 13.34 L5.23 12.00 L5.53 11.06 L5.27 9.54 L5.59 8.76 L5.39 7.20 L5.59 6.20 L5.58 5.15 L5.54 3.80Z M7.95 4.17 L7.90 5.35 L7.93 6.40 L7.86 7.53 L7.88 8.65 L7.82 9.75 L7.87 10.93 L7.79 12.01 L7.85 13.07 L7.85 14.19 L7.81 15.35 L7.80 16.44 L7.77 17.58 L7.76 18.70 L7.74 19.79 L8.20 19.81 L8.24 18.66 L8.25 17.60 L8.21 16.43 L8.20 15.30 L8.15 14.22 L8.13 13.11 L8.16 11.95 L8.16 10.84 L8.16 9.80 L8.13 8.61 L8.11 7.53 L8.15 6.39 L8.12 5.36 L8.10 4.23Z M10.37 10.14 L11.60 10.18 L12.84 10.14 L14.03 10.26 L15.16 10.24 L16.43 10.27 L16.44 9.68 L15.23 9.71 L14.00 9.83 L12.77 9.80 L11.60 9.85 L10.35 9.88Z M10.37 13.73 L11.62 13.77 L12.77 13.80 L13.96 13.82 L15.21 13.84 L16.44 13.91 L16.41 13.34 L15.16 13.39 L14.01 13.37 L12.83 13.40 L11.65 13.48 L10.39 13.54Z M10.39 17.26 L11.62 17.31 L12.83 17.41 L14.01 17.55 L14.01 16.92 L12.78 16.92 L11.55 17.00 L10.41 17.10Z M15.20 4.24 L15.16 5.47 L15.22 6.75 L16.35 6.79 L17.56 6.79 L16.77 5.94 L16.01 5.04Z"/>']];
 function navHTML(){ return TABS.map(([k,l,ic]) => `<button data-tab="${k}"${k === 'home' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join(''); }
 $('#tabbar').innerHTML = navHTML(); $('#topnav').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}"${k === 'home' ? ' aria-current="page"' : ''}>${l}</button>`).join('');
@@ -1421,7 +1486,7 @@ $('#tabbar').innerHTML = navHTML(); $('#topnav').innerHTML = TABS.map(([k,l]) =>
    Plain #name only (ASCII letters, digits, hyphens). The back button walks through them. */
 let CUR_TREE = null, ROUTING = false;
 const slug = k => String(k).replace(/_/g, '-'), unslug = h => String(h).replace(/-/g, '_');
-const PAGES = ['home', 'species', 'map', 'notes', 'safety', 'terms'];
+const PAGES = ['home', 'species', 'map', 'finds', 'notes', 'safety', 'terms'];
 function hashFor(k){ return k === 'guide' ? 'guide-' + slug(SP) : k === 'tree' ? 'tree-' + slug(CUR_TREE || '') : k; }
 function setHash(h, replace){
   if (ROUTING || location.hash.slice(1) === h) return;
@@ -1429,12 +1494,12 @@ function setHash(h, replace){
 }
 function go(k){
   if ((k === 'map' || k === 'home') && G && !MAPPED(SP)) setSpecies(firstMapped());
-  const tt = { species: 'Species', map: 'Map', notes: 'Journal', safety: 'Safety', terms: 'Terms and safety notice' }[k] || (k === 'guide' && G && S() ? S().name : '');
+  const tt = { species: 'Species', map: 'Map', finds: 'Community finds', notes: 'Journal', safety: 'Safety', terms: 'Terms and safety notice' }[k] || (k === 'guide' && G && S() ? S().name : '');
   document.title = tt ? `${tt} – Leaf & Spore` : 'Leaf & Spore';
   const tab = k === 'guide' || k === 'tree' ? 'species' : k;
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('section.page').forEach(s => s.hidden = s.id !== 'p-' + k);
-  window.scrollTo({top: 0}); if (k === 'map') requestAnimationFrame(drawMap);
+  window.scrollTo({top: 0}); if (k === 'map') requestAnimationFrame(drawMap); if (k === 'finds') loadFinds();
   setHash(hashFor(k));
   if (G && !ROUTING_INIT){ const h = $('#p-' + k + ' h1'); if (h){ h.tabIndex = -1; h.focus({preventScroll: true}); } }
 }
@@ -2597,7 +2662,7 @@ function initRegion(g, ter){
   syncGuideTown(); mapSpeciesPicker(); legend();
   setSpecies(FOCUS() || SP, true); if (TRIPS_OK) renderTrips();
   renderCal(); if (FOCUS()) applyFocus();
-  setRegionText(); renderHome(); renderIndex(); drawMap();
+  setRegionText(); renderHome(); renderIndex(); drawMap(); loadFinds();
 }
 function unpack(x) {   // reverses tools/compact.py exactly
   if (Array.isArray(x)) return x.map(unpack);
@@ -2625,6 +2690,85 @@ function noMapText(k){
   return `${why} The season chart above still comes from real local finds. Use it with the guide below: learn the trees, check the signs, and look where the guide describes. A new map gets one more test after the 2026–27 season.`;
 }
 function wideName() { return REG && REG.state && REG.state !== 'California' ? 'Oregon and Washington' : 'statewide'; }
+/* ---------- community finds (recent iNaturalist observations) ----------
+   Website build: asks iNaturalist live, so the feed is always current. Where live requests aren't allowed
+   (the claude.ai viewer) or there's no signal, it falls back to the saved snapshot in finds/<region>.json. */
+const FLIC = {'cc0': 'CC0', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA'};
+const DANGER = [[/^Amanita (phalloides|ocreata|bisporigera|virosa)\b/, 'Deadly'], [/^Galerina marginata\b/, 'Deadly'], [/^Lepiota\b/, 'Deadly'],
+  [/^Omphalotus\b/, 'Poisonous'], [/^Chlorophyllum molybdites\b/, 'Poisonous'], [/^Gyromitra\b/, 'Poisonous'], [/^Amanita muscaria\b/, 'Poisonous'], [/^Amanita pantherina\b/, 'Poisonous']];
+const INGUIDE = [[/^Cantharellus californicus\b/, 'chanterelle'], [/^Cantharellus (formosus|cascadensis)\b/, 'pacific_golden'], [/^Cantharellus subalbidus\b/, 'white_chanterelle'],
+  [/^Craterellus tubaeformis\b/, 'yellowfoot'], [/^Craterellus (calicornucopioides|cornucopioides)\b/, 'black_trumpet'], [/^Hydnum\b/, 'hedgehog'], [/^Lactarius (rubidus|rufulus)\b/, 'candy_cap'],
+  [/^Hypomyces lactifluorum\b/, 'lobster'], [/^Sparassis\b/, 'cauliflower'], [/^Hericium erinaceus\b/, 'lions_mane'], [/^Laetiporus\b/, 'chicken'], [/^Boletus edulis\b/, 'king_bolete'],
+  [/^Boletus rex-veris\b/, 'spring_king'], [/^Morchella\b/, 'morel']];
+let FINDS = null, FINDS_RID = null, FINDS_LOADING = null, FF = 'all';
+const cap1 = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function nearTown(lat, lon){ const ts = (REG && REG.towns) || TOWNS; let b = ts[0], d = 1e9; for (const t of ts){ const e = kmTo(lat, lon, t); if (e < d){ d = e; b = t; } } return b[0]; }
+async function liveFinds(r){
+  const d = new Date(); d.setDate(d.getDate() - 35);
+  const p = new URLSearchParams({iconic_taxa: 'Fungi', without_taxon_id: '54743', swlat: r.box.lat[0], swlng: r.box.lon[0], nelat: r.box.lat[1], nelng: r.box.lon[1],
+    photo_license: 'cc0,cc-by,cc-by-sa', photos: 'true', d1: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
+    quality_grade: 'research,needs_id', captive: 'false', order_by: 'observed_on', order: 'desc', per_page: '100'});
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000);
+  try {
+    const j = await fetch('https://api.inaturalist.org/v1/observations?' + p, {signal: ac.signal}).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); });
+    const out = [], seen = new Set();
+    for (const want of ['ok', 'id']) for (const o of j.results || []){
+      if (out.length >= (want === 'ok' ? 16 : 24)) break;
+      if ((o.quality_grade === 'research' ? 'ok' : 'id') !== want || !o.observed_on || !o.geojson) continue;
+      const ph = (o.photos || []).find(x => FLIC[x.license_code]); if (!ph) continue;
+      const t = o.taxon || {}, key = t.id || 'x' + o.id; if (seen.has(key)) continue; seen.add(key);
+      const [lon, lat] = o.geojson.coordinates;
+      out.push({id: o.id, common: t.preferred_common_name || '', sci: t.name || '', rank: t.rank || '', q: want, date: o.observed_on, near: nearTown(lat, lon),
+        by: (o.user || {}).login || '', lic: FLIC[ph.license_code], c: o.comments_count || 0, img: String(ph.url || '').replace('/square.', '/medium.')});
+    }
+    out.sort((a, b) => b.date.localeCompare(a.date));
+    return out.length ? {finds: out, live: true} : null;
+  } catch (e) { return null; } finally { clearTimeout(to); }
+}
+function loadFinds(){
+  const r = REG; if (!r) return Promise.resolve();
+  if (FINDS && FINDS_RID === r.id){ renderFinds(); return Promise.resolve(); }
+  if (FINDS_LOADING && FINDS_RID === r.id) return FINDS_LOADING;
+  FINDS_RID = r.id; FINDS = null; renderFinds();
+  FINDS_LOADING = (async () => {
+    let d = await liveFinds(r);
+    if (!d) d = await fetch(`finds/${r.id}.json`).then(x => x.ok ? x.json() : null).catch(() => null);
+    if (FINDS_RID !== r.id) return;
+    FINDS = d || {finds: []}; FINDS_LOADING = null; renderFinds();
+  })();
+  return FINDS_LOADING;
+}
+function findCard(f){
+  const sci = f.sci || '', nm = cap1(f.common) || (sci ? sci : 'Unidentified mushroom');
+  const bad = (DANGER.find(([re]) => re.test(sci)) || [])[1];
+  const gk = (INGUIDE.find(([re]) => re.test(sci)) || [])[1];
+  const rankTxt = f.rank && f.rank !== 'species' && sci ? `${f.rank} ` : '';
+  return `<li><a class="fcard" href="https://www.inaturalist.org/observations/${encodeURIComponent(f.id)}" target="_blank" rel="noopener">
+    <div class="fph"><img src="${esc(f.img)}" alt="${esc(nm)}" loading="lazy" decoding="async">
+    <span class="fbadge ${f.q === 'ok' ? '' : 'id'}">${f.q === 'ok' ? 'Confirmed' : 'Needs ID'}</span>${bad ? `<span class="fbadge bad">${esc(bad)}</span>` : ''}</div>
+    <div class="fname">${esc(nm)}</div>${f.common && sci ? `<div class="fsci">${esc(rankTxt)}${esc(sci)}</div>` : ''}
+    <div class="fmeta">Near ${esc(f.near)} · ${esc(fmtDate(f.date))}${f.c ? ` · ${f.c} comment${f.c === 1 ? '' : 's'}` : ''}</div>
+    <div class="fby">Photo: ${esc(f.by)}, ${esc(f.lic)}</div>
+    <span class="fgo">${f.q === 'ok' ? 'Comment on iNaturalist' : 'Help ID on iNaturalist'} ›</span></a>
+    ${gk && GS(gk) ? `<button class="chipbtn fguide" type="button" data-fguide="${esc(gk)}">Open our ${esc(GS(gk).name.toLowerCase())} guide</button>` : ''}</li>`;
+}
+function renderFinds(){
+  const rn = REG ? REG.name : 'your area';
+  $('#f-eyebrow').textContent = `Recent finds in ${rn}`;
+  const grid = $('#f-grid');
+  if (!FINDS){ grid.innerHTML = '<li class="fempty" role="status">Loading recent finds…</li>'; $('#h-finds').hidden = true; return; }
+  const all = (FINDS.finds || []).slice().sort((x, y) => (x.q === 'ok' ? 0 : 1) - (y.q === 'ok' ? 0 : 1) || y.date.localeCompare(x.date)), list = FF === 'all' ? all : all.filter(f => f.q === FF);
+  grid.innerHTML = list.length ? list.map(findCard).join('')
+    : `<li class="fempty">${all.length ? 'None in this view right now. Try "All finds".' : "Couldn't load recent finds. Check your connection and try again."}</li>`;
+  grid.querySelectorAll('[data-fguide]').forEach(b => b.addEventListener('click', () => { setSpecies(b.dataset.fguide); go('guide'); }));
+  $('#f-foot').textContent = (FINDS.live ? 'Live from iNaturalist. ' : FINDS.updated ? `Updated ${fmtDate(FINDS.updated)}. ` : '')
+    + 'Photos are shared by iNaturalist users under open licenses and credited on each find. Only the nearest town is shown, never the exact spot.';
+  const top = all.slice(0, 4);
+  $('#h-finds').hidden = top.length < 4;
+  $('#h-frow').innerHTML = top.map(f => `<li><a href="https://www.inaturalist.org/observations/${encodeURIComponent(f.id)}" target="_blank" rel="noopener" aria-label="${esc((cap1(f.common) || f.sci || 'Mushroom') + ', near ' + f.near)}"><img src="${esc(f.img)}" alt="" loading="lazy"></a></li>`).join('');
+}
+document.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', () => {
+  FF = b.dataset.ff; document.querySelectorAll('[data-ff]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderFinds(); }));
 function regionLabel(r) {
   const st = r.state || 'California', ab = { California: 'CA', Oregon: 'OR', Washington: 'WA' }[st] || st;
   return r.name.includes(st) ? r.name : `${r.name}, ${ab}`;
