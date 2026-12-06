@@ -663,6 +663,13 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <div class="jfilt" id="j-filt" role="group" aria-label="Which notes to show"></div>
     <div id="trips"></div>
     <div id="scorecard"></div>
+    <div id="sharecard" class="jshare" hidden></div>
+<style>
+.jshare{margin-top:26px;padding:18px 18px 16px;border:1px solid var(--rule);border-radius:14px}
+.jshare h3{margin:0 0 6px}.jshare p{margin:6px 0 0}.jshare .mini{margin-top:12px}
+.jshare .on{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--goldink)}
+.sharechk{align-items:flex-start}.sharechk input{width:22px;height:22px;flex:none;margin:1px 2px 0 0;accent-color:#d9952a}.sharechk small{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:400}
+</style>
     <div id="backup" hidden class="jbackup">
       <h3>Back up your journal</h3>
       <p class="small" style="margin:4px 0 10px">Your notes live only in this browser. Save a backup file now and then, so clearing your browser or switching phones doesn't lose them.</p>
@@ -670,7 +677,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
       <input type="file" id="bkin" accept="application/json,.json" class="sr"></div>
       <p class="small" id="bkmsg" role="status" style="margin:8px 0 0"></p>
     </div>
-    <p class="small" style="margin-top:24px">Only the general area of a trip is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share.</p>
+    <p class="small" style="margin-top:24px">Only the general area of a trip is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share, including trips you share with Leaf &amp; Spore.</p>
   </div>
 </section>
 
@@ -776,6 +783,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
     <p>Leaf &amp; Spore doesn't give medical advice. If someone may have eaten a poisonous mushroom, call Poison Help at 1-800-222-1222, or 911 in an emergency.</p>
     <h2>Your data</h2>
     <p>There's no account. Your town, settings, journal entries and pins stay on your device. If you use your location, it's used on your device to find the nearest town and is not sent to us.</p>
+    <p id="terms-share">Trip sharing is optional and off until you turn it on in the Journal. A shared trip includes only the mushroom, the date, what happened, how many, the 2 km map square and a random code for your device. It never includes your notes, photos, private pins, place names, name or email. Leaf &amp; Spore (BeanChair LLC) uses shared trips to build and test its maps, including in paid features, and never publishes them one by one. Stopping sharing in the Journal asks us to delete everything sent from that device.</p>
     <h2>Data and photos</h2>
     <p>Find records come from GBIF (iNaturalist observers and herbaria, used under their licenses). Habitat and land data come from USGS LANDFIRE and PAD-US, weather from gridMET, and towns and ZIP codes from the US Census Bureau. Photos are by iNaturalist contributors and credited on each photo.</p>
     <h2>No warranty</h2>
@@ -1995,6 +2003,7 @@ function logForm(i, preset, ed){
       <label class="lab" for="tpin" style="margin-top:10px">${GEO_OK ? 'Or paste' : 'Paste'} coordinates from your maps app</label><input id="tpin" inputmode="decimal" placeholder="37.0412, -122.0613" autocomplete="off" value="${ed && Array.isArray(ed.pin) ? ed.pin.join(', ') : ''}">
       <p class="small" id="pinmsg" role="status" style="margin:6px 0 0"></p></details>
     <label class="lab" for="tn">Notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="tn" maxlength="1000" placeholder="Trees, ground, how fresh they were, who you went with">${ed ? esc(ed.notes || '') : ''}</textarea>
+    ${shareReady() ? `<label class="choice sharechk"><input type="checkbox" id="tshare"${(ed ? ed.shared : shareOn()) ? ' checked' : ''}><span>Share this trip with Leaf &amp; Spore<small>Sends the mushroom, date, what happened and the 2 km map square, to help build and test the maps (including paid features). Never your notes, photo, pin or the place name.</small></span></label>` : ''}
     <div class="actions"><button class="btn primary" type="submit">${ed ? 'Save changes' : 'Save note'}</button><button class="link" type="button" id="tcancel">Cancel</button></div>
     <p id="tmsg" role="status" class="muted"></p></form>`;
   const showWhere = () => { if (fixed) return; const el = $('#wv');
@@ -2045,12 +2054,82 @@ function logForm(i, preset, ed){
       rec.pin = [Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5];
     }
     const id = ed ? ed.id : 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); $('#tmsg').textContent = ed ? 'Saved.' : 'Saved to your journal.'; setTimeout(() => $('#dlg').close(), 900); }
+    const shareIt = !!($('#tshare') && $('#tshare').checked), wasShared = !!(ed && ed.shared);
+    if (shareIt) rec.shared = true; else delete rec.shared;
+    const afterSave = () => { if (shareIt) shareTrip(id, rec); else if (wasShared) shareTrip(id, rec, true); };
+    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); afterSave(); $('#tmsg').textContent = ed ? 'Saved.' : 'Saved to your journal.'; setTimeout(() => $('#dlg').close(), 900); }
     catch (err) {
-      if (photo){ try { await DB.collection('trips').doc(id).set(rec); $('#tmsg').textContent = "Saved, but the photo was too big to keep."; setTimeout(() => $('#dlg').close(), 1800); return; } catch (e2) {} }
+      if (photo){ try { await DB.collection('trips').doc(id).set(rec); afterSave(); $('#tmsg').textContent = "Saved, but the photo was too big to keep."; setTimeout(() => $('#dlg').close(), 1800); return; } catch (e2) {} }
       $('#tmsg').textContent = "Couldn't save. Please try again."; if (b) b.disabled = false; }
   });
 }
+/* ---------- optional trip sharing: Leaf & Spore's own find data (SHARING.md) ----------
+   Off until the person turns it on. Sends the mushroom, date, result, amount and the 2 km map square only:
+   never notes, photos, pins or place names. Goes to an insert-only Supabase table (supabase/trip_reports.sql).
+   Hidden entirely until SHARE.url and SHARE.key are filled in. */
+const SHARE = { url: '', key: '' };
+const SHARE_V = 1;   // consent wording version; bump when the wording in the Journal card or the Terms changes
+const shareReady = () => !!(SHARE.url && SHARE.key);
+const shareOn = () => { try { return localStorage.getItem('ls_share') === 'on'; } catch (e) { return false; } };
+function shareDevice(){
+  try { let d = localStorage.getItem('ls_dev');
+    if (!d){ d = (crypto.randomUUID && crypto.randomUUID()) || ('d' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); localStorage.setItem('ls_dev', d); }
+    return d; } catch (e) { return ''; }
+}
+function shareQueue(rows){ try { const q = JSON.parse(localStorage.getItem('ls_share_out') || '[]'); q.push(...rows); localStorage.setItem('ls_share_out', JSON.stringify(q.slice(-1000))); } catch (e) {} }
+let SHARE_BUSY = false;
+async function shareFlush(){
+  if (!shareReady() || SHARE_BUSY || navigator.onLine === false) return;
+  let q; try { q = JSON.parse(localStorage.getItem('ls_share_out') || '[]'); } catch (e) { return; }
+  if (!q.length) return;
+  SHARE_BUSY = true;
+  try {
+    for (const t of ['trip_reports', 'share_stops']){
+      const part = q.filter(r => r.t === t).map(({t: _, ...r}) => r);
+      if (!part.length) continue;
+      const x = await fetch(`${SHARE.url}/rest/v1/${t}`, { method: 'POST', body: JSON.stringify(part),
+        headers: { apikey: SHARE.key, Authorization: 'Bearer ' + SHARE.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' } });
+      if (!x.ok) throw new Error(x.status);
+      q = q.filter(r => r.t !== t); localStorage.setItem('ls_share_out', JSON.stringify(q));
+    }
+  } catch (e) { /* stays queued; retried on the next save, visit or reconnect */ } finally { SHARE_BUSY = false; }
+}
+function shareRow(id, rec, withdrawn){
+  return { t: 'trip_reports', report_id: String(id).slice(0, 64), device_id: shareDevice(), rev: Date.now(), consent_v: SHARE_V,
+    species: rec.species || 'chanterelle', obs_date: rec.date, result: withdrawn ? 'withdrawn' : rec.result, amount: rec.amount || null,
+    cell_lon: typeof rec.cell_lon === 'number' ? rec.cell_lon : null, cell_lat: typeof rec.cell_lat === 'number' ? rec.cell_lat : null,
+    region: REG ? REG.id : null, habitat_pct: typeof rec.habitat_pct === 'number' ? rec.habitat_pct : null, model: rec.model ? String(rec.model).slice(0, 40) : null };
+}
+function shareTrip(id, rec, withdrawn){ if (!shareReady() || (!withdrawn && typeof rec.cell_lon !== 'number')) return; shareQueue([shareRow(id, rec, withdrawn)]); shareFlush(); }
+function renderShare(){
+  const box = $('#sharecard'); if (!box) return;
+  if (!shareReady() || !DB){ box.hidden = true; return; }
+  box.hidden = false;
+  const on = shareOn(), back = trips.filter(t => !t.shared && t.result !== 'blocked' && typeof t.cell_lon === 'number');
+  box.innerHTML = `<h3>Help make the maps better</h3>
+    <p class="small">Public records only show where mushrooms were found, never the trips that came up empty. Your "found it" and "found none" notes fill that gap and make the maps more accurate for everyone.</p>
+    <p class="small"><b>What's shared:</b> the mushroom, the date, what happened, how many and the 2 km map square, plus a random code for this device. <b>Never:</b> your notes, photos, private pins, the place name, or your name or email.</p>
+    <p class="small">Shared trips go to Leaf &amp; Spore (BeanChair LLC), which uses them to build and test its maps, including in paid features. They're never published one by one. With sharing on, each new note is shared unless you untick it.</p>
+    <div class="mini">${on ? `<span class="on">Sharing is on</span>${back.length ? `<button class="btn" type="button" id="shareback">Also share my ${back.length} earlier note${back.length === 1 ? '' : 's'}</button>` : ''}<button class="link" type="button" id="shareoff">Stop sharing and delete what I've sent</button>`
+      : '<button class="btn primary" type="button" id="shareon">Turn on sharing</button>'}</div>
+    <p class="small" id="sharemsg" role="status"></p>`;
+  const set = v => { try { localStorage.setItem('ls_share', v); } catch (e) {} };
+  if ($('#shareon')) $('#shareon').addEventListener('click', () => { set('on'); renderShare(); $('#sharemsg').textContent = 'Thank you. New notes will be shared unless you untick them.'; });
+  if ($('#shareback')) $('#shareback').addEventListener('click', async e => {
+    e.target.disabled = true; let n = 0;
+    for (const t of back){ const {id, ...rec} = t; rec.shared = true; try { await DB.collection('trips').doc(id).set(rec); shareQueue([shareRow(id, rec)]); n++; } catch (err) {} }
+    shareFlush(); $('#sharemsg').textContent = `Shared ${n} earlier note${n === 1 ? '' : 's'}. Thank you.`;
+  });
+  if ($('#shareoff')) $('#shareoff').addEventListener('click', e => {
+    const b = e.target;
+    if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to stop and delete'; setTimeout(() => { delete b.dataset.armed; b.textContent = "Stop sharing and delete what I've sent"; }, 3000); return; }
+    set('off'); shareQueue([{ t: 'share_stops', device_id: shareDevice() }]); shareFlush();
+    for (const t of trips.filter(x => x.shared)){ const {id, ...rec} = t; delete rec.shared; DB.collection('trips').doc(id).set(rec).catch(() => {}); }
+    renderShare(); $('#sharemsg').textContent = "Sharing is off. We'll delete the trips this device sent.";
+  });
+}
+window.addEventListener('online', () => shareFlush());
+setTimeout(shareFlush, 4000);
 function localDB(){
   const KEY = 'ls_trips_v1'; let subs = [];
   try { localStorage.setItem('ls_t', '1'); localStorage.removeItem('ls_t'); } catch (e) { return null; }
@@ -2070,7 +2149,7 @@ function showOnMap(t){
   requestAnimationFrame(() => { centerOn(t.cell_lat, t.cell_lon, 7); drawMap(); });
 }
 function renderTrips(){
-  drawMap();
+  drawMap(); renderShare();
   const by = [...trips].sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.created).localeCompare(String(a.created)));
   const found = trips.filter(x => x.result === 'found');
   /* header photo: your latest photo, else the latest thing you found or looked for */
@@ -2125,7 +2204,7 @@ function renderTrips(){
   $('#trips').querySelectorAll('[data-jed]').forEach(b => b.addEventListener('click', () => newNote(byId(b.dataset.jed))));
   $('#trips').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
     if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to delete'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Delete'; }, 3000); return; }
-    try { await DB.collection('trips').doc(b.dataset.del).delete(); } catch (e) { b.textContent = "Couldn't delete"; }
+    try { const tt = byId(b.dataset.del); await DB.collection('trips').doc(b.dataset.del).delete(); if (tt && tt.shared) shareTrip(tt.id, tt, true); } catch (e) { b.textContent = "Couldn't delete"; }
   }));
   /* does the map hold up? habitat bands vs. what you found */
   const t = trips.filter(x => x.result !== 'blocked' && typeof x.habitat_pct === 'number');
