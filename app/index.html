@@ -159,9 +159,24 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
 .cond div b{display:block;font:500 28px/1 Newsreader,serif}
 @media(max-width:380px){.cond{gap:14px}.cond div b{font-size:24px}.cond div span{font-size:12px}}
 #tbody .block>h2{font-size:23px;line-height:1.2}.cond div span{font-size:13.5px;color:var(--muted)}
-.scard{padding:24px 0 22px;border-bottom:1px solid var(--rule)}
+/* Today hero: photo card with the headline and real rain numbers (no invented scores) */
+.hhero{position:relative;overflow:hidden;border-radius:24px;background:#16271c;color:#f5f3ee;margin:16px 0 6px;min-height:min(430px,62vh);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 40px -18px #0b140e88}
+.hhimg{position:absolute;inset:0;background:#21382b center/cover no-repeat;transform:scale(1.02)}
+.hhimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e1a1200 18%,#0e1a1255 46%,#0e1a12e6 78%,#0e1a12 100%)}
+.hhtxt{position:relative;padding:24px 22px 16px}
+.hhero .eyebrow{color:#f3d79a;margin:0 0 8px}
+.hhero h1{font:500 clamp(36px,8.2vw,56px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance;text-shadow:0 2px 18px #0006}
+.hhstat{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px 7px 11px;border-radius:99px;background:#d9952a;color:#1b2a1f;font-size:15px;font-weight:600;line-height:1.2}
+.hhstat::before{content:"";width:8px;height:8px;border-radius:50%;background:#1b2a1f}
+.hhstat.quiet{background:#ffffff1f;color:#f5f3ee}.hhstat.quiet::before{background:#f3d79a}
+.hhcr{position:absolute;top:12px;right:14px;z-index:1;font-size:11.5px;color:#ffffffc0;text-decoration:none;background:#0006;padding:3px 9px;border-radius:99px}
+.hhero .cond{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:16px 22px 20px;gap:10px 16px;border:0;border-top:1px solid #ffffff24;background:#0e1a12b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hhero .cond:empty{display:none}
+.hhero .cond div b{color:#fff;font-size:28px;white-space:nowrap}.hhero .cond div span{color:#cdd8cc;font-size:13px;line-height:1.3;display:block;margin-top:4px}
+@media(max-width:380px){.hhero .cond div b{font-size:23px}.hhero .cond div span{font-size:12px}}
+.scard{padding:18px 18px 18px;margin:14px 0;background:var(--sheet);border:1px solid var(--rule);border-radius:20px;box-shadow:0 8px 24px -18px #0b140e66}
 .shead{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
-.shead img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+.shead img{width:76px;height:76px;object-fit:cover;border-radius:14px;display:block}
 .scard h3{font-size:25px;margin:0}.shead .tags{margin-top:4px}
 .strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:16px 0 6px;max-width:440px}
 .strip i{display:block;height:9px;border-radius:2px}.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
@@ -184,8 +199,8 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
 .wfocus label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .wfocus input{position:absolute;opacity:0;pointer-events:none}.wfocus label:has(input:focus-visible){outline:2px solid var(--goldink,var(--gold));outline-offset:2px}
 .wfocus img{width:36px;height:36px;border-radius:50%;object-fit:cover}.wfocus .any{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--land);font-size:18px}
-.fstat{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px;font-size:15px}
-.fspot{padding:16px 0;border-bottom:1px solid var(--rule)}.fspot h4{margin:0;font:500 21px/1.2 Newsreader,serif}.fspot p{margin:4px 0 0}
+.fstat{margin-top:14px !important;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px;font-size:15px}
+.fspot{padding:16px 18px;margin:12px 0;background:var(--sheet);border:1px solid var(--rule);border-radius:18px}.fspot h4{margin:0;font:500 21px/1.2 Newsreader,serif}.fspot p{margin:4px 0 0}
 .fwarn{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--no) 8%,transparent);border-left:3px solid var(--no);font-size:15px}
 .mypick{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg);margin-top:4px}
 .cal button.mine{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -261,7 +276,7 @@ dialog.welcome{margin:auto;border-radius:22px;max-width:520px}
 .spotlist button{display:grid;grid-template-columns:1.6em 1fr;column-gap:4px;text-align:left;width:100%;padding:8px 0;min-height:44px;color:var(--ink);text-decoration:none}
 .spotlist button::before{content:counter(sp);grid-row:span 3;font-weight:600;color:var(--muted)}
 .spotlist b{font-weight:600}.spotlist span{font-size:13.5px;color:var(--muted);grid-column:2}.spotlist .rl{display:flex;align-items:center;gap:7px;color:var(--ink)}
-.fspot h4 .rank{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:8px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.8em}
+.fspot h4 .rank{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:8px;border-radius:50%;background:var(--gold);color:#1b2a1f;font-size:.8em;font-weight:600}
 .wloc details{margin-top:6px}.wloc summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 2px}
 .welcome .choice{margin-bottom:8px}
 @media(min-width:620px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -269,7 +284,7 @@ dialog.welcome{margin:auto;border-radius:22px;max-width:520px}
 /* home: one column on phones (DOM order kept for screen readers), two columns on wide screens */
 .homegrid{display:flex;flex-direction:column}
 .hmain,.hside{display:contents}
-.hside .cond{order:1}.hside .hnear{order:2}.hmain .rainnote{order:3}.hmain #h-list{order:4}.hmain .later{order:5}.hside .tripcard{order:6}.hside .hfoot{order:7}
+.hmain .hhero{order:0}.hside .hnear{order:2}.hmain .rainnote{order:3}.hmain #h-list{order:4}.hmain .later{order:5}.hside .tripcard{order:6}.hside .hfoot{order:7}
 .rainnote{background:var(--land);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .rainnote b.t{display:block;font:500 21px/1.25 Newsreader,serif;margin-bottom:4px}.rainnote p{margin:0}.rainnote .small{margin-top:6px}.rainnote .why>summary{min-height:44px;margin:0}.rainnote .why>summary.small{margin:0}
 .copybox{width:100%;min-height:150px;margin-top:10px;font:14px/1.45 "Instrument Sans",system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet,transparent);color:inherit}
@@ -282,7 +297,8 @@ dialog.welcome{margin:auto;border-radius:22px;max-width:520px}
   .homegrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:64px;align-items:start}
   .hmain,.hside{display:block}
   .hside{position:sticky;top:84px;padding-top:6px}
-  .hside .cond{margin-top:0}
+  .hhero{margin-top:26px;min-height:440px}
+  .hside{padding-top:26px}
   .hcal{display:block;padding:18px 0 4px;border-top:1px solid var(--rule)}
   .hside .tripcard{margin:22px 0}
   .shead{grid-template-columns:96px minmax(0,1fr);gap:18px}
@@ -367,15 +383,19 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
 <main>
 <section class="page" id="p-home" aria-label="Today">
   <div class="col homecol">
-    <div class="homehead"><p class="eyebrow" id="h-eyebrow">Today</p><h1 id="h-title">What's up near you</h1></div>
     <div class="homegrid">
       <div class="hmain">
+        <div class="hhero" id="h-hero">
+          <div class="hhimg" id="h-img" aria-hidden="true"></div>
+          <a class="hhcr" id="h-cr" target="_blank" rel="noopener" hidden></a>
+          <div class="hhtxt"><p class="eyebrow" id="h-eyebrow">Today</p><h1 id="h-title">What's up near you</h1><p class="hhstat" id="h-stat" hidden></p></div>
+          <div class="cond" id="h-cond"></div>
+        </div>
         <div class="rainnote" id="h-banner" role="status" hidden></div>
         <h2 class="sr">Mushrooms to look for now</h2><div id="h-list"><p class="small" id="h-load" role="status" style="margin:0 0 8px">Loading the maps…</p><div class="skel"></div><div class="skel"></div></div>
         <p class="later" id="h-later"></p>
       </div>
       <section class="hside" aria-label="Conditions and basics">
-        <div class="cond" id="h-cond"></div>
         <p class="small hnear" style="margin:-4px 0 18px"><button class="chipbtn" id="nearme"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Use my location</button> <span id="nearmsg"></span></p>
         <div class="hcal" id="h-calwrap"><p class="eyebrow" style="margin:0">September to August</p><h3>The season at a glance</h3><div class="cal compact" id="h-cal"></div></div>
         <details class="tripcard" id="h-trip"><summary><h3>Your first trip: the basics</h3></summary><div id="h-tripbody"></div></details>
@@ -2050,15 +2070,18 @@ function topSpots(k, T, n){
 function edgeWord(k, w = NOWW){ const sea = GS(k).season, pk = sea.indexOf(Math.max(...sea)); const d = ((pk - w) % 52 + 52) % 52; return d > 0 && d < 26 ? 'Early in the season' : 'Late in the season'; }
 function whenWord(w){ const dt = new Date(G.season.week_start[w] + 'T12:00:00'), dd = dt.getDate();
   return `${dd <= 10 ? 'early' : dd <= 20 ? 'mid-' : 'late'}${dd <= 10 || dd > 20 ? ' ' : ''}${dt.toLocaleDateString(undefined, {month: 'long'})}`; }
-function renderFocus(k, T){
-  const s = G.sp[k], r = s.season[NOWW], inS = r >= .15, lv = LV[INFO[k].level], mo = MORE[k] || {};
+function focusStat(k){
+  const s = G.sp[k], r = s.season[NOWW], inS = r >= .15;
   const pk = s.season.indexOf(Math.max(...s.season));
   let next = -1; if (!inS) for (let d = 1; d < 52; d++){ const w = (NOWW + d) % 52; if (s.season[w] >= .15){ next = w; break; } }
-  const stat = r >= .8 ? 'Peak season right now.' : r >= .4 ? `In season. Finds usually peak around ${whenWord(pk)}.` : inS ? `${edgeWord(k)}. Finds usually peak around ${whenWord(pk)}.` : next >= 0 ? `Not in season yet. Usually starts around ${whenWord(next)}.` : 'Not usually found here this time of year.';
+  return r >= .8 ? 'Peak season right now.' : r >= .4 ? `In season. Finds usually peak around ${whenWord(pk)}.` : inS ? `${edgeWord(k)}. Finds usually peak around ${whenWord(pk)}.` : next >= 0 ? `Not in season yet. Usually starts around ${whenWord(next)}.` : 'Not usually found here this time of year.';
+}
+function renderFocus(k, T){
+  const s = G.sp[k], r = s.season[NOWW], inS = r >= .15, lv = LV[INFO[k].level], mo = MORE[k] || {};
   const spots = topSpots(k, T, 5);
   const name = s.name.toLowerCase();
   $('#h-list').innerHTML = `<div class="focus">
-    <p class="fstat"><b>${esc(stat)}</b><span class="lvl ${INFO[k].level}">${lv[0]} ${lv[1]}</span></p>
+    <p class="fstat"><span class="lvl ${INFO[k].level}">${lv[0]} ${lv[1]}</span></p>
     ${!s.local_ok ? '<p class="small" style="margin:0">Few local records for this one, so the spots below are a rougher guess.</p>' : ''}
     <h3 style="margin-top:22px">${inS ? 'Best bets within 45 km' : 'Places to scout now, before it starts'}</h3>
     ${spots.length ? `<p class="small" style="margin:4px 0 0">Ranked by habitat, then distance.</p>` : ''}
@@ -2121,6 +2144,15 @@ function renderHome(){
   const inS = ks.filter(k => rel(k) >= .15), out = ks.filter(k => rel(k) < .15);
   const ease = k => INFO[k].level === 'easy' ? 0 : 1;
   inS.sort((a, b) => (PREF.level === 'new' ? ease(a) - ease(b) : 0) || rel(b) - rel(a));
+  { /* hero card: the focus species, or the best one in season now */
+    const HK = FK || inS[0] || ks[0];
+    $('#h-img').style.backgroundImage = HK ? `url(${HK}.jpg)` : '';
+    const cr = HK && CR[HK]; $('#h-cr').hidden = !cr;
+    if (cr){ $('#h-cr').textContent = (FK ? '' : G.sp[HK].name + ' · ') + `Photo: ${cr.by}`; $('#h-cr').href = cr.obs; }
+    const st = $('#h-stat'); st.hidden = false;
+    if (FK){ const on = G.sp[FK].season[NOWW] >= .15; st.textContent = focusStat(FK).replace(/\..*$/, ''); st.className = 'hhstat' + (on ? '' : ' quiet'); }
+    else { st.textContent = inS.length ? `${inS.length} in season now` : "Nothing's in season this week"; st.className = 'hhstat' + (inS.length ? '' : ' quiet'); }
+  }
   if (FK){
     renderFocus(FK, T);
     const others = inS.filter(k => k !== FK);
