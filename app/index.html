@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leaf &amp; Spore</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f2a22">
+<meta name="theme-color" content="#13221a">
+<script>try{var t=localStorage.getItem("ls_theme");if(t==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -24,9 +25,9 @@
    COLOUR and TYPE: paper, deep forest ink, chanterelle gold used sparingly; Newsreader display serif, Instrument Sans text.
    LAYOUT: one editorial column (max 720) under a full-bleed plate; hairline-ruled lists, no boxed cards; bottom tab bar on phones. */
 :root{color-scheme:light dark;
---paper:light-dark(#f5f3ee,#0f1411);--sheet:light-dark(#ffffff,#161d18);--ink:light-dark(#1b1f1a,#ecefe8);--muted:light-dark(#62675f,#a3aa9f);
---rule:light-dark(#e3dfd5,#263028);--forest:light-dark(#21382b,#cfe3d3);--forestbg:light-dark(#21382b,#2b4a37);--gold:#d9952a;--goldink:light-dark(#8f5c0b,#d9952a);--goldsoft:light-dark(#f6e6c7,#3b2f19);
---ok:light-dark(#2f6b45,#86d0a0);--warn:light-dark(#8a5a00,#f0c46e);--no:light-dark(#a23a2a,#ff9d8b);--land:light-dark(#e6e3d9,#1d2520);--sea:light-dark(#dde6e8,#0b1214);
+--paper:light-dark(#f5f3ee,#12211a);--sheet:light-dark(#ffffff,#1a2e23);--ink:light-dark(#1b1f1a,#eef1ea);--muted:light-dark(#62675f,#a9b8aa);
+--rule:light-dark(#e3dfd5,#2a4333);--forest:light-dark(#21382b,#cfe3d3);--forestbg:light-dark(#21382b,#2f5a40);--gold:#d9952a;--goldink:light-dark(#8f5c0b,#e2a443);--goldsoft:light-dark(#f6e6c7,#3d3019);
+--ok:light-dark(#2f6b45,#86d0a0);--warn:light-dark(#8a5a00,#f0c46e);--no:light-dark(#a23a2a,#ff9d8b);--land:light-dark(#e6e3d9,#1f3528);--sea:light-dark(#dde6e8,#0e1a1f);
 --safe-b:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -407,6 +408,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
         <div class="hfoot">
           <p class="small" style="margin:0 0 30px">Spots shown are public land where picking isn't banned outright, but rules still vary. Check with the land manager before you pick.</p>
           <p class="small" style="margin:-18px 0 30px"><b id="offline" hidden>Saved on this device, so it works with no signal. </b><span id="nosig">No signal where you're going? Open this before you leave and keep it open. Everything but directions keeps working.</span></p>
+          <p class="small" style="margin:-18px 0 30px">Look: <button class="link" type="button" id="themebtn" style="padding:0"></button></p>
           <div id="install" class="look" hidden style="margin-top:28px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px">
       <h3 style="margin:0">Keep it on your phone</h3>
       <p class="small" id="installtxt" style="margin:6px 0 10px"></p>
@@ -1942,6 +1944,9 @@ $('#shadeban').addEventListener('change', () => { legend(); drawMap(); });
 for (const [id, m] of [['#m-hab','hab'],['#m-land','land'],['#m-rain','rain']]) $(id).addEventListener('click', () => {
   mode = m; for (const x of ['#m-hab','#m-land','#m-rain']) $(x).setAttribute('aria-pressed', x === id); legend(); drawMap(); });
 $('#showtrips').addEventListener('change', drawMap);
+function themeLabel(){ $('#themebtn').textContent = document.documentElement.dataset.theme === 'light' ? 'Switch to dark' : 'Switch to light'; }
+$('#themebtn').addEventListener('click', () => { const l = document.documentElement.dataset.theme !== 'light'; document.documentElement.dataset.theme = l ? 'light' : 'dark'; try { localStorage.setItem('ls_theme', l ? 'light' : 'dark'); } catch (e) {} themeLabel(); drawMap(); });
+themeLabel();
 function setBase(b){ BASE = b; try { localStorage.setItem('ls_base', b); } catch (e) {} $('#b-sat').setAttribute('aria-pressed', b === 'sat'); $('#b-ter').setAttribute('aria-pressed', b !== 'sat'); drawMap(); }
 $('#b-sat').addEventListener('click', () => setBase('sat')); $('#b-ter').addEventListener('click', () => setBase('relief'));
 setBase(BASE);
