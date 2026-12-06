@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .mast{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .mast.scrolled{border-bottom-color:var(--rule)}
 .brand{display:flex;align-items:center;gap:9px;font:600 20px/1 Newsreader,serif;letter-spacing:-.01em}
-.brand svg,.brand img{width:30px;height:30px;flex:none}
+.brand svg,.brand img{width:40px;height:40px;flex:none;border-radius:50%}
 .topnav{display:none;gap:4px}
 .topnav button{border:0;background:none;padding:8px 12px;min-height:44px;border-radius:99px;font-weight:500;color:var(--muted);cursor:pointer}
 .topnav button[aria-current=page]{color:var(--ink);background:var(--land)}
@@ -142,6 +142,52 @@ ol.entries{list-style:none;margin:8px 0 0;padding:0}
 .stat span{font-size:13.5px;color:var(--muted)}
 .trip{padding:16px 0;border-bottom:1px solid var(--rule);display:flex;gap:12px;justify-content:space-between;align-items:start}
 .link{border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+/* journal */
+.jcol{padding-top:10px}
+.jhero{min-height:min(340px,52vh)}
+.jhero .jsub{margin:10px 0 0;color:#dfe7dc;font-size:16px;line-height:1.45;max-width:34em;text-shadow:0 1px 10px #0008}
+.jhero .jsub b{color:#fff;font-weight:600}
+.jnew{width:100%;justify-content:center;margin:16px 0 4px;min-height:54px;font-size:16.5px}
+.jyear{margin:26px 0 4px}
+.jyear h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px}.jyear h3 span{font:400 14px/1.3 "Instrument Sans",system-ui,sans-serif;color:var(--muted)}
+.jmonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end}
+.jmonths div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:64px;padding:6px 0 0;border-radius:10px;background:var(--land)}
+.jmonths div.now{outline:1.5px solid var(--goldink);outline-offset:-1.5px}
+.jmonths small{font-size:11px;color:var(--muted);padding:2px 0 5px}
+.jmonths i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.jmonths i.f{background:#d9952a;border-color:#d9952a}.jmonths i.b{border-style:dashed;opacity:.6}
+.jmonths em{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1}
+.jkey{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--muted)}.jkey span{display:inline-flex;align-items:center;gap:6px}
+.jkey i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.jkey i.f{background:#d9952a;border-color:#d9952a}
+.jfilt{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 4px;padding:2px 20px 6px;scrollbar-width:none}.jfilt::-webkit-scrollbar{display:none}
+.jfilt .chipbtn{flex:none}.jfilt .chipbtn[aria-pressed=true]{background:var(--forestbg);border-color:var(--forestbg);color:#f4f2ec}
+.jfilt .chipbtn img{width:24px;height:24px;border-radius:50%;object-fit:cover;margin-left:-6px}
+.jmonth{font:italic 400 18px/1.3 Newsreader,Georgia,serif;color:var(--muted);margin:24px 0 10px}
+.jcard{background:var(--sheet);border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin:0 0 14px}
+.jcard.hl{border-color:var(--goldink)}
+.jph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--land)}
+.jbody{padding:16px 18px 6px}
+.jtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.jres{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:99px;font-size:13.5px;font-weight:600;background:var(--land);color:var(--muted)}
+.jres::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.jres.found{background:#d9952a;color:#1b2a1f}.jres.found::before{background:#1b2a1f;border-color:#1b2a1f}
+.jres.blocked::before{border-style:dashed}
+.jdate{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.jcard h3{font:500 23px/1.15 Newsreader,Georgia,serif;margin:0}
+.jsp{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}.jsp img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.jcond{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.jnote{margin:10px 0 0;white-space:pre-wrap}
+.jbtns{display:flex;gap:4px 14px;flex-wrap:wrap;margin:6px -4px 0;border-top:1px solid var(--rule);padding-top:2px}
+.jbtns .link{font-size:14px}
+.jempty{text-align:left;padding:20px 0 6px}
+.jtest{margin:26px 0 0;border-top:1px solid var(--rule);padding-top:6px}
+.jbackup{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.where{border:1px solid var(--rule);border-radius:16px;padding:14px 16px;background:var(--paper)}
+.where .wv{margin:0 0 10px;font-size:15.5px}.where .wv b{font-weight:600}
+.where select,#tsp{font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);width:100%}
+.where .mini{margin-top:4px}
+.phrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(min-width:1000px){.jcol{max-width:760px}.jhero{margin-top:26px;min-height:360px}.jnew{width:auto;padding:0 28px}}
 .callout{background:light-dark(#f8e7e2,#3a1d18);border-radius:14px;padding:18px 20px;margin:18px 0}
 .callout b{font:500 22px/1.2 Newsreader,serif;display:block;margin-bottom:4px}
 table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
@@ -380,7 +426,7 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
 </head>
 <body>
 <header class="mast" id="mast">
-  <div class="brand"><img src="logo-mark.png" alt="" width="32" height="32">Leaf &amp; Spore</div>
+  <div class="brand"><img src="logo-mark.png" alt="" width="40" height="40" class="mark">Leaf &amp; Spore</div>
   <nav class="topnav" aria-label="Sections" id="topnav"></nav>
   <div class="headtools"><button class="townbtn" id="townbtn" aria-label="Change your town and experience level">Santa Cruz</button>
   <button class="iconbtn" id="safebtn" aria-label="Safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg><span class="iconlab">Safety</span></button></div>
@@ -530,20 +576,30 @@ label.lab,p.lab,legend.lab{font-weight:600;font-size:15px}p.lab{margin:14px 0 6p
 </section>
 
 <section class="page" id="p-notes" aria-label="Journal" hidden>
-  <div class="col" style="padding-top:26px">
-    <p class="eyebrow">Your field notes. Only you can see these</p>
-    <h1 class="h2">Journal</h1>
-    <p class="muted" id="logstatus" style="margin-top:10px">Connecting…</p>
-    <div id="scorecard"></div>
+  <div class="col jcol">
+    <div class="hhero jhero" id="j-hero">
+      <div class="hhimg" id="j-img"></div>
+      <a class="hhcr" id="j-cr" target="_blank" rel="noopener" hidden></a>
+      <div class="hhtxt">
+        <p class="eyebrow">Your field notes. Only you can see these</p>
+        <h1 class="h2">Journal</h1>
+        <p class="jsub" id="logstatus">Connecting…</p>
+      </div>
+      <div class="cond" id="j-stats"></div>
+    </div>
+    <button class="btn primary jnew" type="button" id="j-new"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New field note</button>
+    <div id="j-year"></div>
+    <div class="jfilt" id="j-filt" role="group" aria-label="Which notes to show"></div>
     <div id="trips"></div>
-    <div id="backup" hidden style="margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)">
+    <div id="scorecard"></div>
+    <div id="backup" hidden class="jbackup">
       <h3>Back up your journal</h3>
       <p class="small" style="margin:4px 0 10px">Your notes live only in this browser. Save a backup file now and then, so clearing your browser or switching phones doesn't lose them.</p>
       <div class="mini"><button class="btn" type="button" id="bkout">Save a backup file</button><label class="btn" for="bkin" style="cursor:pointer">Restore from a file</label>
       <input type="file" id="bkin" accept="application/json,.json" class="sr"></div>
       <p class="small" id="bkmsg" role="status" style="margin:8px 0 0"></p>
     </div>
-    <p class="small" style="margin-top:24px">Log the empty trips too. They're how you find out if the map is any good. Only the general area is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share.</p>
+    <p class="small" style="margin-top:24px">Only the general area of a trip is saved, unless you add a private pin. Pins are visible only to you and never go into anything you copy or share.</p>
   </div>
 </section>
 
@@ -1615,44 +1671,94 @@ $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg')
 /* ---------- field notes ---------- */
 const AMT = {few: 'A few', handful: 'A handful or two', basket: 'A basketful'};
 function shrink(file){ return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
-  const k = Math.min(1, 360 / Math.max(im.width, im.height)), cv2 = document.createElement('canvas'); cv2.width = Math.round(im.width*k); cv2.height = Math.round(im.height*k);
-  cv2.getContext('2d').drawImage(im, 0, 0, cv2.width, cv2.height); ok(cv2.toDataURL('image/jpeg', .6)); }; im.onerror = no; im.src = r.result; }; r.onerror = no; r.readAsDataURL(file); }); }
-function logForm(i, preset){
+  const k = Math.min(1, 720 / Math.max(im.width, im.height)), cv2 = document.createElement('canvas'); cv2.width = Math.round(im.width*k); cv2.height = Math.round(im.height*k);
+  cv2.getContext('2d').drawImage(im, 0, 0, cv2.width, cv2.height); ok(cv2.toDataURL('image/jpeg', .62)); }; im.onerror = no; im.src = r.result; }; r.onerror = no; r.readAsDataURL(file); }); }
+const cellIdx = (lon, lat) => G ? G.cells.findIndex(c => Math.abs(c[0] - lon) < 1e-3 && Math.abs(c[1] - lat) < 1e-3) : -1;
+function nearestCell(la, lo){ let bi = -1, bd = 1e9; G.cells.forEach((c, i) => { const d = kmTo(la, lo, [0, c[1], c[0]]); if (d < bd){ bd = d; bi = i; } }); return [bi, bd]; }
+const SPKEYS = () => G ? [...ORDER.filter(k => GS(k)), ...Object.keys(G.guide_only || {}).filter(k => !ORDER.includes(k))] : [];
+const spName = k => (GS(k) || {}).name || (k ? k.replace(/_/g, ' ') : 'Mushroom');
+/* week of the season (Sept. 1 = week 0) for a yyyy-mm-dd date */
+function weekOf(iso){ const d = new Date(String(iso) + 'T12:00:00'); if (isNaN(d)) return -1; const y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; return Math.max(0, Math.min(51, Math.floor((d - new Date(y, 8, 1, 12)) / 6048e5))); }
+function seasonAt(k, iso){ const sea = (GS(k) || {}).season, w = weekOf(iso); if (!sea || w < 0) return ''; const r = sea[w];
+  return r >= .8 ? 'Peak season' : r >= .4 ? 'In season' : r >= .15 ? edgeWord(k, w) : 'Outside the usual season'; }
+/* opened from the Journal: a sheet with the note form and a "where" picker */
+function newNote(ed){
+  opener = document.activeElement;
+  $('#dbody').innerHTML = `<div class="sheethead"><div class="grab"></div><button class="sheetx" type="button" aria-label="Close">×</button></div>
+    <p class="eyebrow">${ed ? 'Edit your note' : 'After a trip'}</p><h2 id="dtitle">${ed ? esc(ed.place) : 'New field note'}</h2><div id="logarea"></div>`;
+  logForm(null, null, ed);
+  $('#dlg').showModal();
+}
+function logForm(i, preset, ed){
   const box = $('#logarea');
-  if (!DB){ box.innerHTML = '<p class="muted">Field notes need a signed-in claude.ai page or a browser that allows saving.</p><button class="link" id="dclose2">Close</button>'; $('#dclose2').addEventListener('click', () => $('#dlg').close()); return; }
-  const c = G.cells[i], L = land(i), now = new Date(), iso = new Date(now - now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  box.innerHTML = `<form id="tf"><h3 style="margin-top:8px">New field note</h3>
-    <label class="lab" for="td">Date</label><input id="td" type="date" value="${iso}" max="${iso}" required>
+  if (!DB){ box.innerHTML = '<p class="muted">Field notes need a browser that allows saving.</p><button class="link" id="dclose2">Close</button>'; $('#dclose2').addEventListener('click', () => $('#dlg').close()); return; }
+  const fixed = i !== null && i !== undefined;           /* opened from a spot on the map */
+  let wi = fixed ? i : ed ? cellIdx(ed.cell_lon, ed.cell_lat) : (LASTSPOT ?? -1);
+  if (ed && wi < 0) wi = -1;
+  const now = new Date(), iso = new Date(now - now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const res0 = ed ? ed.result : preset || 'found', sp0 = ed ? (ed.species || 'chanterelle') : SP;
+  const recent = []; { const seen = new Set(); for (const t of [...trips].sort((a, b) => String(b.date).localeCompare(String(a.date)))){ const j = cellIdx(t.cell_lon, t.cell_lat); if (j >= 0 && !seen.has(j)){ seen.add(j); recent.push([j, t.place]); } } }
+  if (LASTSPOT !== null && !recent.some(r => r[0] === LASTSPOT)) recent.unshift([LASTSPOT, pname(land(LASTSPOT), G.cells[LASTSPOT])]);
+  box.innerHTML = `<form id="tf">${fixed ? '<h3 style="margin-top:8px">New field note</h3>' : ''}
+    ${fixed ? '' : `<div class="where"><p class="lab" style="margin:0 0 6px">Where did you go?</p><p class="wv" id="wv"></p>
+      <div class="mini">${GEO_OK ? '<button class="btn" type="button" id="whereme">I\'m there now</button>' : ''}<button class="btn" type="button" id="wheremap">Pick on the map</button></div>
+      ${recent.length ? `<label class="lab" for="wrec" style="display:block;margin-top:12px">Or a place you've been</label><select id="wrec"><option value="">Choose a place</option>${recent.slice(0, 12).map(r => `<option value="${r[0]}">${esc(r[1])}</option>`).join('')}</select>` : ''}
+      <p class="small" id="wmsg" role="status" style="margin:6px 0 0"></p></div>`}
+    <label class="lab" for="tsp">Looking for</label><select id="tsp">${SPKEYS().map(k => `<option value="${k}"${k === sp0 ? ' selected' : ''}>${esc(spName(k))}</option>`).join('')}</select>
+    <label class="lab" for="td">Date</label><input id="td" type="date" value="${ed ? esc(ed.date) : iso}" max="${iso}" required>
     <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend class="lab" style="margin-bottom:6px">What happened?</legend>
-    ${Object.entries(RES).map(([k,v],n) => `<label class="choice"><input type="radio" name="res" value="${k}" ${(preset ? k === preset : !n) ? 'checked' : ''}> ${v}</label>`).join('')}</fieldset>
-    <fieldset id="amtset" style="border:0;padding:0;margin:0;display:grid;gap:8px"${(preset || 'found') === 'found' ? '' : ' hidden'}><legend class="lab" style="margin-bottom:6px">How many?</legend>
-    ${Object.entries(AMT).map(([k,v],n) => `<label class="choice"><input type="radio" name="amt" value="${k}" ${n ? '' : 'checked'}> ${v}</label>`).join('')}</fieldset>
-    <p class="lab" id="tplab">Photo <span class="muted" style="font-weight:400">(optional)</span></p><label class="btn filebtn"><input id="tp" type="file" accept="image/*" class="sr" aria-labelledby="tplab tpbtn"><span id="tpbtn">Add a photo</span></label><img id="tpv" class="photo-prev" alt="Your photo" hidden>
-    <details id="pinbox" class="plus pinbox"><summary class="lab">Save my exact spot (private pin)</summary>
+    ${Object.entries(RES).map(([k,v]) => `<label class="choice"><input type="radio" name="res" value="${k}" ${k === res0 ? 'checked' : ''}> ${v}</label>`).join('')}</fieldset>
+    <fieldset id="amtset" style="border:0;padding:0;margin:0;display:grid;gap:8px"${res0 === 'found' ? '' : ' hidden'}><legend class="lab" style="margin-bottom:6px">How many?</legend>
+    ${Object.entries(AMT).map(([k,v],n) => `<label class="choice"><input type="radio" name="amt" value="${k}" ${(ed && ed.amount ? k === ed.amount : !n) ? 'checked' : ''}> ${v}</label>`).join('')}</fieldset>
+    <p class="lab" id="tplab">Photo <span class="muted" style="font-weight:400">(optional)</span></p><div class="phrow"><label class="btn filebtn"><input id="tp" type="file" accept="image/*" class="sr" aria-labelledby="tplab tpbtn"><span id="tpbtn">${ed && ed.photo ? 'Change photo' : 'Add a photo'}</span></label><button class="link" type="button" id="tprm"${ed && ed.photo ? '' : ' hidden'}>Remove photo</button></div><img id="tpv" class="photo-prev" alt="Your photo"${ed && ed.photo ? ` src="${ed.photo}"` : ' hidden'}>
+    <details id="pinbox" class="plus pinbox"${ed && ed.pin ? ' open' : ''}><summary class="lab">Save my exact spot (private pin)</summary>
       <p class="small" style="margin:4px 0 8px">Only you can see a pin. It never goes into anything you copy or share.</p>
       ${GEO_OK ? '<button class="btn" type="button" id="pinme">Use my location</button>' : ''}
-      <label class="lab" for="tpin" style="margin-top:10px">${GEO_OK ? 'Or paste' : 'Paste'} coordinates from your maps app</label><input id="tpin" inputmode="decimal" placeholder="37.0412, -122.0613" autocomplete="off">
+      <label class="lab" for="tpin" style="margin-top:10px">${GEO_OK ? 'Or paste' : 'Paste'} coordinates from your maps app</label><input id="tpin" inputmode="decimal" placeholder="37.0412, -122.0613" autocomplete="off" value="${ed && Array.isArray(ed.pin) ? ed.pin.join(', ') : ''}">
       <p class="small" id="pinmsg" role="status" style="margin:6px 0 0"></p></details>
-    <label class="lab" for="tn">Notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="tn" maxlength="1000"></textarea>
-    <div class="actions"><button class="btn primary" type="submit">Save note</button><button class="link" type="button" id="tcancel">Cancel</button></div>
+    <label class="lab" for="tn">Notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="tn" maxlength="1000" placeholder="Trees, ground, how fresh they were, who you went with">${ed ? esc(ed.notes || '') : ''}</textarea>
+    <div class="actions"><button class="btn primary" type="submit">${ed ? 'Save changes' : 'Save note'}</button><button class="link" type="button" id="tcancel">Cancel</button></div>
     <p id="tmsg" role="status" class="muted"></p></form>`;
-  let photo = '';
+  const showWhere = () => { if (fixed) return; const el = $('#wv');
+    if (wi >= 0){ const c = G.cells[wi]; el.innerHTML = `<b>${esc(pname(land(wi), c))}</b> <span class="muted">· ${esc(fromHome(c))}</span>`; }
+    else el.innerHTML = ed ? `<b>${esc(ed.place)}</b>` : '<span class="muted">Not picked yet</span>'; };
+  showWhere();
+  let photo = ed && ed.photo || '';
   $('#tf').querySelectorAll('[name=res]').forEach(r => r.addEventListener('change', () => { $('#amtset').hidden = $('#tf').res.value !== 'found'; }));
-  $('#tp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { photo = await shrink(f); $('#tpv').src = photo; $('#tpv').hidden = false; $('#tpbtn').textContent = 'Change photo'; } catch (err) { $('#tmsg').textContent = "Couldn't read that photo."; } });
-  if ($('#pinme')) $('#pinme').addEventListener('click', () => {
-    if (!navigator.geolocation){ $('#pinmsg').textContent = "This browser can't share your location. Paste coordinates instead."; return; }
-    $('#pinmsg').textContent = 'Finding you…';
-    navigator.geolocation.getCurrentPosition(p => { $('#tpin').value = p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5); $('#pinmsg').textContent = `Got it, accurate to about ${Math.round(p.coords.accuracy)} m.`; },
-      err => geoError(err, $('#pinmsg')), { enableHighAccuracy: true, timeout: 15000 });
-  });
-  if (matchMedia('(pointer: fine)').matches) $('#td').focus();
+  $('#tp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { photo = await shrink(f); $('#tpv').src = photo; $('#tpv').hidden = false; $('#tpbtn').textContent = 'Change photo'; $('#tprm').hidden = false; } catch (err) { $('#tmsg').textContent = "Couldn't read that photo."; } });
+  $('#tprm').addEventListener('click', () => { photo = ''; $('#tpv').hidden = true; $('#tpv').removeAttribute('src'); $('#tprm').hidden = true; $('#tpbtn').textContent = 'Add a photo'; });
+  const locate = (onOk, msgEl) => {
+    if (!navigator.geolocation){ msgEl.textContent = "This browser can't share your location."; return; }
+    msgEl.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(p => onOk(p.coords), err => geoError(err, msgEl), { enableHighAccuracy: true, timeout: 15000 });
+  };
+  if ($('#pinme')) $('#pinme').addEventListener('click', () => locate(c => { $('#tpin').value = c.latitude.toFixed(5) + ', ' + c.longitude.toFixed(5); $('#pinmsg').textContent = `Got it, accurate to about ${Math.round(c.accuracy)} m.`; }, $('#pinmsg')));
+  if ($('#whereme')) $('#whereme').addEventListener('click', () => locate(c => {
+    const [j, d] = nearestCell(c.latitude, c.longitude);
+    if (j < 0 || d > 4){ $('#wmsg').textContent = "You're outside the area this map covers. Pick a place instead."; return; }
+    wi = j; showWhere(); $('#wmsg').textContent = '';
+    $('#tpin').value = c.latitude.toFixed(5) + ', ' + c.longitude.toFixed(5); $('#pinbox').open = true;
+    $('#pinmsg').textContent = "Your exact spot is filled in as a private pin. Clear it if you'd rather not save it.";
+  }, $('#wmsg')));
+  if ($('#wrec')) $('#wrec').addEventListener('change', e => { if (e.target.value !== ''){ wi = +e.target.value; showWhere(); } });
+  if ($('#wheremap')) $('#wheremap').addEventListener('click', () => { $('#dlg').close(); go('map'); });
+  if (matchMedia('(pointer: fine)').matches && fixed) $('#td').focus();
   $('#tcancel').addEventListener('click', () => $('#dlg').close());
   $('#tf').addEventListener('submit', async e => {
-    e.preventDefault(); const b = e.submitter; if (b) b.disabled = true;
-    const res = $('#tf').res.value;
-    const rec = { date: $('#td').value, result: res, amount: res === 'found' ? $('#tf').amt.value : '', notes: $('#tn').value.slice(0,1000), species: SP,
-      cell_lon: c[0], cell_lat: c[1], habitat_pct: hab(i), season_rel: S().season[week],
-      place: L ? L.name : near(c[1], c[0]), created: new Date().toISOString(), model: (S().model || 'B_habitat') + ' v1' };
+    e.preventDefault(); const b = e.submitter;
+    if (wi < 0 && !ed){ $('#wmsg').textContent = 'Pick where you went first.'; $('#wv').scrollIntoView({block: 'center'}); return; }
+    if (b) b.disabled = true;
+    const res = $('#tf').res.value, sp = $('#tsp').value, date = $('#td').value;
+    const rec = ed ? {...ed} : { created: new Date().toISOString(), model: (S().model || 'B_habitat') + ' v1' };
+    delete rec.id; delete rec.photo; delete rec.pin;
+    Object.assign(rec, { date, result: res, amount: res === 'found' ? $('#tf').amt.value : '', notes: $('#tn').value.slice(0,1000), species: sp });
+    if (wi >= 0 && (!ed || wi !== cellIdx(ed.cell_lon, ed.cell_lat) || sp !== ed.species || date !== ed.date)){
+      const c = G.cells[wi], L = land(wi);
+      Object.assign(rec, { cell_lon: c[0], cell_lat: c[1], place: L ? L.name : near(c[1], c[0]) });
+      if (MAPPED(sp)){ rec.habitat_pct = G.sp[sp].hab[wi]; rec.season_rel = G.sp[sp].season[Math.max(0, weekOf(date))]; } else { delete rec.habitat_pct; delete rec.season_rel; }
+      delete rec.rain21;
+      if (G.rain && Math.abs(new Date(date + 'T12:00:00') - new Date(G.rain.through + 'T12:00:00')) <= 4 * 864e5) rec.rain21 = Math.round(G.rain.last21_in[wi] * 10) / 10;
+    }
     const pv = $('#tpin').value.trim();
     if (pv){
       const m = pv.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/), la = m && +m[1], lo = m && +m[2];
@@ -1660,8 +1766,8 @@ function logForm(i, preset){
         $('#pinbox').open = true; $('#pinmsg').textContent = 'That doesn\'t look like a spot in this region. Use "latitude, longitude", like 37.0412, -122.0613.'; if (b) b.disabled = false; return; }
       rec.pin = [Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5];
     }
-    const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); $('#tmsg').textContent = 'Saved to your field notes.'; setTimeout(() => $('#dlg').close(), 1200); }
+    const id = ed ? ed.id : 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    try { await DB.collection('trips').doc(id).set(photo ? {...rec, photo} : rec); $('#tmsg').textContent = ed ? 'Saved.' : 'Saved to your journal.'; setTimeout(() => $('#dlg').close(), 900); }
     catch (err) {
       if (photo){ try { await DB.collection('trips').doc(id).set(rec); $('#tmsg').textContent = "Saved, but the photo was too big to keep."; setTimeout(() => $('#dlg').close(), 1800); return; } catch (e2) {} }
       $('#tmsg').textContent = "Couldn't save. Please try again."; if (b) b.disabled = false; }
@@ -1678,37 +1784,79 @@ function localDB(){
     onSnapshot: f => { subs.push(f); setTimeout(emit, 0); } }) };
 }
 const rows = s => (Array.isArray(s) ? s : (s && (s.docs || s.results)) || []).map(d => ({ id: d.id, ...(typeof d.data === 'function' ? d.data() : (d.data || {})) }));
-function logEntry(){
-  const last = LASTSPOT !== null ? pname(land(LASTSPOT), G.cells[LASTSPOT]) : '';
-  const box = document.createElement('div'); box.className = 'mini'; box.id = 'logentry';
-  box.innerHTML = (last ? `<button class="btn primary" id="loglast">Log a trip to ${esc(last)}</button>` : '') + `<button class="btn${last ? '' : ' primary'}" id="logmap">Find the spot on the map</button>`;
-  $('#logentry')?.remove();
-  if (!trips.length) $('#scorecard').replaceChildren(box); else $('#scorecard').prepend(box);
-  $('#loglast')?.addEventListener('click', e => { detail(LASTSPOT, e.currentTarget); setTimeout(() => $('[data-quick=found]')?.focus(), 50); });
-  $('#logmap').addEventListener('click', () => go('map'));
+let JF = 'all', HL = null;
+function showOnMap(t){
+  if (!G) return;
+  if (MAPPED(t.species) && t.species !== SP) setSpecies(t.species);
+  $('#showtrips').checked = true; HL = t.id; MAPHOME = true; go('map');
+  requestAnimationFrame(() => { centerOn(t.cell_lat, t.cell_lon, 7); drawMap(); });
 }
 function renderTrips(){
   drawMap();
-  const t = trips.filter(x => x.result !== 'blocked' && typeof x.habitat_pct === 'number');
-  if (!trips.length){ $('#logstatus').textContent = 'Nothing yet. After a trip, open the spot you went to and tap "Found it", "Looked, none" or "Couldn\'t get in".'; $('#trips').innerHTML = ''; logEntry(); return; }
-  const f = trips.filter(x => x.result === 'found').length;
-  setTimeout(logEntry);
-  $('#logstatus').textContent = `${trips.length} note${trips.length > 1 ? 's' : ''} · ${f} with finds`;
-  const band = (lo, hi) => { const b = t.filter(x => x.habitat_pct >= lo && x.habitat_pct < hi), y = b.filter(x => x.result === 'found').length; return b.length ? `${y}/${b.length}` : '—'; };
-  $('#scorecard').innerHTML = `<div class="stat"><div><b class="num">${band(.9, 2)}</b><span>finds at excellent places</span></div><div><b class="num">${band(.7, .9)}</b><span>finds at good places</span></div><div><b class="num">${band(-1, .7)}</b><span>finds elsewhere</span></div></div>
-    <p class="small">${t.length < 15 ? `Don't read much into this yet. Give it 15 or 20 trips, and try a few lower-rated spots too, or it isn't a fair test.` : "That's enough trips to start seeing whether the map holds up."}</p>`;
-  const bySp = {}; for (const x of trips){ const k = x.species || 'chanterelle'; (bySp[k] = bySp[k] || {n: 0, f: 0, b: 0}).n++; if (x.result === 'found'){ bySp[k].f++; if (x.amount === 'basket') bySp[k].b++; } }
-  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  $('#scorecard').innerHTML += `<h3 style="margin-top:26px">Your season</h3><ul class="yseason">${Object.entries(bySp).map(([k, v]) => `<li><b>${esc((GS(k) || {}).name || k)}</b><span>${plural(v.n, 'trip')} · ${v.f ? `found on ${v.f}` : 'none found yet'}${v.b ? ` · ${plural(v.b, 'basketful').replace('basketfuls', 'basketfuls')}` : ''}</span></li>`).join('')}</ul>`;
-  $('#trips').innerHTML = [...trips].sort((a,b) => String(b.date).localeCompare(String(a.date))).map(x => `<div class="trip"><div>
-    ${x.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo) ? `<img src="${x.photo}" alt="">` : ''}
-    <h3 style="font-size:20px">${esc(x.place)}</h3><p class="small" style="margin:3px 0 0">${esc(fmtDate(x.date))} · ${esc((G.sp[x.species || 'chanterelle'] || {}).name || '')} · ${esc(RES[x.result] || x.result)}${x.amount && AMT[x.amount] ? ' · ' + esc(AMT[x.amount].toLowerCase()) : ''}</p>${x.notes ? `<p style="margin:6px 0 0">${esc(x.notes)}</p>` : ''}${Array.isArray(x.pin) && x.pin.length === 2 && x.pin.every(Number.isFinite) ? `<p class="small" style="margin:6px 0 0">Private pin: <a href="https://www.google.com/maps/search/?api=1&query=${x.pin[0]},${x.pin[1]}" target="_blank" rel="noopener">${x.pin[0].toFixed(5)}, ${x.pin[1].toFixed(5)} · open in Maps</a></p>` : ''}</div>
-    <button class="link" data-del="${esc(x.id)}">Delete</button></div>`).join('');
+  const by = [...trips].sort((a,b) => String(b.date).localeCompare(String(a.date)) || String(b.created).localeCompare(String(a.created)));
+  const found = trips.filter(x => x.result === 'found');
+  /* header photo: your latest photo, else the latest thing you found or looked for */
+  const ph = by.find(x => x.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo));
+  const hk = ((found[0] && by.find(x => x.result === 'found')) || by[0] || {}).species || (FOCUS && FOCUS()) || 'chanterelle';
+  $('#j-img').style.backgroundImage = ph ? `url(${ph.photo})` : `url(${hk}.jpg)`;
+  const cr = !ph && CR[hk]; $('#j-cr').hidden = !cr; if (cr){ $('#j-cr').textContent = `${spName(hk)} · Photo: ${cr.by}`; $('#j-cr').href = cr.obs; }
+  if (!trips.length){
+    $('#logstatus').textContent = 'Log every trip, even the empty ones. Over a season it shows you which places and which weeks actually pay off.';
+    $('#j-stats').innerHTML = ''; $('#j-year').innerHTML = ''; $('#j-filt').innerHTML = ''; $('#scorecard').innerHTML = '';
+    $('#trips').innerHTML = `<div class="jempty"><h3>Your first note</h3><p class="muted" style="margin:6px 0 0">Tap <b>New field note</b> after you get back, or open any spot on the map and tap <b>Found it</b>, <b>Looked, none</b> or <b>Couldn't get in</b>. Add a photo and it shows up here.</p></div>`;
+    return;
+  }
+  const L0 = by[0];
+  $('#logstatus').innerHTML = `Last out ${esc(fmtDate(L0.date))} at <b>${esc(L0.place)}</b>.`;
+  const kinds = new Set(found.map(x => x.species || 'chanterelle')).size;
+  $('#j-stats').innerHTML = `<div><b class="num">${trips.length}</b><span>trip${trips.length === 1 ? '' : 's'} logged</span></div><div><b class="num">${found.length}</b><span>with finds</span></div><div><b class="num">${kinds}</b><span>kind${kinds === 1 ? '' : 's'} found</span></div>`;
+  /* this season, month by month: one dot per trip */
+  const now = new Date(), sy = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1, cm = (now.getMonth() + 4) % 12;
+  const mon = Array.from({length: 12}, () => []);
+  for (const t of trips){ const d = new Date(String(t.date) + 'T12:00:00'); if (isNaN(d)) continue; const y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; if (y === sy) mon[(d.getMonth() + 4) % 12].push(t.result); }
+  const nSea = mon.flat().length, fSea = mon.flat().filter(r => r === 'found').length;
+  $('#j-year').innerHTML = `<div class="jyear"><h3>This season<span>${nSea ? `${nSea} trip${nSea === 1 ? '' : 's'}, ${fSea} with finds` : 'Nothing logged since Sept. 1'}</span></h3>
+    <div class="jmonths" role="img" aria-label="Trips per month this season, September to August">${mon.map((m, n) => `<div class="${n === cm ? 'now' : ''}"><small>${'SONDJFMAMJJA'[n]}</small>${m.slice(0, 5).map(r => `<i class="${r === 'found' ? 'f' : r === 'blocked' ? 'b' : ''}"></i>`).join('')}${m.length > 5 ? `<em>+${m.length - 5}</em>` : ''}</div>`).join('')}</div>
+    <p class="jkey"><span><i class="f"></i>Found some</span><span><i></i>Looked, none</span><span>This month is outlined</span></p></div>`;
+  /* filters */
+  const sps = [...new Set(by.map(x => x.species || 'chanterelle'))];
+  if (JF !== 'all' && JF !== 'found' && !sps.includes(JF)) JF = 'all';
+  $('#j-filt').innerHTML = [['all', 'All notes'], ['found', 'Finds']].concat(sps.length > 1 ? sps.map(k => [k, spName(k)]) : []).map(([k, v]) => `<button class="chipbtn" type="button" data-jf="${esc(k)}" aria-pressed="${JF === k}">${k !== 'all' && k !== 'found' ? `<img src="thumbs/${esc(k)}.jpg" alt="" onerror="this.remove()">` : ''}${esc(v)}</button>`).join('');
+  $('#j-filt').querySelectorAll('[data-jf]').forEach(b => b.addEventListener('click', () => { JF = b.dataset.jf; renderTrips(); }));
+  /* entries, by month */
+  const list = by.filter(x => JF === 'all' || (JF === 'found' ? x.result === 'found' : (x.species || 'chanterelle') === JF));
+  let lastM = '', html = '';
+  for (const x of list){
+    const d = new Date(String(x.date) + 'T12:00:00'), mk = isNaN(d) ? '' : d.toLocaleDateString(undefined, {month: 'long', year: 'numeric'});
+    if (mk !== lastM){ html += `<h3 class="jmonth">${esc(mk)}</h3>`; lastM = mk; }
+    const k = x.species || 'chanterelle', okPh = x.photo && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo);
+    const resTxt = x.result === 'found' ? 'Found' + (x.amount && AMT[x.amount] ? ' · ' + AMT[x.amount].toLowerCase() : '') : x.result === 'none' ? 'None found' : "Couldn't get in";
+    const sea = seasonAt(k, x.date), pinOK = Array.isArray(x.pin) && x.pin.length === 2 && x.pin.every(Number.isFinite);
+    html += `<article class="jcard${x.id === HL ? ' hl' : ''}">${okPh ? `<img class="jph" src="${x.photo}" alt="Your photo from ${esc(x.place)}" loading="lazy">` : ''}<div class="jbody">
+      <div class="jtop"><span class="jres ${esc(x.result)}">${esc(resTxt)}</span><span class="jdate">${esc(fmtDate(x.date))}</span></div>
+      <h3>${esc(x.place)}</h3>
+      <p class="jsp"><img src="thumbs/${esc(k)}.jpg" alt="" onerror="this.remove()"><span>${esc(spName(k))}${sea && x.result !== 'blocked' ? `<span class="muted">, ${esc(sea.toLowerCase())}</span>` : ''}</span></p>
+      ${typeof x.rain21 === 'number' ? `<p class="jcond">${x.rain21.toFixed(1)}″ of rain there in the 3 weeks before</p>` : ''}
+      ${x.notes ? `<p class="jnote">${esc(x.notes)}</p>` : ''}
+      ${pinOK ? `<p class="small" style="margin:8px 0 0">Private pin: <a href="https://www.google.com/maps/search/?api=1&query=${x.pin[0]},${x.pin[1]}" target="_blank" rel="noopener">open in Maps</a></p>` : ''}
+      <div class="jbtns"><button class="link" data-jmap="${esc(x.id)}">Show on map</button><button class="link" data-jed="${esc(x.id)}">Edit</button><button class="link" data-del="${esc(x.id)}">Delete</button></div></div></article>`;
+  }
+  $('#trips').innerHTML = html || '<p class="muted" style="margin-top:18px">No notes match.</p>';
+  const byId = id => trips.find(t => t.id === id);
+  $('#trips').querySelectorAll('[data-jmap]').forEach(b => b.addEventListener('click', () => showOnMap(byId(b.dataset.jmap))));
+  $('#trips').querySelectorAll('[data-jed]').forEach(b => b.addEventListener('click', () => newNote(byId(b.dataset.jed))));
   $('#trips').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
     if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to delete'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Delete'; }, 3000); return; }
     try { await DB.collection('trips').doc(b.dataset.del).delete(); } catch (e) { b.textContent = "Couldn't delete"; }
   }));
+  /* does the map hold up? habitat bands vs. what you found */
+  const t = trips.filter(x => x.result !== 'blocked' && typeof x.habitat_pct === 'number');
+  const band = (lo, hi) => { const b = t.filter(x => x.habitat_pct >= lo && x.habitat_pct < hi), y = b.filter(x => x.result === 'found').length; return b.length ? `${y}/${b.length}` : '—'; };
+  $('#scorecard').innerHTML = t.length ? `<details class="plus jtest"><summary><b>Is the map working for you?</b></summary>
+    <div class="stat"><div><b class="num">${band(.9, 2)}</b><span>trips with finds at excellent places</span></div><div><b class="num">${band(.7, .9)}</b><span>at good places</span></div><div><b class="num">${band(-1, .7)}</b><span>everywhere else</span></div></div>
+    <p class="small">${t.length < 15 ? `Don't read much into this yet. Give it 15 or 20 trips, and try a few lower-rated spots too, or it isn't a fair test.` : "That's enough trips to start seeing whether the map holds up."}</p></details>` : '';
 }
+$('#j-new').addEventListener('click', () => newNote());
 /* "add to home screen" tip: phones, real website, not already installed, not dismissed */
 (() => {
   let ev = null;
@@ -1885,7 +2033,7 @@ function drawMap(){
     for (const f of G.burns) for (const ring of f.rings){ ctx.beginPath(); ring.forEach(([lo,la],n) => n ? ctx.lineTo(g.X(lo),g.Y(la)) : ctx.moveTo(g.X(lo),g.Y(la))); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     ctx.restore();
   }
-  if ($('#showtrips').checked) for (const t of trips){ const x = g.X(t.cell_lon), y = g.Y(t.cell_lat); ctx.lineWidth = 2; ctx.strokeStyle = '#1b1f1a'; ctx.fillStyle = t.result === 'found' ? '#d9952a' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); }
+  if ($('#showtrips').checked) for (const t of trips){ const x = g.X(t.cell_lon), y = g.Y(t.cell_lat); ctx.lineWidth = 2; ctx.strokeStyle = '#1b1f1a'; ctx.fillStyle = t.result === 'found' ? '#d9952a' : '#fff'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); if (t.id === HL){ ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.stroke(); } }
   ctx.font = 'italic 500 15px Newsreader, Georgia, serif'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
   const placed = [], list = Z > 2.2 ? TOWNS : LABELS;
   { const T = homeRef(), hx = g.X(T[2]), hy = g.Y(T[1]); placed.push([hx - 12, hy - 12, T[0] === 'you' ? 52 : 24, 24]); }
