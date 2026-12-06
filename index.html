@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12211a">
-<meta name="description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon and Washington.">
+<meta name="description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington and six Great Lakes states.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leafandspore.com/">
 <meta property="og:title" content="Leaf &amp; Spore: mushroom foraging planner">
-<meta property="og:description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon and Washington.">
+<meta property="og:description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington and six Great Lakes states.">
 <meta property="og:image" content="https://leafandspore.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Leaf &amp; Spore, with a golden chanterelle in leaf litter">
@@ -103,9 +103,9 @@ footer .stamp{display:block;width:110px;aspect-ratio:900/640;margin:4px 0 18px;b
 <section class="cover" aria-label="Introduction">
   <span class="cr">Photo: Alan Rockefeller · CC BY 4.0</span>
   <div class="col">
-    <p class="eyebrow" style="color:#e9e4d8">California, Oregon and Washington, region by region</p>
+    <p class="eyebrow" style="color:#e9e4d8">California, Oregon, Washington and the Great Lakes, region by region</p>
     <h1>Stop driving to the wrong woods.</h1>
-    <p class="lede">An hour in the car, a trail that looks perfect, an empty basket. Leaf &amp; Spore is a map of where our best edible mushrooms actually turn up on the West Coast, when they tend to fruit, and whether you're even allowed to pick there.</p>
+    <p class="lede">An hour in the car, a trail that looks perfect, an empty basket. Leaf &amp; Spore is a map of where the best edible mushrooms actually turn up near you, when they tend to fruit, and whether you're even allowed to pick there.</p>
     <div class="ctas"><a class="cta" href="app/">Open the app</a><a class="cta ghost" href="#join">Get the weekly email</a></div>
     <p class="free">Free. No account, no email needed.</p>
   </div>
@@ -161,10 +161,10 @@ footer .stamp{display:block;width:110px;aspect-ratio:900/640;margin:4px 0 18px;b
 <figure class="sp"><img src="yellowfoot.jpg" alt="Yellowfoot" loading="lazy"><figcaption><h3>Yellowfoot</h3><p class="latin">Craterellus tubaeformis</p><p class="lift"><b>6.0×</b> better than random in California</p><p class="cr">Photo: Ken-ichi Ueda · CC BY 4.0</p></figcaption></figure>
 <figure class="sp"><img src="candy_cap.jpg" alt="Candy cap" loading="lazy"><figcaption><h3>Candy cap</h3><p class="latin">Lactarius rubidus &amp; L. rufulus</p><p class="lift"><b>2.4×</b> better than random in California. A looser map.</p><p class="cr">Photo: Isaac Krone · CC BY 4.0</p></figcaption></figure>
 <figure class="sp"><img src="chicken.jpg" alt="Chicken of the woods" loading="lazy"><figcaption><h3>Chicken of the woods</h3><p class="latin">Laetiporus</p><p class="lift"><b>5.6×</b> better than random in California</p><p class="cr">Photo: Justin · CC BY 4.0</p></figcaption></figure>
+<figure class="sp"><img src="hen.jpg" alt="Hen of the woods" loading="lazy"><figcaption><h3>Hen of the woods</h3><p class="latin">Grifola frondosa</p><p class="lift"><b>3.6×</b> better than random, Great Lakes states</p><p class="cr">Photo: Bethany Teigen · CC0</p></figcaption></figure>
 <figure class="sp"><img src="lobster.jpg" alt="Lobster mushroom" loading="lazy"><figcaption><h3>Lobster mushroom</h3><p class="latin">Hypomyces lactifluorum</p><p class="lift"><b>2.8×</b> better than random, Oregon and Washington</p><p class="cr">Photo: Mandy Hackney · CC BY 4.0</p></figcaption></figure>
 <figure class="sp"><img src="cauliflower.jpg" alt="Cauliflower mushroom" loading="lazy"><figcaption><h3>Cauliflower mushroom</h3><p class="latin">Sparassis radicata</p><p class="lift"><b>3.4×</b> better than random, Oregon and Washington</p><p class="cr">Photo: Ken-ichi Ueda · CC BY 4.0</p></figcaption></figure>
     </div>
-    <p class="muted" style="margin-top:30px">When to go out, region by region: <a href="mushrooms/" style="color:var(--ink);font-weight:600">season guides</a> for <a href="mushrooms/chanterelle/" style="color:var(--ink)">Chanterelle</a>, <a href="mushrooms/morel/" style="color:var(--ink)">Morel</a>, <a href="mushrooms/king-bolete/" style="color:var(--ink)">King bolete</a>, <a href="mushrooms/black-trumpet/" style="color:var(--ink)">Black trumpet</a>, <a href="mushrooms/hedgehog/" style="color:var(--ink)">Hedgehog</a>.</p>
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="col method">
@@ -246,7 +246,7 @@ document.getElementById('loc').addEventListener('click', () => {
   msg.textContent = 'Finding your area…';
   navigator.geolocation.getCurrentPosition(p => {
     const g = guess(p.coords.latitude, p.coords.longitude);
-    if (!g){ msg.textContent = 'You look to be outside California, Oregon and Washington. Pick the area where you forage.'; return; }
+    if (!g){ msg.textContent = 'The weekly email covers California, Oregon and Washington for now. The app itself covers the Great Lakes states too.'; return; }
     st.value = g[0]; fill(g[0], g[1]);
     msg.textContent = 'Filled in ' + rg.options[rg.selectedIndex].text + '. Change it if you forage somewhere else.';
   }, () => { msg.textContent = 'Couldn\'t get your location. Pick your state and area instead.'; }, { maximumAge: 600000, timeout: 10000 });
