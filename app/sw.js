@@ -2,7 +2,7 @@
    Saved up front: the app, thumbnails, lookalike and tree photos (needed for ID without signal). Your region's map,
    shading and full-size photos are saved the first time you open them. App shell and photos: cache first. Map data (grid.json): network first, so weekly updates arrive,
    falling back to the saved copy in the woods. */
-const V = 'ls-v30';
+const V = 'ls-v31';
 const SHELL = ['./', 'index.html', 'info.js', 'regions.json', 'places.json', 'terrain.json', 'credits.json',
   ...['chanterelle','black_trumpet','hedgehog','lions_mane','king_bolete','morel','pacific_golden','white_chanterelle','spring_king','candy_cap','chicken','yellowfoot','lobster','cauliflower','oyster'].map(k => 'thumbs/' + k + '.jpg'),
   'manifest.webmanifest', ...['jackolantern','false_morel','verpa','red_bolete','false_chanterelle','death_cap','destroying_angel','woolly_chanterelle','bitter_bolete','galerina','yellow_milkcap','dyers_polypore'].map(t => 'look/' + t + '.jpg'), ...['coast_live_oak','tanoak','madrone','monterey_pine','bishop_pine','redwood','douglas_fir','white_fir','ponderosa_pine','jeffrey_pine','sugar_pine','red_fir','black_oak','sitka_spruce','western_hemlock','shore_pine'].map(t => 'trees/' + t + '.jpg'), 'icon-192.png', 'icon-512.png', 'favicon.png', 'logo-mark.png', 'stamp.png',
