@@ -1696,6 +1696,7 @@ const RULE = [['Likely private land: ask the owner','warn'],['Picking usually no
   ['Picking allowed: 5 gallons a day','ok'],['Check the wildlife area rules','warn'],['Check park rules: often banned','warn'],
   ['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Small personal amounts OK','ok'],['Allowed, with hunting-hour limits','warn'],['Personal picking allowed','ok'],['Check property rules','warn'],['Personal picking allowed','ok'],['Personal picking allowed','ok'],['Picking allowed in daylight','ok'],['Personal picking allowed','ok'],['Small personal amounts OK','ok'],['Personal picking allowed','ok'],['Small personal amounts usually OK','ok'],['Morels by hand, personal use','ok'],['Picking allowed: 1 gallon a day','ok'],['Picking not allowed','no'],['Picking not allowed','no'],['Personal picking allowed','ok'],['Personal picking allowed', 'ok'],['Check with the Game Commission', 'warn'],['Check with DEC first', 'warn'],['Picking not allowed', 'no'],['Picking not allowed without a permit', 'no'],['Personal picking allowed', 'ok'],['Personal picking allowed', 'ok'],['Check the rules before picking', 'warn'],['Picking allowed, no permit', 'ok'],['Picking not allowed', 'no'],['Picking not allowed', 'no']];
 const BANNED = [1, 3, 4, 11, 12];
+const mgrOk = m => !!(m && m.trim() && !/^(unknown.*|unkl?|other)$/i.test(m.trim()));
 const ACCESS = {OA:'Open to the public', RA:'Restricted access', XA:'Closed to the public', UK:'Access unknown'};
 const LANDC = {OA:'#3f8a57', RA:'#c99a37', XA:'#b0533f', UK:'#8b9187'};
 const RES = {found:'Found it', none:'Looked, found none', blocked:"Couldn't get in"};
@@ -1878,7 +1879,7 @@ function places(){
     const dist = T ? `${Math.round(kmTo(c[1], c[0], T))} km from ${T[0]}` : near(c[1], c[0]);
     return `<li><button class="entry" data-i="${i}">
       <span class="n num">${k+1}</span>
-      <span><h3>${esc(pname(L, c))}</h3><span class="meta">${esc(dist)}${L ? ' · ' + esc(L.mgr) : ''}</span>
+      <span><h3>${esc(pname(L, c))}</h3><span class="meta">${esc(dist)}${L && mgrOk(L.mgr) ? ' · ' + esc(L.mgr.trim()) : ''}</span>
         <span class="rule"><i class="dot ${rs}"></i>${esc(ru)}</span></span>
       <span class="grade"><b>${g}</b>${meter(n)}</span></button></li>`;
   }).join('') : `<li class="muted" style="padding:18px 0">Nothing here yet. Try a bigger radius${open ? ', or turn off "Only places you can walk into"' : ''}.</li>`;
@@ -1951,7 +1952,7 @@ function detail(i, from){
   LASTSPOT = i;
   $('#dbody').innerHTML = `<div class="sheethead"><div class="grab"></div><button class="sheetx" type="button" aria-label="Close">×</button></div>
     <p class="eyebrow">${esc(S().name)}</p><h2 id="dtitle">${esc(pname(L, c))}</h2>
-    <p class="muted" style="margin:6px 0 0">${esc(fromHome(c))}${L ? (L.mgr && !/^unknown/i.test(L.mgr) ? ' · ' + esc(L.mgr) : '') + ' · ' + esc(ACCESS[L.acc] || ACCESS.UK) : ''}</p>
+    <p class="muted" style="margin:6px 0 0">${esc(fromHome(c))}${L ? (mgrOk(L.mgr) ? ' · ' + esc(L.mgr.trim()) : '') + ' · ' + esc(ACCESS[L.acc] || ACCESS.UK) : ''}</p>
     <div class="actions two" style="margin-top:14px"><a class="btn primary" href="${dirURL(c)}" target="_blank" rel="noopener">Directions</a><button class="btn" id="dcopy">${canShare ? 'Share' : 'Copy details'}</button></div>
     <p class="small" id="copymsg" role="status" style="margin:8px 0 0"></p>
     ${rb}

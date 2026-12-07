@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12211a">
-<meta name="description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington and six Great Lakes states.">
+<meta name="description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington, the Great Lakes and the Northeast.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leafandspore.com/">
 <meta property="og:title" content="Leaf &amp; Spore: mushroom foraging planner">
-<meta property="og:description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington and six Great Lakes states.">
+<meta property="og:description" content="Plan your mushroom foraging: where each mushroom grows, what's in season today, and the picking rules for every spot. California, Oregon, Washington, the Great Lakes and the Northeast.">
 <meta property="og:image" content="https://leafandspore.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Leaf &amp; Spore, with a golden chanterelle in leaf litter">
@@ -104,7 +104,7 @@ footer .stamp{display:block;width:110px;aspect-ratio:900/640;margin:4px 0 18px;b
 <section class="cover" aria-label="Introduction">
   <span class="cr">Photo: Alan Rockefeller · CC BY 4.0</span>
   <div class="col">
-    <p class="eyebrow" style="color:#e9e4d8">California, Oregon, Washington and the Great Lakes, region by region</p>
+    <p class="eyebrow" style="color:#e9e4d8">California, Oregon, Washington, the Great Lakes and the Northeast</p>
     <h1>Stop driving to the wrong woods.</h1>
     <p class="lede">An hour in the car, a trail that looks perfect, an empty basket. Leaf &amp; Spore is a map of where the best edible mushrooms actually turn up near you, when they tend to fruit, and whether you're even allowed to pick there.</p>
     <div class="ctas"><a class="cta" href="app/">Open the app</a><a class="cta ghost" href="#join">Get the weekly email</a></div>
@@ -248,7 +248,7 @@ document.getElementById('loc').addEventListener('click', () => {
   msg.textContent = 'Finding your area…';
   navigator.geolocation.getCurrentPosition(p => {
     const g = guess(p.coords.latitude, p.coords.longitude);
-    if (!g){ msg.textContent = 'The weekly email covers California, Oregon and Washington for now. The app itself covers the Great Lakes states too.'; return; }
+    if (!g){ msg.textContent = 'The weekly email covers California, Oregon and Washington for now. The app itself covers the Great Lakes and the Northeast too.'; return; }
     st.value = g[0]; fill(g[0], g[1]);
     msg.textContent = 'Filled in ' + rg.options[rg.selectedIndex].text + '. Change it if you forage somewhere else.';
   }, () => { msg.textContent = 'Couldn\'t get your location. Pick your state and area instead.'; }, { maximumAge: 600000, timeout: 10000 });
