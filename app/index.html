@@ -220,9 +220,9 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
 /* Today hero: photo card with the headline and real rain numbers (no invented scores) */
 .hhero{position:relative;overflow:hidden;border-radius:24px;background:#16271c;color:#f5f3ee;margin:16px 0 6px;min-height:min(430px,62vh);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 40px -18px #0b140e88}
 .hhimg{position:absolute;inset:0;background:#21382b center/cover no-repeat;transform:scale(1.02)}
-.hhimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e1a1200 18%,#0e1a1255 46%,#0e1a12e6 78%,#0e1a12 100%)}
+.hhimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e1a1200 14%,#0e1a1266 34%,#0e1a12c4 54%,#0e1a12ee 74%,#0e1a12 100%)}
 .hhtxt{position:relative;padding:24px 22px 16px}
-.hhero .eyebrow{color:#f3d79a;margin:0 0 8px}
+.hhero .eyebrow{color:#f3d79a;margin:0 0 8px;text-shadow:0 1px 10px #0e1a12}
 .hhero h1{font:500 clamp(36px,8.2vw,56px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance;text-shadow:0 2px 18px #0006}
 .hhstat{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px 7px 11px;border-radius:99px;background:#d9952a;color:#1b2a1f;font-size:15px;font-weight:600;line-height:1.2}
 .hhstat::before{content:"";width:8px;height:8px;border-radius:50%;background:#1b2a1f}
@@ -1540,10 +1540,14 @@ window.GL = {
     checks: [null, null, null, 'On a living or dead hardwood tree, log or stump, usually oak.'],
     lookalikes: [EJACK, { name: "Dyer's polypore", bad: false, tell: 'Brown, velvety and fuzzy, usually at the base of conifers. Tough and not edible.' }],
     deeper: [null, 'Here it is mostly Laetiporus sulphureus (orange shelves, yellow pores) and L. cincinnatus (white pores, rosettes at the base of oaks).'],
+    warnings: ['Some people get stomach upset or swelling from chicken of the woods, more often from ones growing on conifers. Cook it thoroughly and eat a small amount the first time.'],
     trees: [] },
   lions_mane: { latin: 'Hericium species', where: 'On dead and wounded hardwoods such as beech, maple, oak and birch, sometimes high on the trunk. Late summer through fall. Its cousins, bear\'s head and comb tooth, are pooled in the map and are edible too.',
+    deeper: [null, null, null, 'Check the same tree each year from late summer into fall. It can fruit from the same spot for years.'],
     trees: [] },
   black_trumpet: { latin: 'Craterellus fallax', where: 'In moss and leaf litter under oaks and beech, often on slopes and along streams, mostly July through September. They blend into the leaves, so go slowly.',
+    checks: [null, null, null, 'Usually in groups on the ground, in moss and leaf litter under oaks and beech.'],
+    deeper: [null, null, null, 'Often in the same oak and beech woods as chanterelles and hedgehogs.'],
     trees: [] },
   hedgehog: { where: 'On the ground under hardwoods and hemlock (oak, beech, maple), often in mossy spots. Summer into fall.',
     trees: [] },
@@ -1552,6 +1556,7 @@ window.GL = {
     checks: [null, 'Growing out of the ground under hardwoods like oak and beech. Not out of a stump or log.', null, null],
     lookalikes: [EJACK, { name: 'False chanterelle', bad: false, tell: 'Orange with thin, crowded true gills, often on rotting wood or wood chips. Not worth eating.' }],
     deeper: [null, 'Several eastern golden chanterelles are pooled here (Cantharellus flavus, C. phasmatis, C. lateritius and relatives). In testing, habitat didn\'t predict them better than timing alone, so there\'s no map for them here.'],
+    warnings: ["The eastern jack-o'-lantern is the lookalike that makes people sick. It grows in tight clusters on stumps and buried roots, often at the base of oaks, and has sharp true gills. If it's growing in a tight clump out of a stump or buried roots, leave it. Chanterelles can come up near a tree's trunk too, so check the underside, not just where it's growing."],
     trees: [] }
 };
 /* Northeast (PROTOCOL_NORTHEAST.md): Pennsylvania, New York, New Jersey and New England. Uses the Great Lakes wording first,
@@ -1666,7 +1671,8 @@ function guideText(k, state){
   const mix = (a, b) => b ? a.map((x, i) => b[i] || x) : a;
   return { inf: base && Object.assign({}, base, nw.where ? { where: nw.where } : {}, nw.checks ? { checks: mix(base.checks, nw.checks) } : {},
                                       nw.latin ? { latin: nw.latin } : {}, nw.lookalikes ? { lookalikes: nw.lookalikes } : {}),
-           mo: Object.assign({}, more, nw.deeper && more.deeper ? { deeper: mix(more.deeper, nw.deeper) } : {}, nw.trees ? { trees: nw.trees } : {}) };
+           mo: Object.assign({}, more, nw.deeper && more.deeper ? { deeper: mix(more.deeper, nw.deeper) } : {},
+                                 nw.warnings && more.warnings ? { warnings: mix(more.warnings, nw.warnings) } : {}, nw.trees ? { trees: nw.trees } : {}) };
 }
 
 </script>
@@ -1703,7 +1709,7 @@ const RES = {found:'Found it', none:'Looked, found none', blocked:"Couldn't get 
 let TRIPS_OK = false, LASTSPOT = null;
 let G, CR = {}, SP = 'chanterelle', week = 0, mode = 'hab', DB = null, trips = [], sel = null, town = '', km = 30;
 const GS = k => G && (G.sp[k] || (G.guide_only || {})[k]), MAPPED = k => !!(G && G.sp[k]);
-const S = () => GS(SP), hab = i => S().hab[i];
+const S = () => GS(SP), hab = i => { const s = S(); return s && s.hab ? s.hab[i] : 0; };   /* guide-only species have no habitat layer; a late map redraw (satellite tile loading) can land while one is open */
 const firstMapped = () => (FOCUS() || ORDER.find(k => G.sp[k]));
 const grade = p => p >= .9 ? ['Excellent habitat',3] : p >= .7 ? ['Good habitat',2] : p >= .4 ? ['Some habitat',1] : ['Poor habitat',0];
 const meter = n => `<span class="meter" aria-hidden="true">${[1,2,3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -2686,7 +2692,7 @@ function focusStat(k){
   return r >= .8 ? 'Peak season right now.' : r >= .4 ? `In season. Finds usually peak around ${whenWord(pk)}.` : inS ? `${edgeWord(k)}. Finds usually peak around ${whenWord(pk)}.` : next >= 0 ? `Not in season yet. Usually starts around ${whenWord(next)}.` : 'Not usually found here this time of year.';
 }
 function renderFocus(k, T){
-  const s = G.sp[k], r = s.season[NOWW], inS = r >= .15, lv = LV[INFO[k].level], mo = MORE[k] || {};
+  const s = G.sp[k], r = s.season[NOWW], inS = r >= .15, lv = LV[INFO[k].level], mo = guideText(k, REG && REG.state).mo;
   const spots = topSpots(k, T, 5);
   const name = s.name.toLowerCase();
   $('#h-list').innerHTML = `<div class="focus">
