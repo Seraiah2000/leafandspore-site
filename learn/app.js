@@ -1,0 +1,643 @@
+{
+const C = window.COURSE, L = C.lessons;
+const OFFL = { state: 'off', n: 0, total: 0 };
+/* text colour on a coloured banner: white, or dark green when white would be hard to read */
+function inkOn(hex) {
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#fff' : '#1c2f1e';
+}
+let ORDER = [];
+const unitOf = id => C.units.find(u => u.lessons.includes(id));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const KEY = 'ls_course_v1';
+/* Preview mode (every lesson open) is for drafting only: available off leafandspore.com, or with ?preview in the address */
+const PREVIEW_OK = location.hostname !== 'leafandspore.com' || /[?&]preview/.test(location.search);
+let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) return s; } catch (e) {} return null; })() || { done: {}, xp: 0, streak: 0, last: null, preview: PREVIEW_OK, snd: true };
+if (!PREVIEW_OK) S.preview = false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
+const regionOf = id => REGIONS.find(r => r.id === id);
+function setRegion(id) { const r = regionOf(id) || REGIONS[0]; const changed = S.region !== r.id; S.region = r.id; save(); C.units = r.units; ORDER = C.units.flatMap(u => u.lessons); if (changed && typeof saveOffline === 'function' && OFFL.state !== 'off') saveOffline(); }
+if (S.region) setRegion(S.region); else { C.units = REGIONS[0].units; ORDER = C.units.flatMap(u => u.lessons); }
+/* ---------- works without signal: save the region's lessons and photos on the phone ---------- */
+function regionFiles(r) {
+  const t = JSON.stringify(r) + r.units.flatMap(u => u.lessons).map(id => JSON.stringify(L[id] || '')).join('');
+  return [...new Set(t.match(/img\/[A-Za-z0-9_\/.\-]+\.(?:jpg|webp|png|svg)/g) || [])];
+}
+function saveOffline() {
+  if (!('serviceWorker' in navigator) || !S.region) return;
+  navigator.serviceWorker.ready.then(reg => {
+    const r = regionOf(S.region), files = regionFiles(r);
+    OFFL.state = 'saving'; OFFL.n = 0; OFFL.total = files.length; OFFL.region = r.id; offlineNote();
+    reg.active && reg.active.postMessage({ type: 'save-region', region: r.id, files });
+  }).catch(() => {});
+}
+function offlineNote() {
+  const el = document.getElementById('offnote'); if (!el) return;
+  const r = regionOf(S.region);
+  el.textContent = OFFL.state === 'saved' ? `Saved on this phone: the ${r.name} course works without signal.`
+    : OFFL.state === 'saving' ? `Saving the ${r.name} course for use without signal… ${Math.round(100 * OFFL.n / Math.max(1, OFFL.total))}%`
+    : 'Add Leaf & Spore to your home screen to use it without signal.';
+}
+try {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').then(() => saveOffline()).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', e => {
+      const d = e.data || {}; if (d.type !== 'saved' || d.region !== S.region) return;
+      OFFL.n = d.n; OFFL.total = d.total; OFFL.state = d.n >= d.total ? 'saved' : 'saving'; offlineNote();
+    });
+  }
+} catch (e) {}
+const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const isOpen = id => S.preview || ORDER.indexOf(id) === 0 || !!S.done[ORDER[ORDER.indexOf(id) - 1]];
+const nextUp = () => ORDER.find(id => !S.done[id]) || ORDER[0];
+const app = $('#app'), dock = $('#dock');
+
+/* ---------- sound, buzz, bursts (from the sample) ---------- */
+let AC = null;
+function sfx(kind) {
+  if (!S.snd) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = { ok: [[660, .07], [880, .12]], combo: [[660, .06], [880, .06], [1175, .14]], no: [[220, .16], [180, .2]], flip: [[520, .05]], win: [[523, .1], [659, .1], [784, .1], [1047, .3]] }[kind] || [];
+    let t = AC.currentTime;
+    for (const [f, d] of seq) { const o = AC.createOscillator(), g = AC.createGain(); o.type = kind === 'no' ? 'square' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .9; }
+  } catch (e) {}
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+function burst(x, y, n = 14) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#ffc233', '#ff9f43', '#5ccf6f', '#fff3c4'];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('i'); d.className = 'burst'; d.style.background = cols[i % 4]; d.style.left = x + 'px'; d.style.top = y + 'px';
+    const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 70, s = .5 + Math.random();
+    document.body.append(d);
+    d.animate([{ transform: 'translate(-50%,-50%) scale(' + s + ')', opacity: 1 }, { transform: `translate(${Math.cos(a) * v - 5}px,${Math.sin(a) * v + 30}px) scale(0)`, opacity: 0 }], { duration: 650 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => d.remove();
+  }
+}
+function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.append(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* ---------- home: the course map ---------- */
+const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let tab = 'course';
+function home() {
+  if (!S.region) { pickRegion(true); return; }
+  dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating'); document.title = 'Leaf & Spore course';
+  const doneN = ORDER.filter(id => S.done[id]).length, nx = nextUp();
+  const cards = ORDER.filter(id => S.done[id]);
+  app.innerHTML = `
+  <header class="mtop">
+    <div class="brand"><img src="img/stickers/chanterelle.webp" alt="">Leaf &amp; Spore</div>
+    <button class="regchip" id="regchip" aria-label="Region: ${esc(regionOf(S.region).name)}. Change region">${esc(regionOf(S.region).short || regionOf(S.region).name)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg>${S.streak}</span>
+    <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</span>
+  </header>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `<p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+    <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
+    <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
+    <button class="reset" id="rs">Reset progress</button>
+    <p class="draftnote" style="margin-top:14px"><a href="../">Leaf &amp; Spore home</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a></p></div>` : `
+    <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
+    <div class="binder">${ORDER.map(id => { const l = L[id], img = l.stk || l.round || l.hero, got = !!S.done[id];
+      return `<button class="mini${got ? '' : ' locked'}${l.stk ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : `<img src="${img}" alt="">`}<b>${got ? esc(l.title) : '?'}</b></button>`; }).join('')}</div>`}
+  </div>
+  <nav class="tabbar" aria-label="Sections">
+    <button data-t="course"${tab === 'course' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27c6-2 2-7 8-9s3-8 9-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/><circle cx="8" cy="27" r="3.2" fill="var(--gold)"/><circle cx="25" cy="7" r="3.2" fill="currentColor"/></svg>Learn</button>
+    <button data-t="cards"${tab === 'cards' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="15" height="20" rx="3" transform="rotate(-10 12 17)" fill="currentColor" opacity=".35"/><rect x="11" y="5" width="15" height="20" rx="3" fill="var(--gold)" stroke="currentColor" stroke-width="2"/></svg>Cards</button>
+    <button data-t="field"${tab === 'field' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8.4-9-15a9 9 0 0 1 18 0c0 6.6-9 15-9 15z" fill="var(--gold)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="14" r="3.4" fill="currentColor"/></svg>Field</button>
+  </nav>`;
+  app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
+  const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
+  if (tab === 'course') buildTrail(nx);
+  if (tab === 'field') { buildField(); offlineNote(); }
+  app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
+  const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
+  const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd }; save(); home(); }; }
+}
+const OFF = [0, -0.32, -0.46, -0.3, 0, 0.3, 0.46, 0.3];
+function buildTrail(nx) {
+  const box = $('#units'), sc = $('#mscroll'); let k = 0;
+  const W = box.clientWidth, step = 172;
+  for (const u of C.units) {
+    const anyOpen = u.lessons.some(id => S.done[id] || isOpen(id));
+    const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#fff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
+    b.innerHTML = `<small>Unit ${C.units.indexOf(u)}</small><b>${esc(u.title)}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
+    box.append(b);
+    const tr = document.createElement('div'); tr.className = 'trail'; tr.style.height = (u.lessons.length * step + 30) + 'px';
+    const pts = [];
+    u.lessons.forEach((id, i) => {
+      const l = L[id], done = !!S.done[id], open = isOpen(id), now = id === nx && !done;
+      const st = done ? 'done' : now ? 'now' : open ? 'open' : 'lock';
+      const x = Math.min(W - 62, Math.max(62, W / 2 + OFF[(k++) % 8] * W * .84)), y = i * step + 56; pts.push([x, y + 43]);
+      const btn = document.createElement('button'); btn.className = 'node ' + st + (l.fan ? ' review' : ''); btn.style.left = x + 'px'; btn.style.top = y + 'px';
+      if (st !== 'lock') btn.style.cssText += `--c:${u.color};--cd:${u.dark}`;
+      const img = l.kind === 'review' ? REVIEW_ICON.replace('<svg ', '<svg class="s icon" ')
+        : l.fan ? l.fan.map((f, j) => `<img class="s" src="${f}" alt="" style="--r:${(j - (l.fan.length - 1) / 2) * 16}deg;margin-left:${(j - (l.fan.length - 1) / 2) * 20}px;width:64px;height:64px">`).join('')
+        : l.stk ? `<img class="s" src="${l.stk}" alt="" style="--r:${i % 2 ? 6 : -6}deg">` : `<img class="s round" src="${l.round || l.hero}" alt="">`;
+      btn.innerHTML = `<span class="coin"></span>${img}${done ? `<span class="tick">${TICK}</span>` : ''}${now ? `<span class="bubble">${doneAny() ? 'NEXT' : 'START'}</span>` : ''}<span class="name">${esc(l.kind === 'review' ? 'Unit review' : l.title)}</span>`;
+      btn.setAttribute('aria-label', `${l.title}${done ? ', done' : st === 'lock' ? ', locked' : ''}`);
+      btn.onclick = () => {
+        if (st === 'lock') { btn.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); buzz([20, 30, 20]); toast(`Finish “${L[ORDER[ORDER.indexOf(id) - 1]].title}” first.`); return; }
+        sfx('flip'); start(id);
+      };
+      tr.append(btn);
+    });
+    const d = pts.map((p, i) => i ? ` Q ${(pts[i - 1][0] + p[0]) / 2 + (p[0] > pts[i - 1][0] ? -30 : 30)} ${(pts[i - 1][1] + p[1]) / 2} ${p[0]} ${p[1]}` : `M ${p[0]} ${p[1]}`).join('');
+    tr.insertAdjacentHTML('afterbegin', `<svg class="path" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 20"/></svg>`);
+    box.append(tr);
+  }
+  requestAnimationFrame(() => { const n = box.querySelector('.node.now'); if (n) sc.scrollTop = Math.max(0, n.offsetTop + n.parentNode.offsetTop - sc.clientHeight * .45); });
+}
+const REVIEW_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="22" height="28" rx="4" transform="rotate(-12 20 26)" fill="#fff" opacity=".55"/><rect x="17" y="9" width="22" height="28" rx="4" transform="rotate(8 28 23)" fill="#fff" opacity=".8"/><rect x="13" y="11" width="22" height="28" rx="4" fill="#fff"/><path d="M19 25.5l3 3 6-6.5" fill="none" stroke="var(--c)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const doneAny = () => ORDER.some(id => S.done[id]);
+
+
+/* ---------- region picker ---------- */
+/* ---------- where am I: real state lines (states.js, loaded only when asked) ---------- */
+const STATE_REGION = {};
+[['pac','California,Oregon,Washington,Alaska'],['mtn','Idaho,Montana,Wyoming,Colorado,Utah,Nevada'],['sw','Arizona,New Mexico'],
+ ['mw','Minnesota,Wisconsin,Michigan,Iowa,Illinois,Indiana,Ohio,Missouri,Kansas,Nebraska,North Dakota,South Dakota'],
+ ['ne','Maine,New Hampshire,Vermont,Massachusetts,Rhode Island,Connecticut,New York,New Jersey,Pennsylvania,Delaware,Maryland,District of Columbia'],
+ ['se','Virginia,West Virginia,Kentucky,Tennessee,North Carolina,South Carolina,Georgia,Florida,Alabama,Mississippi,Louisiana,Arkansas,Texas,Oklahoma']
+].forEach(([r, l]) => l.split(',').forEach(s => STATE_REGION[s] = r));
+function inRing(x, y, a) {
+  let c = false;
+  for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2) {
+    const xi = a[i], yi = a[i + 1], xj = a[j], yj = a[j + 1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function stateAt(lat, lon) {
+  const x = lon * 100, y = lat * 100;
+  for (const [name, rings] of window.US_STATES) { let c = false; for (const r of rings) if (inRing(x, y, r)) c = !c; if (c) return name; }
+  // just off a coast or a border line: take the nearest outline within about 40 km
+  let best = null, bd = 40 * 40;
+  for (const [name, rings] of window.US_STATES) for (const r of rings) for (let i = 0; i < r.length; i += 2) {
+    const dx = (r[i] - x) * Math.cos(lat * Math.PI / 180), dy = r[i + 1] - y, d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = name; }
+  }
+  return best;
+}
+// returns a region id, 'hi' for Hawaii, 'other' for US territories, or null outside the US
+function regionAt(lat, lon) {
+  const st = stateAt(lat, lon);
+  if (!st) return null;
+  if (st === 'Hawaii') return 'hi';
+  if (st === 'Texas' && lon < -103 && lat < 32.1) return 'sw';   // far West Texas: El Paso and the Trans-Pecos mountains
+  return STATE_REGION[st] || 'other';
+}
+function loadStates() {
+  if (window.US_STATES) return Promise.resolve();
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'states.js'; sc.onload = res; sc.onerror = rej; document.head.append(sc); });
+}
+function pickRegion(first) {
+  dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
+  app.innerHTML = `<div class="mscroll rpick">
+    <div class="rhead"><img src="img/stickers/chanterelle.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
+    <p>Mushrooms, trees and seasons change across the country. Pick your region and the course shows the ones that grow near you.</p></div>
+    <button class="locbtn" id="loc"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>Use my location</button>
+    <p class="locmsg" id="locmsg" aria-live="polite"></p>
+    <div class="rlist">${REGIONS.map(r => `<button class="rcard${S.region === r.id ? ' on' : ''}" data-r="${r.id}" style="--ub:${r.color};--ubd:${r.dark};--ut:${inkOn(r.color)}">
+      <img src="${r.stk}" alt=""><span><b>${esc(r.name)}</b><small>${esc(r.states)}</small></span></button>`).join('')}</div>
+    ${first ? '' : '<button class="reset" id="rcancel">Cancel</button>'}
+    <p class="draftnote" style="margin-top:18px">Your progress on shared lessons carries over between regions. Hawaii isn\u2019t covered yet: most of its mushrooms are different from the mainland\u2019s.</p></div>`;
+  app.querySelectorAll('.rcard').forEach(b => b.onclick = () => { sfx('ok'); setRegion(b.dataset.r); tab = 'course'; home(); });
+  const c = $('#rcancel'); if (c) c.onclick = () => home();
+  $('#loc').onclick = () => {
+    const m = $('#locmsg'); m.textContent = 'Finding you…';
+    try {
+      navigator.geolocation.getCurrentPosition(p => loadStates().then(() => {
+        const id = regionAt(p.coords.latitude, p.coords.longitude);
+        if (id === 'hi') { m.textContent = 'Looks like you\u2019re in Hawaii. It isn\u2019t covered yet, but you can still take any region\u2019s course.'; return; }
+        if (!id || id === 'other') { m.textContent = 'Looks like you\u2019re outside the areas this course covers. You can still pick any region below.'; return; }
+        const r = regionOf(id);
+        const st = stateAt(p.coords.latitude, p.coords.longitude);
+        m.textContent = `You\u2019re in ${st === 'District of Columbia' ? 'Washington, D.C.' : st}, so your region is ${r.name}. Tap it below to confirm, or pick another.`;
+        app.querySelectorAll('.rcard').forEach(b => b.classList.toggle('on', b.dataset.r === id));
+        app.querySelector(`.rcard[data-r="${id}"]`).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }).catch(() => { m.textContent = 'Couldn\u2019t work out your region. Pick it below.'; }), () => { m.textContent = 'Couldn’t get your location. Pick your region below.'; }, { timeout: 8000, maximumAge: 600000 });
+    } catch (e) { m.textContent = 'Couldn’t get your location. Pick your region below.'; }
+  };
+}
+/* ---------- lesson player ---------- */
+let LES = null, step = 0, xp = 0, tries = 0, rights = 0, onGo = null;
+const PRAISE = ['Right.', 'Yes.', 'Correct.', 'That\u2019s it.'];
+function start(id) {
+  if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
+  LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
+  document.title = LES.title + ' · Leaf & Spore course';
+  const U = unitOf(id);
+  document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
+  app.innerHTML = `<div class="top">
+    <button class="x" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+    <div class="prog" role="progressbar" aria-label="Lesson progress"><i id="prog"></i></div>
+    <button class="snd" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="snd" id="rep" aria-label="Report a mistake" title="Report a mistake"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg><span id="streak">${Math.max(1, S.streak)}</span></span>
+    <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg><span id="xp">0</span></span></div>
+    <main id="stage"></main>`;
+  dock.hidden = false;
+  $('#back').onclick = () => { if (step) { step--; render(); } else home(); };
+  const sndBtn = $('#snd'), sndShow = () => { sndBtn.setAttribute('aria-pressed', S.snd); sndBtn.style.opacity = S.snd ? 1 : .45; $('#sw').style.display = S.snd ? '' : 'none'; }; sndShow();
+  sndBtn.onclick = () => { S.snd = !S.snd; save(); sndShow(); sfx('flip'); };
+  $('#rep').onclick = () => reportSheet();
+  render();
+}
+/* ---------- report a mistake ---------- */
+const REPORT_EMAIL = '';   // the business address that reports go to; until it's set, reports are kept on this phone
+function reportSheet() {
+  const old = document.getElementById('repsheet'); if (old) old.remove();
+  const wrap = document.createElement('div'); wrap.id = 'repsheet'; wrap.className = 'repwrap';
+  wrap.innerHTML = `<div class="repbox" role="dialog" aria-modal="true" aria-labelledby="reph">
+    <h2 id="reph">Report a mistake</h2>
+    <p class="repsub">${esc(LES.title)} · step ${step + 1}. Thanks for helping keep the course accurate.</p>
+    <div class="repchips" role="group" aria-label="What's wrong">${['Wrong fact', 'Wrong photo', 'Typo', 'Something else'].map((t, i) => `<button class="repchip" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
+    <label class="replab" for="repnote">What should it say? (optional)</label>
+    <textarea id="repnote" rows="3" maxlength="600"></textarea>
+    <div class="repbtns"><button class="reset" id="repno">Cancel</button><button class="repgo" id="repgo">Send report</button></div>
+    <p class="repdone" id="repdone" aria-live="polite"></p></div>`;
+  document.body.append(wrap);
+  const chips = [...wrap.querySelectorAll('.repchip')];
+  chips.forEach(c => c.onclick = () => chips.forEach(x => x.setAttribute('aria-pressed', x === c)));
+  const close = () => { wrap.remove(); $('#rep') && $('#rep').focus(); };
+  wrap.onclick = e => { if (e.target === wrap) close(); };
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('#repno').onclick = close;
+  $('#repgo').onclick = () => {
+    const kind = chips.find(c => c.getAttribute('aria-pressed') === 'true').textContent, note = $('#repnote').value.trim();
+    const r = { lesson: LES.id, title: LES.title, step: step + 1, kind, note, region: S.region || '', at: new Date().toISOString() };
+    if (REPORT_EMAIL) {
+      const body = `${kind}\n\nLesson: ${r.title} (${r.lesson}), step ${r.step}\nRegion: ${r.region}\n\n${note}`;
+      location.href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('Leaf & Spore course: ' + kind.toLowerCase())}&body=${encodeURIComponent(body)}`;
+      setTimeout(close, 400);
+    } else {
+      try { const k = 'ls_reports_v1', list = JSON.parse(localStorage.getItem(k) || '[]'); list.push(r); localStorage.setItem(k, JSON.stringify(list)); } catch (e) {}
+      $('#repdone').textContent = 'Saved. Thank you.'; $('#repgo').disabled = true; setTimeout(close, 1200);
+    }
+  };
+  chips[0].focus();
+}
+function addXP(n, el) {
+  xp += n; const x = $('#xp'); if (!x) return; x.textContent = xp; x.parentNode.classList.remove('bump'); void x.offsetWidth; x.parentNode.classList.add('bump');
+  if (el) { const r = el.getBoundingClientRect(), p = document.createElement('span'); p.className = 'plus'; p.textContent = '+' + n; p.style.left = (r.left + r.width / 2 - 14) + 'px'; p.style.top = (r.top + r.height / 2 - 14) + 'px'; document.body.append(p); setTimeout(() => p.remove(), 900); burst(r.left + r.width / 2, r.top + r.height / 2); }
+}
+const sheet = $('#sheet'), go = $('#go');
+function sheetState(kind, head, text, label, enabled = true) {
+  sheet.className = 'sheet' + (kind ? ' ' + kind : '');
+  $('#mh').textContent = head || ''; $('#mt').textContent = text || '';
+  $('#bico').innerHTML = `<use href="#i-${kind === 'no' ? 'no' : 'ok'}"/>`;
+  go.textContent = label; go.disabled = !enabled;
+}
+const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+function right(head, text, el, pts = 10) { tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
+function wrong(head, text) { tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
+function render() {
+  document.body.classList.remove('celebrating');
+  const n = LES.steps.length;
+  $('#prog').style.width = (step / (n - 1) * 100) + '%';
+  const stage = $('#stage'); stage.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; stage.append(el);
+  onGo = null; sheetState('', '', '', 'Continue', true);
+  const s = LES.steps[step]; (STEPS[s.t] || (() => {}))(el, s); window.scrollTo(0, 0);
+}
+go.addEventListener('click', () => {
+  if (go.disabled) return;
+  if (onGo) { const f = onGo; onGo = null; f(); return; }
+  if (step < LES.steps.length - 1) { step++; render(); } else home();
+});
+const ph = (img, alt, ratio) => `<div class="ph"${ratio ? ` style="aspect-ratio:${ratio}"` : ''}><img src="${img}" alt="${esc(alt || '')}">`;
+const pick = arr => arr.map(x => x);
+
+const STEPS = {
+  intro(el) {
+    const U = unitOf(LES.id), here = U.lessons.indexOf(LES.id);
+    const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
+      : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
+    el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
+    <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : 'Lesson ' + (here + 1)}</p>
+    <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
+    <p class="meta" style="text-align:center">${esc(LES.chips[0])} · ${esc(LES.level)}${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap)$/.test(LES.chips[2]) ? ` · <span class="${LES.warnchip ? 'w' : ''}">${esc(LES.chips[2].charAt(0).toLowerCase() + LES.chips[2].slice(1))}</span>` : ''}</p>
+    <p class="lblurb">${esc(LES.blurb)}</p>`;
+    sheetState('', '', '', 'Start', true);
+  },
+  clues(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
+    ${s.spots.map((h, i) => `<button class="dot" style="left:${h.x}%;top:${h.y}%" data-i="${i}" aria-label="Clue ${i + 1}"></button>`).join('')}</div>
+    <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the glowing spots.')}</p>`;
+    sheetState('', '', '', 'Continue', false);
+    const seen = new Set();
+    el.querySelectorAll('.dot').forEach(b => b.addEventListener('click', () => {
+      if (seen.has(b.dataset.i)) return; const h = s.spots[b.dataset.i]; seen.add(b.dataset.i); b.classList.add('seen');
+      el.querySelectorAll('.count i')[seen.size - 1].className = 'on';
+      $('#ct').innerHTML = `<b style="color:var(--ink)">${esc(h.t)}.</b> ${esc(h.d)}`; addXP(5, b); buzz(15); sfx('ok');
+      if (seen.size === s.spots.length) { rights++; tries++; sheetState('ok', s.done[0], s.done[1], 'Continue'); }
+    }));
+  },
+  meettree(el, s) { STEPS.clues(el, s); },
+  reveal(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
+    <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${esc(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
+    sheetState('', '', '', 'Continue', false);
+    const seen = new Set();
+    el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
+      if (seen.has(b.dataset.i)) return; seen.add(b.dataset.i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+      addXP(5, b); buzz(12); sfx('flip');
+      if (seen.size === s.cards.length) { tries++; rights++; sheetState('ok', s.done[0], s.done[1], 'Continue'); }
+    }));
+  },
+  pair(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub || '')}</p>
+    <div class="pick"><button class="opt" data-k="a"><img src="${s.a.img}" alt="Photo A"><span>A</span></button><button class="opt" data-k="b"><img src="${s.b.img}" alt="Photo B"><span>B</span></button></div>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false;
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return;
+      if (b.dataset.k === s.ok) { done = true; b.classList.add('right'); el.querySelectorAll('.opt span').forEach((sp, i) => sp.textContent = (i ? s.b : s.a).after); right(s.right[0], s.right[1], b, 15); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not quite', s.wrong); }
+    }));
+  },
+  lineup(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
+    <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${esc(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${esc(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
+    <div class="dots" id="lud">${s.looks.map(() => '<i></i>').join('')}</div>`;
+    sheetState('', '', '', 'Continue', false);
+    const seen = new Set();
+    el.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
+      if (b.classList.contains('turning')) return; sfx('flip');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) b.classList.toggle('on');
+      else { b.classList.add('turning'); setTimeout(() => { b.classList.toggle('on'); b.classList.remove('turning'); }, 160); }
+      if (!seen.has(b.dataset.i)) { seen.add(b.dataset.i); $('#lud').children[b.dataset.i].className = 'on'; addXP(5, b);
+        if (seen.size === s.looks.length) { tries++; rights++; sheetState('ok', s.done[0], s.done[1], 'Continue'); } }
+    }));
+  },
+  tap(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><div class="ph" id="jp" style="aspect-ratio:${s.ratio};cursor:crosshair"><img src="${s.img}" alt=""></div>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false; const z = s.zone, nz = s.near;
+    $('#jp').addEventListener('click', e => {
+      if (done) return;
+      const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3]) { done = true; burst(e.clientX, e.clientY, 18); right(s.right[0], s.right[1], null, 15); }
+      else if (nz && x >= nz[0] && x <= nz[2] && y >= nz[1] && y <= nz[3]) wrong('Close', nz[4]);
+      else wrong('Look again', s.wrong);
+    });
+  },
+  compare(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    <div class="cmp" id="cmp"><img src="${s.a.img}" alt="${esc(s.a.label)}"><img class="r" src="${s.b.img}" alt="${esc(s.b.label)}">
+    <span class="ln"></span><span class="lab" style="left:12px">${esc(s.a.label)}</span><span class="lab" style="right:12px;background:var(--coraldk)">${esc(s.b.label)}</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare the two photos"></div><p class="muted">${esc(s.text)}</p>`;
+    const c = $('#cmp'), inp = c.querySelector('input'); let moved = false;
+    sheetState('', '', '', 'Continue', false);
+    inp.addEventListener('input', () => { c.style.setProperty('--x', inp.value + '%'); if (!moved && Math.abs(inp.value - 50) > 15) { moved = true; addXP(5); sheetState('', '', '', 'Continue', true); } });
+  },
+  flags(el, s) {
+    const need = s.traits.filter(t => t[1]).length;
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${esc(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
+    <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
+    <p class="muted" id="fx" aria-live="polite">Tap a trait.</p>`;
+    sheetState('', '', '', 'Continue', false);
+    let found = 0, miss = 0;
+    el.querySelectorAll('.trait').forEach(b => b.addEventListener('click', () => {
+      if (b.classList.contains('red') || b.classList.contains('meh')) return;
+      const f = s.traits[b.dataset.i];
+      if (f[1]) { b.classList.add('red'); found++; addXP(5, b); buzz(15); sfx('ok'); } else { b.classList.add('meh'); miss++; buzz([30, 40, 30]); sfx('no'); }
+      $('#fx').innerHTML = `<b style="color:var(--ink)">${esc(f[0])}.</b> ${esc(f[2])}`;
+      if (found === need) { tries++; if (!miss) rights++; sheetState('ok', s.done[0] || `That\u2019s all ${need}`, s.done[1], 'Continue'); }
+    }));
+  },
+  season(el, s) {
+    const M = s.months, max = Math.max(...M.map(m => m[1])), total = M.reduce((a, m) => a + m[1], 0);
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Tap your guess.</p>
+    <div class="months" id="mo">${M.map((m, i) => `<button data-i="${i}" aria-label="${m[0]}"><span></span>${m[0][0]}</button>`).join('')}</div>
+    <p class="small muted" id="src" hidden>${total.toLocaleString()} ${esc(s.src)}</p>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false;
+    el.querySelectorAll('#mo button').forEach(b => b.addEventListener('click', () => {
+      if (done) return; done = true;
+      const i = +b.dataset.i; b.classList.add('me');
+      $('#mo').classList.add('shown'); el.querySelectorAll('#mo span').forEach((sp, k) => sp.style.height = Math.max(6, M[k][1] / max * 170) + 'px');
+      el.querySelectorAll('#mo button').forEach((bb, k) => bb.setAttribute('aria-label', `${M[k][0]}: ${M[k][1]} records`));
+      $('#src').hidden = false;
+      if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${M[i][0]}: ${M[i][1].toLocaleString()} records.`, b, 10);
+      else { wrong('Not quite', `${M[i][0]} had ${M[i][1].toLocaleString()} records. ${s.wrong}`); onGo = null; }
+    }));
+  },
+  tree(el, s) {
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    <div class="pick trees">${s.opts.map((t, i) => `<button class="opt" data-ok="${t.ok}" data-i="${i}"><img src="${t.img}" alt=""><span>${esc(t.name)}</span></button>`).join('')}</div>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false;
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return;
+      if (b.dataset.ok === '1') { done = true; b.classList.add('right'); right(s.right[0], s.right[1], b, 10); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not this one', s.wrong); }
+    }));
+  },
+  quiz(el, s) {
+    const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5);
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
+    <div class="ans">${order.map(i => `<button class="an" data-i="${i}">${esc(s.opts[i])}</button>`).join('')}</div>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false;
+    el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
+      if (done) return; const i = +b.dataset.i;
+      if (i === s.a) { done = true; b.classList.add('right'); right(null, s.why[i], b, 10); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not quite', s.why[i]); }
+    }));
+  },
+  swipe(el, s) {
+    const DECK = s.deck; let i = 0, combo = 0, best = 0, misses = 0;
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    <div class="pdeck" id="pdeck"></div><p class="combo" id="combo" aria-live="polite"></p>
+    <div class="round"><button class="rb nope" data-a="0" aria-label="No"><svg><use href="#i-no"/></svg></button><span class="left" id="left">${DECK.length} left</span><button class="rb yes" data-a="1" aria-label="Yes"><svg><use href="#i-ok"/></svg></button></div>`;
+    sheetState('', '', '', 'Continue', false);
+    const deck = $('#pdeck');
+    const deal = () => {
+      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Mushroom ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">NOPE</span></div>`).join('');
+      const top = deck.lastElementChild; if (top) drag(top);
+      $('#left').textContent = (DECK.length - i) + ' left';
+    };
+    const answer = (a, card) => {
+      if (i >= DECK.length) return; card = card || deck.lastElementChild; const d = DECK[i];
+      if (a === d[1]) {
+        combo++; best = Math.max(best, combo); i++; addXP(5, card); buzz(15); sfx(combo >= 3 ? 'combo' : 'ok');
+        card.style.transition = 'transform .4s, opacity .4s'; card.style.transform = `translateX(${a ? 140 : -140}%) rotate(${a ? 22 : -22}deg)`; card.style.opacity = 0;
+        $('#combo').innerHTML = (combo >= 3 ? `<span class="fire">${combo} in a row</span> ` : '') + `<span class="muted">${esc(d[2])}</span>`;
+        setTimeout(() => { if (i < DECK.length) deal(); else { deck.innerHTML = '<p class="done">All sorted.</p>'; $('#left').textContent = '0 left'; tries++; if (!misses) rights++;
+          sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, $('#combo')); } }, 320);
+      } else {
+        combo = 0; misses++; buzz([30, 40, 30]); sfx('no');
+        $('#combo').innerHTML = `<span style="color:var(--coral)">${d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.'}</span> <span class="muted">${esc(d[2])}</span>`;
+        card.style.transition = 'transform .3s'; card.style.transform = ''; card.querySelectorAll('.stamp').forEach(t => t.style.opacity = 0);
+        card.animate([{ transform: 'translateX(-10px) rotate(-2deg)' }, { transform: 'translateX(10px) rotate(2deg)' }, { transform: 'none' }], { duration: 320 });
+      }
+    };
+    function drag(card) {
+      let sx = null, sy = 0, dx = 0, dy = 0;
+      card.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+      card.addEventListener('pointermove', e => { if (sx === null) return; dx = e.clientX - sx; dy = (e.clientY - sy) * .3;
+        card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 12}deg)`;
+        card.querySelector('.s-yes').style.opacity = Math.max(0, dx / 90); card.querySelector('.s-no').style.opacity = Math.max(0, -dx / 90); });
+      const end = () => { if (sx === null) return; sx = null;
+        if (Math.abs(dx) > 90) answer(dx > 0 ? 1 : 0, card); else { card.style.transition = 'transform .25s'; card.style.transform = ''; card.querySelectorAll('.stamp').forEach(t => t.style.opacity = 0); } dx = 0; };
+      card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+    }
+    el.querySelectorAll('.rb').forEach(b => b.addEventListener('click', () => { const c = deck.lastElementChild; if (!c || !c.classList.contains('pcard')) return; c.querySelector(b.dataset.a === '1' ? '.s-yes' : '.s-no').style.opacity = 1; answer(+b.dataset.a, c); }));
+    deal();
+  },
+  finish(el, s) {
+    const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
+    const first = !S.done[LES.id];
+    if (S.last !== t) { S.streak = S.last === t - 864e5 ? S.streak + 1 : 1; S.last = t; }
+    S.done[LES.id] = { at: Date.now(), acc, xp }; S.xp += xp; save();
+    const got = ORDER.filter(id => S.done[id]).length, nx = ORDER[ORDER.indexOf(LES.id) + 1];
+    const cr = LES.credits.map(c => `${c[2] ? `<a href="${c[2]}">${esc(c[0])}</a>` : esc(c[0])} (${esc(c[1])})`).join('; ');
+    const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
+      : LES.stk ? `<img class="bigstk" src="${LES.stk}" alt="">` : `<img class="bigstk round" src="${LES.round || LES.hero}" alt="">`;
+    el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
+      <div class="cwrap"><div class="eyebrow">${first ? 'New card' : 'Lesson done'}</div>
+      <div class="artwrap">${art}</div>
+      <div class="cname">${esc(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
+      <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
+      <div class="medals">
+        <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
+        <div class="medal" style="--m:#6fd17c"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
+        <div class="medal" style="--m:#ff8a3d"><small>Streak</small><b><svg style="color:#ff7a1a"><use href="#i-fire"/></svg><span data-n="${S.streak}">0</span></b></div>
+      </div>
+      ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? ' · ' : ''}${esc(s.card.when)}</p>` : ''}
+      ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
+      ${nx ? `<p class="cnext">Next: <b>${esc(L[nx].title)}</b></p>` : ''}
+      <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
+    document.body.classList.add('celebrating');
+    $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
+    el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const cf = el.querySelector('.confetti'), cols = ['#ffb81c', '#4fb35f', '#fff6e3', '#ffd56b', '#7cc4ff'];
+      for (let i = 0; i < 60; i++) { const d = document.createElement('i'); d.style.left = Math.random() * 100 + '%'; d.style.background = cols[i % 5]; d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = (.3 + Math.random() * 1.2) + 's'; cf.append(d); } }
+    sheetState('', '', '', nx ? 'Continue' : 'Back to the course', true);
+  }
+
+};
+/* ---------- FIELD: for fun, outdoors. Guided checks, badges and a finds journal. Never says a mushroom is safe to eat. ---------- */
+const FKEY = 'ls_field_v1';
+let F = (() => { try { const f = JSON.parse(localStorage.getItem(FKEY)); if (f && f.finds) return f; } catch (e) {} return null; })() || { finds: [], badges: {} };
+const fsave = () => { try { localStorage.setItem(FKEY, JSON.stringify(F)); return true; } catch (e) { return false; } };
+const BADGES = [
+  { id: 'first', name: 'First find', how: 'Log any find', stk: 'img/stickers/hedgehog.webp' },
+  { id: 'leaveit', name: 'Leave it', how: 'Walk away after a check fails', stk: 'img/stickers/jackolantern.webp' },
+  { id: 'print', name: 'Spore printer', how: 'Log a find with a spore print', stk: 'img/stickers/blewit.webp' },
+  { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' }];
+const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal'); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); return c ? c.spots.map(x => `${x.t}. ${x.d}`) : []; };
+const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksOf(L[id]).length);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function inSeason() {
+  const m = new Date().getMonth();
+  return speciesList().filter(id => { const s = L[id].steps.find(x => x.t === 'season'); if (!s) return false; const v = s.months.map(x => x[1]), mx = Math.max(...v); return v[m] >= .45 * mx; });
+}
+function award(id) {
+  if (F.badges[id]) return null;
+  F.badges[id] = Date.now(); fsave(); return BADGES.find(b => b.id === id);
+}
+function buildField() {
+  const box = $('#field'), m = new Date().getMonth(), now = inSeason();
+  const learned = id => !!S.done[id] || S.preview;
+  box.innerHTML = `
+    <div class="fhead"><h2>Field</h2><p>Take what you learned outside. This part is just for fun: it never tells you a mushroom is safe to eat.</p></div>
+    <p class="offnote" id="offnote" aria-live="polite"></p>
+    <button class="cta-big" id="found"><span>I think I found…</span><small>Walk through its checks, step by step</small></button>
+    ${now.length ? `<p class="kicker fk">In season now · ${MON[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
+      <p class="fnote">Based on when people have recorded each one. It's not a forecast.</p>` : ''}
+    <p class="kicker fk">Field badges</p>
+    <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned' : b.how}</small></div>`).join('')}</div>
+    <p class="kicker fk">Your finds · ${F.finds.length}</p>
+    ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : ''}" alt="">`}</div>
+      <div><b>${esc(L[f.id] ? L[f.id].title : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
+      <span class="res ${f.res}">${f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
+      : `<p class="fempty">No finds yet. Next time you're out, tap “I think I found…”.</p>`}
+    <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometre.</p>`;
+  $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
+  box.querySelectorAll('.sea').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Learn this one first.'); return; } fieldCheck(b.dataset.id); });
+}
+function pickSpecies() {
+  const box = $('#field'), learned = id => !!S.done[id] || S.preview;
+  box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field</button>
+    <h2 style="margin:6px 0 4px">What do you think it is?</h2><p class="muted" style="margin:0 0 14px">You can check the ones you've learned.</p>
+    <div class="binder">${speciesList().map(id => { const l = L[id], ok = learned(id); return `<button class="mini${ok ? '' : ' locked'}" data-id="${id}"><img src="${l.stk || l.hero}" alt=""><b>${ok ? esc(l.title) : esc(l.title) + '<br><small>Learn it first</small>'}</b></button>`; }).join('')}</div>`;
+  $('#fb').onclick = () => buildField();
+  box.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Do its lesson first, then come back.'); return; } fieldCheck(b.dataset.id); });
+  $('#mscroll').scrollTop = 0;
+}
+function shrink(file) {
+  return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 420 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); }; im.onerror = () => res(null); im.src = r.result; }; r.onerror = () => res(null); r.readAsDataURL(file); });
+}
+function fieldCheck(id) {
+  const l = L[id], checks = checksOf(l), ref = (l.steps.find(s => s.t === 'clues') || {}).img || l.hero;
+  const ans = [], photos = []; let k = 0;
+  app.classList.remove('home'); dock.hidden = false; document.body.classList.remove('celebrating');
+  const U = unitOf(id); document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
+  app.innerHTML = `<div class="top"><button class="x" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+    <div class="prog" role="progressbar" aria-label="Check progress"><i id="prog"></i></div><span class="pill sp"><img src="${l.stk || l.hero}" alt="" style="width:30px;height:30px;object-fit:contain"></span></div><main id="stage"></main>`;
+  $('#back').onclick = () => { if (k) { k--; ans.pop(); show(); } else { tab = 'field'; home(); } };
+  const show = () => {
+    $('#prog').style.width = (k / checks.length * 100) + '%';
+    const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
+    if (k < checks.length) {
+      el.innerHTML = `<p class="kicker">${esc(l.title)} · Check ${k + 1} of ${checks.length}</p><h2 class="fq">${esc(checks[k])}</h2>
+        <div class="fcmp"><figure><img src="${ref}" alt=""><figcaption>From the lesson</figcaption></figure>
+        <label class="fslot">${photos[k] ? `<img src="${photos[k]}" alt="Your photo">` : `<span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>`}
+        <input type="file" accept="image/*" capture="environment" hidden></label></div>
+        <p class="muted" style="margin:0">Does yours match?</p>
+        <div class="ans fans"><button class="an" data-a="yes">Yes, it matches</button><button class="an" data-a="no">No</button><button class="an" data-a="unsure">Not sure</button></div>`;
+      el.querySelector('input').onchange = async e => { const f = e.target.files[0]; if (!f) return; photos[k] = await shrink(f); show(); };
+      el.querySelectorAll('.fans .an').forEach(b => b.onclick = () => {
+        ans[k] = b.dataset.a; sfx(b.dataset.a === 'yes' ? 'ok' : 'flip'); buzz(15);
+        if (b.dataset.a !== 'yes') { k = checks.length; show(); return; }
+        k++; show();
+      });
+      dock.hidden = true;
+    } else {
+      const failAt = ans.findIndex(a => a !== 'yes'), res = failAt < 0 ? 'pass' : ans[failAt] === 'no' ? 'fail' : 'unsure';
+      $('#prog').style.width = '100%'; dock.hidden = false;
+      const head = res === 'pass' ? `It passed all ${checks.length} checks` : res === 'fail' ? 'Leave it' : 'Not sure counts as no';
+      const body = res === 'pass' ? 'That’s a good sign, not a green light. Get your first finds of any kind confirmed in person, at a mycological society ID table, before eating any.'
+        : res === 'fail' ? `Check ${failAt + 1} didn’t match: “${checks[failAt]}” Walking away is the right call.`
+        : `You weren’t sure about check ${failAt + 1}. Leave it, or take photos to an ID table and ask.`;
+      el.innerHTML = `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
+        <h2>${head}</h2><p>${esc(body)}</p></div>
+        ${photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
+        <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What colour it is helps an expert check it.</small></span></label>
+        <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometre. Stays on this phone.</small></span></label>
+        <p class="fnote">Poison Control: 1-800-222-1222</p>`;
+      sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', res === 'pass' ? 'Save it to your journal.' : 'Save it to your journal anyway.', 'Save find', true);
+      onGo = async () => {
+        const f = { id, at: Date.now(), res, print: $('#fprint').checked, photo: photos.find(Boolean) || null, loc: null };
+        if ($('#floc').checked) f.loc = await roughLoc();
+        F.finds.push(f);
+        if (!fsave()) { f.photo = null; fsave(); }
+        const got = [award('first'), res !== 'pass' ? award('leaveit') : null, f.print ? award('print') : null, F.finds.length >= 5 ? award('five') : null].filter(Boolean);
+        if (got.length) badgeWin(got); else { tab = 'field'; home(); toast('Saved to your finds.'); }
+      };
+    }
+    window.scrollTo(0, 0);
+  };
+  show();
+}
+function roughLoc() {
+  return new Promise(res => { try { navigator.geolocation.getCurrentPosition(p => res(`${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}`), () => res(null), { timeout: 8000, maximumAge: 600000 }); } catch (e) { res(null); } });
+}
+function badgeWin(list) {
+  const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
+  el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Field badge</div>
+    ${list.map(b => `<div class="artwrap"><span class="bcoin big"><img src="${b.stk}" alt=""></span></div><div class="cname">${b.name}</div><div class="clatin" style="font-style:normal">${b.how}</div>`).join('')}</div></div>`;
+  document.body.classList.add('celebrating'); sfx('win'); buzz([20, 40, 20, 40, 60]); dock.hidden = false;
+  sheetState('', '', '', 'Continue', true); onGo = () => { tab = 'field'; home(); };
+}
+
+window.__course = { start, home, S: () => S, F: () => F, fieldCheck, setRegion, pickRegion };
+home();
+}
