@@ -19,7 +19,12 @@ ul{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
 li a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:900}
 li a span{color:var(--muted);font-weight:600}
 a{color:inherit}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (max-width:480px){.btn{width:100%}main{padding-top:36px}li a{flex-direction:column;gap:0}}</style></head><body>
+@media (max-width:480px){.btn{width:100%}main{padding-top:36px}li a{flex-direction:column;gap:0}}
+/* buttons, Dec 11: flat, firm edge, small corners, sentence case */
+.btn,.go,.cta{border-radius:10px!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-weight:800!important}
+.btn:active,.go:active,.cta:active{transform:translateY(1px)!important;filter:brightness(.94)}
+.btn.go,.go.btn{border:2px solid var(--golddk)}
+</style></head><body>
 <header class="top"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a></header>
 <main><p class="kicker">Page not found</p><h1>Nothing is growing here</h1>
 <p>This page doesn't exist, or it has moved. If you followed a link from one of our posts, the course and the season guides are still here.</p>
