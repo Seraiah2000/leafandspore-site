@@ -74,11 +74,13 @@ input[type=email]:focus{outline:3px solid var(--gold);outline-offset:2px}
     <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. Leaf &amp; Spore never tells you a mushroom is safe to eat. Have every find checked in person by someone who knows.</p>
   </div>
 </main>
+<script src="../ls-config.js"></script>
 <script type="module">
 /* Accounts: Supabase (email login links + Google). Fill in the project URL and the public anon key to switch it on. */
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
-const AFTER_LOGIN = new URL('../app/', location.href).href;
+const CFG = window.LS_CONFIG || {};
+const SUPABASE_URL = CFG.SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = CFG.SUPABASE_ANON_KEY || '';
+const AFTER_LOGIN = new URL(CFG.COURSE_PATH || '../', location.href).href;
 const $ = id => document.getElementById(id), msg = $('msg');
 const say = (t, cls = '') => { msg.textContent = t; msg.className = cls; };
 let sb = null;
