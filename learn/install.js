@@ -27,8 +27,8 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; redraw(); });
   window.addEventListener('appinstalled', function () { prompt = null; mounts.forEach(function (m) { m.el.innerHTML = ''; }); });
 
-  var css = '.lsi{position:relative;border-radius:20px;padding:18px 18px 16px;margin:4px 0 18px;text-align:left;font-family:Nunito,system-ui,sans-serif}' +
-    '.lsi.course{background:var(--card,#fff);border:2px solid var(--line,#e9e1cc);box-shadow:0 4px 0 var(--line,#e9e1cc);color:var(--ink,#1d2a20)}' +
+  var css = '.lsi{position:relative;border-radius:14px;padding:18px 18px 16px;margin:4px 0 18px;text-align:left;font-family:Nunito,system-ui,sans-serif}' +
+    '.lsi.course{background:var(--card,#fff);border:2px solid var(--line,#e9e1cc);color:var(--ink,#1d2a20)}' +
     '.lsi.site{background:#0b4a2b;border:2px solid #2b5a40;color:#fbf6ea;margin:0 0 26px}' +
     '.lsi h3{margin:0 34px 6px 0;font:900 19px/1.25 Fraunces,Georgia,serif;display:flex;gap:10px;align-items:center}' +
     '.lsi h3 img{width:34px;height:34px;border-radius:9px;flex:none}' +
@@ -36,8 +36,8 @@
     '.lsi ol{margin:0 0 10px;padding-left:22px;font-weight:700;font-size:15px;line-height:1.5}.lsi li{margin:3px 0}' +
     '.lsi .k{display:inline-block;min-width:26px;padding:0 6px;border-radius:7px;text-align:center;font-weight:900;background:rgba(127,127,127,.18)}' +
     '.lsi .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
-    '.lsi .go{border:0;border-radius:14px;padding:13px 20px;font:900 16px/1 Nunito,system-ui,sans-serif;cursor:pointer;color:#2a1a00;background:#ffc233;box-shadow:0 4px 0 #d9930b;min-height:44px}' +
-    '.lsi .go:active{transform:translateY(3px);box-shadow:0 1px 0 #d9930b}' +
+    '.lsi .go{border:2px solid #d9930b;border-radius:10px;padding:13px 20px;font:800 16px/1 Nunito,system-ui,sans-serif;cursor:pointer;color:#2a1a00;background:#ffc233;min-height:44px}' +
+    '.lsi .go:active{transform:translateY(1px);filter:brightness(.94)}' +
     '.lsi .soon{margin:12px 0 0;font-size:13px;font-weight:800;opacity:.75}' +
     '.lsi .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:inherit;opacity:.6;font-size:24px;line-height:1;cursor:pointer;border-radius:10px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

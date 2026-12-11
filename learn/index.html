@@ -586,6 +586,33 @@ body.celebrating .sheet{background:transparent;border-top-color:transparent}
 .lvcard b{display:block;font:900 18px/1.2 Nunito}.lvcard small{display:block;font:700 14px/1.35 Nunito;color:var(--muted);margin-top:2px}
 .agree{margin-top:10px;font-weight:700}.agree a{color:var(--ink)}
 .cfirst{font-weight:800;color:var(--goldink);margin:14px auto 0;max-width:30ch}
+/* ---- buttons, Dec 11: printed, not generated. Solid ink colours, a firm edge, small corners, no raised "ledge", sentence case ---- */
+.btn,.welcome .wgo{border-radius:10px;border:2px solid var(--golddk);box-shadow:none;text-transform:none;letter-spacing:0;font:800 18px/1 Nunito,system-ui,sans-serif;transition:background-color .12s,transform .06s}
+.btn:active,.welcome .wgo:active{transform:translateY(1px);box-shadow:none;filter:brightness(.94)}
+@media (hover:hover){.btn:not(:disabled):hover,.welcome .wgo:hover{filter:brightness(.96)}}
+.btn:disabled{border:2px solid var(--stonedk);box-shadow:none}
+.sheet.no .btn{border-color:var(--coraldk);box-shadow:none}
+.btn.gold{box-shadow:none;border-color:var(--golddk)}
+.btn.lft{box-shadow:none;border:2px solid var(--line)}
+.btn.rgt{box-shadow:none;border:2px solid var(--coraldk)}
+.badge,.sheet.no .badge{box-shadow:none}
+.an,.opt,.rc,.trait,.fi,.mini,.sea,.pv,.locbtn,.lvcard,.task,.next{box-shadow:none;border-radius:12px}
+.an,.opt,.rc,.lvcard,.locbtn,.mini,.sea{border:2px solid var(--line);transition:border-color .12s,background-color .12s}
+@media (hover:hover){.an:hover,.opt:hover,.rc:hover,.lvcard:hover,.locbtn:hover,.mini:hover,.sea:hover{border-color:var(--muted)}}
+.an:active,.opt:active,.rc:active,.lvcard:active,.locbtn:active{transform:translateY(1px);box-shadow:none}
+.an.right,.opt.right,.rc.on{border-color:var(--leafdk);box-shadow:none}
+.an.wrong,.opt.wrong{border-color:var(--coraldk);box-shadow:none}
+.trait.red{box-shadow:none}
+.lvcard.on{border-color:var(--golddk);box-shadow:none}
+.rcard{border-radius:12px;box-shadow:none;border:2px solid var(--ubd)}
+.rcard:active{transform:translateY(1px);box-shadow:none}
+.ubanner{border-radius:12px;box-shadow:none;border:2px solid var(--ubd)}
+.rb.nope,.rb.yes{box-shadow:none}
+.rvic,.bcoin,.bdg.got .bcoin,.fic,.fres.fail .fic,.fres.unsure .fic{box-shadow:none}
+.next .go{box-shadow:none;border-radius:8px}
+.reset{text-decoration-thickness:1.5px;text-underline-offset:3px}
+.wlist{gap:0}.wlist li{background:none;border:0;border-radius:0;border-bottom:1.5px solid var(--line);padding:12px 2px}.wlist li:first-child{border-top:1.5px solid var(--line)}
+.wlist span{border-radius:8px}
 </style>
 </head>
 <body>

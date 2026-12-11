@@ -46,9 +46,10 @@ h2{font-size:clamp(34px,5vw,58px)}
 p+p{margin-top:.9em}
 
 /* buttons: chunky like the app */
-.btn{display:inline-flex;align-items:center;gap:10px;font:900 18px/1 var(--body);text-decoration:none;color:#2a1a00;background:var(--gold);
-  padding:17px 26px;border-radius:16px;border:0;cursor:pointer;box-shadow:0 5px 0 var(--golddk);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--golddk)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 18px/1 var(--body);text-decoration:none;color:#2a1a00;background:var(--gold);
+  padding:17px 26px;border-radius:10px;border:2px solid var(--golddk);cursor:pointer;transition:background-color .12s,transform .06s}
+.btn:hover{background:#f5ad12}
+.btn:active{transform:translateY(1px);background:#eaa30c}
 
 /* ---------- hero: the forest green of the logo, with its topo lines ---------- */
 .hero{position:relative;background:var(--forest);color:var(--cream);overflow:hidden;isolation:isolate}
@@ -69,7 +70,7 @@ p+p{margin-top:.9em}
 .hero h1{font-size:clamp(52px,6vw,86px);line-height:.98;color:var(--cream)}
 .hero h1 .g{color:var(--gold)}
 .lede{font-size:21px;line-height:1.55;max-width:32ch;margin:24px 0 34px;color:#e6eadf}
-.btn.big{font-size:20px;padding:21px 30px;border-radius:18px;align-self:flex-start}
+.btn.big{font-size:20px;padding:20px 28px;border-radius:10px;align-self:flex-start}
 .note{font-size:15px;color:#b9c9bb;margin-top:18px}
 .scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#cfdccf;text-decoration:none;padding:8px 12px}
 .scrollcue svg{animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
@@ -80,11 +81,11 @@ p+p{margin-top:.9em}
 .ttxt p:not(.kick){color:#d6dfd3;font-size:19px;max-width:36ch}
 
 /* the quiz */
-.quiz{background:var(--cream);color:var(--ink);border-radius:28px 28px 28px 6px;padding:22px 22px 24px;box-shadow:0 26px 60px -20px rgba(0,0,0,.55);transform:rotate(1.2deg)}
+.quiz{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px 22px 24px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
 .quiz h2{font-size:26px;line-height:1.15;padding:4px 6px 0}
 .quiz .ask{font-size:16px;color:var(--muted);padding:6px 6px 16px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pick{position:relative;padding:0;border:0;background:none;cursor:pointer;border-radius:18px;overflow:hidden;aspect-ratio:1;font:inherit;color:inherit}
+.pick{position:relative;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;font:inherit;color:inherit}
 .pick img{width:100%;height:100%!important;object-fit:cover;transition:transform .3s}
 .pick:hover img{transform:scale(1.04)}
 .pick .lab{position:absolute;left:10px;bottom:10px;background:var(--cream);font:900 15px/1 var(--body);padding:8px 12px;border-radius:10px}
@@ -169,7 +170,7 @@ p+p{margin-top:.9em}
 .join h2{color:var(--cream)}
 .join p{color:#d6dfd3;margin-top:14px;max-width:44ch}
 form{display:flex;flex-wrap:wrap;gap:12px}
-input{flex:1 1 240px;font:700 18px/1 var(--body);padding:18px 18px;border-radius:16px;border:2px solid #2b5a40;background:#fbf6ea;color:var(--ink)}
+input{flex:1 1 240px;font:700 18px/1 var(--body);padding:18px 18px;border-radius:10px;border:2px solid #2b5a40;background:#fbf6ea;color:var(--ink)}
 input::placeholder{color:#6b766d}
 #msg{flex-basis:100%;min-height:1.6em;font-size:16px;color:var(--gold)}
 footer{border-top:1px solid #1e5236;padding:30px 0 40px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px;color:#b9c9bb}
@@ -208,7 +209,7 @@ footer nav a{color:var(--cream)}
   .btn.big{align-self:stretch;justify-content:center;font-size:19px;padding:20px 18px}
   .kick{font-size:12.5px}
   .hphoto .sp{display:none}
-  .quiz{padding:16px 14px 18px;border-radius:22px 22px 22px 6px}
+  .quiz{padding:16px 14px 18px;border-radius:12px}
   .phones{height:420px}
   .phones img{width:180px}
   .phones .p1{top:50px}.phones .p3{top:60px}
