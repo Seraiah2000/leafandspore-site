@@ -1,9 +1,9 @@
 /* Leaf & Spore course: works without signal.
    The app shell is saved on install. Each region's photos are saved when the app asks (after a region is picked).
    Everything else is saved the first time it loads. Bump VERSION when the course changes. */
-const VERSION = 'ls-course-v4';
+const VERSION = 'ls-course-v5';
 const SHELL = ['./', 'index.html', 'app.js', 'course-data.js', 'states.js', 'manifest.webmanifest',
-  'img/app-icons/icon-192.png', 'img/app-icons/icon-512.png',
+  'img/app-icons/icon-192.png', 'img/app-icons/icon-512.png', 'img/mark.png',
   'img/fonts/fraunces-latin-700-normal.woff2', 'img/fonts/fraunces-latin-900-normal.woff2',
   'img/fonts/nunito-latin-600-normal.woff2', 'img/fonts/nunito-latin-800-normal.woff2', 'img/fonts/nunito-latin-900-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

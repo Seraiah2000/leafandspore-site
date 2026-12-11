@@ -91,7 +91,7 @@ function home() {
   const cards = ORDER.filter(id => S.done[id]);
   app.innerHTML = `
   <header class="mtop">
-    <div class="brand"><img src="img/stickers/chanterelle.webp" alt="">Leaf &amp; Spore</div>
+    <div class="brand"><img src="img/mark.png" alt="">Leaf &amp; Spore</div>
     <button class="regchip" id="regchip" aria-label="Region: ${esc(regionOf(S.region).name)}. Change region">${esc(regionOf(S.region).short || regionOf(S.region).name)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg>${S.streak}</span>
     <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</span>
