@@ -563,7 +563,24 @@ const STEPS = {
       ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
       ${nx ? `<p class="cnext">Next: <b>${esc(L[nx].title)}</b></p>` : ''}
+      ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? `<form class="cmail" id="cmail" novalidate>
+        <p class="kicker">New lessons by email</p><p class="cmt">We add mushrooms and regions as the seasons change. Get a short note when something new is in. Unsubscribe anytime.</p>
+        <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
+        <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>` : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
+    const cm = el.querySelector('#cmail');
+    if (cm) cm.addEventListener('submit', async e => {
+      e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Please enter a valid email address.'; return; }
+      msg.textContent = 'Sending…';
+      try {
+        const body = new FormData(); body.append('email_address', em);
+        const r = await fetch('https://app.kit.com/forms/10290186/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.status === 'success') { S.subbed = 1; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; }
+        else msg.textContent = 'That didn\u2019t go through. Try again in a minute.';
+      } catch (err) { msg.textContent = 'Something went wrong. Please try again.'; }
+    });
     document.body.classList.add('celebrating');
     $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
