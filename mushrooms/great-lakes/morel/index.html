@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12211a">
-<script>try{var t=localStorage.getItem("ls_theme");if(t==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
+<meta name="theme-color" content="#fff8ea">
 <title>Morel season in Great Lakes states: when and where to look | Leaf &amp; Spore</title>
 <meta name="description" content="Morel season in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio: the months morels are found in each region, the trees to look under, and the look-alikes to know.">
 <link rel="canonical" href="https://leafandspore.com/mushrooms/great-lakes/morel/">
@@ -13,32 +12,33 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <style>
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/newsreader-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
-:root{color-scheme:light dark;--paper:light-dark(#f5f3ee,#12211a);--sheet:light-dark(#fff,#1a2e23);--ink:light-dark(#1b1f1a,#eef1ea);--muted:light-dark(#5d625a,#a9b8aa);--rule:light-dark(#e3dfd5,#2a4333);--land:light-dark(#ebe6da,#203629);--gold:#d9952a;--goldink:light-dark(#8a5a12,#e6a948)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Dec 10: same look as the home page and the course (cream, forest ink, chanterelle gold, Fraunces + Nunito) */
+@font-face{font-family:Fraunces;font-weight:900;font-display:swap;src:url(/fonts/fraunces-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:700;font-display:swap;src:url(/fonts/fraunces-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(/fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--paper:light-dark(#fff8ea,#0d2219);--sheet:light-dark(#fff,#15322a);--ink:light-dark(#173126,#f6efdc);--muted:light-dark(#5f6d61,#a9bcae);--rule:light-dark(#eadfc6,#24463a);--lip:light-dark(#e2d5b8,#091a13);--land:light-dark(#f3ead6,#15322a);--gold:#ffb81c;--golddk:#d48a00;--goldink:light-dark(#9a6200,#ffc94d)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 .col{max-width:880px;margin:0 auto;padding:0 20px}
 .mast{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:#f4f2ec}
-.brand{display:flex;align-items:center;gap:9px;font:500 20px/1 Newsreader,serif;color:#f4f2ec;text-decoration:none}
-.brand img{width:38px;height:38px;border-radius:50%}
-.mast .open{color:#f4f2ec;font-weight:600;text-decoration:none;border:1px solid #fff6;padding:8px 15px;border-radius:99px;font-size:15px;background:#0003;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:8px;font:900 22px/1 Fraunces,Georgia,serif;color:#fff8ea;text-decoration:none}
+.brand img{width:42px;height:auto;filter:drop-shadow(0 2px 1px rgb(0 0 0/.3))}
+.mast .open{white-space:nowrap;color:#3a2400;font:900 13px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:14px;background:var(--gold);box-shadow:0 4px 0 var(--golddk)}
 .cover{position:relative;min-height:min(72vh,620px);display:flex;align-items:flex-end;color:#f4f2ec;background:#1b211c var(--img) 50% 45%/cover}
 .cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f0c99 0,#0b0f0c22 30%,#0b0f0cb3 62%,#0b0f0cf2 100%)}
 .cover .col{position:relative;width:100%;padding-top:110px;padding-bottom:34px}
-.eyebrow{font:italic 400 18px/1.3 Newsreader,Georgia,serif;margin:0 0 6px;color:var(--muted)}
-.cover .eyebrow{color:#e3ddcf}
-h1{font:500 clamp(42px,8vw,76px)/.98 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-.latin{font:italic 400 19px Newsreader,serif;margin:0;opacity:.9}
+.eyebrow{font:900 14px/1.3 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--goldink)}
+.cover .eyebrow{color:#ffc94d}
+h1{font:900 clamp(40px,8vw,72px)/1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.latin{font:italic 700 19px Fraunces,serif;margin:0;opacity:.9}
 .cr{position:absolute;right:14px;top:70px;font-size:12px;opacity:.9;color:#f4f2ec}
 .cr a{color:inherit}
-h2{font:500 clamp(28px,4.4vw,38px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
-h3{font:500 21px/1.2 Newsreader,Georgia,serif;margin:0}
+h2{font:900 clamp(28px,4.4vw,38px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font:900 20px/1.25 Nunito,sans-serif;margin:0}
 .band{padding:44px 0 6px}
 .lede{font-size:19px;max-width:60ch;margin:22px 0 0}
 .muted{color:var(--muted)}
@@ -47,36 +47,36 @@ h3{font:500 21px/1.2 Newsreader,Georgia,serif;margin:0}
 .row .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
 .row .head p{margin:0;font-size:15px;color:var(--muted)}
 .row .peak{margin:4px 0 12px;font-size:16px}
-.row .peak b{color:var(--goldink);font-weight:600}
+.row .peak b{color:var(--goldink);font-weight:900}
 .strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:118px}
 .mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px}
-.mo i{display:block;background:var(--gold);opacity:.55;border-radius:3px 3px 0 0}
+.mo i{display:block;background:var(--gold);opacity:.5;border-radius:5px 5px 0 0}
 .mo.pk i{opacity:1}
 .mo b{font-weight:400;font-size:12.5px;text-align:center;color:var(--muted);border-top:1.5px solid var(--rule);padding-top:4px}
-.mo.pk b{color:var(--ink);font-weight:600}
+.mo.pk b{color:var(--ink);font-weight:900}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
-.state{margin:30px 0 0;font:600 13px/1.2 "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.state{margin:30px 0 0;font:900 13px/1.2 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .trees{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 24px;margin:10px 0 0;padding:0;list-style:none}
 .trees li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.trees a{text-decoration:none;font-weight:600}.trees a:hover{text-decoration:underline}
-.trees i{display:block;font:italic 400 15px Newsreader,serif;color:var(--muted)}
+.trees a{text-decoration:none;font-weight:800}.trees a:hover{text-decoration:underline}
+.trees i{display:block;font:italic 700 15px Fraunces,serif;color:var(--muted)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:16px}
 .checks{margin:10px 0 0;padding-left:22px}.checks li{margin:0 0 8px}
-.look{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:var(--sheet);border:1px solid var(--rule)}
+.look{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:var(--sheet);border:2px solid var(--rule);box-shadow:0 4px 0 var(--lip)}
 .look.bad{border-color:#b8513a}
 .look h3{font-size:19px}.look p{margin:4px 0 0;font-size:15.5px}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;color:#e88c74;margin-left:6px}
-:root[data-theme=light] .tag{color:#a3402a}
-.safe{margin-top:44px;background:light-dark(#f8e7e2,#3a1d18);border-radius:10px;padding:24px}
+.tag{display:inline-block;font-size:12.5px;font-weight:900;color:light-dark(#a3402a,#ff9a85);margin-left:6px}
+.safe{margin-top:44px;background:light-dark(#ffe1db,#3d1f19);border-radius:22px;padding:26px}
+.safe h2{color:light-dark(#9c2a17,#ffb3a6)}
 .safe h2{font-size:28px}.safe ul{margin:8px 0 0;padding-left:20px}.safe li{margin:0 0 6px}
-.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--gold);color:#1b1206;font-weight:600;text-decoration:none;margin-top:8px}
-.go{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:16px;background:var(--gold);color:#3a2400;font:900 16px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin-top:12px;box-shadow:0 5px 0 var(--golddk)}
+.go{margin:44px 0 0;padding:28px;border-radius:24px;background:var(--sheet);border:2px solid var(--rule);box-shadow:0 6px 0 var(--lip)}
 .more{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 0;padding:0;list-style:none}
 footer{margin-top:56px;border-top:1px solid var(--rule);padding:26px 0 44px;font-size:14px;color:var(--muted)}
-footer .stamp{display:block;width:96px;aspect-ratio:900/640;margin:0 0 14px;background:var(--gold);opacity:.8;-webkit-mask:url(/stamp.png) center/contain no-repeat;mask:url(/stamp.png) center/contain no-repeat}
+footer .stamp{display:block;width:64px;height:44px;margin:0 0 12px;background:url(/stk/chanterelle.webp) left center/contain no-repeat}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 22px;margin-top:26px}
 .card{text-decoration:none;color:var(--ink);display:block}
-.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--rule)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--rule);box-shadow:0 5px 0 var(--lip)}
 .card h3{margin-top:10px}.card p{margin:2px 0 0;font-size:15px;color:var(--muted)}
 .card .strip{height:44px;gap:3px;margin-top:10px}.card .mo b{font-size:10px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:20px}.strip{gap:3px;height:104px}.mo b{font-size:11px}.lede{font-size:17.5px}.cr{top:64px;font-size:11px}}
@@ -84,13 +84,13 @@ footer .stamp{display:block;width:96px;aspect-ratio:900/640;margin:0 0 14px;back
 </style>
 </head>
 <body>
-<header class="mast"><a class="brand" href="/"><img src="/logo-mark.png" alt="" width="38" height="38">Leaf &amp; Spore</a><a class="open" href="/#join">Get early access</a></header>
+<header class="mast"><a class="brand" href="/"><img src="/stk/chanterelle.webp" alt="">Leaf &amp; Spore</a><a class="open" href="/#join">Early access</a></header>
 <section class="cover" style="--img:url(/app/morel.jpg)" aria-label="Morel">
 <span class="cr">Photo: <a href="https://www.inaturalist.org/observations/5888264">Alan Rockefeller</a> · CC BY 4.0</span>
 <div class="col"><p class="eyebrow">Season guide</p><h1>Morel season</h1><p class="latin">Morchella, wild non-fire species</p></div>
 </section>
 <main class="col">
-<p class="lede">The months to look for morels in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio, region by region, from past records of real finds. Use it to plan which weekends to go out. Rain in the weeks before matters too, and the app shows that for each area.</p>
+<p class="lede">The months to look for morels in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio, region by region, from past records of real finds. Use it to plan which weekends to go out. Rain in the weeks before matters too.</p>
 <section class="band" aria-labelledby="when"><h2 id="when">When they come up</h2>
 <p class="muted">Each bar is the busiest week of that month, compared with the busiest week of the year, counting past finds. The tallest bar is the peak.</p>
 <div class="rows"><div class="row"><div class="head"><h3>Northern Lower Michigan</h3><p>Michigan</p></div>
@@ -135,10 +135,10 @@ footer .stamp{display:block;width:96px;aspect-ratio:900/640;margin:0 0 14px;back
 <section class="safe" aria-labelledby="safe"><h2 id="safe">Before you eat any</h2><ul><li>False morels (Gyromitra) contain a toxin that can kill. Every morel you keep must be hollow from tip to base.</li><li>Never eat morels raw. Cook them thoroughly and eat a small amount the first time. Some people react even to cooked morels, especially with alcohol.</li><li>Burn areas are dangerous: falling trees, hidden ash pits and closures. Many stay closed for a year or more.</li><li>First time eating any wild mushroom: cook it, eat a small amount, and keep one uncooked mushroom in the fridge for 48 hours in case anyone needs to identify it.</li></ul>
 <p style="margin:12px 0 0">If someone may have eaten a poisonous mushroom, call Poison Control at <a href="tel:18002221222"><b>1-800-222-1222</b></a> (US). These guides were written from published sources and are not yet reviewed by a mycologist. Check every find with an expert.</p></section>
 <section class="go"><h2>Learn them before you pick them</h2>
-<p class="muted" style="max-width:60ch">The Leaf &amp; Spore course teaches morels the way foragers learn them: the checks to run every time, the look-alikes beside them, the trees and the months. Short lessons, real photos, for your part of the country.</p>
+<p class="muted" style="max-width:60ch">The Leaf &amp; Spore course has a lesson on morels, with the checks to run on every one, the look-alikes that grow beside them, and their trees and months for your part of the country. It uses real photos throughout.</p>
 <a class="cta" href="/#join">Get early access to the course</a>
 <p class="state" style="margin-top:34px">Other season guides</p><ul class="more"><li><a href="/mushrooms/great-lakes/chicken/">Chicken of the woods</a></li><li><a href="/mushrooms/great-lakes/hen/">Hen of the woods</a></li><li><a href="/mushrooms/great-lakes/lions-mane/">Lion&#x27;s mane</a></li><li><a href="/mushrooms/">All</a></li></ul></section>
 </main>
-<footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made in Santa Cruz County by BeanChair LLC. Timing from GBIF records (iNaturalist and herbarium collections). <a href="/app/#terms">Terms and safety notice</a></div></footer>
+<footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made in Santa Cruz County by BeanChair LLC. Timing from GBIF records (iNaturalist and herbarium collections).</div></footer>
 </body>
 </html>
