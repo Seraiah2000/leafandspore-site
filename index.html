@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .mnav{display:flex;align-items:center;gap:18px}
 .mnav .login{font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .mnav .btn{min-height:44px;padding:0 18px;font-size:14px;box-shadow:0 4px 0 var(--golddk)}
-@media (max-width:560px){.mnav .btn{padding:0 14px;font-size:13px}.brand{font-size:21px}.brand img{width:38px}}
+@media (max-width:560px){.mnav .btn{padding:0 12px;font-size:12px;letter-spacing:.03em;white-space:nowrap}.brand{font-size:20px}.brand img{width:34px}}
 /* hero */
 .hero{padding:56px 0 64px}
 .hero .col{display:grid;gap:40px;align-items:center}
@@ -96,6 +96,7 @@ section{padding:64px 0}
 .unit h3{font:900 23px/1.15 Nunito,sans-serif;margin-bottom:6px}
 .unit p{font-size:16px;opacity:.95}
 .unit img{position:absolute;right:10px;top:50%;width:120px;transform:translateY(-50%) rotate(-6deg);filter:drop-shadow(0 4px 2px rgb(0 0 0/.25))}
+@media (max-width:480px){.unit{padding:20px 96px 22px 20px;min-height:0}.unit h3{font-size:21px}.unit img{width:84px;right:6px}}
 .safe{background:var(--coralbg);border-radius:22px;padding:clamp(24px,4vw,40px);color:var(--ink)}
 .safe h2{color:var(--coralink)}
 .safe p{margin-top:12px;max-width:68ch}
@@ -110,6 +111,8 @@ input[type=email]::placeholder{color:#9fbcab}
 footer{padding:40px 0 60px;color:var(--muted);font-size:15px}
 footer .col{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer .brand{font-size:20px;color:var(--ink)}
+footer p{flex:1 1 320px}
+.flinks{display:flex;gap:20px}.flinks a{font-weight:800;text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -157,8 +160,7 @@ footer .brand{font-size:20px;color:var(--ink)}
 </div></section>
 
 <section style="padding-top:0"><div class="col">
-  <p class="kicker">What's in it</p>
-  <h2>Made for your part of the country</h2>
+  <h2>What's in the course</h2>
   <div class="units">
     <div class="unit" style="--c:#13503a;--d:#0b3626"><h3>Your region</h3><p>Pacific Coast, Mountain West, Southwest, Midwest and Great Lakes, Northeast, or the South. You learn the mushrooms, trees and seasons where you forage.</p><img src="stk/hedgehog.webp" alt=""></div>
     <div class="unit" style="--c:#ffb81c;--d:#d48a00;--t:#3a2400"><h3>About 50 edible mushrooms</h3><p>Chanterelles, boletes, morels, oysters, milk caps and more, taught next to around 30 look-alikes. There's a bonus unit on turkey tail, reishi and chaga too.</p><img src="stk/chicken.webp" alt=""></div>
@@ -170,11 +172,11 @@ footer .brand{font-size:20px;color:var(--ink)}
 <section style="padding-top:0"><div class="col"><div class="safe">
   <h2>Before you eat anything</h2>
   <p>The course can teach you what to look for. It can't see what you picked. Jack-o'-lanterns grow under the same oaks as chanterelles, and death caps come up in the same woods as edible Amanitas. Have every find checked in person by someone who knows. A local mushroom club is a good place to start.</p>
-  <p>If someone has eaten a mushroom they shouldn't have, call Poison Control: <b>1-800-222-1222</b>.</p>
+  <p>If someone has eaten a mushroom they shouldn't have, call Poison Control: <b style="white-space:nowrap">1-800-222-1222</b>.</p>
 </div></div></section>
 
 <section id="join" style="padding-top:0"><div class="col"><div class="join">
-  <div><p class="kicker">Stay in touch</p><h2>New lessons by email</h2>
+  <div><h2>New lessons by email</h2>
     <p class="muted">We add mushrooms and regions as the seasons go. Leave your email and we'll tell you when something new is in the course. You can unsubscribe anytime.</p></div>
   <form id="wl" data-endpoint="https://app.kit.com/forms/10290186/subscriptions" novalidate>
     <label for="em" class="sr">Email address</label>
@@ -187,7 +189,8 @@ footer .brand{font-size:20px;color:var(--ink)}
 
 <footer><div class="col">
   <a class="brand" href="./"><img src="stk/chanterelle.webp" alt="" style="width:34px">Leaf &amp; Spore</a>
-  <p>Made in Santa Cruz County by BeanChair LLC. Photos from iNaturalist contributors, credited in the course. <a href="terms/">Terms</a> · <a href="privacy/">Privacy</a></p>
+  <p>Made in Santa Cruz County by BeanChair LLC. Photos from iNaturalist contributors, credited in the course.</p>
+  <nav class="flinks" aria-label="Legal"><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav>
 </div></footer>
 <script>
 {
