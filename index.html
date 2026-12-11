@@ -197,7 +197,8 @@ footer nav a{color:var(--cream)}
         <h1>Learn the mushrooms that grow near you</h1>
         <p class="lede">A short daily course for foragers. One mushroom a lesson: how to check it, what it gets mixed up with, and when it comes up where you live.</p>
         <a class="btn" href="learn/">Start the course</a>
-        <p class="note">Free. No account needed.</p>
+        <p class="note">Free. No account needed. App Store and Google Play versions coming soon.</p>
+        <div id="lsinstall" style="margin-top:26px;max-width:520px"></div>
       </div>
 
       <section class="quiz" id="quiz" aria-labelledby="qh">
@@ -311,9 +312,11 @@ footer nav a{color:var(--cream)}
   </div>
 </div>
 
+<script src="learn/install.js"></script>
 <script>
 {
 /* quiz */
+if (window.LSInstall) LSInstall.mount(document.getElementById('lsinstall'), 'site');
 const q = document.getElementById('quiz'), v = document.getElementById('qv'), ask = document.getElementById('qa');
 const TELLS = `<ul>
   <li>The death cap (B) has a smooth cap, usually with no patch and no lines at the edge. It is often greenish or yellowish.</li>

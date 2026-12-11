@@ -96,7 +96,7 @@ function home() {
     <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg>${S.streak}</span>
     <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</span>
   </header>
-  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `<p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <button class="reset" id="rs">Reset progress</button>
@@ -112,7 +112,7 @@ function home() {
   </nav>`;
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
-  if (tab === 'course') buildTrail(nx);
+  if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
   if (tab === 'field') { buildField(); offlineNote(); }
   app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
   const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
