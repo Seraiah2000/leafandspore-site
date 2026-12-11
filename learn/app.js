@@ -265,7 +265,8 @@ function pickLevel() {
   app.innerHTML = `<div class="mscroll rpick">${obTop(2)}
     <div class="rhead"><h1>How well do you know mushrooms?</h1><p>No wrong answer. It decides which lessons open first.</p></div>
     <div class="rlist lvl">${opts.map(o => `<button class="lvcard${S.level === o[0] ? ' on' : ''}" data-l="${o[0]}"><img src="${o[1]}" alt=""><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div>
-    <p class="draftnote" style="margin-top:18px">Everyone starts with three short safety lessons, even experts.</p></div>`;
+    <p class="draftnote" style="margin-top:18px">Everyone starts with three short safety lessons, even experts.</p>
+    <p class="draftnote agree">The course teaches you to recognise mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
     sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
     b.classList.add('on'); setTimeout(() => start(nextUp()), 180);
