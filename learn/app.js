@@ -7,7 +7,8 @@ function inkOn(hex) {
   const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#fff' : '#1c2f1e';
 }
 let ORDER = [];
-const unitOf = id => C.units.find(u => u.lessons.includes(id));
+const REVIEW_UNIT = { title: 'Daily review', color: '#4fb35f', dark: '#33873f', lessons: ['__review'], level: 'Review' };
+const unitOf = id => id === '__review' ? REVIEW_UNIT : C.units.find(u => u.lessons.includes(id));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const KEY = 'ls_course_v1';
@@ -100,7 +101,7 @@ function home() {
     <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg>${S.streak}</span>
     <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</span>
   </header>
-  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `${reviewCard()}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <button class="reset" id="rs">Reset progress</button>
@@ -116,8 +117,9 @@ function home() {
   </nav>`;
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
+  const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
-  if (tab === 'field') { buildField(); offlineNote(); }
+  if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { S.ch = S.ch || {}; S.ch[weekKey()] = 1; S.xp += 25; save(); sfx('win'); buzz([20, 40, 20]); toast('Nice work. +25 spores'); home(); }; }
   app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
   const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
   const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd }; save(); home(); }; }
@@ -228,6 +230,89 @@ function pickRegion(first) {
       }).catch(() => { m.textContent = 'Couldn\u2019t work out your region. Pick it below.'; }), () => { m.textContent = 'Couldn’t get your location. Pick your region below.'; }, { timeout: 8000, maximumAge: 600000 });
     } catch (e) { m.textContent = 'Couldn’t get your location. Pick your region below.'; }
   };
+}
+/* ---------- spaced review: brings back mushrooms you're starting to forget ---------- */
+const DAY = 864e5, GAPS = [1, 3, 7, 16, 35];
+let MISSED = new Set();
+const hasQuiz = id => L[id] && L[id].steps && L[id].steps.some(x => x.t === 'quiz') && L[id].kind !== 'review';
+function nextDue(id) { const r = (S.rv || {})[id], d = S.done[id]; return r ? r.next : (d && d.at ? d.at + DAY : Infinity); }
+function dueList() { const now = Date.now(); return ORDER.filter(id => S.done[id] && hasQuiz(id) && nextDue(id) <= now).sort((a, b) => nextDue(a) - nextDue(b)); }
+function startReview() {
+  const due = dueList().slice(0, 4); if (!due.length) return;
+  const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  const qs = [];
+  due.forEach(id => shuf(L[id].steps.filter(x => x.t === 'quiz')).slice(0, due.length < 3 ? 2 : 1).forEach(q => qs.push({ ...q, src: id, kicker: L[id].title })));
+  const sw = L[due[0]].steps.find(x => x.t === 'swipe');
+  const steps = [{ t: 'intro' }, ...shuf(qs).slice(0, 5), ...(sw ? [{ ...sw, src: due[0] }] : []), { t: 'finish' }];
+  L.__review = { id: '__review', title: 'Daily review', latin: due.map(id => L[id].title).join(' · '), level: 'Review', kind: 'review', chips: [`${steps.length - 2} questions`, '', ''],
+    blurb: 'A quick pass over mushrooms you learned a while ago, so they stick. About two minutes.', fan: due.slice(0, 3).map(id => L[id].stk || L[id].round || L[id].hero), steps, credits: [], due };
+  MISSED = new Set(); start('__review');
+}
+function reviewFinish(el) {
+  const now = Date.now(); S.rv = S.rv || {};
+  const kept = [], again = [];
+  LES.due.forEach(id => { const r = S.rv[id] || { n: 0 };
+    if (MISSED.has(id)) { r.n = 0; r.next = now + DAY; again.push(id); } else { r.n = Math.min(r.n + 1, GAPS.length - 1); r.next = now + GAPS[r.n] * DAY; kept.push(id); }
+    S.rv[id] = r; });
+  const t = today(); if (S.last !== t) { S.streak = S.last === t - DAY ? S.streak + 1 : 1; S.last = t; }
+  S.xp += xp; save();
+  el.innerHTML = `<div class="celebrate"><div class="confetti" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Review done</div>
+    <div class="artwrap"><span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span></div>
+    <div class="cname">${kept.length ? 'Still sharp' : 'Worth another look'}</div>
+    <p class="cwhere">${kept.length ? `Locked in: ${kept.map(id => esc(L[id].title)).join(', ')}. They'll come back in a few days.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow: ${again.map(id => esc(L[id].title)).join(', ')}.` : ''}</p>
+    <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div></div></div>`;
+  document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
+  sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
+}
+function reviewCard() {
+  const due = dueList(); if (!due.length) return '';
+  const fan = due.slice(0, 3).map(id => L[id].stk || L[id].round || L[id].hero);
+  return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
+    <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${due.length} mushrooms are`} starting to fade. About two minutes.</small></span></button>`;
+}
+/* ---------- weekly field challenge: something to look for outside. Never about eating. ---------- */
+const CHALLENGES = [
+  ['Underneath', 'Find any mushroom and look at its underside without picking it. Gills, pores, ridges or teeth?'],
+  ['On wood', 'Find a mushroom or bracket growing on wood. Living tree or dead log?'],
+  ['Name the tree', 'Find a mushroom on the ground and name the nearest tree using what you learned.'],
+  ['Spore print', 'Pick one mushroom you won’t eat, leave its cap on paper overnight, and note the colour.'],
+  ['After the rain', 'Go out two or three days after a good rain and count how many kinds of mushroom you see.'],
+  ['Ring check', 'Find a mushroom with a ring on its stem. Look at the base too, gently, without picking.'],
+  ['Three of a kind', 'Find three mushrooms that look different from each other and photograph each underside.'],
+  ['Join the club', 'Look up your nearest mushroom club and its next walk or ID table.']];
+const weekKey = () => { const d = new Date(), j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-' + Math.floor(((d - j) / DAY + j.getDay()) / 7); };
+function challengeCard() {
+  const wk = weekKey(), n = +wk.split('-')[1], c = CHALLENGES[n % CHALLENGES.length], done = (S.ch || {})[wk];
+  return `<div class="chal${done ? ' done' : ''}"><p class="kicker">This week's field challenge</p><b>${c[0]}</b><p>${c[1]}</p>
+    ${done ? '<p class="chdone">Done this week. A new one comes Sunday.</p>' : '<button class="chgo" id="chgo">I did it</button>'}<p class="chnote">Look, don't taste. Nothing here means a mushroom is safe to eat.</p></div>`;
+}
+/* ---------- share card: a picture of a collected card for Instagram or a text ---------- */
+async function shareCard(id) {
+  const l = L[id]; if (!l) return;
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  try { await Promise.all(['900 80px Fraunces', 'italic 700 40px Fraunces', '800 34px Nunito', '900 30px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
+  g.fillStyle = '#0f3a28'; g.fillRect(0, 0, W, H);
+  const topo = await load('../field/topo.svg'); if (topo) { g.globalAlpha = .22; g.drawImage(topo, -200, -100, W + 400, H + 200); g.globalAlpha = 1; }
+  const mark = await load('img/mark.png'); if (mark) g.drawImage(mark, 80, 80, 88, 88);
+  g.fillStyle = '#fbf6ea'; g.font = '900 46px Fraunces, Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Leaf & Spore', 190, 126);
+  const art = await load(l.stk || l.round || l.hero);
+  if (art) { const m = 620, r = Math.min(m / art.width, m / art.height), w = art.width * r, h = art.height * r;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+    if (!l.stk) { g.beginPath(); g.arc(W / 2, 560, 290, 0, 7); g.closePath(); g.clip(); g.drawImage(art, W / 2 - 290, 270, 580, 580); } else g.drawImage(art, (W - w) / 2, 560 - h / 2, w, h);
+    g.restore(); }
+  const card = (l.steps.find(x => x.t === 'finish') || {}).card || {};
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#ffc233'; g.font = '900 30px Nunito, sans-serif'; g.fillText('CARD COLLECTED', W / 2, 970);
+  g.fillStyle = '#fbf6ea'; g.font = '900 84px Fraunces, Georgia, serif'; g.fillText(card.name || l.title, W / 2, 1060, W - 120);
+  g.fillStyle = '#cfe6d6'; g.font = 'italic 700 40px Fraunces, Georgia, serif'; g.fillText(card.latin || l.latin || '', W / 2, 1118, W - 120);
+  const got = ORDER.filter(x => S.done[x]).length;
+  g.font = '800 34px Nunito, sans-serif'; g.fillStyle = '#cfe6d6'; g.fillText(`${got} of ${ORDER.length} cards in my collection`, W / 2, 1190);
+  g.fillStyle = '#ffc233'; g.font = '900 34px Nunito, sans-serif'; g.fillText('leafandspore.com', W / 2, 1272);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
+  const name = `leaf-and-spore-${id.replace(/[^a-z0-9_]/gi, '')}.png`, file = new File([blob], name, { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `I just learned the ${card.name || l.title} on Leaf & Spore. leafandspore.com` }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); toast('Card saved to your downloads.');
 }
 /* ---------- onboarding: welcome, region, experience, then straight into the first lesson ---------- */
 function obTop(n) {
@@ -344,7 +429,7 @@ function sheetState(kind, head, text, label, enabled = true) {
 }
 const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
 function right(head, text, el, pts = 10) { tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
-function wrong(head, text) { tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
+function wrong(head, text) { if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
 function render() {
   document.body.classList.remove('celebrating');
   const n = LES.steps.length;
@@ -541,6 +626,7 @@ const STEPS = {
     deal();
   },
   finish(el, s) {
+    if (LES.id === '__review') { reviewFinish(el); return; }
     const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
     const first = !S.done[LES.id];
     if (S.last !== t) { S.streak = S.last === t - 864e5 ? S.streak + 1 : 1; S.last = t; }
@@ -562,12 +648,14 @@ const STEPS = {
       ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? ' · ' : ''}${esc(s.card.when)}</p>` : ''}
       ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
+      <button class="cshare" id="cshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this card</button>
       ${nx ? `<p class="cnext">Next: <b>${esc(L[nx].title)}</b></p>` : ''}
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? `<form class="cmail" id="cmail" novalidate>
         <p class="kicker">New lessons by email</p><p class="cmt">We add mushrooms and regions as the seasons change. Get a short note when something new is in. Unsubscribe anytime.</p>
         <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
         <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>` : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
+    const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
     const cm = el.querySelector('#cmail');
     if (cm) cm.addEventListener('submit', async e => {
       e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
@@ -616,6 +704,7 @@ function buildField() {
   box.innerHTML = `
     <div class="fhead"><h2>Field</h2><p>Take what you learned outside. This part is just for fun: it never tells you a mushroom is safe to eat.</p></div>
     <p class="offnote" id="offnote" aria-live="polite"></p>
+    ${challengeCard()}
     <button class="cta-big" id="found"><span>I think I found…</span><small>Walk through its checks, step by step</small></button>
     ${now.length ? `<p class="kicker fk">In season now · ${MON[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
       <p class="fnote">Based on when people have recorded each one. It's not a forecast.</p>` : ''}
