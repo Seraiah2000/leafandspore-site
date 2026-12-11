@@ -15,6 +15,7 @@ const KEY = 'ls_course_v1';
 const PREVIEW_OK = location.hostname !== 'leafandspore.com' || /[?&]preview/.test(location.search);
 let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) return s; } catch (e) {} return null; })() || { done: {}, xp: 0, streak: 0, last: null, preview: PREVIEW_OK, snd: true };
 if (!PREVIEW_OK) S.preview = false;
+if (S.region && !('onb' in S)) S.onb = 1; /* people who started before the new onboarding */
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
@@ -50,7 +51,10 @@ try {
   }
 } catch (e) {}
 const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
-const isOpen = id => S.preview || ORDER.indexOf(id) === 0 || !!S.done[ORDER[ORDER.indexOf(id) - 1]];
+const SKIP = { some: ['Beginner'], pro: ['Beginner', 'Intermediate'] };
+const basicsDone = () => (C.units[0] ? C.units[0].lessons.every(id => S.done[id]) : true);
+const isOpen = id => S.preview || ORDER.indexOf(id) === 0 || !!S.done[ORDER[ORDER.indexOf(id) - 1]]
+  || (!!SKIP[S.level] && basicsDone() && SKIP[S.level].includes((unitOf(id) || {}).level));
 const nextUp = () => ORDER.find(id => !S.done[id]) || ORDER[0];
 const app = $('#app'), dock = $('#dock');
 
@@ -85,7 +89,7 @@ const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let tab = 'course';
 function home() {
-  if (!S.region) { pickRegion(true); return; }
+  if (!S.region || !S.onb) { if (!S.region && !/[?&]go\b/.test(location.search)) welcome(); else if (!S.region) pickRegion(true); else pickLevel(); return; }
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating'); document.title = 'Leaf & Spore course';
   const doneN = ORDER.filter(id => S.done[id]).length, nx = nextUp();
   const cards = ORDER.filter(id => S.done[id]);
@@ -197,7 +201,7 @@ function loadStates() {
 }
 function pickRegion(first) {
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
-  app.innerHTML = `<div class="mscroll rpick">
+  app.innerHTML = `<div class="mscroll rpick">${first ? obTop(1) : ''}
     <div class="rhead"><img src="img/stickers/chanterelle.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
     <p>Mushrooms, trees and seasons change across the country. Pick your region and the course shows the ones that grow near you.</p></div>
     <button class="locbtn" id="loc"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>Use my location</button>
@@ -206,7 +210,8 @@ function pickRegion(first) {
       <img src="${r.stk}" alt=""><span><b>${esc(r.name)}</b><small>${esc(r.states)}</small></span></button>`).join('')}</div>
     ${first ? '' : '<button class="reset" id="rcancel">Cancel</button>'}
     <p class="draftnote" style="margin-top:18px">Your progress on shared lessons carries over between regions. Hawaii isn\u2019t covered yet: most of its mushrooms are different from the mainland\u2019s.</p></div>`;
-  app.querySelectorAll('.rcard').forEach(b => b.onclick = () => { sfx('ok'); setRegion(b.dataset.r); tab = 'course'; home(); });
+  app.querySelectorAll('.rcard').forEach(b => b.onclick = () => { sfx('ok'); setRegion(b.dataset.r); tab = 'course'; if (first && !S.onb) pickLevel(); else home(); });
+  obBack(() => welcome());
   const c = $('#rcancel'); if (c) c.onclick = () => home();
   $('#loc').onclick = () => {
     const m = $('#locmsg'); m.textContent = 'Finding you…';
@@ -223,6 +228,49 @@ function pickRegion(first) {
       }).catch(() => { m.textContent = 'Couldn\u2019t work out your region. Pick it below.'; }), () => { m.textContent = 'Couldn’t get your location. Pick your region below.'; }, { timeout: 8000, maximumAge: 600000 });
     } catch (e) { m.textContent = 'Couldn’t get your location. Pick your region below.'; }
   };
+}
+/* ---------- onboarding: welcome, region, experience, then straight into the first lesson ---------- */
+function obTop(n) {
+  return `<div class="obtop"><button class="obback" id="obback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="obdots" aria-label="Step ${n} of 2">${[1, 2].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><span style="width:44px"></span></div>`;
+}
+function obBack(fn) { const b = $('#obback'); if (b) b.onclick = () => { sfx('flip'); fn(); }; }
+function welcome() {
+  dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
+  app.innerHTML = `<div class="mscroll welcome">
+    <div class="wfan" aria-hidden="true">
+      <img src="img/stickers/king_bolete.webp" alt="" style="--r:-14deg;--x:-78px;--d:.05s">
+      <img src="img/stickers/morel.webp" alt="" style="--r:13deg;--x:78px;--d:.15s">
+      <img src="img/stickers/chanterelle.webp" alt="" class="mid" style="--r:0deg;--x:0px;--d:.25s">
+    </div>
+    <img class="wmark" src="img/mark.png" alt="">
+    <h1>Learn mushrooms in five minutes a day</h1>
+    <p class="wsub">Real photos, real look-alikes, and the species that grow where you live.</p>
+    <ul class="wlist">
+      <li><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>The checks that tell a keeper from a look-alike</li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Which trees, slopes and seasons to look in</li>
+      <li><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8.5 12.5)" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="11" height="15" rx="2.5" fill="currentColor"/></svg></span>A collectible card for every mushroom you learn</li>
+    </ul>
+    <button class="btn wgo" id="wgo">Get started</button>
+    <p class="draftnote wacct">Already have an account? <a href="../login/">Log in</a></p>
+  </div>`;
+  $('#wgo').onclick = () => { sfx('ok'); pickRegion(true); };
+}
+function pickLevel() {
+  dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
+  const opts = [
+    ['new', 'img/stickers/puffball.webp', 'I’m brand new', 'Start from the ground up.'],
+    ['some', 'img/stickers/chanterelle.webp', 'I know a few', 'I’ve found a mushroom or two. Beginner lessons open after the basics.'],
+    ['pro', 'img/stickers/king_bolete.webp', 'I forage often', 'Beginner and intermediate lessons open after the basics.']];
+  app.innerHTML = `<div class="mscroll rpick">${obTop(2)}
+    <div class="rhead"><h1>How well do you know mushrooms?</h1><p>No wrong answer. It decides which lessons open first.</p></div>
+    <div class="rlist lvl">${opts.map(o => `<button class="lvcard${S.level === o[0] ? ' on' : ''}" data-l="${o[0]}"><img src="${o[1]}" alt=""><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div>
+    <p class="draftnote" style="margin-top:18px">Everyone starts with three short safety lessons, even experts.</p></div>`;
+  app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
+    sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
+    b.classList.add('on'); setTimeout(() => start(nextUp()), 180);
+  });
+  obBack(() => pickRegion(true));
 }
 /* ---------- lesson player ---------- */
 let LES = null, step = 0, xp = 0, tries = 0, rights = 0, onGo = null;
@@ -501,7 +549,7 @@ const STEPS = {
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="bigstk" src="${LES.stk}" alt="">` : `<img class="bigstk round" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
-      <div class="cwrap"><div class="eyebrow">${first ? 'New card' : 'Lesson done'}</div>
+      <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card!' : first ? 'New card' : 'Lesson done'}</div>
       <div class="artwrap">${art}</div>
       <div class="cname">${esc(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
@@ -512,6 +560,7 @@ const STEPS = {
       </div>
       ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? ' · ' : ''}${esc(s.card.when)}</p>` : ''}
       ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
+      ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
       ${nx ? `<p class="cnext">Next: <b>${esc(L[nx].title)}</b></p>` : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
     document.body.classList.add('celebrating');

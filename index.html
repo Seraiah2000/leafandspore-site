@@ -52,17 +52,32 @@ p+p{margin-top:.9em}
 
 /* ---------- hero: the forest green of the logo, with its topo lines ---------- */
 .hero{position:relative;background:var(--forest);color:var(--cream);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.38;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.38;z-index:-2}
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 24px/1 var(--disp);letter-spacing:-.01em}
 .brand img{width:44px;height:44px;border-radius:12px}
 .top a.in{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.in:hover{border-color:var(--gold)}
-.hgrid{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center;padding:56px 0 110px}
-.hero h1{font-size:clamp(46px,7.4vw,92px);color:var(--cream)}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hphoto{position:absolute;top:0;right:0;bottom:0;width:54%;margin:0;z-index:-1}
+.hphoto img{width:100%;height:100%!important;object-fit:cover;object-position:52% 60%}
+.hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--forest) 0,rgba(4,57,32,.55) 14%,rgba(4,57,32,0) 34%),linear-gradient(0deg,rgba(2,30,17,.55),rgba(2,30,17,0) 22%)}
+.hphoto figcaption{position:absolute;right:18px;bottom:14px;z-index:1;font-size:12.5px;color:#e8e2d4;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.hwrap{flex:1;display:flex;flex-direction:column}
+.hcopy{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:600px;padding:40px 0 120px}
+.kick{font:900 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(52px,6vw,86px);line-height:.98;color:var(--cream)}
 .hero h1 .g{color:var(--gold)}
-.lede{font-size:21px;line-height:1.55;max-width:34ch;margin:26px 0 34px;color:#e6eadf}
+.lede{font-size:21px;line-height:1.55;max-width:32ch;margin:24px 0 34px;color:#e6eadf}
+.btn.big{font-size:20px;padding:21px 30px;border-radius:18px;align-self:flex-start}
 .note{font-size:15px;color:#b9c9bb;margin-top:18px}
+.scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#cfdccf;text-decoration:none;padding:8px 12px}
+.scrollcue svg{animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
+.hphoto ~ .scrollcue{left:23%}
+.tryit{position:relative;background:var(--forest2);color:var(--cream);padding:100px 0 110px;overflow:hidden}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center}
+.ttxt h2{color:var(--cream);margin-bottom:22px}
+.ttxt p:not(.kick){color:#d6dfd3;font-size:19px;max-width:36ch}
 
 /* the quiz */
 .quiz{background:var(--cream);color:var(--ink);border-radius:28px 28px 28px 6px;padding:22px 22px 24px;box-shadow:0 26px 60px -20px rgba(0,0,0,.55);transform:rotate(1.2deg)}
@@ -162,8 +177,19 @@ footer nav{display:flex;gap:22px}
 footer nav a{color:var(--cream)}
 
 @media (max-width:900px){
-  .hgrid,.lgrid,.rgrid,.join,.safebox{grid-template-columns:1fr}
-  .hgrid{gap:44px;padding:28px 0 72px}
+  .tgrid,.lgrid,.rgrid,.join,.safebox{grid-template-columns:1fr}
+  .tgrid{gap:36px}.tryit{padding:72px 0 80px}
+  .hphoto{position:relative;width:100%;height:50svh;min-height:300px;max-height:520px;order:-1}
+  .hphoto img{object-position:58% 62%}
+  .hphoto::after{background:linear-gradient(0deg,var(--forest) 0,rgba(4,57,32,.6) 16%,rgba(4,57,32,0) 40%),linear-gradient(180deg,rgba(2,30,17,.65),rgba(2,30,17,0) 30%)}
+  .hphoto figcaption{top:auto;bottom:auto;right:14px;top:calc(100% - 70px);font-size:11px}
+  .hwrap{position:static}
+  .top{position:absolute;top:0;left:20px;right:20px}
+  .top .brand,.top a.in{text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .hcopy{padding:0 0 70px;margin-top:-34px;justify-content:flex-start}
+  .kick{margin-bottom:10px}
+  .lede{margin:16px 0 26px}
+  .scrollcue,.hphoto ~ .scrollcue{left:50%;bottom:14px}
   .quiz{transform:none}
   .why .wgrid{grid-template-columns:1fr;min-height:0}
   .why figure{height:62vh;min-height:380px}
@@ -177,31 +203,62 @@ footer nav a{color:var(--cream)}
 @media (max-width:520px){
   body{font-size:17px}
   .brand{font-size:21px}.brand img{width:38px;height:38px}
-  .lede{font-size:19px}
+  .lede{font-size:18px}
+  .hero h1{font-size:46px}
+  .btn.big{align-self:stretch;justify-content:center;font-size:19px;padding:20px 18px}
+  .kick{font-size:12.5px}
+  .hphoto .sp{display:none}
   .quiz{padding:16px 14px 18px;border-radius:22px 22px 22px 6px}
   .phones{height:420px}
   .phones img{width:180px}
   .phones .p1{top:50px}.phones .p3{top:60px}
 }
+@media (max-width:520px) and (max-height:740px){
+  .hphoto{height:38svh;min-height:200px}
+  .hero h1{font-size:40px}
+  .lede{font-size:16.5px;margin:12px 0 20px}
+  .hcopy{margin-top:-24px}
+}
+@media (min-width:521px) and (max-width:900px){
+  .hphoto{height:56svh;max-height:none}
+  .hcopy{justify-content:center;padding-bottom:90px}
+}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
+  <figure class="hphoto">
+    <picture>
+      <source media="(max-width:900px)" srcset="field/hero-chanterelle-m.jpg">
+      <img src="field/hero-chanterelle.jpg" alt="A cluster of golden chanterelles in oak leaf litter, with a small orange salamander at their base" width="1600" height="1431" fetchpriority="high">
+    </picture>
+    <figcaption><span class="sp">Golden chanterelles, and a salamander. </span>Photo: Alan Rockefeller, CC BY</figcaption>
+  </figure>
+  <div class="wrap hwrap">
     <div class="top">
       <a class="brand" href="./"><img src="mark.png" alt="">Leaf &amp; Spore</a>
       <a class="in" href="login/">Log in</a>
     </div>
-    <div class="hgrid">
-      <div>
-        <h1>Learn the mushrooms that grow near you</h1>
-        <p class="lede">A short daily course for foragers. One mushroom a lesson: how to check it, what it gets mixed up with, and when it comes up where you live.</p>
-        <a class="btn" href="learn/">Start the course</a>
-        <p class="note">Free. No account needed. App Store and Google Play versions coming soon.</p>
-        <div id="lsinstall" style="margin-top:26px;max-width:520px"></div>
-      </div>
+    <div class="hcopy">
+      <p class="kick">A 5-minute daily mushroom course</p>
+      <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
+      <p class="lede">Learn the mushrooms that grow near you: how to check each one, what it gets mixed up with, and when it comes up.</p>
+      <a class="btn big" href="learn/?go">Start your first lesson, free <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="note">No account needed. App Store and Google Play versions coming soon.</p>
+      <div id="lsinstall" style="margin-top:26px;max-width:520px"></div>
+    </div>
+  </div>
+  <a class="scrollcue" href="#try" aria-label="Try a quick question first"><span>Or try one question</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
 
-      <section class="quiz" id="quiz" aria-labelledby="qh">
+<section class="tryit" id="try" aria-label="Try a question">
+  <div class="wrap tgrid">
+    <div class="ttxt">
+      <p class="kick">Try it</p>
+      <h2>Could you tell them apart?</h2>
+      <p>Most mushroom poisonings come from look-alikes, not rare species. Every lesson trains your eye on the checks that tell them apart.</p>
+    </div>
+    <section class="quiz" id="quiz" aria-labelledby="qh">
         <h2 id="qh">One of these is a death cap</h2>
         <p class="ask" id="qa">Tap the one you think it is.</p>
         <div class="pair">
@@ -211,9 +268,8 @@ footer nav a{color:var(--cream)}
         <div class="verdict" id="qv" role="status" aria-live="polite"></div>
         <p class="qcred">Photo B: Andy Kleinhesselink, CC0, via iNaturalist</p>
       </section>
-    </div>
   </div>
-</header>
+</section>
 
 <main>
 <section class="why" aria-labelledby="wh">
@@ -238,7 +294,7 @@ footer nav a{color:var(--cream)}
       <li><div><b>Guess the season</b><span>Which trees it grows with, and which months it shows up in your region.</span></div></li>
       <li><div><b>Keep the card</b><span>Finished mushrooms go into your collection for review later.</span></div></li>
     </ol>
-    <a class="btn" href="learn/">Try the first lesson</a>
+    <a class="btn" href="learn/?go">Try the first lesson</a>
   </div>
   <div class="phones" aria-hidden="true">
     <img class="p1" src="shots/course-trail.jpg" alt="" loading="lazy" width="600" height="1200">
