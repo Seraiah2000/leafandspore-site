@@ -23,7 +23,7 @@
  "queen_bolete_4.jpg": {
   "key": "queen_bolete",
   "taxon": "Boletus regineus",
-  "by": "no rights reserved",
+  "by": "Kate Manning",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/189354220"
  },
@@ -51,21 +51,21 @@
  "manzanita_bolete_3.jpg": {
   "key": "manzanita_bolete",
   "taxon": "Leccinum manzanitae",
-  "by": "no rights reserved",
+  "by": "Leah Gardner",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/194392634"
  },
  "manzanita_bolete_4.jpg": {
   "key": "manzanita_bolete",
   "taxon": "Leccinum manzanitae",
-  "by": "no rights reserved",
+  "by": "Alex Heyman",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/38497751"
  },
  "manzanita_bolete_5.jpg": {
   "key": "manzanita_bolete",
   "taxon": "Leccinum manzanitae",
-  "by": "no rights reserved",
+  "by": "Rod",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/248180733"
  },
@@ -79,7 +79,7 @@
  "coccora_2.jpg": {
   "key": "coccora",
   "taxon": "Amanita calyptroderma",
-  "by": "no rights reserved",
+  "by": "Alex Heyman",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/37469887"
  },
@@ -128,7 +128,7 @@
  "shaggy_mane_4.jpg": {
   "key": "shaggy_mane",
   "taxon": "Coprinus comatus",
-  "by": "no rights reserved",
+  "by": "Kari Moreland",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/190373229"
  },
@@ -191,14 +191,14 @@
  "puffball_3.jpg": {
   "key": "puffball",
   "taxon": "Calvatia booniana",
-  "by": "no rights reserved",
+  "by": "Mel Hackett",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/41070254"
  },
  "puffball_4.jpg": {
   "key": "puffball",
   "taxon": "Calvatia booniana",
-  "by": "no rights reserved",
+  "by": "Chuck Wilson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/268520405"
  },
@@ -226,7 +226,7 @@
  "inky_cap_1.jpg": {
   "key": "inky_cap",
   "taxon": "Coprinopsis atramentaria",
-  "by": "no rights reserved",
+  "by": "Anton Sibiryakov",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/383175166"
  },
@@ -240,7 +240,7 @@
  "inky_cap_3.jpg": {
   "key": "inky_cap",
   "taxon": "Coprinopsis atramentaria",
-  "by": "no rights reserved",
+  "by": "cgmayers",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/100710709"
  },
@@ -261,7 +261,7 @@
  "cortinarius_3.jpg": {
   "key": "cortinarius",
   "taxon": "Cortinarius atrolazulinus",
-  "by": "no rights reserved",
+  "by": "Peter de Lange",
   "license": "CC0",
   "obs": "http://naturewatch.org.nz/observations/1379424"
  },
@@ -271,13 +271,6 @@
   "by": "Alan Rockefeller",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/260505072"
- },
- "earthball_2.jpg": {
-  "key": "earthball",
-  "taxon": "Gallacea scleroderma",
-  "by": "Genevieve Early",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/113694389"
  },
  "earthball_3.jpg": {
   "key": "earthball",
@@ -303,14 +296,14 @@
  "amanita_egg_3.jpg": {
   "key": "amanita_egg",
   "taxon": "Amanita phalloides",
-  "by": "no rights reserved",
+  "by": "Andy Kleinhesselink",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/197463930"
  },
  "amanita_egg_4.jpg": {
   "key": "amanita_egg",
   "taxon": "Amanita phalloides",
-  "by": "no rights reserved",
+  "by": "ahaislip",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/56147136"
  },
@@ -352,7 +345,7 @@
  "pacific_golden_2.jpg": {
   "key": "pacific_golden",
   "taxon": "Cantharellus formosus",
-  "by": "no rights reserved",
+  "by": "Tristan Lindgren",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/191044597"
  },
@@ -394,7 +387,7 @@
  "yellowfoot_2.jpg": {
   "key": "yellowfoot",
   "taxon": "Craterellus tubaeformis",
-  "by": "no rights reserved",
+  "by": "Brittany Darwell",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/207505336"
  },
@@ -422,30 +415,9 @@
  "black_trumpet_3.jpg": {
   "key": "black_trumpet",
   "taxon": "Craterellus calicornucopioides",
-  "by": "no rights reserved",
+  "by": "Deniz Wilson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/328711370"
- },
- "hedgehog_1.jpg": {
-  "key": "hedgehog",
-  "taxon": "Auriscalpium vulgare",
-  "by": "Alan Rockefeller",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/106193664"
- },
- "hedgehog_2.jpg": {
-  "key": "hedgehog",
-  "taxon": "Hydnellum peckii",
-  "by": "Morten Ross",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/68330164"
- },
- "hedgehog_3.jpg": {
-  "key": "hedgehog",
-  "taxon": "Hydnellum peckii",
-  "by": "Alan Rockefeller",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/106192167"
  },
  "candy_cap_1.jpg": {
   "key": "candy_cap",
@@ -478,7 +450,7 @@
  "lobster_2.jpg": {
   "key": "lobster",
   "taxon": "Hypomyces lactifluorum",
-  "by": "no rights reserved",
+  "by": "Kate Manning",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/142827381"
  },
@@ -506,7 +478,7 @@
  "cauliflower_3.jpg": {
   "key": "cauliflower",
   "taxon": "Sparassis radicata",
-  "by": "no rights reserved",
+  "by": "David A. Krause",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/20259255"
  },
@@ -541,7 +513,7 @@
  "chicken_2.jpg": {
   "key": "chicken",
   "taxon": "Laetiporus gilbertsonii",
-  "by": "no rights reserved",
+  "by": "msieges",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/60658466"
  },
@@ -562,16 +534,9 @@
  "oyster_2.jpg": {
   "key": "oyster",
   "taxon": "Pleurotus citrinopileatus",
-  "by": "no rights reserved",
+  "by": "Jason Swanson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/81795972"
- },
- "oyster_3.jpg": {
-  "key": "oyster",
-  "taxon": "Pleurotus djamor roseus",
-  "by": "B. Phalan",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/124483263"
  },
  "king_bolete_1.jpg": {
   "key": "king_bolete",
@@ -597,7 +562,7 @@
  "spring_king_1.jpg": {
   "key": "spring_king",
   "taxon": "Boletus rex-veris",
-  "by": "no rights reserved",
+  "by": "moorebuesing",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/25778748"
  },
@@ -625,7 +590,7 @@
  "morel_2.jpg": {
   "key": "morel",
   "taxon": "Morchella diminutiva",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/23534914"
  },
@@ -653,7 +618,7 @@
  "matsutake_2.jpg": {
   "key": "matsutake",
   "taxon": "Tricholoma murrillianum",
-  "by": "no rights reserved",
+  "by": "Deniz Wilson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/331285286"
  },
@@ -667,7 +632,7 @@
  "jackolantern_1.jpg": {
   "key": "jackolantern",
   "taxon": "Omphalotus olivascens",
-  "by": "no rights reserved",
+  "by": "Nathan Gonzales",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/4981881"
  },
@@ -681,7 +646,7 @@
  "jackolantern_3.jpg": {
   "key": "jackolantern",
   "taxon": "Omphalotus olivascens",
-  "by": "no rights reserved",
+  "by": "Pen37fd",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/193970609"
  },
@@ -695,21 +660,21 @@
  "false_morel_2.jpg": {
   "key": "false_morel",
   "taxon": "Neogyromitra caroliniana",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/359039597"
  },
  "false_morel_3.jpg": {
   "key": "false_morel",
   "taxon": "Paragyromitra infula",
-  "by": "no rights reserved",
+  "by": "David A. Krause",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/39302160"
  },
  "verpa_1.jpg": {
   "key": "verpa",
   "taxon": "Verpa bohemica",
-  "by": "no rights reserved",
+  "by": "Fabian Graubereich",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/200994108"
  },
@@ -723,7 +688,7 @@
  "destroying_angel_1.jpg": {
   "key": "destroying_angel",
   "taxon": "Amanita ocreata",
-  "by": "no rights reserved",
+  "by": "Jason Youth",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/20394318"
  },
@@ -758,16 +723,9 @@
  "bitter_bolete_1.jpg": {
   "key": "bitter_bolete",
   "taxon": "Tylopilus atratus",
-  "by": "no rights reserved",
+  "by": "Garrett Taylor",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/53908343"
- },
- "bitter_bolete_2.jpg": {
-  "key": "bitter_bolete",
-  "taxon": "Neoporphyrellus alboater",
-  "by": "Brian C. Hunt",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/170178355"
  },
  "woolly_chanterelle_1.jpg": {
   "key": "woolly_chanterelle",
@@ -825,13 +783,6 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/142258442"
  },
- "manzanita_1.jpg": {
-  "key": "manzanita",
-  "taxon": "Arctostaphylos uva-ursi",
-  "by": "Syd Cannings",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/33600072"
- },
  "manzanita_2.jpg": {
   "key": "manzanita",
   "taxon": "Arctostaphylos glandulosa",
@@ -849,7 +800,7 @@
  "hen_1.jpg": {
   "key": "hen",
   "taxon": "Grifola frondosa",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/96926770"
  },
@@ -863,7 +814,7 @@
  "hen_3.jpg": {
   "key": "hen",
   "taxon": "Grifola frondosa",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/61887392"
  },
@@ -877,7 +828,7 @@
  "hen_5.jpg": {
   "key": "hen",
   "taxon": "Grifola frondosa",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/63034150"
  },
@@ -905,56 +856,56 @@
  "pheasant_back_4.jpg": {
   "key": "pheasant_back",
   "taxon": "Cerioporus squamosus",
-  "by": "no rights reserved",
+  "by": "Mary Ellen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/162386711"
  },
  "honey_1.jpg": {
   "key": "honey",
   "taxon": "Armillaria mellea",
-  "by": "no rights reserved",
+  "by": "Garrett Taylor",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/58496010"
  },
  "honey_2.jpg": {
   "key": "honey",
   "taxon": "Armillaria mellea",
-  "by": "no rights reserved",
+  "by": "Ryan",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/393021603"
  },
  "honey_3.jpg": {
   "key": "honey",
   "taxon": "Armillaria mellea",
-  "by": "no rights reserved",
+  "by": "Elspeth Pierce",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/61956406"
  },
  "honey_4.jpg": {
   "key": "honey",
   "taxon": "Armillaria mellea",
-  "by": "no rights reserved",
+  "by": "David LeBauer",
   "license": "CC0",
   "obs": "http://www.inaturalist.org/observations/4189178"
  },
  "ringless_honey_1.jpg": {
   "key": "ringless_honey",
   "taxon": "Desarmillaria caespitosa",
-  "by": "no rights reserved",
+  "by": "natalie",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/101656611"
  },
  "ringless_honey_2.jpg": {
   "key": "ringless_honey",
   "taxon": "Desarmillaria caespitosa",
-  "by": "no rights reserved",
+  "by": "fritzsche03",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/311491739"
  },
  "ringless_honey_3.jpg": {
   "key": "ringless_honey",
   "taxon": "Desarmillaria caespitosa",
-  "by": "no rights reserved",
+  "by": "Vaughn Michael Shirey",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/17466522"
  },
@@ -1052,7 +1003,7 @@
  "chanterelle_e_5.jpg": {
   "key": "chanterelle_e",
   "taxon": "Cantharellus cinnabarinus",
-  "by": "no rights reserved",
+  "by": "Cazody",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/59623778"
  },
@@ -1122,14 +1073,14 @@
  "chicken_e_1.jpg": {
   "key": "chicken_e",
   "taxon": "Laetiporus sulphureus",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/61805691"
  },
  "chicken_e_2.jpg": {
   "key": "chicken_e",
   "taxon": "Laetiporus sulphureus",
-  "by": "no rights reserved",
+  "by": "Rob Norris",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/16219800"
  },
@@ -1150,14 +1101,14 @@
  "chicken_white_2.jpg": {
   "key": "chicken_white",
   "taxon": "Laetiporus cincinnatus",
-  "by": "no rights reserved",
+  "by": "Lori B",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/56928540"
  },
  "chicken_white_3.jpg": {
   "key": "chicken_white",
   "taxon": "Laetiporus cincinnatus",
-  "by": "no rights reserved",
+  "by": "lucyaq",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/23069219"
  },
@@ -1304,7 +1255,7 @@
  "destroying_e_1.jpg": {
   "key": "destroying_e",
   "taxon": "Amanita bisporigera",
-  "by": "no rights reserved",
+  "by": "cgmayers",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/55100875"
  },
@@ -1318,14 +1269,14 @@
  "destroying_e_3.jpg": {
   "key": "destroying_e",
   "taxon": "Amanita bisporigera",
-  "by": "no rights reserved",
+  "by": "cgmayers",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/88022511"
  },
  "destroying_e_4.jpg": {
   "key": "destroying_e",
   "taxon": "Amanita bisporigera",
-  "by": "no rights reserved",
+  "by": "Sigrid Jakob",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/135163573"
  },
@@ -1339,14 +1290,14 @@
  "black_staining_2.jpg": {
   "key": "black_staining",
   "taxon": "Meripilus sumstinei",
-  "by": "no rights reserved",
+  "by": "decaturjosh",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/378036579"
  },
  "black_staining_3.jpg": {
   "key": "black_staining",
   "taxon": "Meripilus sumstinei",
-  "by": "no rights reserved",
+  "by": "Sigrid Jakob",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/84173050"
  },
@@ -1395,7 +1346,7 @@
  "tree_apple_2.jpg": {
   "key": "tree_apple",
   "taxon": "Malus domestica",
-  "by": "no rights reserved",
+  "by": "Stephen James McWilliam",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/35253084"
  },
@@ -1409,7 +1360,7 @@
  "tree_live_oak_s_1.jpg": {
   "key": "tree_live_oak_s",
   "taxon": "Quercus virginiana",
-  "by": "no rights reserved",
+  "by": "Kent P. McFarland",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/36871651"
  },
@@ -1430,7 +1381,7 @@
  "tree_loblolly_1.jpg": {
   "key": "tree_loblolly",
   "taxon": "Pinus taeda",
-  "by": "no rights reserved",
+  "by": "Alan Weakley",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/19646659"
  },
@@ -1458,7 +1409,7 @@
  "tree_engelmann_2.jpg": {
   "key": "tree_engelmann",
   "taxon": "Picea engelmannii",
-  "by": "no rights reserved",
+  "by": "Shane Johnson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/128545805"
  },
@@ -1486,7 +1437,7 @@
  "tree_gambel_3.jpg": {
   "key": "tree_gambel",
   "taxon": "Quercus gambelii",
-  "by": "no rights reserved",
+  "by": "Lynn Harper",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/133330397"
  },
@@ -1521,7 +1472,7 @@
  "stk_black_trumpet_1.jpg": {
   "key": "stk_black_trumpet",
   "taxon": "Craterellus calicornucopioides",
-  "by": "no rights reserved",
+  "by": "Alex Heyman",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/154194976"
  },
@@ -1535,7 +1486,7 @@
  "stk_jackolantern_1.jpg": {
   "key": "stk_jackolantern",
   "taxon": "Omphalotus olivascens",
-  "by": "no rights reserved",
+  "by": "common_snowball",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/332313620"
  },
@@ -1577,7 +1528,7 @@
  "stk_b_morel_1_1.jpg": {
   "key": "stk_b_morel_1",
   "taxon": "Morchella angusticeps",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/23832797"
  },
@@ -1682,7 +1633,7 @@
  "lac_delic_2.jpg": {
   "key": "lac_delic",
   "taxon": "Lactarius deliciosus",
-  "by": "no rights reserved",
+  "by": "Andrew W. Wilson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/103507901"
  },
@@ -1696,7 +1647,7 @@
  "lac_delic_4.jpg": {
   "key": "lac_delic",
   "taxon": "Lactarius deliciosus",
-  "by": "no rights reserved",
+  "by": "Chase Lansdale",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/69317144"
  },
@@ -1745,21 +1696,21 @@
  "lac_indigo_4.jpg": {
   "key": "lac_indigo",
   "taxon": "Lactarius indigo",
-  "by": "no rights reserved",
+  "by": "dande",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/58535795"
  },
  "lac_indigo_5.jpg": {
   "key": "lac_indigo",
   "taxon": "Lactarius indigo",
-  "by": "no rights reserved",
+  "by": "Mark Connolly",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/128466926"
  },
  "lac_volemus_1.jpg": {
   "key": "lac_volemus",
   "taxon": "Lactifluus volemus",
-  "by": "no rights reserved",
+  "by": "forager423",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/100784149"
  },
@@ -1773,7 +1724,7 @@
  "lac_volemus_3.jpg": {
   "key": "lac_volemus",
   "taxon": "Lactifluus volemus",
-  "by": "no rights reserved",
+  "by": "Garrett Taylor",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/88971153"
  },
@@ -1808,7 +1759,7 @@
  "rus_xeramp_1.jpg": {
   "key": "rus_xeramp",
   "taxon": "Russula xerampelina xerampelina",
-  "by": "no rights reserved",
+  "by": "Don Johnston",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/65869848"
  },
@@ -1836,7 +1787,7 @@
  "rus_emetica_1.jpg": {
   "key": "rus_emetica",
   "taxon": "Russula emetica",
-  "by": "no rights reserved",
+  "by": "Michael Werth",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/323146151"
  },
@@ -1878,7 +1829,7 @@
  "ag_campestris_4.jpg": {
   "key": "ag_campestris",
   "taxon": "Agaricus campestris",
-  "by": "no rights reserved",
+  "by": "Julia Ariadna",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/152195884"
  },
@@ -1948,14 +1899,14 @@
  "chl_rhacodes_3.jpg": {
   "key": "chl_rhacodes",
   "taxon": "Chlorophyllum brunneum",
-  "by": "no rights reserved",
+  "by": "Sigrid Jakob",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/17810992"
  },
  "chl_rhacodes2_1.jpg": {
   "key": "chl_rhacodes2",
   "taxon": "Chlorophyllum rhacodes",
-  "by": "no rights reserved",
+  "by": "Garrett Taylor",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/8633348"
  },
@@ -1990,7 +1941,7 @@
  "chl_molyb_3.jpg": {
   "key": "chl_molyb",
   "taxon": "Chlorophyllum molybdites",
-  "by": "no rights reserved",
+  "by": "Jade Fortnash",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/137367924"
  },
@@ -2004,7 +1955,7 @@
  "stropharia_1.jpg": {
   "key": "stropharia",
   "taxon": "Stropharia rugosoannulata",
-  "by": "no rights reserved",
+  "by": "Simon Tonge",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/54918686"
  },
@@ -2025,7 +1976,7 @@
  "stropharia_4.jpg": {
   "key": "stropharia",
   "taxon": "Stropharia rugosoannulata",
-  "by": "no rights reserved",
+  "by": "gardengreenqueen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/63194715"
  },
@@ -2039,7 +1990,7 @@
  "flammulina_2.jpg": {
   "key": "flammulina",
   "taxon": "Flammulina velutipes",
-  "by": "no rights reserved",
+  "by": "Caroline Edwards",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/169114137"
  },
@@ -2067,7 +2018,7 @@
  "fistulina_e_2.jpg": {
   "key": "fistulina_e",
   "taxon": "Fistulina americana",
-  "by": "no rights reserved",
+  "by": "jen1313",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/307042088"
  },
@@ -2116,28 +2067,28 @@
  "marasmius_2.jpg": {
   "key": "marasmius",
   "taxon": "Marasmius oreades",
-  "by": "no rights reserved",
+  "by": "Peter de Lange",
   "license": "CC0",
   "obs": "http://naturewatch.org.nz/observations/3009505"
  },
  "clit_riv_1.jpg": {
   "key": "clit_riv",
   "taxon": "Collybia rivulosa",
-  "by": "no rights reserved",
+  "by": "Sigrid Jakob",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/57124250"
  },
  "clit_riv_2.jpg": {
   "key": "clit_riv",
   "taxon": "Clitocybe sp. 'rivulosa-PNW07'",
-  "by": "no rights reserved",
+  "by": "Leanne Stacy Reitan",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/327334583"
  },
  "clit_riv_3.jpg": {
   "key": "clit_riv",
   "taxon": "Collybia rivulosa",
-  "by": "no rights reserved",
+  "by": "Collier Sparks",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/319869472"
  },
@@ -2158,7 +2109,7 @@
  "hericium_coral_3.jpg": {
   "key": "hericium_coral",
   "taxon": "Hericium coralloides",
-  "by": "no rights reserved",
+  "by": "pynklynx",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/41200770"
  },
@@ -2172,7 +2123,7 @@
  "hericium_amer_1.jpg": {
   "key": "hericium_amer",
   "taxon": "Hericium americanum",
-  "by": "no rights reserved",
+  "by": "Jason Webb",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/402110202"
  },
@@ -2186,7 +2137,7 @@
  "hericium_amer_3.jpg": {
   "key": "hericium_amer",
   "taxon": "Hericium americanum",
-  "by": "no rights reserved",
+  "by": "Marcus Popovich",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/314870950"
  },
@@ -2263,14 +2214,14 @@
  "lyophyllum_1.jpg": {
   "key": "lyophyllum",
   "taxon": "Lyophyllum decastes",
-  "by": "no rights reserved",
+  "by": "calibas",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/189058610"
  },
  "lyophyllum_2.jpg": {
   "key": "lyophyllum",
   "taxon": "Lyophyllum decastes",
-  "by": "no rights reserved",
+  "by": "Erwin Sieben",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/188519411"
  },
@@ -2284,7 +2235,7 @@
  "lyophyllum_4.jpg": {
   "key": "lyophyllum",
   "taxon": "Lyophyllum decastes",
-  "by": "no rights reserved",
+  "by": "calibas",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/190527098"
  },
@@ -2298,7 +2249,7 @@
  "ent_abort_2.jpg": {
   "key": "ent_abort",
   "taxon": "Entoloma abortivum",
-  "by": "no rights reserved",
+  "by": "swords",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/335153295"
  },
@@ -2312,7 +2263,7 @@
  "ent_abort_4.jpg": {
   "key": "ent_abort",
   "taxon": "Entoloma abortivum",
-  "by": "no rights reserved",
+  "by": "Robert Simcox",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/239865043"
  },
@@ -2326,7 +2277,7 @@
  "hypsizygus_2.jpg": {
   "key": "hypsizygus",
   "taxon": "Hypsizygus ulmarius",
-  "by": "no rights reserved",
+  "by": "Bethany Teigen",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/33150946"
  },
@@ -2340,14 +2291,14 @@
  "hypsizygus_4.jpg": {
   "key": "hypsizygus",
   "taxon": "Hypsizygus ulmarius",
-  "by": "no rights reserved",
+  "by": "magpray",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/62339772"
  },
  "golden_oyster_1.jpg": {
   "key": "golden_oyster",
   "taxon": "Pleurotus citrinopileatus",
-  "by": "no rights reserved",
+  "by": "Jason Swanson",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/81795972"
  },
@@ -2368,7 +2319,7 @@
  "trametes_1.jpg": {
   "key": "trametes",
   "taxon": "Trametes versicolor",
-  "by": "no rights reserved",
+  "by": "Ken Kneidel",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/17714364"
  },
@@ -2431,14 +2382,14 @@
  "gano_oreg_3.jpg": {
   "key": "gano_oreg",
   "taxon": "Ganoderma oregonense",
-  "by": "no rights reserved",
+  "by": "Master Algae",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/142464408"
  },
  "gano_oreg_4.jpg": {
   "key": "gano_oreg",
   "taxon": "Ganoderma oregonense",
-  "by": "no rights reserved",
+  "by": "Randal",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/100259083"
  },
@@ -2473,7 +2424,7 @@
  "chaga_1.jpg": {
   "key": "chaga",
   "taxon": "Inonotus obliquus",
-  "by": "no rights reserved",
+  "by": "Eric Vehe",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/17498475"
  },
@@ -2487,7 +2438,7 @@
  "chaga_3.jpg": {
   "key": "chaga",
   "taxon": "Inonotus obliquus",
-  "by": "no rights reserved",
+  "by": "infiniteuniverse",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/201876235"
  },
@@ -2497,13 +2448,6 @@
   "by": "Alan Rockefeller",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/184359053"
- },
- "auricularia_1.jpg": {
-  "key": "auricularia",
-  "taxon": "Auricularia mesenterica",
-  "by": "no rights reserved",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/35814562"
  },
  "auricularia_2.jpg": {
   "key": "auricularia",
@@ -2515,7 +2459,7 @@
  "marasmius_3.jpg": {
   "key": "marasmius",
   "taxon": "Marasmius oreades",
-  "by": "no rights reserved",
+  "by": "goldfjnch",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/58984897"
  },
@@ -2529,7 +2473,7 @@
  "suillus_am_2.jpg": {
   "key": "suillus_am",
   "taxon": "Suillus americanus",
-  "by": "no rights reserved",
+  "by": "waywardwes9",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/97809397"
  },
@@ -2554,33 +2498,19 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/353298404"
  },
- "auricularia_3.jpg": {
-  "key": "auricularia",
-  "taxon": "Auricularia brasiliana",
-  "by": "no rights reserved",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/47441940"
- },
  "suillus_am_3.jpg": {
   "key": "suillus_am",
   "taxon": "Suillus americanus",
-  "by": "no rights reserved",
+  "by": "Jemma Montgomery",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/131640187"
  },
  "marasmius_4.jpg": {
   "key": "marasmius",
   "taxon": "Marasmius oreades",
-  "by": "no rights reserved",
+  "by": "Christina Martin",
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/291235476"
- },
- "auricularia_4.jpg": {
-  "key": "auricularia",
-  "taxon": "Auricularia brasiliana",
-  "by": "no rights reserved",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/70473616"
  },
  "stk_suillus_w_1.jpg": {
   "key": "stk_suillus_w",
@@ -2588,5 +2518,96 @@
   "by": "Karen Offereins",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/141591389"
+ },
+ "hedgehog_1.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum melitosarx",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/309419742"
+ },
+ "hedgehog_2.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum melleopallidum",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/89426617"
+ },
+ "hedgehog_3.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum umbilicatum",
+  "by": "Deana Tempest Thomas",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/103795276"
+ },
+ "hedgehog_4.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum oregonense",
+  "by": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/38286286"
+ },
+ "hedgehog_5.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum sp. 'CA02'",
+  "by": "Mandy Hackney",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/190746269"
+ },
+ "hedgehog_6.jpg": {
+  "key": "hedgehog",
+  "taxon": "Hydnum subconnatum",
+  "by": "Garrett Taylor",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/34813683"
+ },
+ "earthball_2.jpg": {
+  "key": "earthball",
+  "taxon": "Scleroderma cepa",
+  "by": "Serenella Linares",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/8185212"
+ },
+ "oyster_3.jpg": {
+  "key": "oyster",
+  "taxon": "Pleurotus ostreatus",
+  "by": "Mike Mulqueen",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/6044371"
+ },
+ "bitter_bolete_2.jpg": {
+  "key": "bitter_bolete",
+  "taxon": "Tylopilus rubrobrunneus",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/176869743"
+ },
+ "manzanita_1.jpg": {
+  "key": "manzanita",
+  "taxon": "Arctostaphylos manzanita elegans",
+  "by": "rockybajada",
+  "license": "CC0",
+  "obs": "http://www.inaturalist.org/observations/3622801"
+ },
+ "auricularia_1.jpg": {
+  "key": "auricularia",
+  "taxon": "Auricularia angiospermarum",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/140401386"
+ },
+ "auricularia_4.jpg": {
+  "key": "auricularia",
+  "taxon": "Auricularia angiospermarum",
+  "by": "George Pushkal",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/38432428"
+ },
+ "auricularia_3.jpg": {
+  "key": "auricularia",
+  "taxon": "Auricularia angiospermarum",
+  "by": "ashleyrsteel",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/256944675"
  }
 }
