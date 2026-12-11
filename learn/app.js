@@ -249,7 +249,7 @@ function start(id) {
   render();
 }
 /* ---------- report a mistake ---------- */
-const REPORT_EMAIL = '';   // the business address that reports go to; until it's set, reports are kept on this phone
+const REPORT_EMAIL = 'hello@leafandspore.com';   // the business address that reports go to; until it's set, reports are kept on this phone
 function reportSheet() {
   const old = document.getElementById('repsheet'); if (old) old.remove();
   const wrap = document.createElement('div'); wrap.id = 'repsheet'; wrap.className = 'repwrap';
