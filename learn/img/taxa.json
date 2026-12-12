@@ -1,0 +1,1066 @@
+{
+ "img/app/black_trumpet.jpg": {
+  "taxon": "Craterellus calicornucopioides",
+  "obs": "https://www.inaturalist.org/observations/146999876"
+ },
+ "img/app/candy_cap.jpg": {
+  "taxon": "Lactarius rubidus",
+  "obs": "https://www.inaturalist.org/observations/196381746"
+ },
+ "img/app/cauliflower.jpg": {
+  "taxon": "Sparassis radicata",
+  "obs": "https://www.inaturalist.org/observations/70076234"
+ },
+ "img/app/chanterelle.jpg": {
+  "taxon": "Cantharellus californicus",
+  "obs": "https://www.inaturalist.org/observations/4748080"
+ },
+ "img/app/chicken.jpg": {
+  "taxon": "Laetiporus gilbertsonii",
+  "obs": "https://www.inaturalist.org/observations/34894876"
+ },
+ "img/app/hedgehog.jpg": {
+  "taxon": "Hydnum washingtonianum",
+  "obs": "https://www.inaturalist.org/observations/147003719"
+ },
+ "img/app/king_bolete.jpg": {
+  "taxon": "Boletus edulis grandedulis",
+  "obs": "https://www.inaturalist.org/observations/89624454"
+ },
+ "img/app/lions_mane.jpg": {
+  "taxon": "Hericium erinaceus",
+  "obs": "https://www.inaturalist.org/observations/250214044"
+ },
+ "img/app/lobster.jpg": {
+  "taxon": "Hypomyces lactifluorum",
+  "obs": "https://www.inaturalist.org/observations/174956274"
+ },
+ "img/app/matsutake.jpg": {
+  "taxon": "Tricholoma murrillianum",
+  "obs": "https://www.inaturalist.org/observations/31856875"
+ },
+ "img/app/morel.jpg": {
+  "taxon": "Morchella snyderi",
+  "obs": "https://www.inaturalist.org/observations/5888264"
+ },
+ "img/app/oyster.jpg": {
+  "taxon": "Pleurotus ostreatus",
+  "obs": "https://www.inaturalist.org/observations/21968122"
+ },
+ "img/app/pacific_golden.jpg": {
+  "taxon": "Cantharellus formosus",
+  "obs": "https://www.inaturalist.org/observations/69223121"
+ },
+ "img/app/spring_king.jpg": {
+  "taxon": "Boletus rex-veris",
+  "obs": "https://www.inaturalist.org/observations/120607788"
+ },
+ "img/app/white_chanterelle.jpg": {
+  "taxon": "Cantharellus subalbidus",
+  "obs": "https://www.inaturalist.org/observations/136752911"
+ },
+ "img/app/yellowfoot.jpg": {
+  "taxon": "Craterellus tubaeformis",
+  "obs": "https://www.inaturalist.org/observations/38286302"
+ },
+ "img/inat/ag_augustus_1.jpg": {
+  "taxon": "Agaricus augustus",
+  "obs": "https://www.inaturalist.org/observations/174493079"
+ },
+ "img/inat/ag_augustus_3.jpg": {
+  "taxon": "Agaricus augustus",
+  "obs": "https://www.inaturalist.org/observations/320825152"
+ },
+ "img/inat/ag_augustus_4.jpg": {
+  "taxon": "Agaricus augustus",
+  "obs": "https://www.inaturalist.org/observations/199963125"
+ },
+ "img/inat/ag_campestris_1.jpg": {
+  "taxon": "Agaricus campestris",
+  "obs": "https://www.inaturalist.org/observations/53201854"
+ },
+ "img/inat/ag_campestris_2.jpg": {
+  "taxon": "Agaricus campestris",
+  "obs": "https://www.inaturalist.org/observations/72002631"
+ },
+ "img/inat/ag_campestris_3.jpg": {
+  "taxon": "Agaricus campestris",
+  "obs": "https://www.inaturalist.org/observations/8273582"
+ },
+ "img/inat/ag_xanth_1.jpg": {
+  "taxon": "Agaricus xanthodermus",
+  "obs": "https://www.inaturalist.org/observations/87794170"
+ },
+ "img/inat/ag_xanth_3.jpg": {
+  "taxon": "Agaricus xanthodermus",
+  "obs": "https://www.inaturalist.org/observations/56332484"
+ },
+ "img/inat/auricularia_1.jpg": {
+  "taxon": "Auricularia angiospermarum",
+  "obs": "https://www.inaturalist.org/observations/140401386"
+ },
+ "img/inat/auricularia_3.jpg": {
+  "taxon": "Auricularia angiospermarum",
+  "obs": "https://www.inaturalist.org/observations/256944675"
+ },
+ "img/inat/auricularia_4.jpg": {
+  "taxon": "Auricularia angiospermarum",
+  "obs": "https://www.inaturalist.org/observations/38432428"
+ },
+ "img/inat/bitter_e_1.jpg": {
+  "taxon": "Tylopilus felleus",
+  "obs": "https://www.inaturalist.org/observations/142724564"
+ },
+ "img/inat/black_staining_3.jpg": {
+  "taxon": "Meripilus sumstinei",
+  "obs": "https://www.inaturalist.org/observations/84173050"
+ },
+ "img/inat/black_trumpet_1.jpg": {
+  "taxon": "Craterellus calicornucopioides",
+  "obs": "https://www.inaturalist.org/observations/5888116"
+ },
+ "img/inat/black_trumpet_2.jpg": {
+  "taxon": "Craterellus calicornucopioides",
+  "obs": "https://www.inaturalist.org/observations/105535908"
+ },
+ "img/inat/black_trumpet_e_1.jpg": {
+  "taxon": "Craterellus fallax",
+  "obs": "https://www.inaturalist.org/observations/173966401"
+ },
+ "img/inat/black_trumpet_e_2.jpg": {
+  "taxon": "Craterellus fallax",
+  "obs": "https://www.inaturalist.org/observations/175085502"
+ },
+ "img/inat/black_trumpet_e_3.jpg": {
+  "taxon": "Craterellus fallax",
+  "obs": "https://www.inaturalist.org/observations/313646426"
+ },
+ "img/inat/blewit_1.jpg": {
+  "taxon": "Collybia nuda",
+  "obs": "https://www.inaturalist.org/observations/279070344"
+ },
+ "img/inat/blewit_3.jpg": {
+  "taxon": "Collybia nuda",
+  "obs": "https://www.inaturalist.org/observations/103710064"
+ },
+ "img/inat/blewit_4.jpg": {
+  "taxon": "Collybia nuda",
+  "obs": "https://www.inaturalist.org/observations/36608835"
+ },
+ "img/inat/caesar_az_1.jpg": {
+  "taxon": "Amanita sp. 'cochiseana'",
+  "obs": "https://www.inaturalist.org/observations/397985979"
+ },
+ "img/inat/caesar_az_2.jpg": {
+  "taxon": "Amanita sp. 'cochiseana'",
+  "obs": "https://www.inaturalist.org/observations/391853792"
+ },
+ "img/inat/caesar_az_3.jpg": {
+  "taxon": "Amanita sp. 'cochiseana'",
+  "obs": "https://www.inaturalist.org/observations/391795600"
+ },
+ "img/inat/caesar_az_4.jpg": {
+  "taxon": "Amanita sp. 'cochiseana'",
+  "obs": "https://www.inaturalist.org/observations/397987163"
+ },
+ "img/inat/caesars_1.jpg": {
+  "taxon": "Amanita jacksonii",
+  "obs": "https://www.inaturalist.org/observations/15817689"
+ },
+ "img/inat/caesars_2.jpg": {
+  "taxon": "Amanita jacksonii",
+  "obs": "https://www.inaturalist.org/observations/88204816"
+ },
+ "img/inat/caesars_3.jpg": {
+  "taxon": "Amanita jacksonii",
+  "obs": "https://www.inaturalist.org/observations/307178639"
+ },
+ "img/inat/candy_cap_1.jpg": {
+  "taxon": "Lactarius rubidus",
+  "obs": "https://www.inaturalist.org/observations/195995440"
+ },
+ "img/inat/candy_cap_2.jpg": {
+  "taxon": "Lactarius rubidus",
+  "obs": "https://www.inaturalist.org/observations/196381746"
+ },
+ "img/inat/cauliflower_1.jpg": {
+  "taxon": "Sparassis radicata",
+  "obs": "https://www.inaturalist.org/observations/140225537"
+ },
+ "img/inat/cauliflower_2.jpg": {
+  "taxon": "Sparassis radicata",
+  "obs": "https://www.inaturalist.org/observations/33501956"
+ },
+ "img/inat/chaga_1.jpg": {
+  "taxon": "Inonotus obliquus",
+  "obs": "https://www.inaturalist.org/observations/17498475"
+ },
+ "img/inat/chaga_2.jpg": {
+  "taxon": "Inonotus obliquus",
+  "obs": "https://www.inaturalist.org/observations/110304421"
+ },
+ "img/inat/chaga_3.jpg": {
+  "taxon": "Inonotus obliquus",
+  "obs": "https://www.inaturalist.org/observations/201876235"
+ },
+ "img/inat/chant_mtn_1.jpg": {
+  "taxon": "Cantharellus roseocanus",
+  "obs": "https://www.inaturalist.org/observations/136662503"
+ },
+ "img/inat/chant_mtn_2.jpg": {
+  "taxon": "Cantharellus roseocanus",
+  "obs": "https://www.inaturalist.org/observations/137153632"
+ },
+ "img/inat/chant_mtn_3.jpg": {
+  "taxon": "Cantharellus roseocanus",
+  "obs": "https://www.inaturalist.org/observations/136349328"
+ },
+ "img/inat/chanterelle_e_1.jpg": {
+  "taxon": "Cantharellus cinnabarinus",
+  "obs": "https://www.inaturalist.org/observations/50469585"
+ },
+ "img/inat/chanterelle_e_4.jpg": {
+  "taxon": "Cantharellus sp. 'TN01'",
+  "obs": "https://www.inaturalist.org/observations/302906602"
+ },
+ "img/inat/chanterelle_smooth_2.jpg": {
+  "taxon": "Cantharellus lateritius",
+  "obs": "https://www.inaturalist.org/observations/66199819"
+ },
+ "img/inat/chanterelle_y_1.jpg": {
+  "taxon": "Cantharellus flavus",
+  "obs": "https://www.inaturalist.org/observations/129912226"
+ },
+ "img/inat/chicken_1.jpg": {
+  "taxon": "Laetiporus gilbertsonii",
+  "obs": "https://www.inaturalist.org/observations/34894876"
+ },
+ "img/inat/chicken_2.jpg": {
+  "taxon": "Laetiporus gilbertsonii",
+  "obs": "https://www.inaturalist.org/observations/60658466"
+ },
+ "img/inat/chicken_e_1.jpg": {
+  "taxon": "Laetiporus sulphureus",
+  "obs": "https://www.inaturalist.org/observations/61805691"
+ },
+ "img/inat/chicken_e_2.jpg": {
+  "taxon": "Laetiporus sulphureus",
+  "obs": "https://www.inaturalist.org/observations/16219800"
+ },
+ "img/inat/chicken_e_3.jpg": {
+  "taxon": "Laetiporus sulphureus",
+  "obs": "https://www.inaturalist.org/observations/91443365"
+ },
+ "img/inat/chicken_mtn_1.jpg": {
+  "taxon": "Laetiporus conifericola",
+  "obs": "https://www.inaturalist.org/observations/58394710"
+ },
+ "img/inat/chicken_mtn_2.jpg": {
+  "taxon": "Laetiporus conifericola",
+  "obs": "http://www.inaturalist.org/observations/815818"
+ },
+ "img/inat/chicken_mtn_3.jpg": {
+  "taxon": "Laetiporus conifericola",
+  "obs": "https://www.inaturalist.org/observations/146056772"
+ },
+ "img/inat/chicken_white_2.jpg": {
+  "taxon": "Laetiporus cincinnatus",
+  "obs": "https://www.inaturalist.org/observations/56928540"
+ },
+ "img/inat/chl_molyb_1.jpg": {
+  "taxon": "Chlorophyllum molybdites",
+  "obs": "https://www.inaturalist.org/observations/27947453"
+ },
+ "img/inat/chl_molyb_2.jpg": {
+  "taxon": "Chlorophyllum molybdites",
+  "obs": "https://www.inaturalist.org/observations/234442071"
+ },
+ "img/inat/chl_molyb_3.jpg": {
+  "taxon": "Chlorophyllum molybdites",
+  "obs": "https://www.inaturalist.org/observations/137367924"
+ },
+ "img/inat/chl_rhacodes2_2.jpg": {
+  "taxon": "Chlorophyllum rhacodes",
+  "obs": "http://www.inaturalist.org/observations/2363373"
+ },
+ "img/inat/chl_rhacodes_2.jpg": {
+  "taxon": "Chlorophyllum brunneum",
+  "obs": "https://www.inaturalist.org/observations/349386126"
+ },
+ "img/inat/chl_rhacodes_3.jpg": {
+  "taxon": "Chlorophyllum brunneum",
+  "obs": "https://www.inaturalist.org/observations/17810992"
+ },
+ "img/inat/clit_riv_1.jpg": {
+  "taxon": "Collybia rivulosa",
+  "obs": "https://www.inaturalist.org/observations/57124250"
+ },
+ "img/inat/clit_riv_2.jpg": {
+  "taxon": "Clitocybe sp. 'rivulosa-PNW07'",
+  "obs": "https://www.inaturalist.org/observations/327334583"
+ },
+ "img/inat/clit_riv_3.jpg": {
+  "taxon": "Collybia rivulosa",
+  "obs": "https://www.inaturalist.org/observations/319869472"
+ },
+ "img/inat/coccora_1.jpg": {
+  "taxon": "Amanita calyptroderma",
+  "obs": "https://www.inaturalist.org/observations/255815224"
+ },
+ "img/inat/coccora_2.jpg": {
+  "taxon": "Amanita calyptroderma",
+  "obs": "https://www.inaturalist.org/observations/37469887"
+ },
+ "img/inat/coccora_3.jpg": {
+  "taxon": "Amanita calyptroderma",
+  "obs": "https://www.inaturalist.org/observations/37836845"
+ },
+ "img/inat/cortinarius_1.jpg": {
+  "taxon": "Cortinarius aerugineoconicus",
+  "obs": "https://www.inaturalist.org/observations/9628943"
+ },
+ "img/inat/cortinarius_3.jpg": {
+  "taxon": "Cortinarius atrolazulinus",
+  "obs": "http://naturewatch.org.nz/observations/1379424"
+ },
+ "img/inat/destroying_e_2.jpg": {
+  "taxon": "Amanita bisporigera",
+  "obs": "https://www.inaturalist.org/observations/401314960"
+ },
+ "img/inat/earthball_1.jpg": {
+  "taxon": "Scleroderma citrinum",
+  "obs": "https://www.inaturalist.org/observations/98367929"
+ },
+ "img/inat/earthball_2.jpg": {
+  "taxon": "Scleroderma cepa",
+  "obs": "https://www.inaturalist.org/observations/8185212"
+ },
+ "img/inat/ent_abort_1.jpg": {
+  "taxon": "Entoloma abortivum",
+  "obs": "https://www.inaturalist.org/observations/135555005"
+ },
+ "img/inat/ent_abort_3.jpg": {
+  "taxon": "Entoloma abortivum",
+  "obs": "https://www.inaturalist.org/observations/137164772"
+ },
+ "img/inat/ent_abort_4.jpg": {
+  "taxon": "Entoloma abortivum",
+  "obs": "https://www.inaturalist.org/observations/239865043"
+ },
+ "img/inat/false_morel_1.jpg": {
+  "taxon": "Neogyromitra caroliniana",
+  "obs": "https://www.inaturalist.org/observations/71267797"
+ },
+ "img/inat/fistulina_e_1.jpg": {
+  "taxon": "Fistulina americana",
+  "obs": "https://www.inaturalist.org/observations/32046940"
+ },
+ "img/inat/fistulina_e_3.jpg": {
+  "taxon": "Fistulina americana",
+  "obs": "https://www.inaturalist.org/observations/233379170"
+ },
+ "img/inat/fistulina_e_4.jpg": {
+  "taxon": "Fistulina americana",
+  "obs": "https://www.inaturalist.org/observations/146036480"
+ },
+ "img/inat/fistulina_w_2.jpg": {
+  "taxon": "Fistulina hepatica",
+  "obs": "https://www.inaturalist.org/observations/33980198"
+ },
+ "img/inat/fistulina_w_3.jpg": {
+  "taxon": "Fistulina hepatica",
+  "obs": "https://www.inaturalist.org/observations/98464816"
+ },
+ "img/inat/flammulina_1.jpg": {
+  "taxon": "Flammulina velutipes",
+  "obs": "https://www.inaturalist.org/observations/66982172"
+ },
+ "img/inat/flammulina_2.jpg": {
+  "taxon": "Flammulina velutipes",
+  "obs": "https://www.inaturalist.org/observations/169114137"
+ },
+ "img/inat/flammulina_3.jpg": {
+  "taxon": "Flammulina lupinicola",
+  "obs": "http://www.inaturalist.org/observations/4742705"
+ },
+ "img/inat/fly_agaric_1.jpg": {
+  "taxon": "Amanita muscaria flavivolvata",
+  "obs": "https://www.inaturalist.org/observations/253224587"
+ },
+ "img/inat/gano_oreg_1.jpg": {
+  "taxon": "Ganoderma oregonense",
+  "obs": "https://www.inaturalist.org/observations/332268474"
+ },
+ "img/inat/gano_oreg_3.jpg": {
+  "taxon": "Ganoderma oregonense",
+  "obs": "https://www.inaturalist.org/observations/142464408"
+ },
+ "img/inat/gano_oreg_4.jpg": {
+  "taxon": "Ganoderma oregonense",
+  "obs": "https://www.inaturalist.org/observations/100259083"
+ },
+ "img/inat/gano_tsugae_2.jpg": {
+  "taxon": "Ganoderma tsugae",
+  "obs": "https://www.inaturalist.org/observations/225567989"
+ },
+ "img/inat/gano_tsugae_3.jpg": {
+  "taxon": "Ganoderma tsugae",
+  "obs": "https://www.inaturalist.org/observations/164478253"
+ },
+ "img/inat/gano_tsugae_4.jpg": {
+  "taxon": "Ganoderma tsugae",
+  "obs": "https://www.inaturalist.org/observations/295737494"
+ },
+ "img/inat/giant_puffball_2.jpg": {
+  "taxon": "Calvatia gigantea",
+  "obs": "https://www.inaturalist.org/observations/41834267"
+ },
+ "img/inat/giant_puffball_e_3.jpg": {
+  "taxon": "Calvatia gigantea",
+  "obs": "https://www.inaturalist.org/observations/400901506"
+ },
+ "img/inat/golden_oyster_2.jpg": {
+  "taxon": "Pleurotus citrinopileatus",
+  "obs": "https://www.inaturalist.org/observations/9889132"
+ },
+ "img/inat/gomphus_1.jpg": {
+  "taxon": "Gomphus clavatus",
+  "obs": "https://www.inaturalist.org/observations/142306209"
+ },
+ "img/inat/gomphus_3.jpg": {
+  "taxon": "Gomphus clavatus",
+  "obs": "https://www.inaturalist.org/observations/145968070"
+ },
+ "img/inat/gomphus_4.jpg": {
+  "taxon": "Gomphus clavatus",
+  "obs": "https://www.inaturalist.org/observations/407412804"
+ },
+ "img/inat/hedgehog_1.jpg": {
+  "taxon": "Hydnum melitosarx",
+  "obs": "https://www.inaturalist.org/observations/309419742"
+ },
+ "img/inat/hedgehog_2.jpg": {
+  "taxon": "Hydnum melleopallidum",
+  "obs": "https://www.inaturalist.org/observations/89426617"
+ },
+ "img/inat/hen_1.jpg": {
+  "taxon": "Grifola frondosa",
+  "obs": "https://www.inaturalist.org/observations/96926770"
+ },
+ "img/inat/hen_3.jpg": {
+  "taxon": "Grifola frondosa",
+  "obs": "https://www.inaturalist.org/observations/61887392"
+ },
+ "img/inat/hen_4.jpg": {
+  "taxon": "Grifola frondosa",
+  "obs": "https://www.inaturalist.org/observations/96624136"
+ },
+ "img/inat/hericium_abietis_1.jpg": {
+  "taxon": "Hericium abietis",
+  "obs": "https://www.inaturalist.org/observations/35657474"
+ },
+ "img/inat/hericium_abietis_2.jpg": {
+  "taxon": "Hericium abietis",
+  "obs": "https://www.inaturalist.org/observations/97690732"
+ },
+ "img/inat/hericium_abietis_3.jpg": {
+  "taxon": "Hericium abietis",
+  "obs": "https://www.inaturalist.org/observations/319289702"
+ },
+ "img/inat/hericium_amer_2.jpg": {
+  "taxon": "Hericium americanum",
+  "obs": "https://www.inaturalist.org/observations/7979970"
+ },
+ "img/inat/hericium_coral_3.jpg": {
+  "taxon": "Hericium coralloides",
+  "obs": "https://www.inaturalist.org/observations/41200770"
+ },
+ "img/inat/hericium_coral_4.jpg": {
+  "taxon": "Hericium coralloides",
+  "obs": "https://www.inaturalist.org/observations/155705545"
+ },
+ "img/inat/honey_1.jpg": {
+  "taxon": "Armillaria mellea",
+  "obs": "https://www.inaturalist.org/observations/58496010"
+ },
+ "img/inat/honey_2.jpg": {
+  "taxon": "Armillaria mellea",
+  "obs": "https://www.inaturalist.org/observations/393021603"
+ },
+ "img/inat/honey_3.jpg": {
+  "taxon": "Armillaria mellea",
+  "obs": "https://www.inaturalist.org/observations/61956406"
+ },
+ "img/inat/honey_4.jpg": {
+  "taxon": "Armillaria mellea",
+  "obs": "http://www.inaturalist.org/observations/4189178"
+ },
+ "img/inat/hypsizygus_1.jpg": {
+  "taxon": "Hypsizygus ulmarius",
+  "obs": "https://www.inaturalist.org/observations/97811625"
+ },
+ "img/inat/hypsizygus_3.jpg": {
+  "taxon": "Hypsizygus ulmarius",
+  "obs": "https://www.inaturalist.org/observations/33567594"
+ },
+ "img/inat/hypsizygus_4.jpg": {
+  "taxon": "Hypsizygus ulmarius",
+  "obs": "https://www.inaturalist.org/observations/62339772"
+ },
+ "img/inat/inky_cap_2.jpg": {
+  "taxon": "Coprinopsis atramentaria",
+  "obs": "https://www.inaturalist.org/observations/408688207"
+ },
+ "img/inat/jackolantern_e_4.jpg": {
+  "taxon": "Omphalotus illudens",
+  "obs": "https://www.inaturalist.org/observations/325426059"
+ },
+ "img/inat/king_bolete_1.jpg": {
+  "taxon": "Boletus edulis grandedulis",
+  "obs": "http://www.inaturalist.org/observations/4751351"
+ },
+ "img/inat/king_bolete_2.jpg": {
+  "taxon": "Boletus edulis grandedulis",
+  "obs": "http://www.inaturalist.org/observations/4619665"
+ },
+ "img/inat/king_mtn_1.jpg": {
+  "taxon": "Boletus rubriceps",
+  "obs": "https://www.inaturalist.org/observations/232507737"
+ },
+ "img/inat/king_mtn_2.jpg": {
+  "taxon": "Boletus rubriceps",
+  "obs": "https://www.inaturalist.org/observations/30882944"
+ },
+ "img/inat/king_mtn_3.jpg": {
+  "taxon": "Boletus rubriceps",
+  "obs": "https://www.inaturalist.org/observations/137800842"
+ },
+ "img/inat/lac_delic_1.jpg": {
+  "taxon": "Lactarius deliciosus piceus",
+  "obs": "https://www.inaturalist.org/observations/253233776"
+ },
+ "img/inat/lac_delic_2.jpg": {
+  "taxon": "Lactarius deliciosus",
+  "obs": "https://www.inaturalist.org/observations/103507901"
+ },
+ "img/inat/lac_delic_4.jpg": {
+  "taxon": "Lactarius deliciosus",
+  "obs": "https://www.inaturalist.org/observations/69317144"
+ },
+ "img/inat/lac_indigo_3.jpg": {
+  "taxon": "Lactarius indigo",
+  "obs": "https://www.inaturalist.org/observations/33669213"
+ },
+ "img/inat/lac_indigo_4.jpg": {
+  "taxon": "Lactarius indigo",
+  "obs": "https://www.inaturalist.org/observations/58535795"
+ },
+ "img/inat/lac_indigo_5.jpg": {
+  "taxon": "Lactarius indigo",
+  "obs": "https://www.inaturalist.org/observations/128466926"
+ },
+ "img/inat/lac_rubri_2.jpg": {
+  "taxon": "Lactarius rubrilacteus",
+  "obs": "https://www.inaturalist.org/observations/103868710"
+ },
+ "img/inat/lac_rubri_3.jpg": {
+  "taxon": "Lactarius rubrilacteus",
+  "obs": "http://www.inaturalist.org/observations/4677478"
+ },
+ "img/inat/lac_tormin_1.jpg": {
+  "taxon": "Lactarius torminosus nordmanensis",
+  "obs": "https://www.inaturalist.org/observations/40036226"
+ },
+ "img/inat/lac_tormin_2.jpg": {
+  "taxon": "Lactarius torminosus",
+  "obs": "https://www.inaturalist.org/observations/19060576"
+ },
+ "img/inat/lac_tormin_3.jpg": {
+  "taxon": "Lactarius torminosus",
+  "obs": "https://www.inaturalist.org/observations/92920919"
+ },
+ "img/inat/lac_volemus_1.jpg": {
+  "taxon": "Lactifluus volemus",
+  "obs": "https://www.inaturalist.org/observations/100784149"
+ },
+ "img/inat/lac_volemus_2.jpg": {
+  "taxon": "Lactifluus volemus",
+  "obs": "https://www.inaturalist.org/observations/51477278"
+ },
+ "img/inat/lac_volemus_4.jpg": {
+  "taxon": "Lactifluus volemus",
+  "obs": "https://www.inaturalist.org/observations/127591125"
+ },
+ "img/inat/lions_mane_1.jpg": {
+  "taxon": "Hericium erinaceus",
+  "obs": "https://www.inaturalist.org/observations/4846446"
+ },
+ "img/inat/lions_mane_2.jpg": {
+  "taxon": "Hericium erinaceus",
+  "obs": "http://www.inaturalist.org/observations/4516268"
+ },
+ "img/inat/lobster_1.jpg": {
+  "taxon": "Hypomyces lactifluorum",
+  "obs": "https://www.inaturalist.org/observations/57491597"
+ },
+ "img/inat/lobster_2.jpg": {
+  "taxon": "Hypomyces lactifluorum",
+  "obs": "https://www.inaturalist.org/observations/142827381"
+ },
+ "img/inat/lyophyllum_1.jpg": {
+  "taxon": "Lyophyllum decastes",
+  "obs": "https://www.inaturalist.org/observations/189058610"
+ },
+ "img/inat/lyophyllum_3.jpg": {
+  "taxon": "Lyophyllum decastes",
+  "obs": "https://www.inaturalist.org/observations/31192811"
+ },
+ "img/inat/lyophyllum_4.jpg": {
+  "taxon": "Lyophyllum decastes",
+  "obs": "https://www.inaturalist.org/observations/190527098"
+ },
+ "img/inat/manzanita_bolete_2.jpg": {
+  "taxon": "Leccinum manzanitae",
+  "obs": "https://www.inaturalist.org/observations/37541751"
+ },
+ "img/inat/manzanita_bolete_3.jpg": {
+  "taxon": "Leccinum manzanitae",
+  "obs": "https://www.inaturalist.org/observations/194392634"
+ },
+ "img/inat/manzanita_bolete_4.jpg": {
+  "taxon": "Leccinum manzanitae",
+  "obs": "https://www.inaturalist.org/observations/38497751"
+ },
+ "img/inat/marasmius_2.jpg": {
+  "taxon": "Marasmius oreades",
+  "obs": "http://naturewatch.org.nz/observations/3009505"
+ },
+ "img/inat/marasmius_3.jpg": {
+  "taxon": "Marasmius oreades",
+  "obs": "https://www.inaturalist.org/observations/58984897"
+ },
+ "img/inat/marasmius_4.jpg": {
+  "taxon": "Marasmius oreades",
+  "obs": "https://www.inaturalist.org/observations/291235476"
+ },
+ "img/inat/matsutake_1.jpg": {
+  "taxon": "Tricholoma murrillianum",
+  "obs": "https://www.inaturalist.org/observations/199212144"
+ },
+ "img/inat/matsutake_2.jpg": {
+  "taxon": "Tricholoma murrillianum",
+  "obs": "https://www.inaturalist.org/observations/331285286"
+ },
+ "img/inat/morel_1.jpg": {
+  "taxon": "Morchella magnispora",
+  "obs": "https://www.inaturalist.org/observations/164716868"
+ },
+ "img/inat/morel_2.jpg": {
+  "taxon": "Morchella diminutiva",
+  "obs": "https://www.inaturalist.org/observations/23534914"
+ },
+ "img/inat/morel_e_2.jpg": {
+  "taxon": "Morchella americana",
+  "obs": "https://www.inaturalist.org/observations/146047984"
+ },
+ "img/inat/morel_e_3.jpg": {
+  "taxon": "Morchella americana",
+  "obs": "http://www.inaturalist.org/observations/4748289"
+ },
+ "img/inat/old_man_2.jpg": {
+  "taxon": "Strobilomyces strobilaceus",
+  "obs": "https://www.inaturalist.org/observations/130397459"
+ },
+ "img/inat/old_man_3.jpg": {
+  "taxon": "Strobilomyces strobilaceus",
+  "obs": "https://www.inaturalist.org/observations/135202575"
+ },
+ "img/inat/old_man_4.jpg": {
+  "taxon": "Strobilomyces strobilaceus",
+  "obs": "https://www.inaturalist.org/observations/102369174"
+ },
+ "img/inat/oyster_1.jpg": {
+  "taxon": "Pleurotus ostreatus",
+  "obs": "https://www.inaturalist.org/observations/21968122"
+ },
+ "img/inat/oyster_2.jpg": {
+  "taxon": "Pleurotus citrinopileatus",
+  "obs": "https://www.inaturalist.org/observations/81795972"
+ },
+ "img/inat/pacific_golden_1.jpg": {
+  "taxon": "Cantharellus formosus",
+  "obs": "https://www.inaturalist.org/observations/67497982"
+ },
+ "img/inat/pacific_golden_2.jpg": {
+  "taxon": "Cantharellus formosus",
+  "obs": "https://www.inaturalist.org/observations/191044597"
+ },
+ "img/inat/pheasant_back_1.jpg": {
+  "taxon": "Cerioporus squamosus",
+  "obs": "https://www.inaturalist.org/observations/36900116"
+ },
+ "img/inat/pheasant_back_3.jpg": {
+  "taxon": "Cerioporus squamosus",
+  "obs": "https://www.inaturalist.org/observations/248364719"
+ },
+ "img/inat/pheasant_back_4.jpg": {
+  "taxon": "Cerioporus squamosus",
+  "obs": "https://www.inaturalist.org/observations/162386711"
+ },
+ "img/inat/pholiotina_1.jpg": {
+  "taxon": "Pholiotina rugosa",
+  "obs": "https://www.inaturalist.org/observations/341150659"
+ },
+ "img/inat/polyozellus_1.jpg": {
+  "taxon": "Polyozellus atrolazulinus",
+  "obs": "https://www.inaturalist.org/observations/137153523"
+ },
+ "img/inat/polyozellus_2.jpg": {
+  "taxon": "Polyozellus atrolazulinus",
+  "obs": "https://www.inaturalist.org/observations/397322549"
+ },
+ "img/inat/polyozellus_3.jpg": {
+  "taxon": "Polyozellus multiplex",
+  "obs": "https://www.inaturalist.org/observations/131537346"
+ },
+ "img/inat/puffball_2.jpg": {
+  "taxon": "Calvatia booniana",
+  "obs": "https://www.inaturalist.org/observations/28002375"
+ },
+ "img/inat/puffball_3.jpg": {
+  "taxon": "Calvatia booniana",
+  "obs": "https://www.inaturalist.org/observations/41070254"
+ },
+ "img/inat/queen_bolete_1.jpg": {
+  "taxon": "Boletus regineus",
+  "obs": "http://www.inaturalist.org/observations/4677223"
+ },
+ "img/inat/queen_bolete_3.jpg": {
+  "taxon": "Boletus regineus",
+  "obs": "https://www.inaturalist.org/observations/254854398"
+ },
+ "img/inat/queen_bolete_4.jpg": {
+  "taxon": "Boletus regineus",
+  "obs": "https://www.inaturalist.org/observations/189354220"
+ },
+ "img/inat/queen_bolete_5.jpg": {
+  "taxon": "Boletus regineus",
+  "obs": "https://www.inaturalist.org/observations/193193672"
+ },
+ "img/inat/rus_emetica_2.jpg": {
+  "taxon": "Russula emetica",
+  "obs": "https://www.inaturalist.org/observations/400890865"
+ },
+ "img/inat/rus_emetica_3.jpg": {
+  "taxon": "Russula emetica",
+  "obs": "https://www.inaturalist.org/observations/311966547"
+ },
+ "img/inat/rus_xeramp_1.jpg": {
+  "taxon": "Russula xerampelina xerampelina",
+  "obs": "https://www.inaturalist.org/observations/65869848"
+ },
+ "img/inat/rus_xeramp_2.jpg": {
+  "taxon": "Russula xerampelina",
+  "obs": "https://www.inaturalist.org/observations/103454482"
+ },
+ "img/inat/rus_xeramp_3.jpg": {
+  "taxon": "Russula xerampelina",
+  "obs": "https://www.inaturalist.org/observations/140225422"
+ },
+ "img/inat/shaggy_mane_1.jpg": {
+  "taxon": "Coprinus comatus",
+  "obs": "https://www.inaturalist.org/observations/58497477"
+ },
+ "img/inat/shaggy_mane_4.jpg": {
+  "taxon": "Coprinus comatus",
+  "obs": "https://www.inaturalist.org/observations/190373229"
+ },
+ "img/inat/shaggy_mane_5.jpg": {
+  "taxon": "Coprinus comatus",
+  "obs": "https://www.inaturalist.org/observations/98687583"
+ },
+ "img/inat/spring_king_1.jpg": {
+  "taxon": "Boletus rex-veris",
+  "obs": "https://www.inaturalist.org/observations/25778748"
+ },
+ "img/inat/spring_king_2.jpg": {
+  "taxon": "Boletus rex-veris",
+  "obs": "https://www.inaturalist.org/observations/218552951"
+ },
+ "img/inat/stereum_2.jpg": {
+  "taxon": "Stereum lobatum",
+  "obs": "https://www.inaturalist.org/observations/67474437"
+ },
+ "img/inat/stereum_3.jpg": {
+  "taxon": "Stereum hirsutum",
+  "obs": "https://www.inaturalist.org/observations/4969487"
+ },
+ "img/inat/stropharia_1.jpg": {
+  "taxon": "Stropharia rugosoannulata",
+  "obs": "https://www.inaturalist.org/observations/54918686"
+ },
+ "img/inat/stropharia_3.jpg": {
+  "taxon": "Stropharia rugosoannulata",
+  "obs": "https://www.inaturalist.org/observations/81203149"
+ },
+ "img/inat/stropharia_4.jpg": {
+  "taxon": "Stropharia rugosoannulata",
+  "obs": "https://www.inaturalist.org/observations/63194715"
+ },
+ "img/inat/suillus_am_2.jpg": {
+  "taxon": "Suillus americanus",
+  "obs": "https://www.inaturalist.org/observations/97809397"
+ },
+ "img/inat/suillus_e_2.jpg": {
+  "taxon": "Suillus spraguei",
+  "obs": "https://www.inaturalist.org/observations/32864215"
+ },
+ "img/inat/suillus_e_4.jpg": {
+  "taxon": "Suillus spraguei",
+  "obs": "https://www.inaturalist.org/observations/392970134"
+ },
+ "img/inat/suillus_w_1.jpg": {
+  "taxon": "Suillus brevipes",
+  "obs": "https://www.inaturalist.org/observations/91060972"
+ },
+ "img/inat/suillus_w_2.jpg": {
+  "taxon": "Suillus brevipes",
+  "obs": "https://www.inaturalist.org/observations/62855345"
+ },
+ "img/inat/suillus_w_3.jpg": {
+  "taxon": "Suillus brevipes",
+  "obs": "https://www.inaturalist.org/observations/65717520"
+ },
+ "img/inat/trametes_1.jpg": {
+  "taxon": "Trametes versicolor",
+  "obs": "https://www.inaturalist.org/observations/17714364"
+ },
+ "img/inat/trametes_2.jpg": {
+  "taxon": "Trametes versicolor",
+  "obs": "https://www.inaturalist.org/observations/96503798"
+ },
+ "img/inat/trametes_3.jpg": {
+  "taxon": "Trametes versicolor",
+  "obs": "https://www.inaturalist.org/observations/102576165"
+ },
+ "img/inat/trametes_4.jpg": {
+  "taxon": "Trametes versicolor",
+  "obs": "https://www.inaturalist.org/observations/21964832"
+ },
+ "img/inat/tree_cottonwood_2.jpg": {
+  "taxon": "Populus deltoides",
+  "obs": "https://www.inaturalist.org/observations/411673156"
+ },
+ "img/inat/tree_engelmann_1.jpg": {
+  "taxon": "Picea engelmannii",
+  "obs": "https://www.inaturalist.org/observations/28248532"
+ },
+ "img/inat/tree_gambel_1.jpg": {
+  "taxon": "Quercus gambelii",
+  "obs": "https://www.inaturalist.org/observations/16146062"
+ },
+ "img/inat/tree_live_oak_s_2.jpg": {
+  "taxon": "Quercus virginiana",
+  "obs": "https://www.inaturalist.org/observations/48790051"
+ },
+ "img/inat/tree_loblolly_1.jpg": {
+  "taxon": "Pinus taeda",
+  "obs": "https://www.inaturalist.org/observations/19646659"
+ },
+ "img/inat/white_chanterelle_1.jpg": {
+  "taxon": "Cantharellus subalbidus",
+  "obs": "https://www.inaturalist.org/observations/136349995"
+ },
+ "img/inat/white_chanterelle_2.jpg": {
+  "taxon": "Cantharellus subalbidus",
+  "obs": "https://www.inaturalist.org/observations/136752911"
+ },
+ "img/inat/yellowfoot_1.jpg": {
+  "taxon": "Craterellus tubaeformis",
+  "obs": "https://www.inaturalist.org/observations/103161819"
+ },
+ "img/inat/yellowfoot_2.jpg": {
+  "taxon": "Craterellus tubaeformis",
+  "obs": "https://www.inaturalist.org/observations/207505336"
+ },
+ "img/look/angel_wings.jpg": {
+  "taxon": "Pleurocybella porrigens",
+  "obs": "https://www.inaturalist.org/observations/245716506"
+ },
+ "img/look/bitter_bolete.jpg": {
+  "taxon": "Caloboletus rubripes",
+  "obs": "https://www.inaturalist.org/observations/62686542"
+ },
+ "img/look/death_cap.jpg": {
+  "taxon": "Amanita phalloides",
+  "obs": "https://www.inaturalist.org/observations/197463930"
+ },
+ "img/look/destroying_angel.jpg": {
+  "taxon": "Amanita ocreata",
+  "obs": "https://www.inaturalist.org/observations/74378972"
+ },
+ "img/look/dyers_polypore.jpg": {
+  "taxon": "Phaeolus schweinitzii",
+  "obs": "https://www.inaturalist.org/observations/189571766"
+ },
+ "img/look/false_chanterelle.jpg": {
+  "taxon": "Hygrophoropsis aurantiaca",
+  "obs": "https://www.inaturalist.org/observations/176640067"
+ },
+ "img/look/false_morel.jpg": {
+  "taxon": "Gyromitra esculenta",
+  "obs": "https://www.inaturalist.org/observations/22103341"
+ },
+ "img/look/galerina.jpg": {
+  "taxon": "Galerina marginata",
+  "obs": "https://www.inaturalist.org/observations/67633731"
+ },
+ "img/look/jackolantern.jpg": {
+  "taxon": "Omphalotus olivascens",
+  "obs": "https://www.inaturalist.org/observations/193970609"
+ },
+ "img/look/red_bolete.jpg": {
+  "taxon": "Rubroboletus pulcherrimus",
+  "obs": "http://www.inaturalist.org/observations/35261"
+ },
+ "img/look/smiths_amanita.jpg": {
+  "taxon": "Amanita smithiana",
+  "obs": "https://www.inaturalist.org/observations/199801218"
+ },
+ "img/look/verpa.jpg": {
+  "taxon": "Verpa bohemica",
+  "obs": "https://www.inaturalist.org/observations/72066890"
+ },
+ "img/look/woolly_chanterelle.jpg": {
+  "taxon": "Turbinellus floccosus",
+  "obs": "https://www.inaturalist.org/observations/15697417"
+ },
+ "img/look/yellow_milkcap.jpg": {
+  "taxon": "Lactarius xanthogalactus",
+  "obs": "https://www.inaturalist.org/observations/19918002"
+ },
+ "img/sample/chant2.jpg": {
+  "taxon": "Cantharellus californicus",
+  "obs": "https://www.inaturalist.org/observations/418691865"
+ },
+ "img/sample/chanterelle.jpg": {
+  "taxon": "Cantharellus californicus",
+  "obs": "https://www.inaturalist.org/observations/4748080"
+ },
+ "img/sample/coast_live_oak.jpg": {
+  "taxon": "Quercus agrifolia agrifolia",
+  "obs": "https://www.inaturalist.org/observations/136185510"
+ },
+ "img/sample/death_cap.jpg": {
+  "taxon": "Amanita phalloides",
+  "obs": "https://www.inaturalist.org/observations/197463930"
+ },
+ "img/sample/false_chanterelle.jpg": {
+  "taxon": "Hygrophoropsis aurantiaca",
+  "obs": "https://www.inaturalist.org/observations/176640067"
+ },
+ "img/sample/jack_gills.jpg": {
+  "taxon": "Omphalotus olivascens",
+  "obs": "https://www.inaturalist.org/observations/418636538"
+ },
+ "img/sample/jackolantern.jpg": {
+  "taxon": "Omphalotus olivascens",
+  "obs": "https://www.inaturalist.org/observations/193970609"
+ },
+ "img/sample/monterey_pine.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/197437420"
+ },
+ "img/sample/redwood.jpg": {
+  "taxon": "Sequoia sempervirens",
+  "obs": "https://www.inaturalist.org/observations/66493789"
+ },
+ "img/sample/ridges.jpg": {
+  "taxon": "Cantharellus formosus",
+  "obs": "https://www.inaturalist.org/observations/69223121"
+ },
+ "img/sample/woolly_chanterelle.jpg": {
+  "taxon": "Turbinellus floccosus",
+  "obs": "https://www.inaturalist.org/observations/15697417"
+ },
+ "img/trees/american_beech.jpg": {
+  "taxon": "Fagus grandifolia",
+  "obs": "https://www.inaturalist.org/observations/241724096"
+ },
+ "img/trees/american_elm.jpg": {
+  "taxon": "Ulmus americana",
+  "obs": "https://www.inaturalist.org/observations/152069762"
+ },
+ "img/trees/coast_live_oak.jpg": {
+  "taxon": "Quercus agrifolia agrifolia",
+  "obs": "https://www.inaturalist.org/observations/136185510"
+ },
+ "img/trees/douglas_fir.jpg": {
+  "taxon": "Pseudotsuga menziesii menziesii",
+  "obs": "https://www.inaturalist.org/observations/16370494"
+ },
+ "img/trees/eastern_hemlock.jpg": {
+  "taxon": "Tsuga canadensis",
+  "obs": "https://www.inaturalist.org/observations/18843594"
+ },
+ "img/trees/eastern_white_pine.jpg": {
+  "taxon": "Pinus strobus",
+  "obs": "https://www.inaturalist.org/observations/42605335"
+ },
+ "img/trees/madrone.jpg": {
+  "taxon": "Arbutus menziesii",
+  "obs": "https://www.inaturalist.org/observations/230908181"
+ },
+ "img/trees/monterey_pine.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/197437420"
+ },
+ "img/trees/ponderosa_pine.jpg": {
+  "taxon": "Pinus ponderosa",
+  "obs": "https://www.inaturalist.org/observations/28988090"
+ },
+ "img/trees/quaking_aspen.jpg": {
+  "taxon": "Populus tremuloides",
+  "obs": "https://www.inaturalist.org/observations/45563475"
+ },
+ "img/trees/red_fir.jpg": {
+  "taxon": "Abies magnifica shastensis",
+  "obs": "https://www.inaturalist.org/observations/131581632"
+ },
+ "img/trees/red_oak.jpg": {
+  "taxon": "Quercus rubra",
+  "obs": "https://www.inaturalist.org/observations/8477937"
+ },
+ "img/trees/redwood.jpg": {
+  "taxon": "Sequoia sempervirens",
+  "obs": "https://www.inaturalist.org/observations/66493789"
+ },
+ "img/trees/sitka_spruce.jpg": {
+  "taxon": "Picea sitchensis",
+  "obs": "https://www.inaturalist.org/observations/244403356"
+ },
+ "img/trees/sugar_maple.jpg": {
+  "taxon": "Acer saccharum",
+  "obs": "https://www.inaturalist.org/observations/1949481"
+ },
+ "img/trees/tanoak.jpg": {
+  "taxon": "Notholithocarpus densiflorus",
+  "obs": "https://www.inaturalist.org/observations/183048525"
+ },
+ "img/trees/tulip_tree.jpg": {
+  "taxon": "Liriodendron tulipifera",
+  "obs": "https://www.inaturalist.org/observations/84443213"
+ },
+ "img/trees/western_hemlock.jpg": {
+  "taxon": "Tsuga heterophylla",
+  "obs": "https://www.inaturalist.org/observations/181613482"
+ },
+ "img/trees/white_fir.jpg": {
+  "taxon": "Abies concolor",
+  "obs": "https://www.inaturalist.org/observations/351874101"
+ },
+ "img/trees/white_oak.jpg": {
+  "taxon": "Quercus alba",
+  "obs": "https://www.inaturalist.org/observations/15775921"
+ }
+}

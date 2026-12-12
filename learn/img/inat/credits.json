@@ -265,13 +265,6 @@
   "license": "CC0",
   "obs": "http://naturewatch.org.nz/observations/1379424"
  },
- "earthball_1.jpg": {
-  "key": "earthball",
-  "taxon": "Scleroderma stellatum",
-  "by": "Alan Rockefeller",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/260505072"
- },
  "earthball_3.jpg": {
   "key": "earthball",
   "taxon": "Scleroderma citrinum",
@@ -1021,13 +1014,6 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/175085502"
  },
- "black_trumpet_e_3.jpg": {
-  "key": "black_trumpet_e",
-  "taxon": "Craterellus fallax",
-  "by": "Annie Weissman",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/56866175"
- },
  "black_trumpet_e_4.jpg": {
   "key": "black_trumpet_e",
   "taxon": "Craterellus fallax",
@@ -1420,13 +1406,6 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/38699756"
  },
- "tree_gambel_1.jpg": {
-  "key": "tree_gambel",
-  "taxon": "Quercus \u00d7 undulata",
-  "by": "Joey Santore",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/71525905"
- },
  "tree_gambel_2.jpg": {
   "key": "tree_gambel",
   "taxon": "Quercus gambelii",
@@ -1763,13 +1742,6 @@
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/65869848"
  },
- "rus_xeramp_2.jpg": {
-  "key": "rus_xeramp",
-  "taxon": "Russula xerampelina",
-  "by": "Mandy Hackney",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/143077763"
- },
  "rus_xeramp_3.jpg": {
   "key": "rus_xeramp",
   "taxon": "Russula xerampelina",
@@ -1980,13 +1952,6 @@
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/63194715"
  },
- "flammulina_1.jpg": {
-  "key": "flammulina",
-  "taxon": "Flammulina",
-  "by": "Kathryn J. Fegan",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/104338197"
- },
  "flammulina_2.jpg": {
   "key": "flammulina",
   "taxon": "Flammulina velutipes",
@@ -2000,13 +1965,6 @@
   "by": "Alan Rockefeller",
   "license": "CC BY 4.0",
   "obs": "http://www.inaturalist.org/observations/4742705"
- },
- "flammulina_4.jpg": {
-  "key": "flammulina",
-  "taxon": "Flammulina",
-  "by": "Alexis Tinker-Tsavalas",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/36065992"
  },
  "fistulina_e_1.jpg": {
   "key": "fistulina_e",
@@ -2365,13 +2323,6 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/4969487"
  },
- "gano_oreg_1.jpg": {
-  "key": "gano_oreg",
-  "taxon": "Ganoderma oregonense",
-  "by": "Alan Rockefeller",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/100125336"
- },
  "gano_oreg_2.jpg": {
   "key": "gano_oreg",
   "taxon": "Ganoderma oregonense",
@@ -2609,5 +2560,54 @@
   "by": "ashleyrsteel",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/256944675"
+ },
+ "flammulina_4.jpg": {
+  "key": "flammulina",
+  "taxon": "Flammulina velutipes",
+  "by": "Shirley Zundell",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/143142922"
+ },
+ "flammulina_1.jpg": {
+  "key": "flammulina",
+  "taxon": "Flammulina velutipes",
+  "by": "Laurel Meredyk",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/66982172"
+ },
+ "tree_gambel_1.jpg": {
+  "key": "tree_gambel",
+  "taxon": "Quercus gambelii",
+  "by": "Rod",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/16146062"
+ },
+ "gano_oreg_1.jpg": {
+  "key": "gano_oreg",
+  "taxon": "Ganoderma oregonense",
+  "by": "Alex",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/332268474"
+ },
+ "earthball_1.jpg": {
+  "key": "earthball",
+  "taxon": "Scleroderma citrinum",
+  "by": "Will Kuhn",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/98367929"
+ },
+ "rus_xeramp_2.jpg": {
+  "key": "rus_xeramp",
+  "taxon": "Russula xerampelina",
+  "by": "Garth Harwood",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/103454482"
+ },
+ "black_trumpet_e_3.jpg": {
+  "key": "black_trumpet_e",
+  "taxon": "Craterellus fallax",
+  "by": "Jason Webb",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/313646426"
  }
 }
