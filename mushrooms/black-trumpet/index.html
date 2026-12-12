@@ -17,6 +17,8 @@
 <link rel="icon" href="/favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png?v=3">
 <style>
+img{height:auto}
+.nw{white-space:nowrap}
 /* Dec 10: same look as the home page and the course (cream, forest ink, chanterelle gold, Newsreader + InstrumentSans) */
 @font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(/fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:500 900;font-display:swap;src:url(/fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/newsreader-latin-500-italic.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:100 650;font-display:swap;src:url(/fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:651 750;font-display:swap;src:url(/fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:751 1000;font-display:swap;src:url(/fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
 
@@ -92,7 +94,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 /* Dec 12: at-a-glance tiles, photo gallery, look-alike photos, other-region links */
 .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0}
 .glance div{background:var(--sheet);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
-.glance span{display:block;font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.glance div>span{display:block;font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .glance b{display:block;font:800 17px/1.3 InstrumentSans,sans-serif;margin-top:4px}
 .also{margin:14px 0 0;font-size:15px;color:var(--muted)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
@@ -122,7 +124,7 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 </section>
 <main class="col">
 <p class="lede">The months to look for black trumpets in California, region by region, from past records of real finds. Use it to plan which weekends to go out. Rain in the weeks before matters too.</p>
-<div class="glance"><div><span>Peak month</span><b>January</b></div><div><span>Busiest</span><b>December to February</b></div><div><span>Look near</span><b>Tanoak, Coast live oak</b></div><div><span>Easy to confuse with</span><b>No known poisonous look-alikes commonly reported</b></div></div>
+<div class="glance"><div><span>Peak month</span><b>January</b></div><div><span>Busiest</span><b>December to February</b></div><div><span>Look near</span><b>Tanoak and coast live oak</b></div><div><span>Easy to confuse with</span><b>No known poisonous look-alikes commonly reported</b></div></div>
 <section class="band" aria-labelledby="when"><h2 id="when">When they come up</h2>
 <p class="muted">Each bar is the busiest week of that month, compared with the busiest week of the year, counting past finds. The tallest bar is the peak.</p>
 <div class="rows"><div class="row"><div class="head"><h3>North Coast</h3><p>California</p></div>

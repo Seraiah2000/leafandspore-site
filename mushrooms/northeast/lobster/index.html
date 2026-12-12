@@ -17,6 +17,8 @@
 <link rel="icon" href="/favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png?v=3">
 <style>
+img{height:auto}
+.nw{white-space:nowrap}
 /* Dec 10: same look as the home page and the course (cream, forest ink, chanterelle gold, Newsreader + InstrumentSans) */
 @font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(/fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:500 900;font-display:swap;src:url(/fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-style:italic;font-weight:400 900;font-display:swap;src:url(/fonts/newsreader-latin-500-italic.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:100 650;font-display:swap;src:url(/fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:651 750;font-display:swap;src:url(/fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:751 1000;font-display:swap;src:url(/fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
 
@@ -92,7 +94,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 /* Dec 12: at-a-glance tiles, photo gallery, look-alike photos, other-region links */
 .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0}
 .glance div{background:var(--sheet);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
-.glance span{display:block;font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.glance div>span{display:block;font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .glance b{display:block;font:800 17px/1.3 InstrumentSans,sans-serif;margin-top:4px}
 .also{margin:14px 0 0;font-size:15px;color:var(--muted)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
@@ -122,7 +124,7 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 </section>
 <main class="col">
 <p class="lede">The months to look for lobster mushrooms in Pennsylvania, New York, New Jersey and New England, region by region, from past records of real finds. Use it to plan which weekends to go out. Rain in the weeks before matters too.</p>
-<div class="glance"><div><span>Peak month</span><b>July</b></div><div><span>Busiest</span><b>July to August</b></div><div><span>Look near</span><b>Eastern hemlock, Eastern white pine, Northern red oak</b></div><div><span>Rule out first</span><b>Old or rotting lobsters</b></div></div>
+<div class="glance"><div><span>Peak month</span><b>July</b></div><div><span>Busiest</span><b>July to August</b></div><div><span>Look near</span><b>Eastern hemlock, eastern white pine and northern red oak</b></div><div><span>Rule out first</span><b>Old or rotting lobsters</b></div></div>
 <section class="band" aria-labelledby="when"><h2 id="when">When they come up</h2>
 <p class="muted">Each bar is the busiest week of that month, compared with the busiest week of the year, counting past finds. The tallest bar is the peak.</p>
 <div class="rows"><div class="row"><div class="head"><h3>Pennsylvania, southern New York and southern New England</h3><p>Eastern Pennsylvania &amp; the Poconos, Connecticut, Massachusetts</p></div>
@@ -152,7 +154,7 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 <p class="note">From 111 past finds in this region.</p></div></div></section>
 <section class="band" aria-labelledby="where"><h2 id="where">Where to look</h2><p>Under hemlock, pine, beech and oak, where the Russula and Lactarius mushrooms it grows on are common. Mid-summer into early fall.</p>
 <p class="muted" style="margin-top:14px">Learn the trees first. You can spot them all year, long before anything fruits.</p><p class="state">Northeast</p><ul class="trees"><li><b>Eastern hemlock</b><i>Tsuga canadensis</i></li><li><b>Eastern white pine</b><i>Pinus strobus</i></li><li><b>Northern red oak</b><i>Quercus rubra</i></li><li><b>Red spruce</b><i>Picea rubens</i></li><li><b>American beech</b><i>Fagus grandifolia</i></li></ul></section>
-<section class="band" aria-labelledby="look"><h2 id="look">What they look like</h2><p class="muted">Real finds, each identified to species on iNaturalist. Look at the underside, the stem and the base, not just the color.</p><div class="gal"><figure><img src="/learn/img/inat/lobster_1.jpg" alt="Lobster mushroom: Hypomyces lactifluorum" loading="lazy" width="375" height="500"><figcaption><i>Hypomyces lactifluorum</i> · <a href="https://www.inaturalist.org/observations/57491597">Matt D&#x27;Agrosa</a>, CC BY 4.0</figcaption></figure><figure><img src="/learn/img/inat/lobster_2.jpg" alt="Lobster mushroom: Hypomyces lactifluorum" loading="lazy" width="375" height="500"><figcaption><i>Hypomyces lactifluorum</i> · <a href="https://www.inaturalist.org/observations/142827381">Kate Manning</a>, CC0</figcaption></figure></div></section>
+<section class="band" aria-labelledby="look"><h2 id="look">What they look like</h2><p class="muted">Real finds, each identified to species on iNaturalist. Look at the underside, the stem and the base, not just the color.</p><div class="gal"><figure><img src="/learn/img/inat/lobster_1.jpg" alt="Lobster mushroom: Hypomyces lactifluorum" loading="lazy" width="375" height="500"><figcaption><i>Hypomyces lactifluorum</i> · <a href="https://www.inaturalist.org/observations/57491597">Matt D’Agrosa</a>, CC BY 4.0</figcaption></figure><figure><img src="/learn/img/inat/lobster_2.jpg" alt="Lobster mushroom: Hypomyces lactifluorum" loading="lazy" width="375" height="500"><figcaption><i>Hypomyces lactifluorum</i> · <a href="https://www.inaturalist.org/observations/142827381">Kate Manning</a>, CC0</figcaption></figure></div></section>
 <section class="band" aria-labelledby="sure"><h2 id="sure">How to check it</h2>
 <p class="muted">Beginner-friendly: hard to mistake when fresh</p>
 <div class="two"><div><h3>Every one of these</h3><ol class="checks"><li>Bright orange to red crust covering the whole mushroom, inside the &quot;gills&quot; too.</li><li>Firm, heavy and dense, with solid white flesh when you cut it.</li><li>Underneath: blunt, smeared ridges instead of clean gills.</li><li>Growing from the ground under conifers or hardwoods, often half-buried in leaves or needles.</li></ol></div><div><h3>Easy to confuse with</h3><div class="look bad"><div><h3>Old or rotting lobsters<span class=tag>Poisonous</span></h3><p>Soft, wet, purplish-red or moldy, or smelling bad. Spoiled mushrooms make people sick. Leave them.</p></div></div><div class="look"><div><h3>Chanterelles</h3><p>Also orange, but with a stem, a cap and forked ridges, and orange only on the outside surface. Also edible.</p></div></div></div></div></section>
@@ -162,7 +164,7 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 <section class="go"><h2>Learn them before you pick them</h2>
 <p class="muted" style="max-width:60ch">The Leaf &amp; Spore course has a lesson on lobster mushrooms, with the checks to run on every one, the look-alikes that grow beside them, and their trees and months for your part of the country. It uses real photos throughout.</p>
 <a class="cta" href="/learn/">Start the course, free</a>
-<p class="state" style="margin-top:34px">Other season guides</p><ul class="more"><li><a href="/mushrooms/northeast/morel/">Morel</a></li><li><a href="/mushrooms/northeast/chicken/">Chicken of the woods</a></li><li><a href="/mushrooms/northeast/hen/">Hen of the woods</a></li><li><a href="/mushrooms/northeast/lions-mane/">Lion&#x27;s mane</a></li><li><a href="/mushrooms/">All</a></li></ul></section>
+<p class="state" style="margin-top:34px">Other season guides</p><ul class="more"><li><a href="/mushrooms/northeast/morel/">Morel</a></li><li><a href="/mushrooms/northeast/chicken/">Chicken of the woods</a></li><li><a href="/mushrooms/northeast/hen/">Hen of the woods</a></li><li><a href="/mushrooms/northeast/lions-mane/">Lion’s mane</a></li><li><a href="/mushrooms/">All</a></li></ul></section>
 </main>
 <footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made by BeanChair LLC. Timing from GBIF records (iNaturalist and herbarium collections).<nav class="fl" aria-label="More"><a href="/learn/">The course</a><a href="/guides/">Beginner guides</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav></div></footer>
 </body>

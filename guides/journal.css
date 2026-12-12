@@ -1,5 +1,6 @@
 /* Dec 12: editorial layout for the beginner guides (light only, photo-led). Loaded after each page's own styles. */
 :root{color-scheme:light;--paper:#f8f6f1;--sheet:#fff;--ink:#1f2721;--muted:#55635a;--rule:#e2dccf;--kraft:#f1e8d8;--goldink:#834912}
+img{height:auto} /* width/height attributes reserve space; CSS sets the shape */
 body{background:var(--paper)}
 /* masthead: solid, light, sticky */
 .mast{position:sticky;top:0;background:rgb(248 246 241/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:12px 20px;color:var(--ink)}
