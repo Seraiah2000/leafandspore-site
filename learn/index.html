@@ -459,12 +459,12 @@ h2{font:900 25px/1.15 InstrumentSans,system-ui,sans-serif;letter-spacing:-.01em}
 .medals{display:flex;gap:14px;margin:22px 0 0}
 .medal{width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.14),rgba(255,255,255,.03));border:4px solid var(--m);box-shadow:0 5px 0 rgba(0,0,0,.3)}
 .medal small{font:900 10px InstrumentSans;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
-.medal b{display:flex;align-items:center;gap:3px;font:900 22px InstrumentSans;margin-top:2px}.medal svg{width:20px;height:20px}
+.medal b{display:flex;align-items:center;gap:0;font:900 22px InstrumentSans;margin-top:2px}.medal svg{width:20px;height:20px;margin-right:3px}
 .cwhere{margin:18px 0 0;font:800 14px InstrumentSans;color:#d1e4d7}
 .celebrate .quest{margin-top:22px;text-align:left;width:100%;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f6f3ec}
 .celebrate .quest .kicker{color:var(--gold)}.celebrate .quest ul{margin:6px 0 0;padding-left:20px}
 .qwarn{margin:10px 0 0;font-size:14px;color:#ffd0c6;font-weight:700}
-.cnext{margin:18px 0 0;color:#d1e4d7;font-weight:700}.cnext b{color:#ffffff}
+.cnext{margin:18px 0 0;color:#d1e4d7;font-weight:700}.cnext b{display:block;color:#ffffff;font-size:18px;margin-top:2px}
 .celebrate .credits{color:#a6b8ac}.celebrate .credits a{color:#d1e4d7}
 body.celebrating .sheet{background:transparent;border-top-color:transparent}
 .toast{z-index:30}
@@ -680,6 +680,9 @@ html:not(.ls-accounts) .wacct{display:none} /* no accounts until Supabase keys a
 
 .tfrow[hidden]{display:none}
 .rc.on0:not(.on) .tick{color:transparent}
+
+.lwarn{text-align:center;margin-top:-8px}
+.meta.w{color:light-dark(#c8321e,#ff6b55)}
 </style>
 </head>
 <body>

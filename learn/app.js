@@ -454,7 +454,7 @@ const STEPS = {
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
     <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
     <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
-    <p class="meta" style="text-align:center">${esc(LES.chips[0])} · ${esc(LES.level)}${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap)$/.test(LES.chips[2]) ? ` · <span class="${LES.warnchip ? 'w' : ''}">${esc(LES.chips[2].charAt(0).toLowerCase() + LES.chips[2].slice(1))}</span>` : ''}</p>
+    <p class="meta" style="text-align:center">${esc(LES.level)}, ${esc(LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
   },
@@ -714,11 +714,14 @@ const STEPS = {
     if (S.last !== t) { S.streak = S.last === t - 864e5 ? S.streak + 1 : 1; S.last = t; }
     S.done[LES.id] = { at: Date.now(), acc, xp }; S.xp += xp; save();
     const got = ORDER.filter(id => S.done[id]).length, nx = ORDER[ORDER.indexOf(LES.id) + 1];
-    const cr = LES.credits.map(c => `${c[2] ? `<a href="${c[2]}">${esc(c[0])}</a>` : esc(c[0])} (${esc(c[1])})`).join('; ');
+    const byWho = new Map(); LES.credits.forEach(c => { const k = c[0] + '\u0000' + c[1]; if (!byWho.has(k)) byWho.set(k, []); byWho.get(k).push(c[2]); });
+    const cr = [...byWho].map(([k, urls]) => { const [who, lic] = k.split('\u0000'), u = urls.filter(Boolean);
+      if (urls.length === 1) return `${u[0] ? `<a href="${u[0]}">${esc(who)}</a>` : esc(who)} (${esc(lic)})`;
+      return `${esc(who)} (${esc(lic)}, ${u.length === urls.length ? u.map((x, j) => `<a href="${x}">photo ${j + 1}</a>`).join(', ') : urls.length + ' photos'})`; }).join('; ');
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="bigstk" src="${LES.stk}" alt="">` : `<img class="bigstk round" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
-      <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card!' : first ? 'New card' : 'Lesson done'}</div>
+      <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card' : first ? 'New card' : 'Lesson done'}</div>
       <div class="artwrap">${art}</div>
       <div class="cname">${esc(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
@@ -727,11 +730,11 @@ const STEPS = {
         <div class="medal" style="--m:#79c783"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
         <div class="medal" style="--m:#ff8a3d"><small>Streak</small><b><svg style="color:#ff7a1a"><use href="#i-fire"/></svg><span data-n="${S.streak}">0</span></b></div>
       </div>
-      ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? ' · ' : ''}${esc(s.card.when)}</p>` : ''}
+      ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? '<br>' : ''}${esc(s.card.when)}</p>` : ''}
       ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
       <button class="cshare" id="cshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this card</button>
-      ${nx ? `<p class="cnext">Next: <b>${esc(L[nx].title)}</b></p>` : ''}
+      ${nx ? `<p class="cnext">Next lesson<b>${esc(L[nx].title)}</b></p>` : ''}
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? `<form class="cmail" id="cmail" novalidate>
         <p class="kicker">New lessons by email</p><p class="cmt">We add mushrooms and regions as the seasons change. Get a short note when something new is in. Unsubscribe anytime.</p>
         <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
