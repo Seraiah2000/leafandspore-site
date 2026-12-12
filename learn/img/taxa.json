@@ -1566,5 +1566,17 @@
  "img/trees2/white_oak_leaf.jpg": {
   "taxon": "Quercus alba",
   "obs": "https://www.inaturalist.org/observations/172362045"
+ },
+ "img/trees2/yellow_birch_bark.jpg": {
+  "taxon": "Betula alleghaniensis",
+  "obs": "https://www.inaturalist.org/observations/38262683"
+ },
+ "img/trees2/yellow_birch_leaf.jpg": {
+  "taxon": "Betula alleghaniensis",
+  "obs": "https://www.inaturalist.org/observations/30681639"
+ },
+ "img/trees2/yellow_birch_trunk.jpg": {
+  "taxon": "Betula alleghaniensis",
+  "obs": "https://www.inaturalist.org/observations/34566095"
  }
 }

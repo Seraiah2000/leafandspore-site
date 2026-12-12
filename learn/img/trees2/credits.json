@@ -950,5 +950,29 @@
   "by": "Sandy Wolkenberg",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/107007288"
+ },
+ "yellow_birch_leaf.jpg": {
+  "key": "yellow_birch",
+  "view": "leaf",
+  "taxon": "Betula alleghaniensis",
+  "by": "Bill Michalek",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/30681639"
+ },
+ "yellow_birch_bark.jpg": {
+  "key": "yellow_birch",
+  "view": "bark",
+  "taxon": "Betula alleghaniensis",
+  "by": "Daniel Atha",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/38262683"
+ },
+ "yellow_birch_trunk.jpg": {
+  "key": "yellow_birch",
+  "view": "trunk",
+  "taxon": "Betula alleghaniensis",
+  "by": "Ken Kneidel",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/34566095"
  }
 }
