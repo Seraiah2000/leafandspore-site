@@ -85,6 +85,23 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:20px}.strip{gap:3px;height:104px}.mo b{font-size:11px}.lede{font-size:17.5px}.cr{top:64px;font-size:11px}}
 @media(max-width:380px){.mo b{font-size:9.5px}}
 
+/* Dec 12: at-a-glance tiles, photo gallery, look-alike photos, other-region links */
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0}
+.glance div{background:var(--sheet);border:2px solid var(--rule);border-radius:14px;padding:12px 14px}
+.glance span{display:block;font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.glance b{display:block;font:800 17px/1.3 InstrumentSans,sans-serif;margin-top:4px}
+.also{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.gal figure,.look figure{margin:0}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--rule)}
+figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}figcaption a{color:inherit}
+.look.wimg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.look.wimg img{display:block;width:120px;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--rule)}
+.look.wimg figcaption{font-size:12px;margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.pills a{display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--sheet);text-decoration:none;font-weight:800;font-size:15px}
+.soon{margin-top:44px;padding:22px 24px;border-radius:14px;border:2px dashed var(--rule)}
+@media(max-width:700px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.look.wimg{grid-template-columns:92px minmax(0,1fr)}.look.wimg img{width:92px}}
 /* Dec 11: flat buttons and panels, no raised edges */
 .cta{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid var(--golddk)}
 .cta:active{transform:translateY(1px);box-shadow:none}
@@ -101,6 +118,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 </section>
 <main class="col">
 <p class="lede">The months to look for black trumpets in California, region by region, from past records of real finds. Use it to plan which weekends to go out. Rain in the weeks before matters too.</p>
+<div class="glance"><div><span>Peak month</span><b>January</b></div><div><span>Busiest</span><b>December to February</b></div><div><span>Look near</span><b>Tanoak, Coast live oak</b></div><div><span>Easy to confuse with</span><b>No known poisonous look-alikes commonly reported</b></div></div>
 <section class="band" aria-labelledby="when"><h2 id="when">When they come up</h2>
 <p class="muted">Each bar is the busiest week of that month, compared with the busiest week of the year, counting past finds. The tallest bar is the peak.</p>
 <div class="rows"><div class="row"><div class="head"><h3>North Coast</h3><p>California</p></div>
@@ -115,9 +133,10 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 <p class="note">From 123 past finds in this region.</p></div></div></section>
 <section class="band" aria-labelledby="where"><h2 id="where">Where to look</h2><p><b>California.</b> Mixed woods with tanoak, coast live oak and madrone, often in mossy, shady spots. A winter and spring mushroom here.</p>
 <p class="muted" style="margin-top:14px">Learn the trees first. You can spot them all year, long before anything fruits.</p><p class="state">California</p><ul class="trees"><li><b>Tanoak</b><i>Notholithocarpus densiflorus</i></li><li><b>Coast live oak</b><i>Quercus agrifolia</i></li></ul></section>
+<section class="band" aria-labelledby="look"><h2 id="look">What they look like</h2><p class="muted">Real finds, each identified to species on iNaturalist. Look at the underside, the stem and the base, not just the color.</p><div class="gal"><figure><img src="/learn/img/inat/black_trumpet_1.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy"><figcaption><i>Craterellus calicornucopioides</i> · <a href="https://www.inaturalist.org/observations/5888116">Alan Rockefeller</a>, CC BY 4.0</figcaption></figure><figure><img src="/learn/img/inat/black_trumpet_2.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy"><figcaption><i>Craterellus calicornucopioides</i> · <a href="https://www.inaturalist.org/observations/105535908">Cricket Raspet</a>, CC BY 4.0</figcaption></figure></div></section>
 <section class="band" aria-labelledby="sure"><h2 id="sure">How to check it</h2>
 <p class="muted">Beginner-friendly: hard to spot, easy to ID</p>
-<div class="two"><div><h3>Every one of these</h3><ol class="checks"><li>Dark grey to black, shaped like a funnel or a little trumpet.</li><li>Underneath is smooth or faintly wrinkled. No gills.</li><li>Hollow all the way down.</li><li>Usually in tight clusters on the ground under tanoak, live oak or madrone.</li></ol></div><div><h3>Easy to confuse with</h3><div class="look"><h3>No known poisonous look-alikes commonly reported</h3><p>The challenge is seeing them. They blend into dark leaf litter, so when you find one, stop and look carefully around it.</p></div></div></div></section>
+<div class="two"><div><h3>Every one of these</h3><ol class="checks"><li>Dark grey to black, shaped like a funnel or a little trumpet.</li><li>Underneath is smooth or faintly wrinkled. No gills.</li><li>Hollow all the way down.</li><li>Usually in tight clusters on the ground under tanoak, live oak or madrone.</li></ol></div><div><h3>Easy to confuse with</h3><div class="look"><div><h3>No known poisonous look-alikes commonly reported</h3><p>The challenge is seeing them. They blend into dark leaf litter, so when you find one, stop and look carefully around it.</p></div></div></div></div></section>
 <section class="safe" aria-labelledby="safe"><h2 id="safe">Before you eat any</h2><ul><li>Only take fresh, firm ones. Old trumpets go soft fast, and spoiled mushrooms make you sick the way spoiled food does.</li><li>Other small dark mushrooms hide in the same leaf litter. Every one you keep should have the smooth underside and the hollow funnel.</li><li>First time eating any wild mushroom: cook it, eat a small amount, and keep one uncooked mushroom in the fridge for 48 hours in case anyone needs to identify it.</li></ul>
 <p style="margin:12px 0 0">If someone may have eaten a poisonous mushroom, call Poison Control at <a href="tel:18002221222"><b>1-800-222-1222</b></a> (US). These guides were written from published sources and are not yet reviewed by a mycologist. Check every find with an expert.</p></section>
 <section class="go"><h2>Learn them before you pick them</h2>

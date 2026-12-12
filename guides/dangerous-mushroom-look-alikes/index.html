@@ -107,6 +107,37 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 .art .glist{padding-left:0}
 .mast .open{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid #b56719}
 </style>
+<!--media:css--><style>
+/* Dec 12: photo comparisons and visual blocks (tools/guide_media.py) */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 6px}
+.ph{margin:0;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--rule,#dfdad1)}
+.ph figcaption{padding:10px 12px 12px;font-size:14px;line-height:1.4}
+.ph figcaption b{display:block;font-size:16px}
+.ph .sp{display:block;margin-top:4px;font-size:12.5px;color:var(--muted,#5f6d61)}.ph .sp a{color:inherit}
+.ph .k{display:inline-block;margin-top:4px;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.ph.bad,.ph.deadly{border-color:#b8513a}.ph.bad .k,.ph.deadly .k{color:light-dark(#a3402a,#ff9a85)}
+.vlabel{margin:22px 0 0;font:900 13px/1.2 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.art .quick,.quick{padding-left:0;margin-left:0}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 8px;padding:0;list-style:none}
+.quick a{display:block;text-decoration:none;color:inherit;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px;overflow:hidden}
+.quick img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.quick span{display:block;padding:8px 10px 10px;font-weight:800;font-size:14.5px;line-height:1.3}
+.regions{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:15px}
+.regions th,.regions td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule,#dfdad1)}
+.regions th{font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.regions td:first-child{font-weight:800;white-space:nowrap}
+.swatch{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 6px}
+.swatch div{border:2px solid var(--rule,#dfdad1);border-radius:12px;overflow:hidden;background:var(--sheet,#fff)}
+.swatch i{display:block;height:46px;border-bottom:1px solid var(--rule,#dfdad1)}
+.swatch b{display:block;padding:8px 10px 0;font-size:14.5px}.swatch span{display:block;padding:2px 10px 10px;font-size:13px;color:var(--muted,#5f6d61);line-height:1.35}
+.steps{counter-reset:st;list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}
+.steps li{counter-increment:st;position:relative;padding:14px 16px 14px 62px;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--gold,#e39030);color:#321b07;font:900 17px/34px InstrumentSans,sans-serif;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pills a{display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid var(--rule,#dfdad1);background:var(--sheet,#fff);text-decoration:none;font-weight:800;font-size:15px;color:inherit}
+@media(max-width:560px){.regions td:first-child{white-space:normal}.vs{grid-template-columns:repeat(2,minmax(0,1fr))}.ph figcaption{padding:8px 9px 10px}.ph figcaption b{font-size:14.5px}}
+</style><!--/media:css-->
 </head>
 <body>
 <header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a><a class="open" href="/learn/?go">Start the course</a></header>
@@ -115,34 +146,55 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 <div class="art">
 <p class="lede">Most mushroom poisonings happen when someone mistakes one mushroom for another. These are the dangerous ones beginners in North America should learn first, with what they get mistaken for and the details that set them apart.</p>
 <p>None of these checks is enough on its own. They’re the reason to look closely, and the reason to have every find checked in person.</p>
+<!--media:quick--><p class="vlabel">The five to know</p><ul class="quick"><li><a href="#amanita"><img src="/learn/img/look/death_cap.jpg" alt="Death cap and destroying angels" loading="lazy"><span>Death cap and destroying angels</span></a></li><li><a href="#galerina"><img src="/learn/img/look/galerina.jpg" alt="Deadly Galerina" loading="lazy"><span>Deadly Galerina</span></a></li><li><a href="#false-morel"><img src="/learn/img/look/false_morel.jpg" alt="False morels" loading="lazy"><span>False morels</span></a></li><li><a href="#jack"><img src="/learn/img/look/jackolantern.jpg" alt="Jack-o’-lanterns" loading="lazy"><span>Jack-o’-lanterns</span></a></li><li><a href="#parasol"><img src="/learn/img/inat/chl_molyb_1.jpg" alt="Green-spored parasol" loading="lazy"><span>Green-spored parasol</span></a></li></ul><!--/media:quick-->
 
-<h2>Death cap and destroying angels</h2>
+
+
+<h2 id="amanita">Death cap and destroying angels</h2>
 <p><i>Amanita phalloides, Amanita ocreata, Amanita bisporigera and relatives</i></p>
+<!--media:amanita--><div class="vs"><figure class="ph deadly"><img src="/learn/img/look/death_cap.jpg" alt="Death cap (Amanita phalloides)" loading="lazy"><figcaption><b>Death cap</b><span class="k deadly">Deadly</span><span class="sp"><i>Amanita phalloides</i> · Photo <a href="https://www.inaturalist.org/observations/197463930">Andy Kleinhesselink</a>, CC0</span></figcaption></figure><figure class="ph deadly"><img src="/learn/img/look/destroying_angel.jpg" alt="Destroying angel, West (Amanita ocreata)" loading="lazy"><figcaption><b>Destroying angel, West</b><span class="k deadly">Deadly</span><span class="sp"><i>Amanita ocreata</i> · Photo <a href="https://www.inaturalist.org/observations/74378972">Erica Krimmel</a>, CC0</span></figcaption></figure><figure class="ph deadly"><img src="/learn/img/inat/destroying_e_2.jpg" alt="Destroying angel, East (Amanita bisporigera)" loading="lazy"><figcaption><b>Destroying angel, East</b><span class="k deadly">Deadly</span><span class="sp"><i>Amanita bisporigera</i> · Photo <a href="https://www.inaturalist.org/observations/401314960">Judy Dobles</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:amanita-->
+
+
 <p>These cause most deaths from mushroom poisoning. The death cap has a smooth cap that’s often greenish, yellowish or tan. Destroying angels are pure white. All of them have <b>white gills</b>, usually a <b>ring</b> on the stem, and a <b>cup-like sack at the base</b> that’s often hidden under the soil.</p>
 <p>Symptoms usually don’t start for 6 to 24 hours, by which time the toxins are already damaging the liver.</p>
 <div class="pair"><b>Mistaken for</b>Young puffballs, field and button mushrooms, and edible Amanitas such as the coccora.</div>
+<!--media:amanita-mix--><div class="vs"><figure class="ph ok"><img src="/learn/img/inat/giant_puffball_2.jpg" alt="Giant puffball (Calvatia gigantea)" loading="lazy"><figcaption><b>Giant puffball</b><span class="sp"><i>Calvatia gigantea</i> · Photo <a href="https://www.inaturalist.org/observations/41834267">Adam Wilson</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/ag_campestris_1.jpg" alt="Field mushroom (Agaricus campestris)" loading="lazy"><figcaption><b>Field mushroom</b><span class="sp"><i>Agaricus campestris</i> · Photo <a href="https://www.inaturalist.org/observations/53201854">Kevin Speray</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/coccora_1.jpg" alt="Coccora (Amanita calyptroderma)" loading="lazy"><figcaption><b>Coccora</b><span class="sp"><i>Amanita calyptroderma</i> · Photo <a href="https://www.inaturalist.org/observations/255815224">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:amanita-mix-->
+
+
 <div class="pair"><b>The checks</b>Dig up the whole base, never just snap the stem. Cut any “puffball” top to bottom: a real puffball is solid and white all the way through, while a young Amanita shows the outline of a cap and stem inside. Button and field mushrooms have gills that turn pink, then chocolate brown, and no sack at the base.</div>
 
-<h2>Deadly Galerina</h2>
+<h2 id="galerina">Deadly Galerina</h2>
 <p><i>Galerina marginata</i></p>
+<!--media:galerina--><div class="vs"><figure class="ph deadly"><img src="/learn/img/look/galerina.jpg" alt="Deadly Galerina (Galerina marginata)" loading="lazy"><figcaption><b>Deadly Galerina</b><span class="k deadly">Deadly</span><span class="sp"><i>Galerina marginata</i> · Photo <a href="https://www.inaturalist.org/observations/67633731">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/honey_1.jpg" alt="Honey mushroom (Armillaria mellea)" loading="lazy"><figcaption><b>Honey mushroom</b><span class="sp"><i>Armillaria mellea</i> · Photo <a href="https://www.inaturalist.org/observations/58496010">Garrett Taylor</a>, CC0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/flammulina_1.jpg" alt="Velvet foot (Flammulina velutipes)" loading="lazy"><figcaption><b>Velvet foot</b><span class="sp"><i>Flammulina velutipes</i> · Photo <a href="https://www.inaturalist.org/observations/66982172">Laurel Meredyk</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:galerina-->
+
+
 <p>A small, plain brown mushroom that grows on rotting wood. It contains the same liver toxins as the death cap. It has a thin ring and leaves a <b>rusty brown spore print</b>.</p>
 <div class="pair"><b>Mistaken for</b>Honey mushrooms and velvet foot (wild enoki), which also grow in clusters on wood.</div>
 <div class="pair"><b>The checks</b>Honey mushrooms and velvet foot both leave a white spore print. Galerina’s is rusty brown. This is one reason a <a href="/guides/how-to-make-a-spore-print/">spore print</a> is worth making for every new mushroom.</div>
 
-<h2>False morels</h2>
+<h2 id="false-morel">False morels</h2>
 <p><i>Gyromitra species</i></p>
+<!--media:false-morel--><div class="vs"><figure class="ph bad"><img src="/learn/img/look/false_morel.jpg" alt="False morel (Gyromitra esculenta)" loading="lazy"><figcaption><b>False morel</b><span class="k bad">Poisonous</span><span class="sp"><i>Gyromitra esculenta</i> · Photo <a href="https://www.inaturalist.org/observations/22103341">Christian Kahle</a>, CC0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/morel_e_3.jpg" alt="True morel (Morchella americana)" loading="lazy"><figcaption><b>True morel</b><span class="sp"><i>Morchella americana</i> · Photo <a href="http://www.inaturalist.org/observations/4748289">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:false-morel-->
+
+
 <p>False morels have a wrinkled, lobed, brain-like cap, often reddish brown. They contain a toxin that can cause serious illness, and they come up in spring alongside true morels.</p>
 <div class="pair"><b>Mistaken for</b>True morels.</div>
 <div class="pair"><b>The checks</b>A true morel’s cap is covered in pits and ridges like a honeycomb, and the cap is joined to the stem at the bottom. Slice it lengthwise: a true morel is hollow from the tip to the base in one open chamber. A false morel is stuffed with cottony tissue or divided into several chambers.</div>
 
-<h2>Jack-o’-lanterns</h2>
+<h2 id="jack">Jack-o’-lanterns</h2>
 <p><i>Omphalotus olivascens in the West, Omphalotus illudens in the East</i></p>
+<!--media:jack--><div class="vs"><figure class="ph bad"><img src="/learn/img/look/jackolantern.jpg" alt="Jack-o’-lantern, West (Omphalotus olivascens)" loading="lazy"><figcaption><b>Jack-o’-lantern, West</b><span class="k bad">Poisonous</span><span class="sp"><i>Omphalotus olivascens</i> · Photo <a href="https://www.inaturalist.org/observations/193970609">Pen37fd</a>, CC0</span></figcaption></figure><figure class="ph bad"><img src="/learn/img/inat/jackolantern_e_4.jpg" alt="Jack-o’-lantern, East (Omphalotus illudens)" loading="lazy"><figcaption><b>Jack-o’-lantern, East</b><span class="k bad">Poisonous</span><span class="sp"><i>Omphalotus illudens</i> · Photo <a href="https://www.inaturalist.org/observations/325426059">Rorey</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/app/chanterelle.jpg" alt="Golden chanterelle, West (Cantharellus californicus)" loading="lazy"><figcaption><b>Golden chanterelle, West</b><span class="sp"><i>Cantharellus californicus</i> · Photo <a href="https://www.inaturalist.org/observations/4748080">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/chanterelle_y_1.jpg" alt="Golden chanterelle, East (Cantharellus flavus)" loading="lazy"><figcaption><b>Golden chanterelle, East</b><span class="sp"><i>Cantharellus flavus</i> · Photo <a href="https://www.inaturalist.org/observations/129912226">Whitney Mattila</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:jack-->
+
+
 <p>Bright orange mushrooms that grow in clusters from stumps, buried roots or the base of trees. They aren’t usually deadly, but they cause hours of severe vomiting and cramps.</p>
 <div class="pair"><b>Mistaken for</b>Chanterelles.</div>
 <div class="pair"><b>The checks</b>Jack-o’-lanterns have <b>sharp, true gills</b> that are easy to separate, and they’re orange all the way through the stem. Chanterelles have <b>blunt, forking ridges</b> that look melted onto the stem, they’re pale inside, and they usually grow singly or scattered from the ground, not in a tight clump from wood.</div>
 
-<h2>Green-spored parasol</h2>
+<h2 id="parasol">Green-spored parasol</h2>
 <p><i>Chlorophyllum molybdites</i></p>
+<!--media:parasol--><div class="vs"><figure class="ph bad"><img src="/learn/img/inat/chl_molyb_1.jpg" alt="Green-spored parasol (Chlorophyllum molybdites)" loading="lazy"><figcaption><b>Green-spored parasol</b><span class="k bad">Poisonous</span><span class="sp"><i>Chlorophyllum molybdites</i> · Photo <a href="https://www.inaturalist.org/observations/27947453">txaggie90</a>, CC BY 4.0</span></figcaption></figure><figure class="ph ok"><img src="/learn/img/inat/chl_rhacodes_2.jpg" alt="Shaggy parasol (Chlorophyllum brunneum)" loading="lazy"><figcaption><b>Shaggy parasol</b><span class="sp"><i>Chlorophyllum brunneum</i> · Photo <a href="https://www.inaturalist.org/observations/349386126">Karen Kincy</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:parasol-->
+
+
 <p>A large white mushroom with brownish scales that grows in lawns, parks and fields, often in rings. It’s one of the most common causes of mushroom poisoning in North America, mostly severe stomach illness.</p>
 <div class="pair"><b>Mistaken for</b>Parasol mushrooms, shaggy parasols and field mushrooms.</div>
 <div class="pair"><b>The checks</b>Its gills turn greenish grey as it ages, and it leaves a <b>green spore print</b>. Parasols and shaggy parasols leave a white one.</div>

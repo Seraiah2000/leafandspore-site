@@ -107,6 +107,37 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 .art .glist{padding-left:0}
 .mast .open{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid #b56719}
 </style>
+<!--media:css--><style>
+/* Dec 12: photo comparisons and visual blocks (tools/guide_media.py) */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 6px}
+.ph{margin:0;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--rule,#dfdad1)}
+.ph figcaption{padding:10px 12px 12px;font-size:14px;line-height:1.4}
+.ph figcaption b{display:block;font-size:16px}
+.ph .sp{display:block;margin-top:4px;font-size:12.5px;color:var(--muted,#5f6d61)}.ph .sp a{color:inherit}
+.ph .k{display:inline-block;margin-top:4px;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.ph.bad,.ph.deadly{border-color:#b8513a}.ph.bad .k,.ph.deadly .k{color:light-dark(#a3402a,#ff9a85)}
+.vlabel{margin:22px 0 0;font:900 13px/1.2 InstrumentSans,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.art .quick,.quick{padding-left:0;margin-left:0}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 8px;padding:0;list-style:none}
+.quick a{display:block;text-decoration:none;color:inherit;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px;overflow:hidden}
+.quick img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.quick span{display:block;padding:8px 10px 10px;font-weight:800;font-size:14.5px;line-height:1.3}
+.regions{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:15px}
+.regions th,.regions td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule,#dfdad1)}
+.regions th{font:900 12px/1.3 InstrumentSans,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5f6d61)}
+.regions td:first-child{font-weight:800;white-space:nowrap}
+.swatch{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 6px}
+.swatch div{border:2px solid var(--rule,#dfdad1);border-radius:12px;overflow:hidden;background:var(--sheet,#fff)}
+.swatch i{display:block;height:46px;border-bottom:1px solid var(--rule,#dfdad1)}
+.swatch b{display:block;padding:8px 10px 0;font-size:14.5px}.swatch span{display:block;padding:2px 10px 10px;font-size:13px;color:var(--muted,#5f6d61);line-height:1.35}
+.steps{counter-reset:st;list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}
+.steps li{counter-increment:st;position:relative;padding:14px 16px 14px 62px;background:var(--sheet,#fff);border:2px solid var(--rule,#dfdad1);border-radius:14px}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--gold,#e39030);color:#321b07;font:900 17px/34px InstrumentSans,sans-serif;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pills a{display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid var(--rule,#dfdad1);background:var(--sheet,#fff);text-decoration:none;font-weight:800;font-size:15px;color:inherit}
+@media(max-width:560px){.regions td:first-child{white-space:normal}.vs{grid-template-columns:repeat(2,minmax(0,1fr))}.ph figcaption{padding:8px 9px 10px}.ph figcaption b{font-size:14.5px}}
+</style><!--/media:css-->
 </head>
 <body>
 <header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a><a class="open" href="/learn/?go">Start the course</a></header>
@@ -126,12 +157,20 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 <li><b>Chanterelles</b> have blunt, forking ridges that run down the stem, not sharp blade-like gills. Their main look-alike, the jack-o’-lantern, has true gills and grows in clusters from wood.</li>
 <li><b>Chicken of the woods</b> grows as bright orange-and-yellow shelves on wood, with tiny pores underneath. Some people react to it, especially when it grows on conifers or eucalyptus, so it’s one to try carefully.</li>
 <li><b>Lion’s mane</b> is a white clump of hanging spines on hardwood.</li>
-</ul>
+</ul><!--media:starters--><div class="vs"><figure class="ph "><img src="/learn/img/app/hedgehog.jpg" alt="Hedgehog (Hydnum washingtonianum)" loading="lazy"><figcaption><b>Hedgehog</b><span class="sp"><i>Hydnum washingtonianum</i> · Photo <a href="https://www.inaturalist.org/observations/147003719">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure><figure class="ph "><img src="/learn/img/app/chanterelle.jpg" alt="Golden chanterelle (Cantharellus californicus)" loading="lazy"><figcaption><b>Golden chanterelle</b><span class="sp"><i>Cantharellus californicus</i> · Photo <a href="https://www.inaturalist.org/observations/4748080">Alan Rockefeller</a>, CC BY 4.0</span></figcaption></figure><figure class="ph "><img src="/learn/img/inat/chicken_e_1.jpg" alt="Chicken of the woods (Laetiporus sulphureus)" loading="lazy"><figcaption><b>Chicken of the woods</b><span class="sp"><i>Laetiporus sulphureus</i> · Photo <a href="https://www.inaturalist.org/observations/61805691">Bethany Teigen</a>, CC0</span></figcaption></figure><figure class="ph "><img src="/learn/img/inat/lions_mane_1.jpg" alt="Lion’s mane (Hericium erinaceus)" loading="lazy"><figcaption><b>Lion’s mane</b><span class="sp"><i>Hericium erinaceus</i> · Photo <a href="https://www.inaturalist.org/observations/4846446">Katja Schulz</a>, CC BY 4.0</span></figcaption></figure></div><!--/media:starters-->
 <p>Learn one at a time. Find it with someone who knows it, look at the underside, the base and where it’s growing, and only then move on to the next.</p>
 
 <h2>3. Learn the trees and the seasons</h2>
-<p>Many of the best edible mushrooms only grow with certain trees. Chanterelles on the West Coast come up under oaks; black trumpets often grow under tanoak; king boletes pair with pines, spruces and firs. If you can name the trees in your woods, you’ll know where to look and you’ll have one more check on what you found.</p>
+<p>Many of the best edible mushrooms only grow with certain trees. Chanterelles on the West Coast come up under oaks; black trumpets often grow under tanoak; king boletes pair with pines, spruces and firs. In the East, chanterelles come up under oak, beech and hemlock in summer, and hen of the woods comes back to the base of the same big oaks each fall. If you can name the trees in your woods, you’ll know where to look and you’ll have one more check on what you found.</p>
 <p>Timing matters too. Most mushrooms come up a few days to a week after good rain, and each species has its months. A chanterelle in Oregon fruits in fall; in Georgia it’s summer. Our <a href="/mushrooms/">season guides</a> show the busiest months by region.</p>
+<!--media:regions--><p class="vlabel">A year of mushrooms, by region</p>
+<table class="regions"><thead><tr><th>Region</th><th>Spring</th><th>Summer</th><th>Fall and winter</th></tr></thead><tbody>
+<tr><td><a href="/mushrooms/#west">West Coast</a></td><td>Morels, April to June</td><td>Mostly quiet in California</td><td>Chanterelles, black trumpets and hedgehogs, fall through winter</td></tr>
+<tr><td><a href="/mushrooms/#gl">Great Lakes</a></td><td>Morels, April to May</td><td>Chicken of the woods from late summer</td><td>Hen of the woods and lion’s mane in fall</td></tr>
+<tr><td><a href="/mushrooms/#ne">Northeast</a></td><td>Morels, April to May</td><td>Lobster mushrooms, July to August</td><td>Chicken and hen of the woods, August to October</td></tr>
+</tbody></table>
+<p class="muted" style="font-size:15px">From past finds on the season guides. The course also has lessons for the Mountain West, the Southwest and the South.</p><!--/media:regions-->
+
 
 <h2>4. What to bring</h2>
 <ul>
