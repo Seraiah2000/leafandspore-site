@@ -3,11 +3,14 @@
    Never put a secret key (sb_secret_ or service_role) here. Used by /login/ and the course. Setup steps: ACCOUNTS_SETUP.md
    in marketing/drafts/learn-course.
    GOOGLE_LOGIN: set to true only after the Google provider is set up in Supabase; until then the button stays hidden.
+   FOUNDING_CHECKOUT_URL: leave empty while founding members only reserve (no payments). Once BeanChair LLC has a bank
+   account and Stripe, paste a Stripe Payment Link (https://buy.stripe.com/...) here; /founding/ then sends people to pay.
    SUPABASE_LIB: our own copy of supabase-js 2.120.0 (landing/vendor/supabase.js), so no outside CDN is needed. */
 window.LS_CONFIG = {
   SUPABASE_URL: '',
   SUPABASE_ANON_KEY: '',
   GOOGLE_LOGIN: false,
   COURSE_PATH: '/learn/',
-  SUPABASE_LIB: '/vendor/supabase.js'
+  SUPABASE_LIB: '/vendor/supabase.js',
+  FOUNDING_CHECKOUT_URL: ''
 };

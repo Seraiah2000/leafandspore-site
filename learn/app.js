@@ -129,10 +129,11 @@ function home() {
     <button class="pill flame${S.last === today() ? '' : ' cold'}" data-you aria-label="Day streak: ${streakNow()}. See your progress"><svg><use href="#i-fire"/></svg>${streakNow()}</button>
     <button class="pill sp" data-you aria-label="Spores earned: ${S.xp}. See your progress"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</button>
   </header>
-  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'you' ? '<div id="you"></div>' : tab === 'course' ? `${reviewCard()}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'you' ? '<div id="you"></div>' : tab === 'course' ? `${reviewCard()}${foundingCard(doneN)}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
+    <a class="reset flink" href="../founding/?from=app">Founding member price for Plus</a>
     <button class="reset" id="rs">Reset progress</button>
     <div class="acct" id="acct"></div>
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
@@ -150,6 +151,7 @@ function home() {
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
   const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
+  const fx = $('#fdx'); if (fx) fx.onclick = () => { S.fdx = Date.now(); save(); home(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
   if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { const r0 = rankOf(S.xp); S.ch = S.ch || {}; S.ch[weekKey()] = 1; earn(25); sfx('win'); buzz([20, 40, 20]); home(); toast(gains(r0, 'Nice work. +25 spores')); }; }
@@ -303,6 +305,14 @@ function reviewCard() {
   const fan = due.slice(0, 3).map(id => L[id].stk || L[id].round || L[id].hero);
   return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
     <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${due.length} mushrooms are`} starting to fade. About two minutes.</small></span></button>`;
+}
+/* ---------- Founding member pre-sale (Dec 2026): a quiet card after a few lessons, linking to /founding/. Nothing is sold in the app
+   and nothing in the free course changes. Hidden for 30 days after "Not now", and for good once reserved on this device. ---------- */
+function foundingCard(doneN) {
+  if (doneN < 3 || S.fres || localStorage.getItem('ls_founding') || (S.fdx && Date.now() - S.fdx < 30 * 864e5)) return '';
+  return `<div class="fcard"><p class="kicker">Founding members</p>
+    <p><b>Keep $29.99 a year for Plus, for good.</b> Plus is the paid layer we're planning on top of this course. Reserve the founding price now, with no card. Nothing in the free course changes.</p>
+    <div class="frow"><a class="fgo" href="../founding/?from=app">See the offer</a><button class="fno" id="fdx">Not now</button></div></div>`;
 }
 /* ---------- weekly field challenge: something to look for outside. Never about eating. ---------- */
 const CHALLENGES = [

@@ -777,6 +777,13 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .snap:focus-within{outline:2px solid var(--gold);outline-offset:2px}.snapnote{margin:8px 2px 0}
 @media (prefers-reduced-motion:reduce){.up{animation:none}}
 @media (hover:hover) and (min-width:900px){.snap:hover,.mtop button.pill:hover{filter:brightness(1.05)}}
+/* founding member card (pre-sale, Dec 2026) */
+.fcard{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:2px 0 16px;box-shadow:0 1px 0 var(--line)}
+.fcard .kicker{margin:0 0 6px}.fcard p{font:700 15px/1.45 InstrumentSans;color:var(--muted);margin:0}.fcard p b{color:var(--ink);font-weight:900}
+.fcard .frow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.fcard .fgo{background:var(--gold);color:#321b07;text-decoration:none;font:900 15px/1 InstrumentSans;padding:12px 16px;border-radius:10px;box-shadow:0 1px 0 var(--golddk)}
+.fcard .fno{background:none;border:0;color:var(--muted);font:800 15px/1 InstrumentSans;padding:12px 8px;cursor:pointer}
+a.reset.flink{display:block;text-align:center;text-decoration:none}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
