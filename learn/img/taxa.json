@@ -23,6 +23,10 @@
   "taxon": "Hydnum washingtonianum",
   "obs": "https://www.inaturalist.org/observations/147003719"
  },
+ "img/app/hen.jpg": {
+  "taxon": "Grifola frondosa",
+  "obs": "https://www.inaturalist.org/observations/61887392"
+ },
  "img/app/king_bolete.jpg": {
   "taxon": "Boletus edulis grandedulis",
   "obs": "https://www.inaturalist.org/observations/89624454"
@@ -847,6 +851,10 @@
   "taxon": "Trametes versicolor",
   "obs": "https://www.inaturalist.org/observations/21964832"
  },
+ "img/inat/tree_apple_3.jpg": {
+  "taxon": "Malus domestica",
+  "obs": "https://www.inaturalist.org/observations/400320485"
+ },
  "img/inat/tree_cottonwood_2.jpg": {
   "taxon": "Populus deltoides",
   "obs": "https://www.inaturalist.org/observations/411673156"
@@ -967,14 +975,6 @@
   "taxon": "Omphalotus olivascens",
   "obs": "https://www.inaturalist.org/observations/193970609"
  },
- "img/sample/monterey_pine.jpg": {
-  "taxon": "Pinus radiata",
-  "obs": "https://www.inaturalist.org/observations/197437420"
- },
- "img/sample/redwood.jpg": {
-  "taxon": "Sequoia sempervirens",
-  "obs": "https://www.inaturalist.org/observations/66493789"
- },
  "img/sample/ridges.jpg": {
   "taxon": "Cantharellus formosus",
   "obs": "https://www.inaturalist.org/observations/69223121"
@@ -991,6 +991,14 @@
   "taxon": "Ulmus americana",
   "obs": "https://www.inaturalist.org/observations/152069762"
  },
+ "img/trees/bishop_pine.jpg": {
+  "taxon": "Pinus muricata",
+  "obs": "https://www.inaturalist.org/observations/14249745"
+ },
+ "img/trees/black_oak.jpg": {
+  "taxon": "Quercus kelloggii",
+  "obs": "http://www.inaturalist.org/observations/143924"
+ },
  "img/trees/coast_live_oak.jpg": {
   "taxon": "Quercus agrifolia agrifolia",
   "obs": "https://www.inaturalist.org/observations/136185510"
@@ -1006,6 +1014,10 @@
  "img/trees/eastern_white_pine.jpg": {
   "taxon": "Pinus strobus",
   "obs": "https://www.inaturalist.org/observations/42605335"
+ },
+ "img/trees/jeffrey_pine.jpg": {
+  "taxon": "Pinus jeffreyi",
+  "obs": "https://www.inaturalist.org/observations/301109685"
  },
  "img/trees/madrone.jpg": {
   "taxon": "Arbutus menziesii",
@@ -1031,9 +1043,17 @@
   "taxon": "Quercus rubra",
   "obs": "https://www.inaturalist.org/observations/8477937"
  },
+ "img/trees/red_spruce.jpg": {
+  "taxon": "Picea rubens",
+  "obs": "https://www.inaturalist.org/observations/233005701"
+ },
  "img/trees/redwood.jpg": {
   "taxon": "Sequoia sempervirens",
   "obs": "https://www.inaturalist.org/observations/66493789"
+ },
+ "img/trees/shore_pine.jpg": {
+  "taxon": "Pinus contorta",
+  "obs": "https://www.inaturalist.org/observations/26849214"
  },
  "img/trees/sitka_spruce.jpg": {
   "taxon": "Picea sitchensis",
@@ -1042,6 +1062,10 @@
  "img/trees/sugar_maple.jpg": {
   "taxon": "Acer saccharum",
   "obs": "https://www.inaturalist.org/observations/1949481"
+ },
+ "img/trees/sugar_pine.jpg": {
+  "taxon": "Pinus lambertiana",
+  "obs": "https://www.inaturalist.org/observations/312752946"
  },
  "img/trees/tanoak.jpg": {
   "taxon": "Notholithocarpus densiflorus",
@@ -1055,6 +1079,10 @@
   "taxon": "Tsuga heterophylla",
   "obs": "https://www.inaturalist.org/observations/181613482"
  },
+ "img/trees/white_ash.jpg": {
+  "taxon": "Fraxinus americana",
+  "obs": "https://www.inaturalist.org/observations/73696720"
+ },
  "img/trees/white_fir.jpg": {
   "taxon": "Abies concolor",
   "obs": "https://www.inaturalist.org/observations/351874101"
@@ -1062,5 +1090,481 @@
  "img/trees/white_oak.jpg": {
   "taxon": "Quercus alba",
   "obs": "https://www.inaturalist.org/observations/15775921"
+ },
+ "img/trees2/american_beech_bark.jpg": {
+  "taxon": "Fagus grandifolia",
+  "obs": "https://www.inaturalist.org/observations/241724096"
+ },
+ "img/trees2/american_beech_bud.jpg": {
+  "taxon": "Fagus grandifolia",
+  "obs": "https://www.inaturalist.org/observations/75126415"
+ },
+ "img/trees2/american_beech_leaf.jpg": {
+  "taxon": "Fagus grandifolia",
+  "obs": "https://www.inaturalist.org/observations/76297223"
+ },
+ "img/trees2/american_elm_bark.jpg": {
+  "taxon": "Ulmus americana",
+  "obs": "https://www.inaturalist.org/observations/149511450"
+ },
+ "img/trees2/american_elm_form.jpg": {
+  "taxon": "Ulmus americana",
+  "obs": "https://www.inaturalist.org/observations/152069762"
+ },
+ "img/trees2/american_elm_leaf.jpg": {
+  "taxon": "Ulmus americana",
+  "obs": "https://www.inaturalist.org/observations/309022955"
+ },
+ "img/trees2/apple_bark.jpg": {
+  "taxon": "Malus domestica",
+  "obs": "https://www.inaturalist.org/observations/305620264"
+ },
+ "img/trees2/apple_fruit.jpg": {
+  "taxon": "Malus domestica",
+  "obs": "https://www.inaturalist.org/observations/119529984"
+ },
+ "img/trees2/bishop_pine_bark.jpg": {
+  "taxon": "Pinus muricata",
+  "obs": "https://www.inaturalist.org/observations/29684964"
+ },
+ "img/trees2/bishop_pine_cone.jpg": {
+  "taxon": "Pinus muricata",
+  "obs": "https://www.inaturalist.org/observations/339958185"
+ },
+ "img/trees2/bishop_pine_form.jpg": {
+  "taxon": "Pinus muricata",
+  "obs": "https://www.inaturalist.org/observations/339958185"
+ },
+ "img/trees2/bishop_pine_needles.jpg": {
+  "taxon": "Pinus muricata",
+  "obs": "https://www.inaturalist.org/observations/29684964"
+ },
+ "img/trees2/black_oak_acorn.jpg": {
+  "taxon": "Quercus kelloggii",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "img/trees2/black_oak_form.jpg": {
+  "taxon": "Quercus kelloggii",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "img/trees2/black_oak_leaf.jpg": {
+  "taxon": "Quercus kelloggii",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "img/trees2/coast_live_oak_form.jpg": {
+  "taxon": "Quercus agrifolia agrifolia",
+  "obs": "https://www.inaturalist.org/observations/155342165"
+ },
+ "img/trees2/coast_live_oak_leaf.jpg": {
+  "taxon": "Quercus agrifolia agrifolia",
+  "obs": "https://www.inaturalist.org/observations/155342165"
+ },
+ "img/trees2/coast_live_oak_under.jpg": {
+  "taxon": "Quercus agrifolia",
+  "obs": "https://www.inaturalist.org/observations/306196233"
+ },
+ "img/trees2/cottonwood_bark.jpg": {
+  "taxon": "Populus deltoides monilifera",
+  "obs": "https://www.inaturalist.org/observations/223886072"
+ },
+ "img/trees2/cottonwood_form.jpg": {
+  "taxon": "Populus deltoides monilifera",
+  "obs": "https://www.inaturalist.org/observations/223886072"
+ },
+ "img/trees2/cottonwood_leaf.jpg": {
+  "taxon": "Populus deltoides",
+  "obs": "https://www.inaturalist.org/observations/241008971"
+ },
+ "img/trees2/douglas_fir_cone.jpg": {
+  "taxon": "Pseudotsuga menziesii glauca",
+  "obs": "https://www.inaturalist.org/observations/258295780"
+ },
+ "img/trees2/douglas_fir_form.jpg": {
+  "taxon": "Pseudotsuga menziesii menziesii",
+  "obs": "https://www.inaturalist.org/observations/48373556"
+ },
+ "img/trees2/douglas_fir_needles.jpg": {
+  "taxon": "Pseudotsuga menziesii",
+  "obs": "https://www.inaturalist.org/observations/252978435"
+ },
+ "img/trees2/eastern_hemlock_bark.jpg": {
+  "taxon": "Tsuga canadensis",
+  "obs": "https://www.inaturalist.org/observations/326882675"
+ },
+ "img/trees2/eastern_hemlock_form.jpg": {
+  "taxon": "Tsuga canadensis",
+  "obs": "https://www.inaturalist.org/observations/270031942"
+ },
+ "img/trees2/eastern_hemlock_needles.jpg": {
+  "taxon": "Tsuga canadensis",
+  "obs": "https://www.inaturalist.org/observations/65839587"
+ },
+ "img/trees2/eastern_white_pine_bark.jpg": {
+  "taxon": "Pinus strobus",
+  "obs": "https://www.inaturalist.org/observations/9009463"
+ },
+ "img/trees2/eastern_white_pine_cone.jpg": {
+  "taxon": "Pinus strobus",
+  "obs": "https://www.inaturalist.org/observations/396257645"
+ },
+ "img/trees2/eastern_white_pine_form.jpg": {
+  "taxon": "Pinus strobus",
+  "obs": "https://www.inaturalist.org/observations/233640588"
+ },
+ "img/trees2/engelmann_bark.jpg": {
+  "taxon": "Picea engelmannii",
+  "obs": "https://www.inaturalist.org/observations/99883674"
+ },
+ "img/trees2/engelmann_cone.jpg": {
+  "taxon": "Picea engelmannii",
+  "obs": "https://www.inaturalist.org/observations/15254157"
+ },
+ "img/trees2/engelmann_form.jpg": {
+  "taxon": "Picea engelmannii",
+  "obs": "https://www.inaturalist.org/observations/9412260"
+ },
+ "img/trees2/engelmann_needles.jpg": {
+  "taxon": "Picea engelmannii",
+  "obs": "https://www.inaturalist.org/observations/9412260"
+ },
+ "img/trees2/gambel_form.jpg": {
+  "taxon": "Quercus gambelii",
+  "obs": "http://www.inaturalist.org/observations/4396854"
+ },
+ "img/trees2/gambel_leaf.jpg": {
+  "taxon": "Quercus gambelii",
+  "obs": "http://www.inaturalist.org/observations/4396854"
+ },
+ "img/trees2/gambel_trunk.jpg": {
+  "taxon": "Quercus gambelii",
+  "obs": "https://www.inaturalist.org/observations/362635916"
+ },
+ "img/trees2/jeffrey_pine_cone.jpg": {
+  "taxon": "Pinus jeffreyi",
+  "obs": "https://www.inaturalist.org/observations/28988091"
+ },
+ "img/trees2/jeffrey_pine_form.jpg": {
+  "taxon": "Pinus jeffreyi",
+  "obs": "https://www.inaturalist.org/observations/117289783"
+ },
+ "img/trees2/jeffrey_pine_needles.jpg": {
+  "taxon": "Pinus jeffreyi",
+  "obs": "https://www.inaturalist.org/observations/366261174"
+ },
+ "img/trees2/live_oak_s_bark.jpg": {
+  "taxon": "Quercus virginiana",
+  "obs": "https://www.inaturalist.org/observations/103111099"
+ },
+ "img/trees2/live_oak_s_form.jpg": {
+  "taxon": "Quercus virginiana",
+  "obs": "https://www.inaturalist.org/observations/38255577"
+ },
+ "img/trees2/live_oak_s_leaf.jpg": {
+  "taxon": "Quercus virginiana",
+  "obs": "https://www.inaturalist.org/observations/138915079"
+ },
+ "img/trees2/loblolly_bark.jpg": {
+  "taxon": "Pinus taeda",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "img/trees2/loblolly_cone.jpg": {
+  "taxon": "Pinus taeda",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "img/trees2/loblolly_form.jpg": {
+  "taxon": "Pinus taeda",
+  "obs": "https://www.inaturalist.org/observations/67823509"
+ },
+ "img/trees2/loblolly_needles.jpg": {
+  "taxon": "Pinus taeda",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "img/trees2/lodgepole_pine_bark.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/lodgepole_pine_form.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/lodgepole_pine_needles.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/madrone_bark.jpg": {
+  "taxon": "Arbutus menziesii",
+  "obs": "https://www.inaturalist.org/observations/146448777"
+ },
+ "img/trees2/madrone_form.jpg": {
+  "taxon": "Arbutus menziesii",
+  "obs": "https://www.inaturalist.org/observations/146448777"
+ },
+ "img/trees2/madrone_leaf.jpg": {
+  "taxon": "Arbutus menziesii",
+  "obs": "https://www.inaturalist.org/observations/362261159"
+ },
+ "img/trees2/monterey_pine_bark.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/5237069"
+ },
+ "img/trees2/monterey_pine_cone.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/24472398"
+ },
+ "img/trees2/monterey_pine_form.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/5237069"
+ },
+ "img/trees2/monterey_pine_needles.jpg": {
+  "taxon": "Pinus radiata",
+  "obs": "https://www.inaturalist.org/observations/24472398"
+ },
+ "img/trees2/paper_birch_bark.jpg": {
+  "taxon": "Betula papyrifera kenaica",
+  "obs": "https://www.inaturalist.org/observations/6821393"
+ },
+ "img/trees2/paper_birch_form.jpg": {
+  "taxon": "Betula papyrifera",
+  "obs": "https://www.inaturalist.org/observations/73191118"
+ },
+ "img/trees2/paper_birch_leaf.jpg": {
+  "taxon": "Betula papyrifera kenaica",
+  "obs": "https://www.inaturalist.org/observations/6821393"
+ },
+ "img/trees2/ponderosa_pine_bark.jpg": {
+  "taxon": "Pinus ponderosa",
+  "obs": "https://www.inaturalist.org/observations/250012833"
+ },
+ "img/trees2/ponderosa_pine_cone.jpg": {
+  "taxon": "Pinus ponderosa",
+  "obs": "https://www.inaturalist.org/observations/171513680"
+ },
+ "img/trees2/ponderosa_pine_form.jpg": {
+  "taxon": "Pinus ponderosa",
+  "obs": "https://www.inaturalist.org/observations/250012833"
+ },
+ "img/trees2/ponderosa_pine_needles.jpg": {
+  "taxon": "Pinus ponderosa",
+  "obs": "https://www.inaturalist.org/observations/171513680"
+ },
+ "img/trees2/quaking_aspen_bark.jpg": {
+  "taxon": "Populus tremuloides",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "img/trees2/quaking_aspen_form.jpg": {
+  "taxon": "Populus tremuloides",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "img/trees2/quaking_aspen_leaf.jpg": {
+  "taxon": "Populus tremuloides",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "img/trees2/red_alder_bark.jpg": {
+  "taxon": "Alnus rubra",
+  "obs": "https://www.inaturalist.org/observations/116716706"
+ },
+ "img/trees2/red_alder_form.jpg": {
+  "taxon": "Alnus rubra",
+  "obs": "https://www.inaturalist.org/observations/116716706"
+ },
+ "img/trees2/red_alder_leaf.jpg": {
+  "taxon": "Alnus rubra",
+  "obs": "https://www.inaturalist.org/observations/90602898"
+ },
+ "img/trees2/red_fir_bark.jpg": {
+  "taxon": "Abies magnifica",
+  "obs": "https://www.inaturalist.org/observations/55747937"
+ },
+ "img/trees2/red_fir_cone.jpg": {
+  "taxon": "Abies magnifica",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "img/trees2/red_fir_form.jpg": {
+  "taxon": "Abies magnifica",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "img/trees2/red_fir_needles.jpg": {
+  "taxon": "Abies magnifica",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "img/trees2/red_oak_bark.jpg": {
+  "taxon": "Quercus rubra",
+  "obs": "https://www.inaturalist.org/observations/173354377"
+ },
+ "img/trees2/red_oak_form.jpg": {
+  "taxon": "Quercus rubra",
+  "obs": "https://www.inaturalist.org/observations/191235757"
+ },
+ "img/trees2/red_oak_leaf.jpg": {
+  "taxon": "Quercus rubra",
+  "obs": "https://www.inaturalist.org/observations/191235757"
+ },
+ "img/trees2/red_spruce_bark.jpg": {
+  "taxon": "Picea rubens",
+  "obs": "https://www.inaturalist.org/observations/299339715"
+ },
+ "img/trees2/red_spruce_form.jpg": {
+  "taxon": "Picea rubens",
+  "obs": "https://www.inaturalist.org/observations/89095671"
+ },
+ "img/trees2/red_spruce_needles.jpg": {
+  "taxon": "Picea rubens",
+  "obs": "https://www.inaturalist.org/observations/299339715"
+ },
+ "img/trees2/redwood_bark.jpg": {
+  "taxon": "Sequoia sempervirens",
+  "obs": "https://www.inaturalist.org/observations/186931697"
+ },
+ "img/trees2/redwood_form.jpg": {
+  "taxon": "Sequoia sempervirens",
+  "obs": "https://www.inaturalist.org/observations/109900271"
+ },
+ "img/trees2/redwood_needles.jpg": {
+  "taxon": "Sequoia sempervirens",
+  "obs": "https://www.inaturalist.org/observations/374644971"
+ },
+ "img/trees2/shore_pine_bark.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/shore_pine_form.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/shore_pine_needles.jpg": {
+  "taxon": "Pinus contorta murrayana",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "img/trees2/sitka_spruce_bark.jpg": {
+  "taxon": "Picea sitchensis",
+  "obs": "https://www.inaturalist.org/observations/49148917"
+ },
+ "img/trees2/sitka_spruce_form.jpg": {
+  "taxon": "Picea sitchensis",
+  "obs": "https://www.inaturalist.org/observations/69018503"
+ },
+ "img/trees2/sitka_spruce_needles.jpg": {
+  "taxon": "Picea sitchensis",
+  "obs": "https://www.inaturalist.org/observations/229644171"
+ },
+ "img/trees2/subalpine_fir_bark.jpg": {
+  "taxon": "Abies lasiocarpa",
+  "obs": "https://www.inaturalist.org/observations/16174234"
+ },
+ "img/trees2/subalpine_fir_cone.jpg": {
+  "taxon": "Abies lasiocarpa",
+  "obs": "https://www.inaturalist.org/observations/258295753"
+ },
+ "img/trees2/subalpine_fir_form.jpg": {
+  "taxon": "Abies lasiocarpa",
+  "obs": "https://www.inaturalist.org/observations/16174234"
+ },
+ "img/trees2/subalpine_fir_needles.jpg": {
+  "taxon": "Abies lasiocarpa",
+  "obs": "https://www.inaturalist.org/observations/376082436"
+ },
+ "img/trees2/sugar_maple_bark.jpg": {
+  "taxon": "Acer saccharum",
+  "obs": "https://www.inaturalist.org/observations/138816618"
+ },
+ "img/trees2/sugar_maple_fall.jpg": {
+  "taxon": "Acer saccharum",
+  "obs": "https://www.inaturalist.org/observations/138816618"
+ },
+ "img/trees2/sugar_maple_leaf.jpg": {
+  "taxon": "Acer saccharum schneckii",
+  "obs": "https://www.inaturalist.org/observations/127756855"
+ },
+ "img/trees2/sugar_pine_bark.jpg": {
+  "taxon": "Pinus lambertiana",
+  "obs": "https://www.inaturalist.org/observations/125956043"
+ },
+ "img/trees2/sugar_pine_cone.jpg": {
+  "taxon": "Pinus lambertiana",
+  "obs": "https://www.inaturalist.org/observations/337744088"
+ },
+ "img/trees2/sugar_pine_form.jpg": {
+  "taxon": "Pinus lambertiana",
+  "obs": "https://www.inaturalist.org/observations/337744088"
+ },
+ "img/trees2/sycamore_ball.jpg": {
+  "taxon": "Platanus occidentalis",
+  "obs": "https://www.inaturalist.org/observations/107007288"
+ },
+ "img/trees2/sycamore_bark.jpg": {
+  "taxon": "Platanus occidentalis",
+  "obs": "https://www.inaturalist.org/observations/184120728"
+ },
+ "img/trees2/sycamore_form.jpg": {
+  "taxon": "Platanus occidentalis",
+  "obs": "https://www.inaturalist.org/observations/338221855"
+ },
+ "img/trees2/tanoak_close.jpg": {
+  "taxon": "Notholithocarpus densiflorus",
+  "obs": "https://www.inaturalist.org/observations/170604613"
+ },
+ "img/trees2/tanoak_leaf.jpg": {
+  "taxon": "Notholithocarpus densiflorus",
+  "obs": "https://www.inaturalist.org/observations/170604613"
+ },
+ "img/trees2/tulip_tree_bark.jpg": {
+  "taxon": "Liriodendron tulipifera",
+  "obs": "https://www.inaturalist.org/observations/265043285"
+ },
+ "img/trees2/tulip_tree_form.jpg": {
+  "taxon": "Liriodendron tulipifera",
+  "obs": "https://www.inaturalist.org/observations/265043285"
+ },
+ "img/trees2/tulip_tree_leaf.jpg": {
+  "taxon": "Liriodendron tulipifera",
+  "obs": "https://www.inaturalist.org/observations/411578237"
+ },
+ "img/trees2/western_hemlock_cone.jpg": {
+  "taxon": "Tsuga heterophylla",
+  "obs": "https://www.inaturalist.org/observations/97142392"
+ },
+ "img/trees2/western_hemlock_form.jpg": {
+  "taxon": "Tsuga heterophylla",
+  "obs": "https://www.inaturalist.org/observations/145130249"
+ },
+ "img/trees2/western_hemlock_needles.jpg": {
+  "taxon": "Tsuga heterophylla",
+  "obs": "https://www.inaturalist.org/observations/97142392"
+ },
+ "img/trees2/white_ash_bark.jpg": {
+  "taxon": "Fraxinus americana",
+  "obs": "https://www.inaturalist.org/observations/21792801"
+ },
+ "img/trees2/white_ash_leaf.jpg": {
+  "taxon": "Fraxinus americana",
+  "obs": "https://www.inaturalist.org/observations/145014146"
+ },
+ "img/trees2/white_ash_twig.jpg": {
+  "taxon": "Fraxinus americana",
+  "obs": "https://www.inaturalist.org/observations/38764467"
+ },
+ "img/trees2/white_fir_bark.jpg": {
+  "taxon": "Abies concolor concolor",
+  "obs": "https://www.inaturalist.org/observations/6972732"
+ },
+ "img/trees2/white_fir_form.jpg": {
+  "taxon": "Abies concolor concolor",
+  "obs": "https://www.inaturalist.org/observations/6972732"
+ },
+ "img/trees2/white_fir_needles.jpg": {
+  "taxon": "Abies concolor",
+  "obs": "https://www.inaturalist.org/observations/27973506"
+ },
+ "img/trees2/white_oak_bark.jpg": {
+  "taxon": "Quercus alba",
+  "obs": "https://www.inaturalist.org/observations/340252682"
+ },
+ "img/trees2/white_oak_form.jpg": {
+  "taxon": "Quercus alba",
+  "obs": "https://www.inaturalist.org/observations/172362045"
+ },
+ "img/trees2/white_oak_leaf.jpg": {
+  "taxon": "Quercus alba",
+  "obs": "https://www.inaturalist.org/observations/172362045"
  }
 }

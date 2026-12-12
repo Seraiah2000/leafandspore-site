@@ -1,0 +1,954 @@
+{
+ "coast_live_oak_leaf.jpg": {
+  "key": "coast_live_oak",
+  "view": "leaf",
+  "taxon": "Quercus agrifolia agrifolia",
+  "by": "velodrome",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/155342165"
+ },
+ "coast_live_oak_under.jpg": {
+  "key": "coast_live_oak",
+  "view": "under",
+  "taxon": "Quercus agrifolia",
+  "by": "Jonas Katona",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/306196233"
+ },
+ "coast_live_oak_form.jpg": {
+  "key": "coast_live_oak",
+  "view": "form",
+  "taxon": "Quercus agrifolia agrifolia",
+  "by": "velodrome",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/155342165"
+ },
+ "tanoak_leaf.jpg": {
+  "key": "tanoak",
+  "view": "leaf",
+  "taxon": "Notholithocarpus densiflorus",
+  "by": "Jason Schock",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/170604613"
+ },
+ "tanoak_close.jpg": {
+  "key": "tanoak",
+  "view": "close",
+  "taxon": "Notholithocarpus densiflorus",
+  "by": "Jason Schock",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/170604613"
+ },
+ "madrone_bark.jpg": {
+  "key": "madrone",
+  "view": "bark",
+  "taxon": "Arbutus menziesii",
+  "by": "Joshua Zupan",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/146448777"
+ },
+ "madrone_form.jpg": {
+  "key": "madrone",
+  "view": "form",
+  "taxon": "Arbutus menziesii",
+  "by": "Joshua Zupan",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/146448777"
+ },
+ "madrone_leaf.jpg": {
+  "key": "madrone",
+  "view": "leaf",
+  "taxon": "Arbutus menziesii",
+  "by": "Skyler K",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/362261159"
+ },
+ "monterey_pine_form.jpg": {
+  "key": "monterey_pine",
+  "view": "form",
+  "taxon": "Pinus radiata",
+  "by": "David A. Krause",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/5237069"
+ },
+ "monterey_pine_cone.jpg": {
+  "key": "monterey_pine",
+  "view": "cone",
+  "taxon": "Pinus radiata",
+  "by": "Al Kordesch",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/24472398"
+ },
+ "monterey_pine_bark.jpg": {
+  "key": "monterey_pine",
+  "view": "bark",
+  "taxon": "Pinus radiata",
+  "by": "David A. Krause",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/5237069"
+ },
+ "monterey_pine_needles.jpg": {
+  "key": "monterey_pine",
+  "view": "needles",
+  "taxon": "Pinus radiata",
+  "by": "Al Kordesch",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/24472398"
+ },
+ "bishop_pine_needles.jpg": {
+  "key": "bishop_pine",
+  "view": "needles",
+  "taxon": "Pinus muricata",
+  "by": "Anne Parsons",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/29684964"
+ },
+ "bishop_pine_bark.jpg": {
+  "key": "bishop_pine",
+  "view": "bark",
+  "taxon": "Pinus muricata",
+  "by": "Anne Parsons",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/29684964"
+ },
+ "bishop_pine_form.jpg": {
+  "key": "bishop_pine",
+  "view": "form",
+  "taxon": "Pinus muricata",
+  "by": "Christopher Foott",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/339958185"
+ },
+ "bishop_pine_cone.jpg": {
+  "key": "bishop_pine",
+  "view": "cone",
+  "taxon": "Pinus muricata",
+  "by": "Christopher Foott",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/339958185"
+ },
+ "redwood_bark.jpg": {
+  "key": "redwood",
+  "view": "bark",
+  "taxon": "Sequoia sempervirens",
+  "by": "Irene",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/186931697"
+ },
+ "redwood_needles.jpg": {
+  "key": "redwood",
+  "view": "needles",
+  "taxon": "Sequoia sempervirens",
+  "by": "jonsense",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/374644971"
+ },
+ "redwood_form.jpg": {
+  "key": "redwood",
+  "view": "form",
+  "taxon": "Sequoia sempervirens",
+  "by": "Alexander Wentworth",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/109900271"
+ },
+ "douglas_fir_cone.jpg": {
+  "key": "douglas_fir",
+  "view": "cone",
+  "taxon": "Pseudotsuga menziesii glauca",
+  "by": "Will Pearce",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/258295780"
+ },
+ "douglas_fir_needles.jpg": {
+  "key": "douglas_fir",
+  "view": "needles",
+  "taxon": "Pseudotsuga menziesii",
+  "by": "Chris Reardon",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/252978435"
+ },
+ "douglas_fir_form.jpg": {
+  "key": "douglas_fir",
+  "view": "form",
+  "taxon": "Pseudotsuga menziesii menziesii",
+  "by": "David A. Krause",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/48373556"
+ },
+ "white_fir_needles.jpg": {
+  "key": "white_fir",
+  "view": "needles",
+  "taxon": "Abies concolor",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/27973506"
+ },
+ "white_fir_bark.jpg": {
+  "key": "white_fir",
+  "view": "bark",
+  "taxon": "Abies concolor concolor",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/6972732"
+ },
+ "white_fir_form.jpg": {
+  "key": "white_fir",
+  "view": "form",
+  "taxon": "Abies concolor concolor",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/6972732"
+ },
+ "ponderosa_pine_bark.jpg": {
+  "key": "ponderosa_pine",
+  "view": "bark",
+  "taxon": "Pinus ponderosa",
+  "by": "John Brew",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/250012833"
+ },
+ "ponderosa_pine_cone.jpg": {
+  "key": "ponderosa_pine",
+  "view": "cone",
+  "taxon": "Pinus ponderosa",
+  "by": "Alexander Wentworth",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/171513680"
+ },
+ "ponderosa_pine_needles.jpg": {
+  "key": "ponderosa_pine",
+  "view": "needles",
+  "taxon": "Pinus ponderosa",
+  "by": "Alexander Wentworth",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/171513680"
+ },
+ "ponderosa_pine_form.jpg": {
+  "key": "ponderosa_pine",
+  "view": "form",
+  "taxon": "Pinus ponderosa",
+  "by": "John Brew",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/250012833"
+ },
+ "jeffrey_pine_cone.jpg": {
+  "key": "jeffrey_pine",
+  "view": "cone",
+  "taxon": "Pinus jeffreyi",
+  "by": "Jim Morefield",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/28988091"
+ },
+ "jeffrey_pine_needles.jpg": {
+  "key": "jeffrey_pine",
+  "view": "needles",
+  "taxon": "Pinus jeffreyi",
+  "by": "Indio Brown",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/366261174"
+ },
+ "jeffrey_pine_form.jpg": {
+  "key": "jeffrey_pine",
+  "view": "form",
+  "taxon": "Pinus jeffreyi",
+  "by": "Drew Meyer",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/117289783"
+ },
+ "sugar_pine_bark.jpg": {
+  "key": "sugar_pine",
+  "view": "bark",
+  "taxon": "Pinus lambertiana",
+  "by": "sblumen",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/125956043"
+ },
+ "sugar_pine_form.jpg": {
+  "key": "sugar_pine",
+  "view": "form",
+  "taxon": "Pinus lambertiana",
+  "by": "Christopher Foott",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/337744088"
+ },
+ "sugar_pine_cone.jpg": {
+  "key": "sugar_pine",
+  "view": "cone",
+  "taxon": "Pinus lambertiana",
+  "by": "Christopher Foott",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/337744088"
+ },
+ "red_fir_needles.jpg": {
+  "key": "red_fir",
+  "view": "needles",
+  "taxon": "Abies magnifica",
+  "by": "Tim Messick",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "red_fir_cone.jpg": {
+  "key": "red_fir",
+  "view": "cone",
+  "taxon": "Abies magnifica",
+  "by": "Tim Messick",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "red_fir_bark.jpg": {
+  "key": "red_fir",
+  "view": "bark",
+  "taxon": "Abies magnifica",
+  "by": "Bruce Homer-Smith",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/55747937"
+ },
+ "red_fir_form.jpg": {
+  "key": "red_fir",
+  "view": "form",
+  "taxon": "Abies magnifica",
+  "by": "Tim Messick",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/236847788"
+ },
+ "black_oak_leaf.jpg": {
+  "key": "black_oak",
+  "view": "leaf",
+  "taxon": "Quercus kelloggii",
+  "by": "Adam J. Searcy",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "black_oak_acorn.jpg": {
+  "key": "black_oak",
+  "view": "acorn",
+  "taxon": "Quercus kelloggii",
+  "by": "Adam J. Searcy",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "black_oak_form.jpg": {
+  "key": "black_oak",
+  "view": "form",
+  "taxon": "Quercus kelloggii",
+  "by": "Adam J. Searcy",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/317687570"
+ },
+ "sitka_spruce_needles.jpg": {
+  "key": "sitka_spruce",
+  "view": "needles",
+  "taxon": "Picea sitchensis",
+  "by": "giantcicada",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/229644171"
+ },
+ "sitka_spruce_form.jpg": {
+  "key": "sitka_spruce",
+  "view": "form",
+  "taxon": "Picea sitchensis",
+  "by": "Steve Matson",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/69018503"
+ },
+ "sitka_spruce_bark.jpg": {
+  "key": "sitka_spruce",
+  "view": "bark",
+  "taxon": "Picea sitchensis",
+  "by": "Giselle Blythe",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/49148917"
+ },
+ "western_hemlock_needles.jpg": {
+  "key": "western_hemlock",
+  "view": "needles",
+  "taxon": "Tsuga heterophylla",
+  "by": "Kate Manning",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/97142392"
+ },
+ "western_hemlock_cone.jpg": {
+  "key": "western_hemlock",
+  "view": "cone",
+  "taxon": "Tsuga heterophylla",
+  "by": "Kate Manning",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/97142392"
+ },
+ "western_hemlock_form.jpg": {
+  "key": "western_hemlock",
+  "view": "form",
+  "taxon": "Tsuga heterophylla",
+  "by": "Sam Beaumont",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/145130249"
+ },
+ "shore_pine_needles.jpg": {
+  "key": "shore_pine",
+  "view": "needles",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "shore_pine_bark.jpg": {
+  "key": "shore_pine",
+  "view": "bark",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "shore_pine_form.jpg": {
+  "key": "shore_pine",
+  "view": "form",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "white_oak_leaf.jpg": {
+  "key": "white_oak",
+  "view": "leaf",
+  "taxon": "Quercus alba",
+  "by": "Andrew Conboy",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/172362045"
+ },
+ "white_oak_bark.jpg": {
+  "key": "white_oak",
+  "view": "bark",
+  "taxon": "Quercus alba",
+  "by": "Ben Redding",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/340252682"
+ },
+ "white_oak_form.jpg": {
+  "key": "white_oak",
+  "view": "form",
+  "taxon": "Quercus alba",
+  "by": "Andrew Conboy",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/172362045"
+ },
+ "red_oak_leaf.jpg": {
+  "key": "red_oak",
+  "view": "leaf",
+  "taxon": "Quercus rubra",
+  "by": "Sandy Wolkenberg",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/191235757"
+ },
+ "red_oak_bark.jpg": {
+  "key": "red_oak",
+  "view": "bark",
+  "taxon": "Quercus rubra",
+  "by": "William J. Deml",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/173354377"
+ },
+ "red_oak_form.jpg": {
+  "key": "red_oak",
+  "view": "form",
+  "taxon": "Quercus rubra",
+  "by": "Sandy Wolkenberg",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/191235757"
+ },
+ "sugar_maple_leaf.jpg": {
+  "key": "sugar_maple",
+  "view": "leaf",
+  "taxon": "Acer saccharum schneckii",
+  "by": "Will McFarland",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/127756855"
+ },
+ "sugar_maple_bark.jpg": {
+  "key": "sugar_maple",
+  "view": "bark",
+  "taxon": "Acer saccharum",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/138816618"
+ },
+ "sugar_maple_fall.jpg": {
+  "key": "sugar_maple",
+  "view": "fall",
+  "taxon": "Acer saccharum",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/138816618"
+ },
+ "american_beech_bark.jpg": {
+  "key": "american_beech",
+  "view": "bark",
+  "taxon": "Fagus grandifolia",
+  "by": "Deana Tempest Thomas",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/241724096"
+ },
+ "american_beech_leaf.jpg": {
+  "key": "american_beech",
+  "view": "leaf",
+  "taxon": "Fagus grandifolia",
+  "by": "Mason Heberling",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/76297223"
+ },
+ "american_beech_bud.jpg": {
+  "key": "american_beech",
+  "view": "bud",
+  "taxon": "Fagus grandifolia",
+  "by": "Tom Pollard",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/75126415"
+ },
+ "american_elm_bark.jpg": {
+  "key": "american_elm",
+  "view": "bark",
+  "taxon": "Ulmus americana",
+  "by": "Sandy Wolkenberg",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/149511450"
+ },
+ "american_elm_form.jpg": {
+  "key": "american_elm",
+  "view": "form",
+  "taxon": "Ulmus americana",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/152069762"
+ },
+ "american_elm_leaf.jpg": {
+  "key": "american_elm",
+  "view": "leaf",
+  "taxon": "Ulmus americana",
+  "by": "Nelson Chu Pavlosky",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/309022955"
+ },
+ "white_ash_leaf.jpg": {
+  "key": "white_ash",
+  "view": "leaf",
+  "taxon": "Fraxinus americana",
+  "by": "Elizabeth Axley",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/145014146"
+ },
+ "white_ash_bark.jpg": {
+  "key": "white_ash",
+  "view": "bark",
+  "taxon": "Fraxinus americana",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/21792801"
+ },
+ "white_ash_twig.jpg": {
+  "key": "white_ash",
+  "view": "twig",
+  "taxon": "Fraxinus americana",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/38764467"
+ },
+ "tulip_tree_bark.jpg": {
+  "key": "tulip_tree",
+  "view": "bark",
+  "taxon": "Liriodendron tulipifera",
+  "by": "Anne Parker",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/265043285"
+ },
+ "tulip_tree_form.jpg": {
+  "key": "tulip_tree",
+  "view": "form",
+  "taxon": "Liriodendron tulipifera",
+  "by": "Anne Parker",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/265043285"
+ },
+ "tulip_tree_leaf.jpg": {
+  "key": "tulip_tree",
+  "view": "leaf",
+  "taxon": "Liriodendron tulipifera",
+  "by": "micah_lee",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/411578237"
+ },
+ "quaking_aspen_bark.jpg": {
+  "key": "quaking_aspen",
+  "view": "bark",
+  "taxon": "Populus tremuloides",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "quaking_aspen_leaf.jpg": {
+  "key": "quaking_aspen",
+  "view": "leaf",
+  "taxon": "Populus tremuloides",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "quaking_aspen_form.jpg": {
+  "key": "quaking_aspen",
+  "view": "form",
+  "taxon": "Populus tremuloides",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/364161914"
+ },
+ "eastern_white_pine_bark.jpg": {
+  "key": "eastern_white_pine",
+  "view": "bark",
+  "taxon": "Pinus strobus",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/9009463"
+ },
+ "eastern_white_pine_cone.jpg": {
+  "key": "eastern_white_pine",
+  "view": "cone",
+  "taxon": "Pinus strobus",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/396257645"
+ },
+ "eastern_white_pine_form.jpg": {
+  "key": "eastern_white_pine",
+  "view": "form",
+  "taxon": "Pinus strobus",
+  "by": "Ben Redding",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/233640588"
+ },
+ "eastern_hemlock_bark.jpg": {
+  "key": "eastern_hemlock",
+  "view": "bark",
+  "taxon": "Tsuga canadensis",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/326882675"
+ },
+ "eastern_hemlock_needles.jpg": {
+  "key": "eastern_hemlock",
+  "view": "needles",
+  "taxon": "Tsuga canadensis",
+  "by": "Lottery Discountz",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/65839587"
+ },
+ "eastern_hemlock_form.jpg": {
+  "key": "eastern_hemlock",
+  "view": "form",
+  "taxon": "Tsuga canadensis",
+  "by": "Jonny Tostenson",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/270031942"
+ },
+ "red_spruce_needles.jpg": {
+  "key": "red_spruce",
+  "view": "needles",
+  "taxon": "Picea rubens",
+  "by": "Alex Abair",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/299339715"
+ },
+ "red_spruce_bark.jpg": {
+  "key": "red_spruce",
+  "view": "bark",
+  "taxon": "Picea rubens",
+  "by": "Alex Abair",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/299339715"
+ },
+ "red_spruce_form.jpg": {
+  "key": "red_spruce",
+  "view": "form",
+  "taxon": "Picea rubens",
+  "by": "Siddarth Machado",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/89095671"
+ },
+ "cottonwood_bark.jpg": {
+  "key": "tree_cottonwood",
+  "view": "bark",
+  "taxon": "Populus deltoides monilifera",
+  "by": "infiniteuniverse",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/223886072"
+ },
+ "cottonwood_form.jpg": {
+  "key": "tree_cottonwood",
+  "view": "form",
+  "taxon": "Populus deltoides monilifera",
+  "by": "infiniteuniverse",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/223886072"
+ },
+ "cottonwood_leaf.jpg": {
+  "key": "tree_cottonwood",
+  "view": "leaf",
+  "taxon": "Populus deltoides",
+  "by": "Marilynn Miller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/241008971"
+ },
+ "apple_fruit.jpg": {
+  "key": "tree_apple",
+  "view": "fruit",
+  "taxon": "Malus domestica",
+  "by": "Jason Swanson",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/119529984"
+ },
+ "apple_bark.jpg": {
+  "key": "tree_apple",
+  "view": "bark",
+  "taxon": "Malus domestica",
+  "by": "Seth G. Breeding",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/305620264"
+ },
+ "live_oak_s_form.jpg": {
+  "key": "tree_live_oak_s",
+  "view": "form",
+  "taxon": "Quercus virginiana",
+  "by": "Lauren Gillett",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/38255577"
+ },
+ "live_oak_s_leaf.jpg": {
+  "key": "tree_live_oak_s",
+  "view": "leaf",
+  "taxon": "Quercus virginiana",
+  "by": "Nonbinary-Naturalist",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/138915079"
+ },
+ "live_oak_s_bark.jpg": {
+  "key": "tree_live_oak_s",
+  "view": "bark",
+  "taxon": "Quercus virginiana",
+  "by": "Nonbinary-Naturalist",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/103111099"
+ },
+ "loblolly_bark.jpg": {
+  "key": "tree_loblolly",
+  "view": "bark",
+  "taxon": "Pinus taeda",
+  "by": "ashleyrsteel",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "loblolly_cone.jpg": {
+  "key": "tree_loblolly",
+  "view": "cone",
+  "taxon": "Pinus taeda",
+  "by": "ashleyrsteel",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "loblolly_needles.jpg": {
+  "key": "tree_loblolly",
+  "view": "needles",
+  "taxon": "Pinus taeda",
+  "by": "ashleyrsteel",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/195232690"
+ },
+ "loblolly_form.jpg": {
+  "key": "tree_loblolly",
+  "view": "form",
+  "taxon": "Pinus taeda",
+  "by": "Sophia K",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/67823509"
+ },
+ "engelmann_cone.jpg": {
+  "key": "tree_engelmann",
+  "view": "cone",
+  "taxon": "Picea engelmannii",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/15254157"
+ },
+ "engelmann_bark.jpg": {
+  "key": "tree_engelmann",
+  "view": "bark",
+  "taxon": "Picea engelmannii",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/99883674"
+ },
+ "engelmann_form.jpg": {
+  "key": "tree_engelmann",
+  "view": "form",
+  "taxon": "Picea engelmannii",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/9412260"
+ },
+ "engelmann_needles.jpg": {
+  "key": "tree_engelmann",
+  "view": "needles",
+  "taxon": "Picea engelmannii",
+  "by": "CK2AZ",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/9412260"
+ },
+ "gambel_leaf.jpg": {
+  "key": "tree_gambel",
+  "view": "leaf",
+  "taxon": "Quercus gambelii",
+  "by": "Evan M. Raskin",
+  "license": "CC BY 4.0",
+  "obs": "http://www.inaturalist.org/observations/4396854"
+ },
+ "gambel_form.jpg": {
+  "key": "tree_gambel",
+  "view": "form",
+  "taxon": "Quercus gambelii",
+  "by": "Evan M. Raskin",
+  "license": "CC BY 4.0",
+  "obs": "http://www.inaturalist.org/observations/4396854"
+ },
+ "gambel_trunk.jpg": {
+  "key": "tree_gambel",
+  "view": "trunk",
+  "taxon": "Quercus gambelii",
+  "by": "Indio Brown",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/362635916"
+ },
+ "paper_birch_bark.jpg": {
+  "key": "paper_birch",
+  "view": "bark",
+  "taxon": "Betula papyrifera kenaica",
+  "by": "Matt Bowser",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/6821393"
+ },
+ "paper_birch_form.jpg": {
+  "key": "paper_birch",
+  "view": "form",
+  "taxon": "Betula papyrifera",
+  "by": "Nick Kleinschmidt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/73191118"
+ },
+ "paper_birch_leaf.jpg": {
+  "key": "paper_birch",
+  "view": "leaf",
+  "taxon": "Betula papyrifera kenaica",
+  "by": "Matt Bowser",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/6821393"
+ },
+ "red_alder_bark.jpg": {
+  "key": "red_alder",
+  "view": "bark",
+  "taxon": "Alnus rubra",
+  "by": "David Rankin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/116716706"
+ },
+ "red_alder_leaf.jpg": {
+  "key": "red_alder",
+  "view": "leaf",
+  "taxon": "Alnus rubra",
+  "by": "Ed Alverson",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/90602898"
+ },
+ "red_alder_form.jpg": {
+  "key": "red_alder",
+  "view": "form",
+  "taxon": "Alnus rubra",
+  "by": "David Rankin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/116716706"
+ },
+ "lodgepole_pine_needles.jpg": {
+  "key": "lodgepole_pine",
+  "view": "needles",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "lodgepole_pine_bark.jpg": {
+  "key": "lodgepole_pine",
+  "view": "bark",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "lodgepole_pine_form.jpg": {
+  "key": "lodgepole_pine",
+  "view": "form",
+  "taxon": "Pinus contorta murrayana",
+  "by": "Matt Lavin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/102090955"
+ },
+ "subalpine_fir_form.jpg": {
+  "key": "subalpine_fir",
+  "view": "form",
+  "taxon": "Abies lasiocarpa",
+  "by": "David Anderson",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/16174234"
+ },
+ "subalpine_fir_bark.jpg": {
+  "key": "subalpine_fir",
+  "view": "bark",
+  "taxon": "Abies lasiocarpa",
+  "by": "David Anderson",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/16174234"
+ },
+ "subalpine_fir_needles.jpg": {
+  "key": "subalpine_fir",
+  "view": "needles",
+  "taxon": "Abies lasiocarpa",
+  "by": "Michael Paluch",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/376082436"
+ },
+ "subalpine_fir_cone.jpg": {
+  "key": "subalpine_fir",
+  "view": "cone",
+  "taxon": "Abies lasiocarpa",
+  "by": "Will Pearce",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/258295753"
+ },
+ "sycamore_bark.jpg": {
+  "key": "sycamore",
+  "view": "bark",
+  "taxon": "Platanus occidentalis",
+  "by": "William J. Deml",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/184120728"
+ },
+ "sycamore_form.jpg": {
+  "key": "sycamore",
+  "view": "form",
+  "taxon": "Platanus occidentalis",
+  "by": "poisonedbymicroplastic",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/338221855"
+ },
+ "sycamore_ball.jpg": {
+  "key": "sycamore",
+  "view": "ball",
+  "taxon": "Platanus occidentalis",
+  "by": "Sandy Wolkenberg",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/107007288"
+ }
+}

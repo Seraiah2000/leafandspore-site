@@ -144,7 +144,7 @@ function buildTrail(nx) {
       const img = l.kind === 'review' ? REVIEW_ICON.replace('<svg ', '<svg class="s icon" ')
         : l.fan ? l.fan.map((f, j) => `<img class="s" src="${f}" alt="" style="--r:${(j - (l.fan.length - 1) / 2) * 16}deg;margin-left:${(j - (l.fan.length - 1) / 2) * 20}px;width:64px;height:64px">`).join('')
         : l.stk ? `<img class="s" src="${l.stk}" alt="" style="--r:${i % 2 ? 6 : -6}deg">` : `<img class="s round" src="${l.round || l.hero}" alt="">`;
-      btn.innerHTML = `<span class="coin"></span>${img}${done ? `<span class="tick">${TICK}</span>` : ''}${now ? `<span class="bubble">${doneAny() ? 'NEXT' : 'START'}</span>` : ''}<span class="name">${esc(l.kind === 'review' ? 'Unit review' : l.title)}</span>`;
+      btn.innerHTML = `<span class="coin"></span>${img}${done ? `<span class="tick">${TICK}</span>` : ''}${now ? `<span class="bubble">${doneAny() ? 'NEXT' : 'START'}</span>` : ''}<span class="name">${esc(l.kind === 'review' ? 'Unit review' : l.kind === 'find' ? 'Where to look' : l.title)}</span>`;
       btn.setAttribute('aria-label', `${l.title}${done ? ', done' : st === 'lock' ? ', locked' : ''}`);
       btn.onclick = () => {
         if (st === 'lock') { btn.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); buzz([20, 30, 20]); toast(`Finish “${L[ORDER[ORDER.indexOf(id) - 1]].title}” first.`); return; }
@@ -275,7 +275,7 @@ const CHALLENGES = [
   ['Underneath', 'Find any mushroom and look at its underside without picking it. Gills, pores, ridges or teeth?'],
   ['On wood', 'Find a mushroom or bracket growing on wood. Living tree or dead log?'],
   ['Name the tree', 'Find a mushroom on the ground and name the nearest tree using what you learned.'],
-  ['Spore print', 'Pick one mushroom you won’t eat, leave its cap on paper overnight, and note the colour.'],
+  ['Spore print', 'Pick one mushroom you won’t eat, leave its cap on paper overnight, and note the color.'],
   ['After the rain', 'Go out two or three days after a good rain and count how many kinds of mushroom you see.'],
   ['Ring check', 'Find a mushroom with a ring on its stem. Look at the base too, gently, without picking.'],
   ['Three of a kind', 'Find three mushrooms that look different from each other and photograph each underside.'],
@@ -351,7 +351,7 @@ function pickLevel() {
     <div class="rhead"><h1>How well do you know mushrooms?</h1><p>No wrong answer. It decides which lessons open first.</p></div>
     <div class="rlist lvl">${opts.map(o => `<button class="lvcard${S.level === o[0] ? ' on' : ''}" data-l="${o[0]}"><img src="${o[1]}" alt=""><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div>
     <p class="draftnote" style="margin-top:18px">Everyone starts with three short safety lessons, even experts.</p>
-    <p class="draftnote agree">The course teaches you to recognise mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
+    <p class="draftnote agree">The course teaches you to recognize mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
     sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
     b.classList.add('on'); setTimeout(() => start(nextUp()), 180);
@@ -452,7 +452,7 @@ const STEPS = {
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
-    <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : 'Lesson ' + (here + 1)}</p>
+    <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
     <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${esc(LES.chips[0])} · ${esc(LES.level)}${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap)$/.test(LES.chips[2]) ? ` · <span class="${LES.warnchip ? 'w' : ''}">${esc(LES.chips[2].charAt(0).toLowerCase() + LES.chips[2].slice(1))}</span>` : ''}</p>
     <p class="lblurb">${esc(LES.blurb)}</p>`;
@@ -545,6 +545,88 @@ const STEPS = {
       if (found === need) { tries++; if (!miss) rights++; sheetState('ok', s.done[0] || `That\u2019s all ${need}`, s.done[1], 'Continue'); }
     }));
   },
+  multi(el, s) {
+    /* tap every answer that applies, then Check. opts: [{img?, name, ok}] */
+    const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5), need = s.opts.filter(o => o.ok).length;
+    const pics = s.opts.every(o => o.img);
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted" id="mhint">${esc(s.sub || `Tap every one that fits. There ${need === 1 ? 'is 1' : 'are ' + need}.`)}</p>
+    <div class="${pics ? 'pick trees multi' : 'ans multi'}">${order.map(i => { const o = s.opts[i]; return pics
+      ? `<button class="opt" data-i="${i}" aria-pressed="false"><img src="${o.img}" alt=""><span>${esc(o.name)}</span><i class="mk" aria-hidden="true">✓</i></button>`
+      : `<button class="an" data-i="${i}" aria-pressed="false">${esc(o.name)}<i class="mk" aria-hidden="true">✓</i></button>`; }).join('')}</div>`;
+    sheetState('', '', '', 'Check', false);
+    let done = false; const sel = new Set(), btns = [...el.querySelectorAll('.multi button')];
+    const check = () => {
+      const bad = [...sel].filter(i => !s.opts[i].ok), missed = s.opts.map((o, i) => i).filter(i => s.opts[i].ok && !sel.has(i));
+      if (!bad.length && !missed.length) { done = true; btns.forEach(b => { if (sel.has(+b.dataset.i)) b.classList.add('right'); }); right(s.right[0], s.right[1], btns.find(b => sel.has(+b.dataset.i)), 15); return; }
+      btns.forEach(b => { const i = +b.dataset.i; if (bad.includes(i)) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); sel.delete(i); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); } });
+      const why = bad.map(i => s.opts[i].why).filter(Boolean)[0];
+      wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You’re missing ${missed.length}. Keep going.`));
+      const back = onGo; onGo = () => { back(); go.disabled = !sel.size; onGo = sel.size ? check : null; };
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      if (done || sheet.classList.contains('no')) return; const i = +b.dataset.i; sfx('flip');
+      if (sel.has(i)) sel.delete(i); else sel.add(i);
+      b.classList.remove('wrong'); b.classList.toggle('sel', sel.has(i)); b.setAttribute('aria-pressed', sel.has(i));
+      go.disabled = !sel.size; onGo = sel.size ? check : null;
+    }));
+  },
+  tf(el, s) {
+    /* a run of statements, each answered with one of two labels. items: [[text, 1|0, why]] */
+    const A = s.labels || ['True', 'Myth']; let i = 0, misses = 0;
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    <div class="tfcard" id="tfc" aria-live="polite"></div><p class="tfwhy" id="tfw" aria-live="polite"></p>
+    <div class="tfrow"><button class="an tfb" data-a="1">${esc(A[0])}</button><button class="an tfb" data-a="0">${esc(A[1])}</button></div>
+    <p class="muted" id="tfl" style="text-align:center"></p>`;
+    sheetState('', '', '', 'Continue', false);
+    const card = $('#tfc'), why = $('#tfw'), btns = [...el.querySelectorAll('.tfb')]; let lock = false;
+    const show = () => { card.textContent = s.items[i][0]; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); $('#tfl').textContent = `${i + 1} of ${s.items.length}`; btns.forEach(b => { b.className = 'an tfb'; b.disabled = false; }); lock = false; };
+    btns.forEach(b => b.addEventListener('click', () => {
+      if (lock) return; const it = s.items[i], ok = +b.dataset.a === it[1];
+      const nextI = () => { i++; if (i < s.items.length) { why.textContent = ''; show(); sheetState('', '', '', 'Continue', false); onGo = null; }
+          else { tries++; if (!misses) rights++; el.querySelector('.tfrow').hidden = true; $('#tfl').textContent = ''; card.textContent = s.done ? s.done[1] : 'All done.'; why.textContent = '';
+            sheetState('ok', misses ? 'Done' : 'All correct', misses ? `${misses} to look at again next time.` : `${s.items.length} out of ${s.items.length}.`, 'Continue'); onGo = null; } };
+      if (ok) {
+        lock = true; b.classList.add('right'); addXP(5, b); buzz(15); sfx('ok');
+        why.innerHTML = `<b>${esc(it[1] ? A[0] : A[1])}.</b> ${esc(it[2])}`;
+        sheetState('', '', '', i + 1 < s.items.length ? 'Next' : 'Finish', true); onGo = nextI;
+      } else {
+        /* two choices, so a second try teaches nothing: show the answer and the reason, and move on */
+        lock = true; misses++; b.classList.add('wrong'); btns.find(x => x !== b).classList.add('right'); buzz([30, 40, 30]); sfx('no');
+        why.innerHTML = `<span style="color:var(--coral)">${esc(it[1] ? A[0] : A[1])}.</span> ${esc(it[2])}`;
+        sheetState('', '', '', i + 1 < s.items.length ? 'Next' : 'Finish', true); onGo = nextI;
+      }
+    }));
+    show();
+  },
+  order(el, s) {
+    /* tap the steps in the right order. items are given in the correct order. */
+    const order = s.items.map((o, i) => i).sort(() => Math.random() - .5); let k = 0, misses = 0;
+    if (order.every((v, i) => v === i)) order.reverse();
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub || 'Tap them in order, first to last.')}</p>
+    <ol class="ordone" id="ordone"></ol><div class="ordpool">${order.map(i => `<button class="an ordb" data-i="${i}">${esc(s.items[i][0])}</button>`).join('')}</div><p class="tfwhy" id="ordw" aria-live="polite"></p>`;
+    sheetState('', '', '', 'Continue', false);
+    el.querySelectorAll('.ordb').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      if (i === k) { const li = document.createElement('li'); li.innerHTML = `<b>${esc(s.items[i][0])}</b>${s.items[i][1] ? `<span>${esc(s.items[i][1])}</span>` : ''}`; $('#ordone').append(li); b.remove(); k++; addXP(5, li); buzz(15); sfx('ok'); $('#ordw').textContent = '';
+        if (k === s.items.length) { tries++; if (!misses) rights++; sheetState('ok', s.done ? s.done[0] : 'In order', s.done ? s.done[1] : '', 'Continue'); } }
+      else { misses++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); buzz([30, 40, 30]); sfx('no'); $('#ordw').innerHTML = `<span style="color:var(--coral)">Not yet.</span> ${esc(s.hint || 'Something else comes before that.')}`; }
+    }));
+  },
+  meet(el, s) {
+    /* get to know one tree: a strip of photos (leaf, bark, whole tree), then its tells to tick off */
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.latin ? `<p class="mlatin">${esc(s.latin)}</p>` : ''}
+    <div class="mstrip" tabindex="0" aria-label="Photos of ${esc(s.h)}. Swipe for more.">${s.photos.map(p => `<figure><img src="${p.img}" alt="${esc(s.h)}${p.cap ? ': ' + esc(p.cap.toLowerCase()) : ''}">${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
+    ${s.photos.length > 1 ? `<p class="mswipe">Swipe for ${s.photos.length - 1} more photo${s.photos.length > 2 ? 's' : ''}.</p>` : ''}
+    <p class="muted">Read each tell, then tap to tick it.</p>
+    <div class="rv">${s.cards.map((c, i) => `<button class="rc on0" data-i="${i}" aria-label="${esc(c)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt"><span class="rd" style="max-height:none;color:var(--ink)">${esc(c)}</span></span><span class="tick" aria-hidden="true">✓</span></button>`).join('')}</div>
+    ${s.where ? `<p class="mnote"><b>Where it grows.</b> ${esc(s.where)}</p>` : ''}${s.under ? `<p class="mnote"><b>Mushrooms to look for.</b> ${esc(s.under)}</p>` : ''}${s.mix ? `<p class="mnote"><b>Don’t mix it up with</b> ${esc(s.mix)}</p>` : ''}`;
+    sheetState('', '', '', 'Continue', false);
+    const seen = new Set();
+    el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
+      if (seen.has(b.dataset.i)) return; seen.add(b.dataset.i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); addXP(5, b); buzz(12); sfx('flip');
+      if (seen.size === s.cards.length) { tries++; rights++; sheetState('ok', s.done ? s.done[0] : 'Got it', s.done ? s.done[1] : '', 'Continue'); }
+    }));
+  },
   season(el, s) {
     const M = s.months, max = Math.max(...M.map(m => m[1])), total = M.reduce((a, m) => a + m[1], 0);
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Tap your guess.</p>
@@ -564,13 +646,13 @@ const STEPS = {
   },
   tree(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
-    <div class="pick trees">${s.opts.map((t, i) => `<button class="opt" data-ok="${t.ok}" data-i="${i}"><img src="${t.img}" alt=""><span>${esc(t.name)}</span></button>`).join('')}</div>`;
+    <div class="pick trees">${s.opts.map((t, i) => `<button class="opt" data-ok="${t.ok}" data-i="${i}"><img src="${t.img}" alt="${s.names === false ? 'Photo ' + 'ABC'[i] : ''}"><span>${s.names === false ? 'ABC'[i] : esc(t.name)}</span></button>`).join('')}</div>`;
     sheetState('', '', '', 'Check', false);
     let done = false;
     el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
       if (done) return;
-      if (b.dataset.ok === '1') { done = true; b.classList.add('right'); right(s.right[0], s.right[1], b, 10); }
-      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not this one', s.wrong); }
+      if (b.dataset.ok === '1') { done = true; b.classList.add('right'); if (s.names === false) el.querySelectorAll('.opt').forEach(o => o.querySelector('span').textContent = s.opts[o.dataset.i].name); right(s.right[0], s.right[1], b, 10); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); if (s.names === false) b.querySelector('span').textContent = s.opts[b.dataset.i].name; wrong('Not this one', s.wrong); }
     }));
   },
   quiz(el, s) {
@@ -593,7 +675,7 @@ const STEPS = {
     sheetState('', '', '', 'Continue', false);
     const deck = $('#pdeck');
     const deal = () => {
-      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Mushroom ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">NOPE</span></div>`).join('');
+      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
       const top = deck.lastElementChild; if (top) drag(top);
       $('#left').textContent = (DECK.length - i) + ' left';
     };
@@ -607,7 +689,7 @@ const STEPS = {
           sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, $('#combo')); } }, 320);
       } else {
         combo = 0; misses++; buzz([30, 40, 30]); sfx('no');
-        $('#combo').innerHTML = `<span style="color:var(--coral)">${d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.'}</span> <span class="muted">${esc(d[2])}</span>`;
+        $('#combo').innerHTML = `<span style="color:var(--coral)">${s.msg ? s.msg[d[1] ? 0 : 1] : d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.'}</span> <span class="muted">${esc(d[2])}</span>`;
         card.style.transition = 'transform .3s'; card.style.transform = ''; card.querySelectorAll('.stamp').forEach(t => t.style.opacity = 0);
         card.animate([{ transform: 'translateX(-10px) rotate(-2deg)' }, { transform: 'translateX(10px) rotate(2deg)' }, { transform: 'none' }], { duration: 320 });
       }
@@ -692,7 +774,7 @@ const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksO
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function inSeason() {
   const m = new Date().getMonth();
-  return speciesList().filter(id => { const s = L[id].steps.find(x => x.t === 'season'); if (!s) return false; const v = s.months.map(x => x[1]), mx = Math.max(...v); return v[m] >= .45 * mx; });
+  return speciesList().filter(id => { const s = L[id].steps.find(x => x.t === 'season') || (L[id + '+find'] ? L[id + '+find'].steps.find(x => x.t === 'season') : null); if (!s) return false; const v = s.months.map(x => x[1]), mx = Math.max(...v); return v[m] >= .45 * mx; });
 }
 function award(id) {
   if (F.badges[id]) return null;
@@ -766,7 +848,7 @@ function fieldCheck(id) {
       el.innerHTML = `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
         <h2>${head}</h2><p>${esc(body)}</p></div>
         ${photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
-        <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What colour it is helps an expert check it.</small></span></label>
+        <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What color it is helps an expert check it.</small></span></label>
         <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometre. Stays on this phone.</small></span></label>
         <p class="fnote">Poison Control: 1-800-222-1222</p>`;
       sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', res === 'pass' ? 'Save it to your journal.' : 'Save it to your journal anyway.', 'Save find', true);

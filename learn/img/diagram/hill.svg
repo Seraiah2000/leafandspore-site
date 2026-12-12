@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="A hill seen from the side. The sun shines on the south side, on the left. The north side, on the right, is in shade, with a creek at the bottom.">
+  <rect width="800" height="560" fill="#f6efdc"/>
+  <g stroke="#e2a21a" stroke-width="5" stroke-linecap="round">
+    <circle cx="96" cy="92" r="40" fill="#ffc533" stroke="none"/>
+    <path d="M96 30v-16M96 170v-16M34 92H18M174 92h-16M52 48 41 37M151 147l-11-11M52 136l-11 11M151 37l-11 11"/>
+  </g>
+  <path d="M140 150 330 250M168 118 368 214M200 92 400 186" stroke="#f0c24a" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
+  <!-- sunny south slope -->
+  <path d="M-10 500C70 470 150 420 230 340 300 270 350 190 410 150 418 146 426 146 432 150L432 570-10 570Z" fill="#a9c86a"/>
+  <!-- shaded north slope -->
+  <path d="M432 150C480 190 520 270 570 340 620 410 660 450 705 470 740 484 770 488 810 486L810 570 432 570Z" fill="#3f6b3f"/>
+  <path d="M410 150C418 146 426 146 432 150L432 570 420 570Z" fill="#35583a" opacity=".5"/>
+  <!-- trees: lighter on the sunny side, darker in the shade -->
+  <g fill="#5e8a3a"><path d="M150 428l16-44 16 44zM154 406l12-34 12 34z"/><path d="M228 348l16-44 16 44zM232 326l12-34 12 34z"/><path d="M300 272l15-42 15 42zM304 250l11-32 11 32z"/><path d="M90 470l16-44 16 44zM94 448l12-34 12 34z"/><path d="M356 210l14-40 14 40zM360 190l10-30 10 30z"/></g>
+  <g fill="#1f4429"><path d="M470 218l15-42 15 42zM474 196l11-32 11 32z"/><path d="M515 280l16-44 16 44zM519 258l12-34 12 34z"/><path d="M560 342l16-44 16 44zM564 320l12-34 12 34z"/><path d="M604 398l16-44 16 44zM608 376l12-34 12 34z"/><path d="M648 440l15-42 15 42zM652 418l11-32 11 32z"/><path d="M492 250l13-38 13 38z"/><path d="M584 372l13-38 13 38z"/></g>
+  <!-- creek in the draw -->
+  <path d="M680 476C706 490 716 508 742 520 766 532 786 540 812 548L812 572 650 572C668 540 668 506 680 476Z" fill="#6fb6d6"/>
+  <path d="M700 498c10 6 16 12 26 18M726 530c12 6 24 10 38 14" stroke="#e8f6fb" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- compass -->
+  <g font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="30" fill="#10261a">
+    <path d="M300 36H500M300 36l16-10M300 36l16 10M500 36l-16-10M500 36l-16 10" stroke="#10261a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <text x="288" y="47" text-anchor="end">South</text><text x="512" y="47">North</text>
+  </g>
+</svg>
