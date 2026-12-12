@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="8Jq04EmKgejCV5fg_brp525b74S1UxknTP-Ncmhg4wo">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#043920">
+<meta name="theme-color" content="#15261a">
 <meta name="description" content="A short daily mushroom course for foragers. Each lesson covers one mushroom: how to check it, what it gets mixed up with, and the trees, ground and season to find it in where you live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leafandspore.com/">
@@ -22,15 +22,15 @@
 <link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Fraunces;font-weight:700;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:900;font-display:swap;src:url(fonts/fraunces-latin-900-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:500 900;font-display:swap;src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/newsreader-latin-500-italic.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:100 650;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:651 750;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:751 1000;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
+
+
+
+
 :root{
-  --forest:#043920;--forest2:#022a17;--topo:#c9953a;--gold:#ffb81c;--golddk:#d48a00;
-  --paper:#f3ecdc;--bark:#2b1b13;--ink:#10261a;--muted:#4d5d52;--cream:#fbf6ea;
-  --disp:Fraunces,Georgia,serif;--body:Nunito,system-ui,sans-serif;
+  --forest:#15261a;--forest2:#0f1c13;--topo:#b47c47;--gold:#e39030;--golddk:#b56719;
+  --paper:#ece9e3;--bark:#2b1b13;--ink:#171e19;--muted:#4d5d52;--cream:#f6f4ef;
+  --disp:Newsreader,Georgia,serif;--body:InstrumentSans,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -46,14 +46,14 @@ h2{font-size:clamp(34px,5vw,58px)}
 p+p{margin-top:.9em}
 
 /* buttons: chunky like the app */
-.btn{display:inline-flex;align-items:center;gap:10px;font:800 18px/1 var(--body);text-decoration:none;color:#2a1a00;background:var(--gold);
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 18px/1 var(--body);text-decoration:none;color:#241305;background:var(--gold);
   padding:17px 26px;border-radius:10px;border:2px solid var(--golddk);cursor:pointer;transition:background-color .12s,transform .06s}
-.btn:hover{background:#f5ad12}
-.btn:active{transform:translateY(1px);background:#eaa30c}
+.btn:hover{background:#d98527}
+.btn:active{transform:translateY(1px);background:#c97c25}
 
 /* ---------- hero: the forest green of the logo, with its topo lines ---------- */
 .hero{position:relative;background:var(--forest);color:var(--cream);overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.38;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.13;z-index:-2}
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 24px/1 var(--disp);letter-spacing:-.01em}
 .brand img{width:44px;height:44px;border-radius:12px}
@@ -62,8 +62,8 @@ p+p{margin-top:.9em}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hphoto{position:absolute;top:0;right:0;bottom:0;width:54%;margin:0;z-index:-1}
 .hphoto img{width:100%;height:100%!important;object-fit:cover;object-position:52% 60%}
-.hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--forest) 0,rgba(4,57,32,.55) 14%,rgba(4,57,32,0) 34%),linear-gradient(0deg,rgba(2,30,17,.55),rgba(2,30,17,0) 22%)}
-.hphoto figcaption{position:absolute;right:18px;bottom:14px;z-index:1;font-size:12.5px;color:#e8e2d4;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--forest) 0,rgba(21,38,26,.55) 14%,rgba(21,38,26,0) 34%),linear-gradient(0deg,rgba(11,20,14,.55),rgba(11,20,14,0) 22%)}
+.hphoto figcaption{position:absolute;right:18px;bottom:14px;z-index:1;font-size:12.5px;color:#e2dfda;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .hwrap{flex:1;display:flex;flex-direction:column}
 .hcopy{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:600px;padding:40px 0 120px}
 .kick{font:900 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
@@ -71,14 +71,14 @@ p+p{margin-top:.9em}
 .hero h1 .g{color:var(--gold)}
 .lede{font-size:21px;line-height:1.55;max-width:32ch;margin:24px 0 34px;color:#e6eadf}
 .btn.big{font-size:20px;padding:20px 28px;border-radius:10px;align-self:flex-start}
-.note{font-size:15px;color:#b9c9bb;margin-top:18px}
-.scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#cfdccf;text-decoration:none;padding:8px 12px}
+.note{font-size:15px;color:#bbc7bc;margin-top:18px}
+.scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#d0dbd0;text-decoration:none;padding:8px 12px}
 .scrollcue svg{animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
 .hphoto ~ .scrollcue{left:23%}
 .tryit{position:relative;background:var(--forest2);color:var(--cream);padding:100px 0 110px;overflow:hidden}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center}
 .ttxt h2{color:var(--cream);margin-bottom:22px}
-.ttxt p:not(.kick){color:#d6dfd3;font-size:19px;max-width:36ch}
+.ttxt p:not(.kick){color:#d7ded4;font-size:19px;max-width:36ch}
 
 /* the quiz */
 .quiz{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px 22px 24px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
@@ -99,17 +99,17 @@ p+p{margin-top:.9em}
 .verdict li+li{margin-top:4px}
 .verdict .small{font-size:14.5px;color:var(--muted)}
 .qcred{font-size:12.5px;color:var(--muted);margin:12px 6px 0}
-.credit{font-size:13px;color:#a9bcae;margin-top:16px;text-align:right}
+.credit{font-size:13px;color:#abbaaf;margin-top:16px;text-align:right}
 
 /* ---------- photo: why not a photo app ---------- */
 .why{position:relative;background:var(--bark);color:var(--cream)}
 .why .wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:760px}
 .why figure{position:relative;margin:0}
 .why figure img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
-.why figcaption{position:absolute;left:20px;bottom:18px;font-size:13px;color:#e8e2d4;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.why figcaption{position:absolute;left:20px;bottom:18px;font-size:13px;color:#e2dfda;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .why .txt{padding:96px clamp(24px,6vw,88px);align-self:center;max-width:640px}
 .why h2{color:var(--cream);margin-bottom:26px}
-.why p{color:#e3dacb;font-size:19px}
+.why p{color:#dcd9d2;font-size:19px}
 .why .pull{font:700 25px/1.35 var(--disp);color:var(--gold);margin:28px 0}
 
 /* ---------- lesson ---------- */
@@ -118,8 +118,8 @@ p+p{margin-top:.9em}
 .lesson h2{margin-bottom:18px}
 .lesson .intro{color:var(--muted);max-width:44ch;font-size:19px}
 .steps{list-style:none;padding:0;margin:38px 0 40px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:2px dashed #d8cdb3}
-.steps li:last-child{border-bottom:2px dashed #d8cdb3}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:2px dashed #d0c8bb}
+.steps li:last-child{border-bottom:2px dashed #d0c8bb}
 .steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font:900 19px/1 var(--disp)}
 .steps b{display:block;font:900 19px/1.3 var(--body)}
 .steps span{color:var(--muted);font-size:16.5px}
@@ -137,11 +137,11 @@ p+p{margin-top:.9em}
 .rlist button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;font:800 17px/1.25 var(--body);color:var(--ink);background:none;border:2px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer}
 .rlist button i{flex:none;width:22px;height:22px;border-radius:7px;background:var(--c)}
 .rlist button small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
-.rlist button:hover,.rlist button[aria-pressed=true]{border-color:var(--c);background:#fff}
+.rlist button:hover,.rlist button[aria-pressed=true]{border-color:var(--c);background:#ffffff}
 .map svg{width:100%;height:auto;display:block}
 .map .r{stroke:var(--cream);stroke-width:1.5;transition:opacity .2s}
-.map .r-pac{fill:#f0a10f}.map .r-mtn{fill:#3d6fa8}.map .r-sw{fill:#c4622d}.map .r-mw{fill:#4fb35f}.map .r-ne{fill:#7b4e9c}.map .r-se{fill:#2f8f83}
-.map .r-hi{fill:#cfc6b2}
+.map .r-pac{fill:#cf7b29}.map .r-mtn{fill:#3d6fa8}.map .r-sw{fill:#c4622d}.map .r-mw{fill:#59a966}.map .r-ne{fill:#7b4e9c}.map .r-se{fill:#4c6c56}
+.map .r-hi{fill:#c8c2b9}
 .map .st{fill:none;stroke:var(--cream);stroke-width:.8;opacity:.55;pointer-events:none}
 .map.focus .r{opacity:.22}.map.focus .r.on{opacity:1}
 .map .r[data-r]{cursor:pointer}
@@ -159,21 +159,21 @@ p+p{margin-top:.9em}
 .safe{padding:60px 0 100px}
 .safebox{background:var(--bark);color:var(--cream);border-radius:6px 32px 32px 32px;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
 .safebox h2{color:var(--cream);font-size:clamp(32px,4vw,46px)}
-.safebox p{color:#e3dacb}
+.safebox p{color:#dcd9d2}
 .safebox .pc{margin-top:22px;font:900 21px/1.3 var(--body);color:var(--gold)}
 .safebox .pc a{text-decoration:none;white-space:nowrap}
 
 /* ---------- signup + footer ---------- */
 .end{background:var(--forest);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
-.end::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.22;z-index:-1;transform:scaleX(-1)}
+.end::before{content:"";position:absolute;inset:0;background:url(field/topo.svg) center/cover no-repeat;opacity:.09;z-index:-1;transform:scaleX(-1)}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:90px 0 70px}
 .join h2{color:var(--cream)}
-.join p{color:#d6dfd3;margin-top:14px;max-width:44ch}
+.join p{color:#d7ded4;margin-top:14px;max-width:44ch}
 form{display:flex;flex-wrap:wrap;gap:12px}
-input{flex:1 1 240px;font:700 18px/1 var(--body);padding:18px 18px;border-radius:10px;border:2px solid #2b5a40;background:#fbf6ea;color:var(--ink)}
+input{flex:1 1 240px;font:700 18px/1 var(--body);padding:18px 18px;border-radius:10px;border:2px solid #39483d;background:#f6f4ef;color:var(--ink)}
 input::placeholder{color:#6b766d}
 #msg{flex-basis:100%;min-height:1.6em;font-size:16px;color:var(--gold)}
-footer{border-top:1px solid #1e5236;padding:30px 0 40px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px;color:#b9c9bb}
+footer{border-top:1px solid #2e3f33;padding:30px 0 40px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px;color:#bbc7bc}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer nav a{color:var(--cream)}
 
@@ -182,7 +182,7 @@ footer nav a{color:var(--cream)}
   .tgrid{gap:36px}.tryit{padding:72px 0 80px}
   .hphoto{position:relative;width:100%;height:50svh;min-height:300px;max-height:520px;order:-1}
   .hphoto img{object-position:58% 62%}
-  .hphoto::after{background:linear-gradient(0deg,var(--forest) 0,rgba(4,57,32,.6) 16%,rgba(4,57,32,0) 40%),linear-gradient(180deg,rgba(2,30,17,.65),rgba(2,30,17,0) 30%)}
+  .hphoto::after{background:linear-gradient(0deg,var(--forest) 0,rgba(21,38,26,.6) 16%,rgba(21,38,26,0) 40%),linear-gradient(180deg,rgba(11,20,14,.65),rgba(11,20,14,0) 30%)}
   .hphoto figcaption{top:auto;bottom:auto;right:14px;top:calc(100% - 70px);font-size:11px}
   .hwrap{position:static}
   .top{position:absolute;top:0;left:20px;right:20px}
@@ -309,12 +309,12 @@ footer nav a{color:var(--cream)}
     <h2 id="rh">Lessons for your woods</h2>
     <p class="intro">Chanterelles in Oregon fruit in fall. In Georgia it's summer. You pick a region when you start, and the lessons, trees and seasons follow it.</p>
     <ul class="rlist" id="rlist">
-      <li><button data-r="pac" style="--c:#f0a10f" aria-pressed="false"><i></i><span>Pacific Coast<small>California, Oregon, Washington, Alaska</small></span></button></li>
+      <li><button data-r="pac" style="--c:#cf7b29" aria-pressed="false"><i></i><span>Pacific Coast<small>California, Oregon, Washington, Alaska</small></span></button></li>
       <li><button data-r="mtn" style="--c:#3d6fa8" aria-pressed="false"><i></i><span>Mountain West<small>Idaho to Colorado, Utah and Nevada</small></span></button></li>
       <li><button data-r="sw" style="--c:#c4622d" aria-pressed="false"><i></i><span>Southwest<small>Arizona, New Mexico, far West Texas</small></span></button></li>
-      <li><button data-r="mw" style="--c:#4fb35f" aria-pressed="false"><i></i><span>Midwest and Great Lakes<small>The Dakotas east to Ohio</small></span></button></li>
+      <li><button data-r="mw" style="--c:#59a966" aria-pressed="false"><i></i><span>Midwest and Great Lakes<small>The Dakotas east to Ohio</small></span></button></li>
       <li><button data-r="ne" style="--c:#7b4e9c" aria-pressed="false"><i></i><span>Northeast<small>New England down to Maryland and D.C.</small></span></button></li>
-      <li><button data-r="se" style="--c:#2f8f83" aria-pressed="false"><i></i><span>South and Southeast<small>Virginia to Florida, west to Texas</small></span></button></li>
+      <li><button data-r="se" style="--c:#4c6c56" aria-pressed="false"><i></i><span>South and Southeast<small>Virginia to Florida, west to Texas</small></span></button></li>
     </ul>
   </div>
   <div class="map" id="map">

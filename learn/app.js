@@ -4,10 +4,10 @@ const OFFL = { state: 'off', n: 0, total: 0 };
 /* text colour on a coloured banner: white, or dark green when white would be hard to read */
 function inkOn(hex) {
   const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
-  const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#fff' : '#1c2f1e';
+  const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#ffffff' : '#1e2d1f';
 }
 let ORDER = [];
-const REVIEW_UNIT = { title: 'Daily review', color: '#4fb35f', dark: '#33873f', lessons: ['__review'], level: 'Review' };
+const REVIEW_UNIT = { title: 'Daily review', color: '#59a966', dark: '#3b7f45', lessons: ['__review'], level: 'Review' };
 const unitOf = id => id === '__review' ? REVIEW_UNIT : C.units.find(u => u.lessons.includes(id));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -75,7 +75,7 @@ function sfx(kind) {
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 function burst(x, y, n = 14) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cols = ['#ffc233', '#ff9f43', '#5ccf6f', '#fff3c4'];
+  const cols = ['#e59d43', '#ff9f43', '#67c477', '#ede5d6'];
   for (let i = 0; i < n; i++) {
     const d = document.createElement('i'); d.className = 'burst'; d.style.background = cols[i % 4]; d.style.left = x + 'px'; d.style.top = y + 'px';
     const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 70, s = .5 + Math.random();
@@ -130,7 +130,7 @@ function buildTrail(nx) {
   const W = box.clientWidth, step = 172;
   for (const u of C.units) {
     const anyOpen = u.lessons.some(id => S.done[id] || isOpen(id));
-    const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#fff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
+    const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#ffffff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
     b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title)}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
     box.append(b);
     const tr = document.createElement('div'); tr.className = 'trail'; tr.style.height = (u.lessons.length * step + 30) + 'px';
@@ -158,7 +158,7 @@ function buildTrail(nx) {
   }
   requestAnimationFrame(() => { const n = box.querySelector('.node.now'); if (n) sc.scrollTop = Math.max(0, n.offsetTop + n.parentNode.offsetTop - sc.clientHeight * .45); });
 }
-const REVIEW_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="22" height="28" rx="4" transform="rotate(-12 20 26)" fill="#fff" opacity=".55"/><rect x="17" y="9" width="22" height="28" rx="4" transform="rotate(8 28 23)" fill="#fff" opacity=".8"/><rect x="13" y="11" width="22" height="28" rx="4" fill="#fff"/><path d="M19 25.5l3 3 6-6.5" fill="none" stroke="var(--c)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const REVIEW_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="22" height="28" rx="4" transform="rotate(-12 20 26)" fill="#ffffff" opacity=".55"/><rect x="17" y="9" width="22" height="28" rx="4" transform="rotate(8 28 23)" fill="#ffffff" opacity=".8"/><rect x="13" y="11" width="22" height="28" rx="4" fill="#ffffff"/><path d="M19 25.5l3 3 6-6.5" fill="none" stroke="var(--c)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const doneAny = () => ORDER.some(id => S.done[id]);
 
 
@@ -291,11 +291,11 @@ async function shareCard(id) {
   const l = L[id]; if (!l) return;
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
-  try { await Promise.all(['900 80px Fraunces', 'italic 700 40px Fraunces', '800 34px Nunito', '900 30px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
-  g.fillStyle = '#0f3a28'; g.fillRect(0, 0, W, H);
+  try { await Promise.all(['900 80px Newsreader', 'italic 700 40px Newsreader', '800 34px InstrumentSans', '900 30px InstrumentSans'].map(f => document.fonts.load(f))); } catch (e) {}
+  g.fillStyle = '#1c2a21'; g.fillRect(0, 0, W, H);
   const topo = await load('../field/topo.svg'); if (topo) { g.globalAlpha = .22; g.drawImage(topo, -200, -100, W + 400, H + 200); g.globalAlpha = 1; }
   const mark = await load('img/mark.png'); if (mark) g.drawImage(mark, 80, 80, 88, 88);
-  g.fillStyle = '#fbf6ea'; g.font = '900 46px Fraunces, Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Leaf & Spore', 190, 126);
+  g.fillStyle = '#f6f4ef'; g.font = '900 46px Newsreader, Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Leaf & Spore', 190, 126);
   const art = await load(l.stk || l.round || l.hero);
   if (art) { const m = 620, r = Math.min(m / art.width, m / art.height), w = art.width * r, h = art.height * r;
     g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
@@ -303,12 +303,12 @@ async function shareCard(id) {
     g.restore(); }
   const card = (l.steps.find(x => x.t === 'finish') || {}).card || {};
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#ffc233'; g.font = '900 30px Nunito, sans-serif'; g.fillText('CARD COLLECTED', W / 2, 970);
-  g.fillStyle = '#fbf6ea'; g.font = '900 84px Fraunces, Georgia, serif'; g.fillText(card.name || l.title, W / 2, 1060, W - 120);
-  g.fillStyle = '#cfe6d6'; g.font = 'italic 700 40px Fraunces, Georgia, serif'; g.fillText(card.latin || l.latin || '', W / 2, 1118, W - 120);
+  g.fillStyle = '#e59d43'; g.font = '900 30px InstrumentSans, sans-serif'; g.fillText('CARD COLLECTED', W / 2, 970);
+  g.fillStyle = '#f6f4ef'; g.font = '900 84px Newsreader, Georgia, serif'; g.fillText(card.name || l.title, W / 2, 1060, W - 120);
+  g.fillStyle = '#d1e4d7'; g.font = 'italic 700 40px Newsreader, Georgia, serif'; g.fillText(card.latin || l.latin || '', W / 2, 1118, W - 120);
   const got = ORDER.filter(x => S.done[x]).length;
-  g.font = '800 34px Nunito, sans-serif'; g.fillStyle = '#cfe6d6'; g.fillText(`${got} of ${ORDER.length} cards in my collection`, W / 2, 1190);
-  g.fillStyle = '#ffc233'; g.font = '900 34px Nunito, sans-serif'; g.fillText('leafandspore.com', W / 2, 1272);
+  g.font = '800 34px InstrumentSans, sans-serif'; g.fillStyle = '#d1e4d7'; g.fillText(`${got} of ${ORDER.length} cards in my collection`, W / 2, 1190);
+  g.fillStyle = '#e59d43'; g.font = '900 34px InstrumentSans, sans-serif'; g.fillText('leafandspore.com', W / 2, 1272);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
   const name = `leaf-and-spore-${id.replace(/[^a-z0-9_]/gi, '')}.png`, file = new File([blob], name, { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `I just learned the ${card.name || l.title} on Leaf & Spore. leafandspore.com` }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -724,7 +724,7 @@ const STEPS = {
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
       <div class="medals">
         <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
-        <div class="medal" style="--m:#6fd17c"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
+        <div class="medal" style="--m:#79c783"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
         <div class="medal" style="--m:#ff8a3d"><small>Streak</small><b><svg style="color:#ff7a1a"><use href="#i-fire"/></svg><span data-n="${S.streak}">0</span></b></div>
       </div>
       ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? ' · ' : ''}${esc(s.card.when)}</p>` : ''}
@@ -754,7 +754,7 @@ const STEPS = {
     document.body.classList.add('celebrating');
     $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const cf = el.querySelector('.confetti'), cols = ['#ffb81c', '#4fb35f', '#fff6e3', '#ffd56b', '#7cc4ff'];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const cf = el.querySelector('.confetti'), cols = ['#e39030', '#59a966', '#f6f3ec', '#dec18c', '#7cc4ff'];
       for (let i = 0; i < 60; i++) { const d = document.createElement('i'); d.style.left = Math.random() * 100 + '%'; d.style.background = cols[i % 5]; d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = (.3 + Math.random() * 1.2) + 's'; cf.append(d); } }
     sheetState('', '', '', nx ? 'Continue' : 'Back to the course', true);
   }
