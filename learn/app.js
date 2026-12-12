@@ -182,7 +182,7 @@ function buildTrail(nx) {
       const l = L[id], done = !!S.done[id], open = isOpen(id), now = id === nx && !done;
       const st = done ? 'done' : now ? 'now' : open ? 'open' : 'lock';
       const x = Math.min(W - 62, Math.max(62, W / 2 + OFF[(k++) % 8] * W * .84)), y = i * step + 56; pts.push([x, y + 43]);
-      const btn = document.createElement('button'); btn.className = 'node ' + st + (l.fan ? ' review' : ''); btn.style.left = x + 'px'; btn.style.top = y + 'px';
+      const btn = document.createElement('button'); btn.className = 'node ' + st + (l.fan ? ' review' : '') + (now && x > W / 2 ? ' bl' : ''); /* bl: the NEXT tag goes on the left, where there is room */ btn.style.left = x + 'px'; btn.style.top = y + 'px';
       if (st !== 'lock') btn.style.cssText += `--c:${u.color};--cd:${u.dark}`;
       const img = l.kind === 'review' ? REVIEW_ICON.replace('<svg ', '<svg class="s icon" ')
         : l.fan ? l.fan.map((f, j) => `<img class="s" src="${f}" alt="" style="--r:${(j - (l.fan.length - 1) / 2) * 16}deg;margin-left:${(j - (l.fan.length - 1) / 2) * 20}px;width:64px;height:64px">`).join('')
@@ -199,6 +199,11 @@ function buildTrail(nx) {
     tr.insertAdjacentHTML('afterbegin', `<svg class="path" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 20"/></svg>`);
     box.append(tr);
   }
+  /* lesson names near the edge slide inward so they are never cut off (measured after layout, and again once the fonts are in) */
+  const fit = () => { const bx = box.getBoundingClientRect(), ns = [...box.querySelectorAll('.node .name')]; ns.forEach(e => e.style.removeProperty('--dx'));
+    const dx = ns.map(e => { const r = e.getBoundingClientRect(); return r.left < bx.left + 6 ? bx.left + 6 - r.left : r.right > bx.right - 6 ? bx.right - 6 - r.right : 0; });
+    ns.forEach((e, i) => { if (dx[i]) e.style.setProperty('--dx', dx[i].toFixed(1) + 'px'); }); };
+  fit(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (box.isConnected) fit(); });
   requestAnimationFrame(() => { const n = box.querySelector('.node.now'); if (n) sc.scrollTop = Math.max(0, n.offsetTop + n.parentNode.offsetTop - sc.clientHeight * .45); });
 }
 const REVIEW_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="22" height="28" rx="4" transform="rotate(-12 20 26)" fill="#ffffff" opacity=".55"/><rect x="17" y="9" width="22" height="28" rx="4" transform="rotate(8 28 23)" fill="#ffffff" opacity=".8"/><rect x="13" y="11" width="22" height="28" rx="4" fill="#ffffff"/><path d="M19 25.5l3 3 6-6.5" fill="none" stroke="var(--c)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
