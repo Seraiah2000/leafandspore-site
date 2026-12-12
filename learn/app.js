@@ -104,6 +104,7 @@ function home() {
   <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `${reviewCard()}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
+    <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
     <button class="reset" id="rs">Reset progress</button>
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
     <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
@@ -117,6 +118,7 @@ function home() {
   </nav>`;
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
+  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
   if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { S.ch = S.ch || {}; S.ch[weekKey()] = 1; S.xp += 25; save(); sfx('win'); buzz([20, 40, 20]); toast('Nice work. +25 spores'); home(); }; }
@@ -735,25 +737,10 @@ const STEPS = {
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
       <button class="cshare" id="cshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this card</button>
       ${nx ? `<p class="cnext">Next lesson<b>${esc(L[nx].title)}</b></p>` : ''}
-      ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? `<form class="cmail" id="cmail" novalidate>
-        <p class="kicker">New lessons by email</p><p class="cmt">We add mushrooms and regions as the seasons change. Get a short note when something new is in. Unsubscribe anytime.</p>
-        <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
-        <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>` : ''}
+      ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
-    const cm = el.querySelector('#cmail');
-    if (cm) cm.addEventListener('submit', async e => {
-      e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Please enter a valid email address.'; return; }
-      msg.textContent = 'Sending…';
-      try {
-        const body = new FormData(); body.append('email_address', em);
-        const r = await fetch('https://app.kit.com/forms/10290186/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j.status === 'success') { S.subbed = 1; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; }
-        else msg.textContent = 'That didn\u2019t go through. Try again in a minute.';
-      } catch (err) { msg.textContent = 'Something went wrong. Please try again.'; }
-    });
+    wireMail(el.querySelector('#cmail'));
     document.body.classList.add('celebrating');
     $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -763,6 +750,31 @@ const STEPS = {
   }
 
 };
+/* ---------- Weekly email (optional): Kit form 10290186, tagged with the learner's region through the "region" custom field ---------- */
+const KIT_FORM = 'https://app.kit.com/forms/10290186/subscriptions';
+function mailForm(light) {
+  const r = regionOf(S.region) || REGIONS[0];
+  return `<form class="cmail${light ? ' wmail' : ''}" id="cmail" novalidate>
+    <p class="kicker">What's up this week</p><p class="cmt">A short weekly email for the ${esc(r.name)}: what's fruiting now, where to look, and one look-alike to know. Optional. Unsubscribe anytime.</p>
+    <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
+    <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
+}
+function wireMail(cm, done) {
+  if (!cm) return;
+  cm.addEventListener('submit', async e => {
+    e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Please enter a valid email address.'; return; }
+    msg.textContent = 'Sending…';
+    try {
+      const r0 = regionOf(S.region) || REGIONS[0], body = new FormData();
+      body.append('email_address', em); body.append('fields[region]', r0.name);
+      const r = await fetch(KIT_FORM, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
+      else msg.textContent = 'That didn’t go through. Try again in a minute.';
+    } catch (err) { msg.textContent = 'Something went wrong. Please try again.'; }
+  });
+}
 /* ---------- FIELD: for fun, outdoors. Guided checks, badges and a finds journal. Never says a mushroom is safe to eat. ---------- */
 const FKEY = 'ls_field_v1';
 let F = (() => { try { const f = JSON.parse(localStorage.getItem(FKEY)); if (f && f.finds) return f; } catch (e) {} return null; })() || { finds: [], badges: {} };

@@ -173,6 +173,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 form{display:flex;flex-wrap:wrap;gap:12px}
 input{flex:1 1 240px;font:700 18px/1 var(--body);padding:18px 18px;border-radius:10px;border:2px solid #39483d;background:#f6f4ef;color:var(--ink)}
 input::placeholder{color:#6b766d}
+select{flex:1 1 100%;font:700 18px/1 var(--body);padding:16px 44px 16px 18px;border-radius:10px;border:2px solid #39483d;background:#f6f4ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231f2721' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center/18px;color:var(--ink);appearance:none;-webkit-appearance:none}
 #msg{flex-basis:100%;min-height:1.6em;font-size:16px;color:var(--gold)}
 footer{border-top:1px solid #2e3f33;padding:30px 0 40px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px;color:#bbc7bc}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
@@ -359,9 +360,19 @@ footer nav a{color:var(--cream)}
 <div class="end">
   <div class="wrap">
     <section class="join" aria-labelledby="jh">
-      <div><h2 id="jh">New lessons by email</h2>
-        <p>We add mushrooms and regions as the seasons change. Leave your email and we'll tell you when something new is in. Unsubscribe anytime.</p></div>
+      <div><h2 id="jh">What's up this week</h2>
+        <p>A short weekly email for your region: what's fruiting now, where to look, and one look-alike to know before you pick. It's optional, and the course works without it. Unsubscribe anytime.</p></div>
       <form id="wl" data-endpoint="https://app.kit.com/forms/10290186/subscriptions" novalidate>
+        <label for="wreg" class="sr">Your region</label>
+        <select id="wreg" required>
+          <option value="">Pick your region</option>
+          <option value="Pacific Coast" data-r="pac">Pacific Coast</option>
+          <option value="Mountain West" data-r="mtn">Mountain West</option>
+          <option value="Southwest" data-r="sw">Southwest</option>
+          <option value="Midwest &amp; Great Lakes" data-r="mw">Midwest and Great Lakes</option>
+          <option value="Northeast" data-r="ne">Northeast</option>
+          <option value="South &amp; Southeast" data-r="se">South and Southeast</option>
+        </select>
         <label for="em" class="sr">Email address</label>
         <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         <button class="btn" type="submit">Sign me up</button>
@@ -404,6 +415,7 @@ function pick(r){
   list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', on && b.dataset.r === r ? 'true' : 'false'));
   map.classList.toggle('focus', !!on);
   map.querySelectorAll('.r').forEach(p => p.classList.toggle('on', on && p.dataset.r === r));
+  const o = on && document.querySelector(`#wreg option[data-r="${r}"]`); if (o) o.selected = true;
 }
 list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.r); });
 map.addEventListener('click', e => { const p = e.target.closest('[data-r]'); if (p) pick(p.dataset.r); });
@@ -412,11 +424,12 @@ map.addEventListener('click', e => { const p = e.target.closest('[data-r]'); if 
 const f = document.getElementById('wl'), msg = document.getElementById('msg');
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  const em = document.getElementById('em').value.trim();
+  const em = document.getElementById('em').value.trim(), reg = document.getElementById('wreg').value;
+  if (!reg){ msg.textContent = 'Pick your region so we send the right week.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent = 'Please enter a valid email address.'; return; }
   msg.textContent = 'Sending…';
   try {
-    const body = new FormData(); body.append('email_address', em);
+    const body = new FormData(); body.append('email_address', em); body.append('fields[region]', reg);
     const r = await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; f.reset(); }
