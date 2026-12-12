@@ -20,6 +20,10 @@ if (!PREVIEW_OK) S.preview = false;
 if (S.region && !('onb' in S)) S.onb = 1; /* people who started before the new onboarding */
 if (!S.days && S.last) S.days = Array.from({ length: Math.min(S.streak || 1, 40) }, (_, i) => { const d = new Date(S.last); d.setDate(d.getDate() - i); return d.getTime(); }).reverse(); /* and before the week strip */
 if (!S.best) S.best = S.streak || 0;
+/* Safety agreement: asked once before the first lesson (or at sign up). Kept on this device under its own key so
+   "Reset progress" doesn't clear it, and copied into the course record so it saves to the account too. */
+const SAFE_KEY = 'ls_safety_v1';
+const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY)); if (s && s.at) return s; } catch (e) {} return null; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
@@ -422,7 +426,7 @@ async function shareCard(id) {
 function acctBox() {
   const el = $('#acct'), A = window.__lsAcct; if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; }
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/">Log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
   el.innerHTML = `<p class="draftnote">Signed in as ${esc(A.user)}. Your progress saves to your account.</p>
     <button class="reset" id="lo">Log out</button><button class="reset" id="del">Delete account</button><p class="draftnote" id="acmsg" role="status"></p>`;
   $('#lo').onclick = () => { $('#lo').textContent = 'Logging out\u2026'; __lsSync.logout(); };
@@ -457,7 +461,7 @@ function welcome() {
       <li><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8.5 12.5)" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="11" height="15" rx="2.5" fill="currentColor"/></svg></span>A collectible card for every mushroom you learn</li>
     </ul>
     <button class="btn wgo" id="wgo">Get started</button>
-    <p class="draftnote wacct">Already have an account? <a href="../login/">Log in</a></p>
+    <p class="draftnote wacct">No account needed. To keep your progress on every device, <a href="../login/?new">sign up free</a> or <a href="../login/">log in</a>.</p>
   </div>`;
   $('#wgo').onclick = () => { sfx('ok'); pickRegion(true); };
 }
@@ -481,7 +485,28 @@ function pickLevel() {
 /* ---------- lesson player ---------- */
 let LES = null, step = 0, xp = 0, tries = 0, rights = 0, onGo = null;
 const PRAISE = ['Right.', 'Yes.', 'Correct.', 'That\u2019s it.'];
+function safetyGate(then) {
+  const old = document.getElementById('safesheet'); if (old) old.remove();
+  const wrap = document.createElement('div'); wrap.id = 'safesheet'; wrap.className = 'repwrap';
+  wrap.innerHTML = `<div class="repbox safebox" role="dialog" aria-modal="true" aria-labelledby="safeh">
+    <h2 id="safeh">Before your first lesson</h2>
+    <p class="repsub">Leaf &amp; Spore teaches you what to look for. It doesn\u2019t identify mushrooms, and nothing in it means a mushroom is safe to eat. Some wild mushrooms can kill, and some of them look a lot like edible ones.</p>
+    <label class="safeck"><input type="checkbox" id="safeok"><span>I understand Leaf &amp; Spore is for learning only. I\u2019ll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn\u2019t liable for it, as the <a href="../terms/" target="_blank" rel="noopener">terms of use</a> say.</span></label>
+    <div class="repbtns"><button class="reset" id="safeno">Not now</button><button class="repgo" id="safego" disabled>I agree</button></div></div>`;
+  document.body.append(wrap);
+  const close = () => wrap.remove();
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('#safeno').onclick = close;
+  $('#safeok').onchange = e => { $('#safego').disabled = !e.target.checked; };
+  $('#safego').onclick = () => {
+    const s = { v: 1, at: Date.now() };
+    try { localStorage.setItem(SAFE_KEY, JSON.stringify(s)); } catch (e) {}
+    S.safe = s; save(); close(); then();
+  };
+  $('#safeok').focus();
+}
 function start(id) {
+  if (!S.safe) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
   if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
   LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
   document.title = LES.title + ' · Leaf & Spore course';
@@ -1157,7 +1182,7 @@ function lbPost() {
 async function boardBox() {
   const el = $('#board'), A = window.__lsAcct, reg = regionOf(S.region); if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; } /* accounts are not switched on */
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/">Log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
   if (!S.lb || !S.nick) {
     let nm = S.nick || trailName();
     el.innerHTML = `<div class="lbjoin"><b>Join the ${esc(reg.name)} board</b><p>See how your week compares with other learners in your region. You appear under a trail name, never your email.</p>

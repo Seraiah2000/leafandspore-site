@@ -795,6 +795,12 @@ a.reset.flink{display:block;text-align:center;text-decoration:none}
 .twpick .opt img{aspect-ratio:1;object-fit:cover;width:100%}
 .twpick .opt span{display:block;font-size:14.5px;line-height:1.25}
 #mscroll>.twcard:first-child:not(.off){position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+/* safety agreement before the first lesson */
+.safebox .repsub{font-size:16px;line-height:1.5}
+.safeck{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin:14px 0 16px;padding:14px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer}
+.safeck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}
+.safeck a{color:var(--ink);text-underline-offset:3px}
+.safebox .repgo:disabled{opacity:.45;cursor:default}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

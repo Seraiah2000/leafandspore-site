@@ -48,7 +48,18 @@ input#cd{width:100%;min-height:56px;padding:0 18px;border-radius:16px;border:2px
 input#cd:focus{outline:3px solid var(--gold);outline-offset:2px}
 #msg2{min-height:1.5em;margin:12px 0 0;font-size:15px;text-align:center}#msg2.err{color:light-dark(#b3301d,#ff8a75)}
 .other{background:none;border:0;color:var(--muted);font:800 15px InstrumentSans,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;margin-top:6px}
-html:not(.ls-google) #google,html:not(.ls-google) .or{display:none}
+.prov{display:grid;gap:10px}
+.apple{background:#111;color:#fff;border:2px solid #111}.apple svg{width:20px;height:20px}
+html:not(.ls-google) #google,html:not(.ls-apple) #apple,html:not(.ls-oauth) .or,html:not(.ls-phone) #usephone{display:none}
+input[type=tel]{width:100%;min-height:56px;padding:0 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px InstrumentSans,sans-serif}
+input[type=tel]:focus{outline:3px solid var(--gold);outline-offset:2px}
+#pf{display:none}
+.alt{display:block;margin:10px auto 0}
+.agree{display:none;grid-template-columns:auto 1fr;gap:12px;align-items:start;text-align:left;font-weight:600;font-size:15px;line-height:1.5;margin:0 0 20px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.agree input{width:24px;height:24px;margin:1px 0 0;accent-color:#1f2721}
+.agree.need{border-color:#b3301d}
+html.ls-new .agree{display:grid}
+.swap{text-align:center;font-size:15px;margin:18px 0 0;color:var(--muted)}.swap a{color:var(--ink);font-weight:800;text-underline-offset:3px}
 .fine{color:var(--muted);font-size:13px;line-height:1.5;margin:22px 0 0;text-align:center}
 
 /* buttons, Dec 11: flat, firm edge, small corners, sentence case */
@@ -64,83 +75,151 @@ html:not(.ls-google) #google,html:not(.ls-google) .or{display:none}
   <div class="card">
     <div id="form-view">
       <img class="hstk" src="../stk/chanterelle.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-      <h1>Welcome back</h1>
-      <p class="sub">Log in to pick up your lessons, cards and journal on any device. New here? These same steps make you an account, and the course asks for your region next.</p>
+      <h1 id="h1">Welcome back</h1>
+      <p class="sub" id="sub">Log in to pick up your lessons, cards and journal on any device.</p>
+      <label class="agree" id="agree"><input type="checkbox" id="ok"><span>I understand Leaf &amp; Spore is for learning only. It doesn't identify mushrooms, and nothing in it means a mushroom is safe to eat. I'll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn't liable for it, as the <a href="../terms/">terms of use</a> say.</span></label>
+      <div class="prov">
       <button class="btn google" id="google" type="button">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#e0921e" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#ff3d00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#56a559" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         Continue with Google</button>
+      <button class="btn apple" id="apple" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7s2-1.1 2.7-2.2c.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.5-1-2.5-3.600zM14.200 6.200c.6-.7 1-1.700.9-2.700-.9 0-1.900.6-2.500 1.300-.6.600-1.100 1.600-.9 2.600.900.100 1.900-.500 2.500-1.200z"/></svg>
+        Continue with Apple</button>
+      </div>
       <div class="or">or</div>
       <form id="f" novalidate>
         <label for="em">Email</label>
         <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         <button class="btn go" id="go" type="submit">Email me a login link</button>
       </form>
-      <p class="how">No password to remember. We'll email you a link and a code that log you in.</p>
+      <form id="pf" novalidate>
+        <label for="ph">Mobile number</label>
+        <input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123">
+        <button class="btn go" id="pgo" type="submit">Text me a code</button>
+      </form>
+      <button class="other alt" id="usephone" type="button">Use a phone number instead</button>
+      <p class="how" id="how">No password to remember. We'll email you a link and a code that log you in.</p>
       <p id="msg" role="status" aria-live="polite"></p>
+      <p class="swap" id="swap">New here? <a href="./?new">Create a free account</a></p>
     </div>
     <div class="sent" id="sent-view">
-      <h2>Check your email</h2>
-      <p class="sub">We sent a login link to <b id="sent-to"></b>. Tap it on this device and you're in. It can take a minute, and it might land in your spam or promotions folder.</p>
+      <h2 id="sent-h">Check your email</h2>
+      <p class="sub"><span id="sent-a">We sent a link to</span> <b id="sent-to"></b>. <span id="sent-b">Tap it on this device and you're in. It can take a minute, and it might land in your spam or promotions folder.</span></p>
       <form class="code" id="cf" novalidate>
-        <label for="cd">Or type the code from the email</label>
+        <label for="cd" id="cdl">Or type the code from the email</label>
         <input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
-        <button class="btn go" id="cgo" type="submit">Log in with the code</button>
+        <button class="btn go" id="cgo" type="submit">Continue with the code</button>
       </form>
       <p id="msg2" role="status" aria-live="polite"></p>
-      <button class="other" id="again" type="button">Use a different email</button>
+      <button class="other" id="again" type="button">Start over</button>
     </div>
-    <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. Leaf &amp; Spore never tells you a mushroom is safe to eat. Have every find checked in person by someone who knows.</p>
+    <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. Leaf &amp; Spore never tells you a mushroom is safe to eat. Have every find checked in person by someone qualified.</p>
   </div>
 </main>
 <script src="../ls-config.js"></script>
 <script type="module">
-/* Accounts: Supabase (email login links + Google). Fill in the project URL and the public anon key to switch it on. */
+/* Accounts: Supabase. Email (link + code) always; Google, Apple and phone appear when their flag in ls-config.js is true.
+   /login/ is "log in", /login/?new is "sign up". Both run the same steps (Supabase makes the account on first use);
+   sign up also asks for the safety agreement, saved on this device as ls_safety_v1 and copied to the account by the course. */
 const CFG = window.LS_CONFIG || {};
 const SUPABASE_URL = CFG.SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = CFG.SUPABASE_ANON_KEY || '';
 const AFTER_LOGIN = new URL(CFG.COURSE_PATH || '../', location.href).href;
 const $ = id => document.getElementById(id), msg = $('msg');
 const say = (t, cls = '') => { msg.textContent = t; msg.className = cls; };
-let sb = null, sentTo = '';
+const NEW = /[?&](new|signup)\b/.test(location.search);
+if (NEW) {
+  document.documentElement.classList.add('ls-new'); document.title = 'Sign up · Leaf & Spore';
+  $('h1').textContent = 'Create your account';
+  $('sub').textContent = 'It’s free. Your lessons, cards and journal save to your account, so they follow you to any device. The course asks for your region next.';
+  $('go').textContent = 'Email me a sign-up link';
+  $('how').textContent = 'No password to make. We’ll email you a link and a code that finish your account.';
+  $('swap').innerHTML = 'Already have an account? <a href="./">Log in</a>';
+}
+/* sign up: the safety agreement has to be ticked before any of the buttons work */
+const agreed = () => {
+  if (!NEW) return true;
+  if (!$('ok').checked) { $('agree').classList.add('need'); say('Please tick the box above first.', 'err'); $('ok').focus(); return false; }
+  try { if (!localStorage.getItem('ls_safety_v1')) localStorage.setItem('ls_safety_v1', JSON.stringify({ v: 1, at: Date.now() })); } catch (e) {}
+  return true;
+};
+$('ok').onchange = () => { $('agree').classList.remove('need'); say(''); };
+let sb = null, sentTo = '', via = 'email';
 if (SUPABASE_URL && SUPABASE_ANON_KEY) {
   try {
     if (!window.supabase) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = CFG.SUPABASE_LIB || '/vendor/supabase.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    if (CFG.GOOGLE_LOGIN) document.documentElement.classList.add('ls-google');
+    const H = document.documentElement.classList;
+    if (CFG.GOOGLE_LOGIN) H.add('ls-google', 'ls-oauth');
+    if (CFG.APPLE_LOGIN) H.add('ls-apple', 'ls-oauth');
+    if (CFG.PHONE_LOGIN) H.add('ls-phone');
     const { data } = await sb.auth.getSession();
     if (data.session) location.replace(AFTER_LOGIN);
   } catch (e) { sb = null; }
 }
 const notReady = () => say('Accounts aren\'t switched on yet. For now your progress saves on this phone.', 'err');
-$('google').onclick = async () => {
+const oauth = provider => async () => {
+  if (!agreed()) return;
   if (!sb) return notReady();
-  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: AFTER_LOGIN } });
+  const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: AFTER_LOGIN } });
   if (error) say('That didn\'t work. Please try again, or use your email instead.', 'err');
+};
+$('google').onclick = oauth('google'); $('apple').onclick = oauth('apple');
+const showSent = () => {
+  const p = via === 'phone';
+  $('sent-h').textContent = p ? 'Check your texts' : 'Check your email';
+  $('sent-a').textContent = p ? 'We texted a code to' : 'We sent a link to';
+  $('sent-b').textContent = p ? 'It can take a minute to arrive.' : 'Tap it on this device and you’re in. It can take a minute, and it might land in your spam or promotions folder.';
+  $('cdl').textContent = p ? 'Type the code from the text' : 'Or type the code from the email';
+  say(''); $('sent-to').textContent = sentTo; $('form-view').style.display = 'none'; $('sent-view').style.display = 'block'; if (p) $('cd').focus();
 };
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const em = $('em').value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('Please enter a valid email address.', 'err'); $('em').focus(); return; }
+  if (!agreed()) return;
   if (!sb) return notReady();
   $('go').disabled = true; say('Sending…');
   const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: AFTER_LOGIN } });
   $('go').disabled = false;
   if (error) { say('That didn\'t go through. Please try again in a minute.', 'err'); return; }
-  say(''); sentTo = em; $('sent-to').textContent = em; $('form-view').style.display = 'none'; $('sent-view').style.display = 'block';
+  via = 'email'; sentTo = em; showSent();
+});
+/* phone: a code by text. US numbers can be typed without the +1. */
+let byPhone = false;
+$('usephone').onclick = () => {
+  byPhone = !byPhone; say('');
+  $('f').style.display = byPhone ? 'none' : 'block'; $('pf').style.display = byPhone ? 'block' : 'none';
+  $('usephone').textContent = byPhone ? 'Use email instead' : 'Use a phone number instead';
+  $('how').style.display = byPhone ? 'none' : '';
+  $(byPhone ? 'ph' : 'em').focus();
+};
+$('pf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const raw = $('ph').value.trim(), d = raw.replace(/\D/g, '');
+  const ph = raw.startsWith('+') && d.length >= 8 ? '+' + d : d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : '';
+  if (!ph) { say('Please enter your mobile number with its area code.', 'err'); $('ph').focus(); return; }
+  if (!agreed()) return;
+  if (!sb) return notReady();
+  $('pgo').disabled = true; say('Sending…');
+  const { error } = await sb.auth.signInWithOtp({ phone: ph });
+  $('pgo').disabled = false;
+  if (error) { say('That didn\'t go through. Check the number, or use your email instead.', 'err'); return; }
+  via = 'phone'; sentTo = ph; showSent();
 });
 /* the code works where the link can't: an installed app, or mail opened on another device */
 $('cf').addEventListener('submit', async e => {
   e.preventDefault();
   const m2 = $('msg2'), token = $('cd').value.replace(/\D/g, '');
-  if (token.length < 6) { m2.textContent = 'Type the whole code from the email.'; m2.className = 'err'; $('cd').focus(); return; }
+  if (token.length < 6) { m2.textContent = 'Type the whole code.'; m2.className = 'err'; $('cd').focus(); return; }
   if (!sb) return;
-  $('cgo').disabled = true; m2.textContent = 'Checking\u2026'; m2.className = '';
-  const { error } = await sb.auth.verifyOtp({ email: sentTo, token, type: 'email' });
+  $('cgo').disabled = true; m2.textContent = 'Checking…'; m2.className = '';
+  const { error } = await sb.auth.verifyOtp(via === 'phone' ? { phone: sentTo, token, type: 'sms' } : { email: sentTo, token, type: 'email' });
   $('cgo').disabled = false;
-  if (error) { m2.textContent = 'That code didn\u2019t work. Check it, or ask for a new email.'; m2.className = 'err'; return; }
+  if (error) { m2.textContent = 'That code didn’t work. Check it, or start over for a new one.'; m2.className = 'err'; return; }
   location.replace(AFTER_LOGIN);
 });
-$('again').onclick = () => { $('cd').value = ''; $('msg2').textContent = ''; $('sent-view').style.display = 'none'; $('form-view').style.display = 'block'; $('em').focus(); };
+$('again').onclick = () => { $('cd').value = ''; $('msg2').textContent = ''; $('sent-view').style.display = 'none'; $('form-view').style.display = 'block'; $(via === 'phone' ? 'ph' : 'em').focus(); };
 </script>
 </body>
 </html>

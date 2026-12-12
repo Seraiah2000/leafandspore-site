@@ -60,6 +60,11 @@ p+p{margin-top:.9em}
 .brand img{width:44px;height:44px;border-radius:12px}
 .top a.in{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.in:hover{border-color:var(--gold)}
+.top a.in.up{border:2px solid currentColor;border-radius:10px;padding:10px 14px}
+.top a.in.up:hover{border-color:var(--gold)}
+.top .tnav a{white-space:nowrap}
+@media (max-width:480px){.top .tnav{gap:12px}.top .tnav a{font-size:15px}.top a.in.up{padding:8px 10px}.top .brand{font-size:19px;gap:7px}.top .brand img{width:34px;height:34px}}
+@media (max-width:400px){.top .tnav{gap:9px;margin-left:10px}.top .tnav a{font-size:14px}.top a.in.up{padding:7px 8px}.top .brand{font-size:17px}.top .brand img{width:30px;height:30px}}
 .tnav{display:flex;align-items:center;gap:24px}
 .top a.lk{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.lk:hover{border-color:var(--gold)}
@@ -260,7 +265,7 @@ footer nav a{color:var(--cream)}
   <div class="wrap hwrap">
     <div class="top">
       <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
-      <nav class="tnav" aria-label="Site"><a class="lk" href="guides/">Learn</a><a class="in" href="login/">Log in</a></nav>
+      <nav class="tnav" aria-label="Site"><a class="lk" href="guides/">Learn</a><a class="in" href="login/">Log in</a><a class="in up" href="login/?new">Sign up</a></nav>
     </div>
     <div class="hcopy">
       <p class="kick">A mushroom foraging course</p>

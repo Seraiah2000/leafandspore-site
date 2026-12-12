@@ -40,6 +40,8 @@
     const da = a.lkd, db = b.lkd; c.lkd = !da ? db : !db ? da : da.d === db.d ? { d: da.d, n: Math.max(da.n || 0, db.n || 0) } : (da.d > db.d ? da : db);
     c.lkn = Math.max(a.lkn || 0, b.lkn || 0);
     c.nick = a.nick || b.nick; c.lb = 'lb' in a ? a.lb : b.lb;
+    /* safety agreement: keep the earliest time it was accepted */
+    const sf = [a.safe, b.safe].filter(x => x && x.at).sort((x, y) => x.at - y.at)[0]; if (sf) c.safe = sf;
     return c;
   };
   const mergeF = (a, b) => {
@@ -68,6 +70,10 @@
     const mc = merge(lc, row && row.course), mf = mergeF(lf, row && row.field);
     const before = JSON.stringify([read(K), read(FK)]), after = JSON.stringify([mc, mf]);
     if (other) { if (!mc) localStorage.removeItem(K); if (!mf) localStorage.removeItem(FK); }
+    /* agreed at sign up on this device: goes into the account. Agreed on another device: not asked again here. */
+    let ls = null; try { ls = JSON.parse(localStorage.getItem('ls_safety_v1')); } catch (e) {}
+    if (mc && ls && ls.at && !(mc.safe && mc.safe.at <= ls.at)) mc.safe = ls;
+    if (mc && mc.safe && !(ls && ls.at)) localStorage.setItem('ls_safety_v1', JSON.stringify(mc.safe));
     if (mc) localStorage.setItem(K, JSON.stringify(mc));
     if (mf) localStorage.setItem(FK, JSON.stringify(mf));
     localStorage.setItem(UK, uid);
