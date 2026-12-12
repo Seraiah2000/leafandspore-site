@@ -1,0 +1,39 @@
+# Leaf & Spore
+
+> A free, in-depth mushroom foraging course for beginners in the United States. Each lesson covers one mushroom: the checks that confirm it, the look-alikes it gets confused with, and the trees, ground and months to find it in your region.
+
+Leaf & Spore is a learning course, not a photo identification app: it teaches foragers to check a mushroom themselves (spore print, base, gills, smell, host tree) instead of guessing from a picture. It is free, works without an account, and installs to a phone home screen. It is made by BeanChair LLC. Contact: hello@leafandspore.com.
+
+Regions covered: Pacific Coast (California, Oregon, Washington, Alaska); Mountain West (Idaho to Colorado, Utah and Nevada); Southwest (Arizona, New Mexico, far West Texas); Midwest and Great Lakes (the Dakotas east to Ohio); Northeast (New England down to Maryland and D.C.); South and Southeast (Virginia to Florida, west to Texas). Hawaii is not covered yet.
+
+Safety: never eat a wild mushroom unless an expert has confirmed it. In the US, Poison Control is 1-800-222-1222.
+
+## Course
+- [The course](https://leafandspore.com/learn/): A free, in-depth mushroom foraging course for beginners in the United States. Each lesson covers one mushroom: the checks that confirm it, the look-alikes it gets confused with, and the trees, ground and months to find it in your region.
+
+## Beginner guides
+- [Beginner mushroom foraging guides](https://leafandspore.com/guides/): Beginner guides to mushroom foraging: how to start safely, the dangerous look-alikes to learn first, and how to make a spore print.
+- [How to start foraging for mushrooms: a beginner’s guide](https://leafandspore.com/guides/how-to-start-foraging-mushrooms/): How to start foraging for wild mushrooms safely: what to learn first, which mushrooms to start with, what to bring, where you’re allowed to pick, and how to get finds checked.
+- [Dangerous mushroom look-alikes every beginner should know](https://leafandspore.com/guides/dangerous-mushroom-look-alikes/): The poisonous mushrooms most often mistaken for edible ones in North America, including the death cap, deadly Galerina, false morels and jack-o’-lanterns, and the checks that tell them apart.
+- [How to make a mushroom spore print (and what the colour tells you)](https://leafandspore.com/guides/how-to-make-a-spore-print/): How to make a spore print step by step, how long it takes, and why the colour matters for telling mushrooms like Galerina, honey mushrooms and green-spored parasols apart.
+
+## Season guides by region
+- [Mushroom season guides by US region: West Coast, Great Lakes and Northeast](https://leafandspore.com/mushrooms/): When chanterelles, morels, king boletes, chicken and hen of the woods, lion's mane, lobster mushrooms and more are found across the US, region by region, with the trees to look under.
+- [Golden chanterelle season in California: when and where to look](https://leafandspore.com/mushrooms/chanterelle/): Golden chanterelle season in California: the months chanterelles are found in each region, the trees to look under, and the look-alikes to know.
+- [Morel season in California, Oregon and Washington: when and where to look](https://leafandspore.com/mushrooms/morel/): Morel season in California, Oregon and Washington: the months morels are found in each region, the trees to look under, and the look-alikes to know.
+- [King bolete season in California, Oregon and Washington: when and where to look](https://leafandspore.com/mushrooms/king-bolete/): King bolete season in California, Oregon and Washington: the months king boletes are found in each region, the trees to look under, and the look-alikes to know.
+- [Black trumpet season in California: when and where to look](https://leafandspore.com/mushrooms/black-trumpet/): Black trumpet season in California: the months black trumpets are found in each region, the trees to look under, and the look-alikes to know.
+- [Hedgehog mushroom season in California and Washington: when and where to look](https://leafandspore.com/mushrooms/hedgehog/): Hedgehog mushroom season in California and Washington: the months hedgehogs are found in each region, the trees to look under, and the look-alikes to know.
+- [Morel season in Great Lakes states: when and where to look](https://leafandspore.com/mushrooms/great-lakes/morel/): Morel season in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio: the months morels are found in each region, the trees to look under, and the look-alikes to know.
+- [Chicken of the woods season in Great Lakes states: when and where to look](https://leafandspore.com/mushrooms/great-lakes/chicken/): Chicken of the woods season in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio: the months chicken of the woods are found in each region, the trees to look under, and the look-alikes to know.
+- [Hen of the woods season in Great Lakes states: when and where to look](https://leafandspore.com/mushrooms/great-lakes/hen/): Hen of the woods season in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio: the months hen of the woods are found in each region, the trees to look under, and the look-alikes to know.
+- [Lion's mane season in Great Lakes states: when and where to look](https://leafandspore.com/mushrooms/great-lakes/lions-mane/): Lion's mane season in Michigan, Wisconsin, Minnesota, Illinois, Indiana and Ohio: the months lion's mane are found in each region, the trees to look under, and the look-alikes to know.
+- [Morel season in the Northeast: when and where to look](https://leafandspore.com/mushrooms/northeast/morel/): Morel season in Pennsylvania, New York, New Jersey and New England: the months morels are found in each region, the trees to look under, and the look-alikes to know.
+- [Chicken of the woods season in the Northeast: when and where to look](https://leafandspore.com/mushrooms/northeast/chicken/): Chicken of the woods season in Pennsylvania, New York, New Jersey and New England: the months chicken of the woods are found in each region, the trees to look under, and the look-alikes to know.
+- [Hen of the woods season in the Northeast: when and where to look](https://leafandspore.com/mushrooms/northeast/hen/): Hen of the woods season in Pennsylvania, New York, New Jersey and New England: the months hen of the woods are found in each region, the trees to look under, and the look-alikes to know.
+- [Lion's mane season in the Northeast: when and where to look](https://leafandspore.com/mushrooms/northeast/lions-mane/): Lion's mane season in Pennsylvania, New York, New Jersey and New England: the months lion's mane are found in each region, the trees to look under, and the look-alikes to know.
+- [Lobster mushroom season in the Northeast: when and where to look](https://leafandspore.com/mushrooms/northeast/lobster/): Lobster mushroom season in Pennsylvania, New York, New Jersey and New England: the months lobster mushrooms are found in each region, the trees to look under, and the look-alikes to know.
+
+## Optional
+- [Terms and safety notice](https://leafandspore.com/terms/)
+- [Privacy](https://leafandspore.com/privacy/)
