@@ -20,8 +20,8 @@
 <link rel="icon" href="favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <title>Leaf &amp; Spore: learn the mushrooms that grow near you</title>
-<link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:500 900;font-display:swap;src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/newsreader-latin-500-italic.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:100 650;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:651 750;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:751 1000;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
 
@@ -70,20 +70,20 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .hcopy{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:600px;padding:40px 0 120px}
 .kick{font:900 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .hero h1{font-size:clamp(52px,6vw,86px);line-height:.98;color:var(--cream)}
-.hero h1 .g{color:var(--gold)}
+.hero h1 .g{font-style:italic;font-weight:500;letter-spacing:-.01em}
 .lede{font-size:21px;line-height:1.55;max-width:32ch;margin:24px 0 34px;color:#e6eadf}
 .btn.big{font-size:20px;padding:20px 28px;border-radius:10px;align-self:flex-start}
 .note{font-size:15px;color:#bbc7bc;margin-top:18px}
 .scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#d0dbd0;text-decoration:none;padding:8px 12px}
 .scrollcue svg{animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
 .hphoto ~ .scrollcue{left:23%}
-.tryit{position:relative;background:var(--forest2);color:var(--cream);padding:100px 0 110px;overflow:hidden}
+.tryit{position:relative;background:var(--cream);color:var(--ink);padding:100px 0 110px;overflow:hidden;border-bottom:1px solid #dcd6cc}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center}
-.ttxt h2{color:var(--cream);margin-bottom:22px}
-.ttxt p:not(.kick){color:#d7ded4;font-size:19px;max-width:36ch}
+.ttxt h2{margin-bottom:22px}
+.ttxt p{color:var(--muted);font-size:19px;max-width:36ch}
 
 /* the quiz */
-.quiz{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px 22px 24px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.quiz{background:#fff;color:var(--ink);border:1px solid #ddd6ca;border-radius:14px;padding:22px 22px 24px;box-shadow:0 24px 44px -30px rgba(43,27,19,.45)}
 .quiz h2{font-size:26px;line-height:1.15;padding:4px 6px 0}
 .quiz .ask{font-size:16px;color:var(--muted);padding:6px 6px 16px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -122,7 +122,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .steps{list-style:none;padding:0;margin:38px 0 40px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:2px dashed #d0c8bb}
 .steps li:last-child{border-bottom:2px dashed #d0c8bb}
-.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font:900 19px/1 var(--disp)}
+.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;font:italic 500 21px/1 var(--disp)}
 .steps b{display:block;font:900 19px/1.3 var(--body)}
 .steps span{color:var(--muted);font-size:16.5px}
 .phones{position:relative;height:640px;width:100%}
@@ -197,13 +197,13 @@ footer nav a{color:var(--cream)}
   .scrollcue,.hphoto ~ .scrollcue{left:50%;bottom:14px}
   .quiz{transform:none}
   .why .wgrid{grid-template-columns:1fr;min-height:0}
-  .why figure{height:62vh;min-height:380px}
+  .why figure{height:44vh;min-height:260px;max-height:420px}
   .why .txt{padding:64px 24px 72px}
   .lesson,.regions,.inside{padding-top:76px}
   .phones{height:500px;width:100%;max-width:520px;margin:0 auto}
   .phones img{width:220px;border-width:6px;border-radius:28px}
   .facts{grid-template-columns:1fr;gap:34px}
-  .rgrid{gap:30px}.rgrid .map{order:-1}
+  .rgrid{gap:30px}
 }
 @media (max-width:520px){
   body{font-size:17px}
@@ -247,7 +247,7 @@ footer nav a{color:var(--cream)}
   </figure>
   <div class="wrap hwrap">
     <div class="top">
-      <a class="brand" href="./"><img src="mark.png" alt="">Leaf &amp; Spore</a>
+      <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
       <a class="in" href="login/">Log in</a>
     </div>
     <div class="hcopy">
@@ -262,10 +262,10 @@ footer nav a{color:var(--cream)}
   <a class="scrollcue" href="#try" aria-label="Try a quick question first"><span>Or try one question</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
+<main>
 <section class="tryit" id="try" aria-label="Try a question">
   <div class="wrap tgrid">
     <div class="ttxt">
-      <p class="kick">Try it</p>
       <h2>Could you tell them apart?</h2>
       <p>Most mushroom poisonings happen when someone mistakes one mushroom for another. Every lesson trains your eye on the details that separate them.</p>
     </div>
@@ -273,8 +273,8 @@ footer nav a{color:var(--cream)}
         <h2 id="qh">One of these is a death cap</h2>
         <p class="ask" id="qa">Pick the one you think it is.</p>
         <div class="pair">
-          <button class="pick" data-k="coccora" aria-pressed="false"><img src="field/quiz-coccora.jpg" alt="A yellow-capped mushroom with a thick white patch on the cap, held in a hand" width="800" height="800"><span class="lab">A</span></button>
-          <button class="pick" data-k="deathcap" aria-pressed="false"><img src="field/quiz-deathcap.jpg" alt="A mushroom with a smooth yellow-green cap and a white stem with a ring, standing in leaf litter" width="800" height="800"><span class="lab">B</span></button>
+          <button class="pick" data-k="coccora" aria-pressed="false"><img src="field/quiz-coccora.jpg" alt="A yellow-capped mushroom with a thick white patch on the cap, held in a hand" width="800" height="800" loading="lazy" decoding="async"><span class="lab">A</span></button>
+          <button class="pick" data-k="deathcap" aria-pressed="false"><img src="field/quiz-deathcap.jpg" alt="A mushroom with a smooth yellow-green cap and a white stem with a ring, standing in leaf litter" width="800" height="800" loading="lazy" decoding="async"><span class="lab">B</span></button>
         </div>
         <div class="verdict" id="qv" role="status" aria-live="polite"></div>
         <p class="qcred">Photo B: Andy Kleinhesselink, CC0, via iNaturalist</p>
@@ -282,7 +282,6 @@ footer nav a{color:var(--cream)}
   </div>
 </section>
 
-<main>
 <section class="why" aria-labelledby="wh">
   <div class="wgrid">
     <figure><img src="field/redwoods.jpg" alt="Redwood trunks in fog" loading="lazy" width="900" height="1600"></figure>
@@ -344,12 +343,12 @@ footer nav a{color:var(--cream)}
 <section class="inside" aria-labelledby="ih"><div class="wrap">
   <h2 id="ih">What's in the course</h2>
   <div class="facts">
-    <div><h3><img src="stk/chanterelle.webp" alt="">About 50 edibles</h3><p>Chanterelles, boletes, morels, oysters, milk caps and more, each taught next to the 30 or so mushrooms they get confused with.</p></div>
-    <div><h3><img src="stk/death_cap.webp" alt="">The deadly ones first</h3><p>The course opens with the safety rules and the mushrooms that kill people, before it gets to anything you'd cook.</p></div>
-    <div><h3><img src="stk/turkey_tail.webp" alt="">Works without signal</h3><p>Your region's lessons save to your phone, so you can practice on the trail. On iPhone, tap Share, then Add to Home Screen.</p></div>
-    <div><h3><img src="stk/morel_e.webp" alt="">Where to look</h3><p>Every mushroom has a second lesson on finding it: how it lives, its trees, the ground it likes and when to go.</p></div>
-    <div><h3><img src="stk/oyster.webp" alt="">The trees too</h3><p>Tree lessons for your region teach the oaks, pines, firs and the rest by leaf, bark and cone, with real photos.</p></div>
-    <div><h3><img src="stk/hedgehog.webp" alt="">Field skills</h3><p>How to examine a find, pick without harming the patch, read rain and slope, and stay safe in the woods.</p></div>
+    <div><h3><img src="stk/chanterelle.webp" alt="" width="640" height="640" loading="lazy" decoding="async">About 50 edibles</h3><p>Chanterelles, boletes, morels, oysters, milk caps and more, each taught next to the 30 or so mushrooms they get confused with.</p></div>
+    <div><h3><img src="stk/death_cap.webp" alt="" width="640" height="640" loading="lazy" decoding="async">The deadly ones first</h3><p>The course opens with the safety rules and the mushrooms that kill people, before it gets to anything you'd cook.</p></div>
+    <div><h3><img src="stk/turkey_tail.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Works without signal</h3><p>Your region's lessons save to your phone, so you can practice on the trail. On iPhone, tap Share, then Add to Home Screen.</p></div>
+    <div><h3><img src="stk/morel_e.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Where to look</h3><p>Every mushroom has a second lesson on finding it: how it lives, its trees, the ground it likes and when to go.</p></div>
+    <div><h3><img src="stk/oyster.webp" alt="" width="640" height="640" loading="lazy" decoding="async">The trees too</h3><p>Tree lessons for your region teach the oaks, pines, firs and the rest by leaf, bark and cone, with real photos.</p></div>
+    <div><h3><img src="stk/hedgehog.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Field skills</h3><p>How to examine a find, pick without harming the patch, read rain and slope, and stay safe in the woods.</p></div>
   </div>
 </div></section>
 
@@ -385,7 +384,7 @@ footer nav a{color:var(--cream)}
       </form>
     </section>
     <footer>
-      <a class="brand" href="./"><img src="mark.png" alt="">Leaf &amp; Spore</a>
+      <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
       <p>&copy; 2026 BeanChair LLC</p>
       <nav aria-label="More"><a href="guides/">Beginner guides</a><a href="mushrooms/">Season guides</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav>
     </footer>

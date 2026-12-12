@@ -1,5 +1,5 @@
 /* Dec 12: editorial layout for the beginner guides (light only, photo-led). Loaded after each page's own styles. */
-:root{color-scheme:light;--paper:#f8f6f1;--sheet:#fff;--ink:#1f2721;--muted:#5f6d61;--rule:#e2dccf;--kraft:#f1e8d8;--goldink:#834912}
+:root{color-scheme:light;--paper:#f8f6f1;--sheet:#fff;--ink:#1f2721;--muted:#55635a;--rule:#e2dccf;--kraft:#f1e8d8;--goldink:#834912}
 body{background:var(--paper)}
 /* masthead: solid, light, sticky */
 .mast{position:sticky;top:0;background:rgb(248 246 241/.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:12px 20px;color:var(--ink)}
@@ -108,7 +108,8 @@ body{background:var(--paper)}
 .band2 .cta{margin:0}
 @media(max-width:700px){.band2{grid-template-columns:minmax(0,1fr);padding:28px 22px}}
 footer{margin-top:72px}
-main.wide+footer .col{max-width:1120px}
+main:has(> .wide)+footer .col{max-width:1120px}
+footer .col a{display:inline-block;margin:0 16px 4px 0}
 .duo{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 30px}
 .duo .sc img{aspect-ratio:16/10}
 .duo .sc b{font-size:28px}

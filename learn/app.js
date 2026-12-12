@@ -1,10 +1,10 @@
 {
 const C = window.COURSE, L = C.lessons;
 const OFFL = { state: 'off', n: 0, total: 0 };
-/* text colour on a coloured banner: white, or dark green when white would be hard to read */
+/* text color on a colored banner: white, or dark green when white would be hard to read */
 function inkOn(hex) {
   const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
-  const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#ffffff' : '#1e2d1f';
+  const L0 = lum(hex); return (1.05 / (L0 + .05)) >= 4.5 ? '#ffffff' : '#14201a';
 }
 let ORDER = [];
 const REVIEW_UNIT = { title: 'Daily review', color: '#59a966', dark: '#3b7f45', lessons: ['__review'], level: 'Review' };
@@ -367,7 +367,7 @@ document.addEventListener('ls-account', acctBox);
 /* ---------- onboarding: welcome, region, experience, then straight into the first lesson ---------- */
 function obTop(n) {
   return `<div class="obtop"><button class="obback" id="obback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="obdots" aria-label="Step ${n} of 2">${[1, 2].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><span style="width:44px"></span></div>`;
+    <div class="obdots" role="img" aria-label="Step ${n} of 2">${[1, 2].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><span style="width:44px"></span></div>`;
 }
 function obBack(fn) { const b = $('#obback'); if (b) b.onclick = () => { sfx('flip'); fn(); }; }
 function welcome() {
