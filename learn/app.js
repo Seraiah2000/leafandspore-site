@@ -454,7 +454,7 @@ const STEPS = {
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
     <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
     <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
-    <p class="meta" style="text-align:center">${esc(LES.level)}, ${esc(LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
+    <p class="meta" style="text-align:center">${LES.level === 'Everyone first' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
   },
