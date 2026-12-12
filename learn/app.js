@@ -105,7 +105,7 @@ function home() {
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <button class="reset" id="rs">Reset progress</button>
-    <p class="draftnote" style="margin-top:14px"><a href="../">Leaf &amp; Spore home</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a></p></div>` : `
+    <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
     <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
     <div class="binder">${ORDER.map(id => { const l = L[id], img = l.stk || l.round || l.hero, got = !!S.done[id];
       return `<button class="mini${got ? '' : ' locked'}${l.stk ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : `<img src="${img}" alt="">`}<b>${got ? esc(l.title) : '?'}</b></button>`; }).join('')}</div>`}
@@ -131,7 +131,7 @@ function buildTrail(nx) {
   for (const u of C.units) {
     const anyOpen = u.lessons.some(id => S.done[id] || isOpen(id));
     const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#fff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
-    b.innerHTML = `<small>Unit ${C.units.indexOf(u)}</small><b>${esc(u.title)}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
+    b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title)}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
     box.append(b);
     const tr = document.createElement('div'); tr.className = 'trail'; tr.style.height = (u.lessons.length * step + 30) + 'px';
     const pts = [];
@@ -205,7 +205,7 @@ function pickRegion(first) {
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
   app.innerHTML = `<div class="mscroll rpick">${first ? obTop(1) : ''}
     <div class="rhead"><img src="img/stickers/chanterelle.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
-    <p>Mushrooms, trees and seasons change across the country. Pick your region and the course shows the ones that grow near you.</p></div>
+    <p>Mushrooms, trees and seasons change across the country, so each region has its own lessons.</p></div>
     <button class="locbtn" id="loc"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>Use my location</button>
     <p class="locmsg" id="locmsg" aria-live="polite"></p>
     <div class="rlist">${REGIONS.map(r => `<button class="rcard${S.region === r.id ? ' on' : ''}" data-r="${r.id}" style="--ub:${r.color};--ubd:${r.dark};--ut:${inkOn(r.color)}">

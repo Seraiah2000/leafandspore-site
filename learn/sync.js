@@ -4,6 +4,7 @@
 (async () => {
   const C = window.LS_CONFIG || {};
   if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return;
+  document.documentElement.classList.add('ls-accounts'); /* shows the welcome screen's log-in line */
   let sb;
   try { const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY); }
   catch (e) { return; }
