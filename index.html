@@ -15,9 +15,9 @@
 <meta property="og:image:alt" content="The Leaf &amp; Spore logo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://leafandspore.com/">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="favicon.png?v=3" type="image/png">
-<link rel="apple-touch-icon" href="icon.png?v=3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Leaf &amp; Spore: learn the mushrooms that grow near you</title>
 <link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1160px,100% - 2*clamp(20px,5vw,64px));margin-inline:auto}
 h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:1.02;letter-spacing:-.015em}
 h2{font-size:clamp(34px,5vw,58px)}
 p+p{margin-top:.9em}
@@ -178,6 +178,7 @@ footer{border-top:1px solid #2e3f33;padding:30px 0 40px;display:flex;flex-wrap:w
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer nav a{color:var(--cream)}
 
+@media (min-width:901px) and (max-width:1180px){.hero h1{font-size:56px}.hcopy{max-width:46%}.lede{font-size:19px}}
 @media (max-width:900px){
   .tgrid,.lgrid,.rgrid,.join,.safebox{grid-template-columns:1fr}
   .tgrid{gap:36px}.tryit{padding:72px 0 80px}
@@ -264,7 +265,7 @@ footer nav a{color:var(--cream)}
     </div>
     <section class="quiz" id="quiz" aria-labelledby="qh">
         <h2 id="qh">One of these is a death cap</h2>
-        <p class="ask" id="qa">Tap the one you think it is.</p>
+        <p class="ask" id="qa">Pick the one you think it is.</p>
         <div class="pair">
           <button class="pick" data-k="coccora" aria-pressed="false"><img src="field/quiz-coccora.jpg" alt="A yellow-capped mushroom with a thick white patch on the cap, held in a hand" width="800" height="800"><span class="lab">A</span></button>
           <button class="pick" data-k="deathcap" aria-pressed="false"><img src="field/quiz-deathcap.jpg" alt="A mushroom with a smooth yellow-green cap and a white stem with a ring, standing in leaf litter" width="800" height="800"><span class="lab">B</span></button>
@@ -290,7 +291,7 @@ footer nav a{color:var(--cream)}
 <section class="lesson" aria-labelledby="lh"><div class="wrap lgrid">
   <div>
     <h2 id="lh">One mushroom per lesson</h2>
-    <p class="intro">Each lesson is a handful of short steps you tap through.</p>
+    <p class="intro">Each lesson is a handful of short steps you work through.</p>
     <ol class="steps">
       <li><div><b>Meet it</b><span>The common name, the scientific name, and what else people call it.</span></div></li>
       <li><div><b>Find the giveaway</b><span>Tap the part of the photo that gives it away: the gills, the ring, the base.</span></div></li>

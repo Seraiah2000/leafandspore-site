@@ -7,8 +7,8 @@
 <meta name="claude:search" content="A draft mushroom-foraging course for the Leaf and Spore app: nine units from foundations to expert Amanitas, with game-style lessons on real photos for chanterelles, boletes, morels, oysters, puffballs, blewits, coccora and more. Each lesson teaches the checks, the look-alikes, the season and the trees, and unlocks a collectible card.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1e2d1f">
-<link rel="icon" href="img/app-icons/icon-192.png?v=3" type="image/png">
-<link rel="apple-touch-icon" href="img/app-icons/apple-touch-icon.png?v=3">
+<link rel="icon" href="img/app-icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/app-icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Leaf & Spore">
 <style>
@@ -683,7 +683,43 @@ html:not(.ls-accounts) .wacct{display:none} /* no accounts until Supabase keys a
 
 .lwarn{text-align:center;margin-top:-8px}
 .meta.w{color:light-dark(#c8321e,#ff6b55)}
+
+/* ===== desktop browsers and wide screens (Dec 12) =====
+   Phones are unchanged. From 900px wide the lesson column grows so photos read at a useful size,
+   and mouse users get hover states. desktop.js adds the strip arrows, keyboard keys and click wording. */
+@media (min-width:900px){
+  .app{max-width:600px;padding:16px 28px 0}
+  .sheet{max-width:600px;padding:18px 28px 22px}
+  .app.home{max-width:600px}
+  .lineup,.mstrip{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
+  .flip{flex-basis:64%}
+  .mstrip figure{flex-basis:72%}
+  .pdeck{height:360px}
+  .toast{bottom:120px}
+}
+.hs-wrap{position:relative}
+.hs-btn{display:none}
+.ls-desk .hs-btn{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer}
+.ls-desk .hs-btn[hidden],.ls-desk .hs-none .hs-btn{display:none}
+.hs-btn.pv{left:-12px}.hs-btn.nx{right:-12px}
+.hs-btn svg{width:20px;height:20px}
+.hs-tip{bottom:120px;font-weight:700}
+.hs-tip kbd{font:800 12px/1 InstrumentSans,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;margin:0 1px}
+@media (hover:hover) and (pointer:fine){
+  .hs-btn:hover{border-color:var(--muted)}
+  .trait:not(.red):not(.meh):hover,.regchip:hover,.repchip:hover,.fslot:hover{border-color:var(--muted)}
+  .flip:hover .fi{border-color:var(--muted)}
+  .rb:hover{filter:brightness(1.07);transform:scale(1.05)}
+  .node:hover .coin{transform:translateY(-3px)}
+  .dot:not(.seen):hover{transform:scale(1.12)}
+  .x:hover,.snd:hover,.obback:hover,.reset:hover,.fback:hover{color:var(--ink)}
+  .tabbar button:not([aria-current]):hover{color:var(--ink)}
+  .rcard:hover,.cta-big:hover,.next:hover,.revcard:hover{filter:brightness(1.05)}
+  .pcard:active{cursor:grabbing}
+}
 </style>
+<script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
+if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -700,6 +736,7 @@ html:not(.ls-accounts) .wacct{display:none} /* no accounts until Supabase keys a
 <script src="install.js"></script>
 <script src="course-data.js"></script>
 <script src="app.js"></script>
+<script src="desktop.js"></script>
 <script src="/ls-config.js" onerror="void 0"></script>
 <script src="sync.js"></script>
 </body>
