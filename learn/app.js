@@ -283,7 +283,7 @@ const CHALLENGES = [
 const weekKey = () => { const d = new Date(), j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-' + Math.floor(((d - j) / DAY + j.getDay()) / 7); };
 function challengeCard() {
   const wk = weekKey(), n = +wk.split('-')[1], c = CHALLENGES[n % CHALLENGES.length], done = (S.ch || {})[wk];
-  return `<div class="chal${done ? ' done' : ''}"><p class="kicker">This week's field challenge</p><b>${c[0]}</b><p>${c[1]}</p>
+  return `<div class="chal${done ? ' done' : ''}"><p class="kicker">This week's challenge</p><b>${c[0]}</b><p>${c[1]}</p>
     ${done ? '<p class="chdone">Done this week. A new one comes Sunday.</p>' : '<button class="chgo" id="chgo">I did it</button>'}<p class="chnote">Look, don't taste. Nothing here means a mushroom is safe to eat.</p></div>`;
 }
 /* ---------- share card: a picture of a collected card for Instagram or a text ---------- */
@@ -771,6 +771,7 @@ const BADGES = [
   { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' }];
 const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal'); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); return c ? c.spots.map(x => `${x.t}. ${x.d}`) : []; };
 const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksOf(L[id]).length);
+const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function inSeason() {
   const m = new Date().getMonth();
@@ -787,17 +788,17 @@ function buildField() {
     <div class="fhead"><h2>Field</h2><p>Take what you learned outside. This part is just for fun: it never tells you a mushroom is safe to eat.</p></div>
     <p class="offnote" id="offnote" aria-live="polite"></p>
     ${challengeCard()}
-    <button class="cta-big" id="found"><span>I think I found…</span><small>Walk through its checks, step by step</small></button>
-    ${now.length ? `<p class="kicker fk">In season now · ${MON[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
+    <button class="cta-big" id="found"><span>I think I found…</span><small>Go through each check</small></button>
+    ${now.length ? `<p class="kicker fk">In season in ${MONTH_FULL[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
       <p class="fnote">Based on when people have recorded each one. It's not a forecast.</p>` : ''}
     <p class="kicker fk">Field badges</p>
     <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned' : b.how}</small></div>`).join('')}</div>
-    <p class="kicker fk">Your finds · ${F.finds.length}</p>
+    <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
     ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : ''}" alt="">`}</div>
       <div><b>${esc(L[f.id] ? L[f.id].title : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
       <span class="res ${f.res}">${f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
-      : `<p class="fempty">No finds yet. Next time you're out, tap “I think I found…”.</p>`}
-    <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometre.</p>`;
+      : `<p class="fempty">No finds yet. When you're out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
+    <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
   $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
   box.querySelectorAll('.sea').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Learn this one first.'); return; } fieldCheck(b.dataset.id); });
 }
@@ -849,7 +850,7 @@ function fieldCheck(id) {
         <h2>${head}</h2><p>${esc(body)}</p></div>
         ${photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
         <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What color it is helps an expert check it.</small></span></label>
-        <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometre. Stays on this phone.</small></span></label>
+        <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometer. Stays on this phone.</small></span></label>
         <p class="fnote">Poison Control: 1-800-222-1222</p>`;
       sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', res === 'pass' ? 'Save it to your journal.' : 'Save it to your journal anyway.', 'Save find', true);
       onGo = async () => {
