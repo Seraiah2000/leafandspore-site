@@ -20,7 +20,7 @@
 
 
 
-:root{color-scheme:light dark;--paper:light-dark(#f8f6f1,#131a15);--sheet:light-dark(#ffffff,#1e2721);--ink:light-dark(#1f2721,#eeebe4);--muted:light-dark(#5f6d61,#abbaaf);--rule:light-dark(#dfdad1,#2e3931);--lip:light-dark(#d9d0c1,#0e1410);--land:light-dark(#eae6df,#1e2721);--gold:#e39030;--golddk:#b56719;--goldink:light-dark(#834912,#e8a85a)}
+:root{color-scheme:light;--paper:light-dark(#f8f6f1,#131a15);--sheet:light-dark(#ffffff,#1e2721);--ink:light-dark(#1f2721,#eeebe4);--muted:light-dark(#5f6d61,#abbaaf);--rule:light-dark(#dfdad1,#2e3931);--lip:light-dark(#d9d0c1,#0e1410);--land:light-dark(#eae6df,#1e2721);--gold:#e39030;--golddk:#b56719;--goldink:light-dark(#834912,#e8a85a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:600 17px/1.6 InstrumentSans,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
@@ -107,6 +107,8 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 .art .glist{padding-left:0}
 .mast .open{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid #b56719}
 </style>
+<link rel="stylesheet" href="/guides/journal.css">
+<script src="/guides/journal.js" defer></script>
 <!--media:css--><style>
 /* Dec 12: photo comparisons and visual blocks (tools/guide_media.py) */
 .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 6px}
@@ -140,20 +142,20 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 </style><!--/media:css-->
 </head>
 <body>
-<header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a><a class="open" href="/learn/?go">Start the course</a></header>
-<section class="cover" style="--img:url(/field/quiz-coccora.jpg)" aria-label="How to make a spore print"><div class="col"><p class="eyebrow">Beginner guide</p><h1>How to make a spore print</h1></div></section>
+<header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a><nav aria-label="Site"><a class="nl" href="/guides/">Guides</a><a class="nl" href="/mushrooms/">Season guides</a><a class="open" href="/learn/?go">Start the course</a></nav></header>
+<header class="ahead col"><p class="eyebrow"><a href="/guides/">Beginner guides</a> · Skills</p><h1>How to make a spore print</h1><p class="dek">A spore print is the dust of spores a mushroom drops from its gills, pores or teeth. Its colour is one of the most useful checks you can make at home, and it only takes a sheet of paper and a night’s wait.</p><p class="meta"><span>3 min read</span><span>Updated December 11, 2026</span><span>Free, no signup</span></p></header>
+<figure class="hero"><img src="/field/quiz-coccora.jpg" alt="Coccora (Amanita calyptroderma) held in a hand" fetchpriority="high"><figcaption>Coccora (<i>Amanita calyptroderma</i>), a gilled mushroom with a white spore print</figcaption></figure>
 <main class="col">
 <div class="art">
-<p class="lede">A spore print is the dust of spores a mushroom drops from its gills, pores or teeth. Its colour is one of the most useful checks you can make at home, and it only takes a sheet of paper and a night’s wait.</p>
-
-<h2>What you need</h2>
+<nav class="toc" aria-label="In this guide"><p>In this guide</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#what-the-colour-tells-you">What the colour tells you</a></li></ol></nav>
+<h2 id="what-you-need">What you need</h2>
 <ul>
 <li>A mature mushroom, with the cap fully open</li>
 <li>A sheet of paper that’s half white and half black, or a piece of glass or foil (so both light and dark prints show up)</li>
 <li>A bowl or cup to cover it</li>
 </ul>
 
-<h2>Step by step</h2>
+<h2 id="step-by-step">Step by step</h2>
 <ol class="steps">
 <li>Cut the stem off right under the cap.</li>
 <li>Set the cap gills-down (or pores-down) on the paper, straddling the line between the white and black halves.</li>
@@ -164,7 +166,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 </ol>
 <p>If nothing shows up, the mushroom may be too young or too old. Try again with a different one.</p>
 
-<h2>What the colour tells you</h2><!--media:swatch--><div class="swatch"><div><i style="background:#f4f1ea"></i><b>White</b><span>Amanitas, honey mushrooms, parasols</span></div><div><i style="background:#ead9b4"></i><b>Cream</b><span>Many chanterelles and russulas</span></div><div><i style="background:#e8b9a6"></i><b>Pink</b><span>Pinkgills (Entoloma), some others</span></div><div><i style="background:#a5532a"></i><b>Rusty brown</b><span>Deadly Galerina, Cortinarius</span></div><div><i style="background:#4a2c1d"></i><b>Chocolate brown</b><span>Field and button mushrooms</span></div><div><i style="background:#3b2638"></i><b>Purple-brown</b><span>Some Stropharia and relatives</span></div><div><i style="background:#1a1a1a"></i><b>Black</b><span>Inky caps and others</span></div><div><i style="background:#7d9a72"></i><b>Green</b><span>Green-spored parasol</span></div></div><!--/media:swatch-->
+<h2 id="what-the-colour-tells-you">What the colour tells you</h2><!--media:swatch--><div class="swatch"><div><i style="background:#f4f1ea"></i><b>White</b><span>Amanitas, honey mushrooms, parasols</span></div><div><i style="background:#ead9b4"></i><b>Cream</b><span>Many chanterelles and russulas</span></div><div><i style="background:#e8b9a6"></i><b>Pink</b><span>Pinkgills (Entoloma), some others</span></div><div><i style="background:#a5532a"></i><b>Rusty brown</b><span>Deadly Galerina, Cortinarius</span></div><div><i style="background:#4a2c1d"></i><b>Chocolate brown</b><span>Field and button mushrooms</span></div><div><i style="background:#3b2638"></i><b>Purple-brown</b><span>Some Stropharia and relatives</span></div><div><i style="background:#1a1a1a"></i><b>Black</b><span>Inky caps and others</span></div><div><i style="background:#7d9a72"></i><b>Green</b><span>Green-spored parasol</span></div></div><!--/media:swatch-->
 <p>Spore prints come in a handful of colours: white, cream, pink, rusty brown, chocolate brown, purple-brown, black and, rarely, green. On its own, the colour never tells you what a mushroom is. But it can quickly rule things out:</p>
 <ul>
 <li><b>Honey mushrooms and velvet foot</b> leave a white print. <b>Deadly Galerina</b>, which grows on the same wood, leaves a rusty brown one.</li>
@@ -184,6 +186,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 <p class="muted" style="max-width:60ch">The free Leaf &amp; Spore course turns this into short lessons with real photos: the checks, the look-alikes, and the trees and months for where you live.</p>
 <a class="cta" href="/learn/?go">Start your first lesson, free</a>
 <p class="state" style="margin-top:34px">More beginner guides</p><ul class="more"><li><a href="/guides/how-to-start-foraging-mushrooms/">How to start foraging for mushrooms</a></li><li><a href="/guides/dangerous-mushroom-look-alikes/">Dangerous look-alikes to know first</a></li><li><a href="/mushrooms/">Season guides</a></li></ul></section>
+<section class="next" aria-labelledby="next"><h2 id="next">Keep reading</h2><div class="cards"><a class="sc" href="/guides/how-to-start-foraging-mushrooms/"><span class="im"><img src="/field/hero-chanterelle.jpg" alt="Golden chanterelles in oak leaf litter" loading="lazy"></span><span class="k">Getting started</span><b>How to start foraging for mushrooms</b><span class="d">What to learn first, which mushrooms to start with, what to bring, and how to get finds checked.</span><span class="t">3 min read</span></a><a class="sc" href="/guides/dangerous-mushroom-look-alikes/"><span class="im"><img src="/learn/img/look/death_cap.jpg" alt="Death cap (Amanita phalloides)" loading="lazy"></span><span class="k">Safety</span><b>Dangerous look-alikes to know first</b><span class="d">The death cap, deadly Galerina, false morels and jack-o’-lanterns, and the checks that tell them apart.</span><span class="t">4 min read</span></a><a class="sc" href="/mushrooms/"><span class="im"><img src="/mushrooms/img/morel.jpg" alt="Morels" loading="lazy"></span><span class="k">Seasons</span><b>When to go out, region by region</b><span class="d">Month-by-month timing for chanterelles, morels, boletes and more.</span></a></div></section>
 </main>
 <footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made by BeanChair LLC. <a href="/guides/">Beginner guides</a> · <a href="/mushrooms/">Season guides</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></div></footer>
 </body>
