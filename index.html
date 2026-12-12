@@ -60,6 +60,10 @@ p+p{margin-top:.9em}
 .brand img{width:44px;height:44px;border-radius:12px}
 .top a.in{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.in:hover{border-color:var(--gold)}
+.tnav{display:flex;align-items:center;gap:24px}
+.top a.lk{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
+.top a.lk:hover{border-color:var(--gold)}
+@media (max-width:900px){.top .tnav a{text-shadow:0 1px 6px rgba(0,0,0,.5)}}
 html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase keys are in ls-config.js */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hphoto{position:absolute;top:0;right:0;bottom:0;width:54%;margin:0;z-index:-1}
@@ -256,7 +260,7 @@ footer nav a{color:var(--cream)}
   <div class="wrap hwrap">
     <div class="top">
       <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
-      <a class="in" href="login/">Log in</a>
+      <nav class="tnav" aria-label="Site"><a class="lk" href="guides/">Learn</a><a class="in" href="login/">Log in</a></nav>
     </div>
     <div class="hcopy">
       <p class="kick">A mushroom foraging course</p>
