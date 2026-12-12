@@ -1,23 +1,33 @@
-/* Course progress sync (Dec 10). Does nothing until /ls-config.js has Supabase keys and the learner is logged in.
-   Saves the course (ls_course_v1) and field journal (ls_field_v1) to one row per user; this phone's copy stays the fallback.
-   Merge: lessons done and finds are combined, spores and streak take the higher number. Table: see supabase.sql. */
+/* Course accounts and progress sync. Does nothing until /ls-config.js has Supabase keys; logging in is always optional.
+   Saves the course (ls_course_v1) and field journal (ls_field_v1) to one row per learner; this device's copy stays the fallback.
+   Merge: lessons done and finds are combined, spores and streak take the higher number. Field photos never leave the device.
+   Table and the delete-account function: see supabase.sql. The course reads window.__lsAcct to draw its account lines. */
 (async () => {
   const C = window.LS_CONFIG || {};
   if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return;
-  document.documentElement.classList.add('ls-accounts'); /* shows the welcome screen's log-in line */
-  let sb;
-  try { const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); sb = createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY); }
-  catch (e) { return; }
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return;
-  const uid = session.user.id, K = 'ls_course_v1', FK = 'ls_field_v1';
+  document.documentElement.classList.add('ls-accounts'); /* shows the log-in lines */
+  const A = window.__lsAcct = { ready: false, user: null };
+  const tell = () => document.dispatchEvent(new Event('ls-account'));
+  const lib = () => new Promise((ok, no) => {
+    if (window.supabase) return ok();
+    const s = document.createElement('script'); s.src = C.SUPABASE_LIB || '/vendor/supabase.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  });
+  let sb, session;
+  try { await lib(); sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY); session = (await sb.auth.getSession()).data.session; }
+  catch (e) { A.ready = true; tell(); return; }
+  A.ready = true;
+  if (!session) { tell(); return; }
+
+  const uid = session.user.id, K = 'ls_course_v1', FK = 'ls_field_v1', UK = 'ls_sync_uid';
   const read = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
-  const merge = (a, b) => {
+  const merge = (a, b) => { /* a is this device, b is the account */
     if (!a) return b; if (!b) return a;
     const c = Object.assign({}, b, a);
     c.done = Object.assign({}, b.done || {}, a.done || {});
+    if (a.ch || b.ch) c.ch = Object.assign({}, b.ch || {}, a.ch || {});
     c.xp = Math.max(a.xp || 0, b.xp || 0); c.streak = Math.max(a.streak || 0, b.streak || 0);
     c.last = Math.max(a.last || 0, b.last || 0) || null; c.region = a.region || b.region;
+    if (a.onb || b.onb) c.onb = a.onb || b.onb;
     return c;
   };
   const mergeF = (a, b) => {
@@ -27,24 +37,62 @@
     finds.sort((x, y) => x.at - y.at);
     return { finds, badges: Object.assign({}, b.badges || {}, a.badges || {}) };
   };
-  // pull once, merge into this phone, reload if anything new arrived
-  const { data: row } = await sb.from('course_progress').select('course, field').eq('user_id', uid).maybeSingle();
-  const lc = read(K), lf = read(FK);
-  const mc = merge(lc, row && row.course), mf = mergeF(lf, row && row.field);
-  const changed = JSON.stringify(mc) !== JSON.stringify(lc) || JSON.stringify(mf) !== JSON.stringify(lf);
-  if (mc) localStorage.setItem(K, JSON.stringify(mc));
-  if (mf) localStorage.setItem(FK, JSON.stringify(mf));
-  if (changed && !sessionStorage.getItem('ls_synced')) { sessionStorage.setItem('ls_synced', '1'); location.reload(); return; }
-  // push whenever the local copy changes (checked every 15 s and when the app is hidden)
-  let sent = '';
-  const push = async () => {
-    const body = { user_id: uid, course: read(K), field: read(FK), updated_at: new Date().toISOString() };
-    const sig = JSON.stringify([body.course, body.field]);
-    if (sig === sent) return;
-    const { error } = await sb.from('course_progress').upsert(body);
-    if (!error) sent = sig;
+  /* what goes to the account: everything except the learner's own photos */
+  const bare = f => f && Object.assign({}, f, { finds: (f.finds || []).map(x => Object.assign({}, x, { photo: null })) });
+  const sig = (c, f) => JSON.stringify([c, bare(f)]);
+  const remote = async () => {
+    const { data, error } = await sb.from('course_progress').select('course, field').eq('user_id', uid).maybeSingle();
+    if (error) throw error;
+    return data;
+  };
+
+  /* pull once, merge into this device, reload if anything new arrived */
+  let row = null, pulled = false;
+  try { row = await remote(); pulled = true; } catch (e) {}
+  if (pulled) {
+    /* progress left on this device by a different account is not mixed into this one */
+    const other = localStorage.getItem(UK) && localStorage.getItem(UK) !== uid;
+    const lc = other ? null : read(K), lf = other ? null : read(FK);
+    const mc = merge(lc, row && row.course), mf = mergeF(lf, row && row.field);
+    const before = JSON.stringify([read(K), read(FK)]), after = JSON.stringify([mc, mf]);
+    if (other) { if (!mc) localStorage.removeItem(K); if (!mf) localStorage.removeItem(FK); }
+    if (mc) localStorage.setItem(K, JSON.stringify(mc));
+    if (mf) localStorage.setItem(FK, JSON.stringify(mf));
+    localStorage.setItem(UK, uid);
+    /* the running course still holds the old copy, so start it again with the merged one (once per result, never in a loop) */
+    if (before !== after && sessionStorage.getItem('ls_synced') !== after) { sessionStorage.setItem('ls_synced', after); location.reload(); return; }
+  }
+
+  /* push whenever this device's copy changes (checked every 15 s and when the app is hidden).
+     The account's copy is merged in first, so two devices never wipe each other's lessons. */
+  let sent = pulled ? sig(row && row.course, row && row.field) : '', busy = false;
+  const push = async force => {
+    if (busy) return; busy = true;
+    try {
+      let c = read(K), f = read(FK);
+      if (!force && sig(c, f) === sent) return;
+      if (!force) { const r = await remote(); c = merge(c, r && r.course); f = mergeF(f, r && r.field); }
+      const { error } = await sb.from('course_progress').upsert({ user_id: uid, course: c, field: bare(f), updated_at: new Date().toISOString() });
+      if (!error) sent = sig(read(K), read(FK));
+    } catch (e) {} finally { busy = false; }
   };
   push(); setInterval(push, 15000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(); });
-  window.__lsSync = { push, user: session.user.email };
+
+  A.user = session.user.email || 'your account';
+  document.documentElement.classList.add('ls-in'); /* hides the welcome screen's "Already have an account?" line */
+  window.__lsSync = {
+    push, user: A.user,
+    /* "Reset progress": the cleared course replaces the account's copy instead of being merged back */
+    reset: () => push(true),
+    /* progress stays on this device after logging out */
+    logout: async () => { await push(); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} location.reload(); },
+    remove: async () => {
+      const { error } = await sb.rpc('delete_my_account');
+      if (error) return false;
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      localStorage.removeItem(UK); location.reload(); return true;
+    }
+  };
+  tell();
 })();

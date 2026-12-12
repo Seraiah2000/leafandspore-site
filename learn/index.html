@@ -578,7 +578,10 @@ body.celebrating .sheet{background:transparent;border-top-color:transparent}
 .welcome .wgo{width:100%;max-width:360px;font:900 19px InstrumentSans,system-ui,sans-serif;min-height:58px;border:0;border-radius:16px;background:var(--gold);color:#241305;box-shadow:0 1px 0 var(--golddk);cursor:pointer}
 .welcome .wgo:active{transform:translateY(4px);box-shadow:0 1px 0 var(--golddk)}
 .wacct{margin-top:16px}.wacct a{color:var(--ink)}
-html:not(.ls-accounts) .wacct{display:none} /* no accounts until Supabase keys are in ls-config.js */
+.acct{margin-top:18px;text-align:center}.acct:not(:empty){border-top:2px solid var(--line);padding-top:16px}
+.acct .draftnote{font-size:14px;line-height:1.5;margin:0 0 4px}.acct a{color:var(--ink);text-underline-offset:3px}
+.acct .reset{display:inline-block;margin:0 12px}.acct #acmsg:empty{display:none}
+html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts until Supabase keys are in ls-config.js */
 .cfoot{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-top:14px}.cfoot a{color:var(--ink);text-underline-offset:3px}
 .lvl{gap:12px}
 .lvcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line);padding:12px 14px;cursor:pointer;color:var(--ink);transition:transform .08s}

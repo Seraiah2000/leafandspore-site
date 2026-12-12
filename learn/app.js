@@ -106,6 +106,7 @@ function home() {
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
     <button class="reset" id="rs">Reset progress</button>
+    <div class="acct" id="acct"></div>
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
     <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
     <div class="binder">${ORDER.map(id => { const l = L[id], img = l.stk || l.round || l.hero, got = !!S.done[id];
@@ -124,7 +125,8 @@ function home() {
   if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { S.ch = S.ch || {}; S.ch[weekKey()] = 1; S.xp += 25; save(); sfx('win'); buzz([20, 40, 20]); toast('Nice work. +25 spores'); home(); }; }
   app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
   const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
-  const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd }; save(); home(); }; }
+  const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd }; save(); if (window.__lsSync) __lsSync.reset(); home(); }; }
+  acctBox();
 }
 const OFF = [0, -0.32, -0.46, -0.3, 0, 0.3, 0.46, 0.3];
 function buildTrail(nx) {
@@ -316,6 +318,22 @@ async function shareCard(id) {
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `I just learned the ${card.name || l.title} on Leaf & Spore. leafandspore.com` }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); toast('Card saved to your downloads.');
 }
+/* ---------- account lines under the course map (only when accounts are switched on; see sync.js) ---------- */
+function acctBox() {
+  const el = $('#acct'), A = window.__lsAcct; if (!el) return;
+  if (!A || !A.ready) { el.innerHTML = ''; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/">Log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
+  el.innerHTML = `<p class="draftnote">Signed in as ${esc(A.user)}. Your progress saves to your account.</p>
+    <button class="reset" id="lo">Log out</button><button class="reset" id="del">Delete account</button><p class="draftnote" id="acmsg" role="status"></p>`;
+  $('#lo').onclick = () => { $('#lo').textContent = 'Logging out\u2026'; __lsSync.logout(); };
+  let armed = false; const d = $('#del');
+  d.onclick = async () => {
+    if (!armed) { armed = true; d.textContent = 'Tap again to delete your account'; $('#acmsg').textContent = 'This removes your login and the progress saved to it. Progress on this device stays.'; return; }
+    d.disabled = true; d.textContent = 'Deleting\u2026';
+    if (!(await __lsSync.remove())) { d.disabled = false; armed = false; d.textContent = 'Delete account'; $('#acmsg').textContent = 'That didn\u2019t go through. Try again, or email hello@leafandspore.com.'; }
+  };
+}
+document.addEventListener('ls-account', acctBox);
 /* ---------- onboarding: welcome, region, experience, then straight into the first lesson ---------- */
 function obTop(n) {
   return `<div class="obtop"><button class="obback" id="obback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
