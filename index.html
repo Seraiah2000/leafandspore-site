@@ -59,6 +59,7 @@ p+p{margin-top:.9em}
 .brand img{width:44px;height:44px;border-radius:12px}
 .top a.in{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.in:hover{border-color:var(--gold)}
+html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase keys are in ls-config.js */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hphoto{position:absolute;top:0;right:0;bottom:0;width:54%;margin:0;z-index:-1}
 .hphoto img{width:100%;height:100%!important;object-fit:cover;object-position:52% 60%}
@@ -225,6 +226,8 @@ footer nav a{color:var(--cream)}
   .hcopy{justify-content:center;padding-bottom:90px}
 }
 </style>
+<script src="ls-config.js" onerror="void 0"></script>
+<script>(function(){var C=window.LS_CONFIG||{};if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)document.documentElement.classList.add('ls-accounts')})()</script>
 </head>
 <body>
 <header class="hero">
