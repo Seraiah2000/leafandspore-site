@@ -8,7 +8,8 @@ function inkOn(hex) {
 }
 let ORDER = [];
 const REVIEW_UNIT = { title: 'Daily review', color: '#59a966', dark: '#3b7f45', lessons: ['__review'], level: 'Review' };
-const unitOf = id => id === '__review' ? REVIEW_UNIT : C.units.find(u => u.lessons.includes(id));
+const TWIN_UNIT = { title: 'Look-alikes', color: '#b5523b', dark: '#8a3a28', lessons: ['__twins'], level: 'Review' };
+const unitOf = id => id === '__review' ? REVIEW_UNIT : id === '__twins' ? TWIN_UNIT : C.units.find(u => u.lessons.includes(id));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const KEY = 'ls_course_v1';
@@ -129,7 +130,7 @@ function home() {
     <button class="pill flame${S.last === today() ? '' : ' cold'}" data-you aria-label="Day streak: ${streakNow()}. See your progress"><svg><use href="#i-fire"/></svg>${streakNow()}</button>
     <button class="pill sp" data-you aria-label="Spores earned: ${S.xp}. See your progress"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</button>
   </header>
-  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'you' ? '<div id="you"></div>' : tab === 'course' ? `${reviewCard()}${foundingCard(doneN)}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'you' ? '<div id="you"></div>' : tab === 'course' ? `${reviewCard()}${twinCard()}${foundingCard(doneN)}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
@@ -153,6 +154,7 @@ function home() {
   const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
   const fx = $('#fdx'); if (fx) fx.onclick = () => { S.fdx = Date.now(); save(); home(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
+  const tg = $('#twgo'); if (tg) tg.onclick = () => { sfx('ok'); startTwins(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
   if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { const r0 = rankOf(S.xp); S.ch = S.ch || {}; S.ch[weekKey()] = 1; earn(25); sfx('win'); buzz([20, 40, 20]); home(); toast(gains(r0, 'Nice work. +25 spores')); }; }
   if (tab === 'you') buildYou();
@@ -306,6 +308,64 @@ function reviewCard() {
   return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
     <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${due.length} mushrooms are`} starting to fade. About two minutes.</small></span></button>`;
 }
+/* ---------- Daily look-alike review (Dec 2026): spaced repetition on each mushroom and its dangerous twin.
+   A card is a species lesson the learner has finished plus one Deadly, Harmful or Poisonous look-alike from that lesson's
+   look-alike cards. It only uses photos the course already shows, with the labels they carry there. Free: 5 cards a day.
+   State: S.lk[key] = { n: box, next: day it's due }, S.lkd = { d: day, n: cards done that day }, S.lkn = sessions done. ---------- */
+const TWIN_FREE = 5;
+const twinCap = () => TWIN_FREE; /* the one place a paid plan would raise the daily number */
+let TRES = {}, TRETRY = new Set();
+function twinPool() {
+  const seen = new Map();
+  Object.keys(S.done).forEach(id => { const l = L[id]; if (!l || l.kind !== 'species' || !l.hero) return;
+    l.steps.forEach(s => { if (s.t !== 'lineup') return;
+      s.looks.forEach(k => { const key = l.title + '|' + k.name;
+        if ((k.cls === 'dead' || k.cls === 'bad') && k.img && k.img !== l.hero && k.name !== l.title && !seen.has(key))
+          seen.set(key, { key, id, sp: l.title, spImg: l.hero, stk: l.stk || l.round || l.hero, tw: k.name, twImg: k.img, lvl: k.lvl, dead: k.cls === 'dead', tell: k.tell, vs: k.vs || '', at: S.done[id].at || 0 }); }); }); });
+  return [...seen.values()];
+}
+const twinDay = () => (S.lkd && S.lkd.d === today() ? S.lkd.n : 0);
+function twinQueue() {
+  const t = today(), lk = S.lk || {}, pool = twinPool();
+  const due = pool.filter(c => lk[c.key] && lk[c.key].next <= t).sort((a, b) => lk[a.key].next - lk[b.key].next);
+  const fresh = pool.filter(c => !lk[c.key]).sort((a, b) => (b.dead - a.dead) || (a.at - b.at));
+  return { pool, list: [...due, ...fresh], left: Math.max(0, twinCap() - twinDay()) };
+}
+function startTwins() {
+  const q = twinQueue(), cards = q.list.slice(0, q.left); if (!cards.length) return;
+  const shuf = a => a.map(x => [Math.random(), x]).sort((p, r) => p[0] - r[0]).map(x => x[1]);
+  const steps = [{ t: 'intro' }, ...shuf(cards).map((c, i) => ({ t: 'twin', c, mode: i % 2 ? 'photo' : 'name', show: Math.random() < .5 ? 'sp' : 'tw', n: i + 1, of: cards.length })), { t: 'finish' }];
+  const fan = [...new Set(cards.map(c => c.stk))].slice(0, 3);
+  L.__twins = { id: '__twins', title: 'Look-alike review', latin: [...new Set(cards.map(c => c.sp))].join(' · '), level: 'Review', kind: 'twins', chips: [`${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`, '', ''],
+    blurb: 'Each card is a mushroom from your lessons and the dangerous one it gets mistaken for. Tell them apart, and the ones you miss come back sooner.', fan, steps, credits: [], cards };
+  TRES = {}; TRETRY = new Set(); start('__twins');
+}
+function twinFinish(el) {
+  const t = today(); S.lk = S.lk || {};
+  const kept = [], again = [];
+  LES.cards.forEach(c => { const r = S.lk[c.key] || { n: -1 };
+    if (TRES[c.key] === false) { r.n = -1; r.next = t + DAY; again.push(c); } else { r.n = Math.min(r.n + 1, GAPS.length - 1); r.next = t + GAPS[r.n] * DAY; kept.push(c); }
+    S.lk[c.key] = r; });
+  S.lkd = { d: t, n: twinDay() + LES.cards.length }; S.lkn = (S.lkn || 0) + 1;
+  const r0 = rankOf(S.xp), ev = earn(xp), ups = upsHTML(r0, ev), more = twinQueue();
+  el.innerHTML = `<div class="celebrate"><div class="confetti" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Look-alikes done</div>
+    <div class="artwrap"><span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span></div>
+    <div class="cname">${again.length ? 'Worth another look' : 'Sharp eyes'}</div>
+    <p class="cwhere">${kept.length ? `You told apart: ${kept.map(c => `${esc(c.sp)} and ${esc(c.tw)}`).join('; ')}.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow: ${again.map(c => `${esc(c.sp)} and ${esc(c.tw)}`).join('; ')}.` : ''}</p>
+    <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}
+    <p class="cnext">${more.left && more.list.length ? `${Math.min(more.left, more.list.length)} more ready today` : 'Next look-alike cards tomorrow'}</p></div></div>`;
+  document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
+  sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
+}
+function twinCard() {
+  const q = twinQueue(); if (!q.pool.length) return '';
+  const n = Math.min(q.left, q.list.length);
+  if (!n) return q.left ? '' : `<div class="twcard off"><span class="twic" aria-hidden="true">${TWIN_ICON}</span><span><b>Look-alikes done for today</b><small>${twinCap()} more cards tomorrow. The ones you miss come back sooner.</small></span></div>`;
+  const fan = [...new Set(q.list.slice(0, n).map(c => c.stk))].slice(0, 3);
+  return `<button class="twcard" id="twgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
+    <span><b>Look-alike review</b><small>${n} ${n === 1 ? 'card' : 'cards'} today. Tell each mushroom from its dangerous twin.</small></span></button>`;
+}
+const TWIN_ICON = '<svg viewBox="0 0 48 48"><rect x="6" y="11" width="19" height="26" rx="4" transform="rotate(-8 15 24)" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/><rect x="23" y="11" width="19" height="26" rx="4" transform="rotate(8 33 24)" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/><path d="M15 26l2.6 2.6 4.4-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- Founding member pre-sale (Dec 2026): a quiet card after a few lessons, linking to /founding/. Nothing is sold in the app
    and nothing in the free course changes. Hidden for 30 days after "Not now", and for good once reserved on this device. ---------- */
 function foundingCard(doneN) {
@@ -512,7 +572,7 @@ const STEPS = {
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
-    <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
+    <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
     <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
@@ -715,6 +775,38 @@ const STEPS = {
       else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); if (s.names === false) b.querySelector('span').textContent = s.opts[b.dataset.i].name; wrong('Not this one', s.wrong); }
     }));
   },
+  twin(el, s) {
+    const c = s.c, kick = `${s.retry ? 'One more look' : `Card ${s.n} of ${s.of}`} · ${c.dead ? 'Deadly twin' : `${c.lvl} twin`}`;
+    const name = k => k === 'sp' ? c.sp : c.tw, img = k => k === 'sp' ? c.spImg : c.twImg;
+    const how = `${c.tw}: ${c.tell}${c.vs ? ' ' + c.vs : ''}`;
+    const miss = text => { if (!s.retry) { if (!(c.key in TRES)) TRES[c.key] = false;
+        if (!TRETRY.has(c.key)) { TRETRY.add(c.key); LES.steps.splice(LES.steps.length - 1, 0, { ...s, retry: true, mode: s.mode === 'name' ? 'photo' : 'name', show: s.show === 'sp' ? 'tw' : 'sp' }); $('#prog').style.width = (step / (LES.steps.length - 1) * 100) + '%'; } }
+      wrong('Not quite', text); };
+    const hit = (b, text) => { if (!s.retry && !(c.key in TRES)) TRES[c.key] = true; right(null, text, b, s.retry ? 5 : 10); };
+    let done = false;
+    if (s.mode === 'name') {
+      const opts = Math.random() < .5 ? ['sp', 'tw'] : ['tw', 'sp'];
+      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Which one is this?</h2>${ph(img(s.show), 'A mushroom to name', '4/3')}</div>
+      <div class="ans">${opts.map(k => `<button class="an" data-k="${k}">${esc(name(k))}</button>`).join('')}</div>`;
+      sheetState('', '', '', 'Check', false);
+      el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
+        if (done) return;
+        if (b.dataset.k === s.show) { done = true; b.classList.add('right'); hit(b, s.show === 'tw' ? `${c.tw}. ${c.tell}` : `${c.sp}. How to tell its twin, ${how}`); }
+        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); miss(`This one is ${name(s.show)}. ${how}`); }
+      }));
+    } else {
+      const side = Math.random() < .5 ? ['sp', 'tw'] : ['tw', 'sp'];
+      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Tap this one</h2><p class="twname">${esc(name(s.show))}</p>
+      <div class="pick twpick">${side.map((k, i) => `<button class="opt" data-k="${k}"><img src="${img(k)}" alt="Photo ${'AB'[i]}"><span>${'AB'[i]}</span></button>`).join('')}</div>`;
+      sheetState('', '', '', 'Check', false);
+      const label = () => el.querySelectorAll('.opt span').forEach((sp, i) => sp.textContent = name(side[i]));
+      el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+        if (done) return;
+        if (b.dataset.k === s.show) { done = true; b.classList.add('right'); label(); hit(b, how); }
+        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); miss(`That's ${name(b.dataset.k)}. ${how}`); }
+      }));
+    }
+  },
   quiz(el, s) {
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5);
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
@@ -769,6 +861,7 @@ const STEPS = {
   },
   finish(el, s) {
     if (LES.id === '__review') { reviewFinish(el); return; }
+    if (LES.id === '__twins') { twinFinish(el); return; }
     const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
     const first = !S.done[LES.id], r0 = rankOf(S.xp);
     S.done[LES.id] = { at: Date.now(), acc, xp }; if (acc === 100 && tries >= 3) S.clean = 1;
@@ -1005,9 +1098,10 @@ const CBADGES = [
   { id: 'trees', name: 'Tree reader', how: 'Finish 5 tree lessons', stk: 'img/stickers/chaga.webp', ok: x => x.kind.tree >= 5 },
   { id: 'where', name: 'Knows where to look', how: 'Finish 5 where-to-look lessons', stk: 'img/stickers/black_trumpet.webp', ok: x => x.kind.find >= 5 },
   { id: 'review', name: 'Still sharp', how: 'Do 5 daily reviews', stk: 'img/stickers/hen.webp', ok: x => (S.rvn || 0) >= 5 },
+  { id: 'twins', name: 'Twin spotter', how: 'Do 7 look-alike reviews', stk: 'img/stickers/destroying_e.webp', ok: x => (S.lkn || 0) >= 7 },
   { id: 'chal', name: 'Out the door', how: 'Do 3 weekly challenges', stk: 'img/stickers/shaggy_mane.webp', ok: x => Object.keys(S.ch || {}).length >= 3 }];
 function newBadges() {
-  S.bd = S.bd || {}; const ids = Object.keys(S.done).filter(id => L[id] && id !== '__review'), kind = {};
+  S.bd = S.bd || {}; const ids = Object.keys(S.done).filter(id => L[id] && id !== '__review' && id !== '__twins'), kind = {};
   ids.forEach(id => kind[L[id].kind] = (kind[L[id].kind] || 0) + 1);
   const x = { done: ids.length, kind, best: Math.max(S.best || 0, S.streak || 0), basics: ids.length > 0 && basicsDone() }, got = [];
   for (const b of CBADGES) if (!S.bd[b.id] && b.ok(x)) { S.bd[b.id] = Date.now(); got.push(b); }
@@ -1048,7 +1142,7 @@ function buildYou() {
     <div id="board"></div>
     <p class="kicker fk">Badges (${have} of ${all.length})</p>
     <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned' : b.how}</small></div>`).join('')}</div>
-    <p class="fnote" style="margin-top:22px">Spores come from lessons, daily reviews, the weekly challenge and logging what you see outside.</p>`;
+    <p class="fnote" style="margin-top:22px">Spores come from lessons, daily reviews, look-alike reviews, the weekly challenge and logging what you see outside.</p>`;
   boardBox();
 }
 /* ---------- the week's board: optional, only for people who are logged in and choose to join (see sync.js and supabase.sql).

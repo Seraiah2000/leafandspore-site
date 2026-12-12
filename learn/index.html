@@ -784,6 +784,17 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .fcard .fgo{background:var(--gold);color:#321b07;text-decoration:none;font:900 15px/1 InstrumentSans;padding:12px 16px;border-radius:10px;box-shadow:0 1px 0 var(--golddk)}
 .fcard .fno{background:none;border:0;color:var(--muted);font:800 15px/1 InstrumentSans;padding:12px 8px;cursor:pointer}
 a.reset.flink{display:block;text-align:center;text-decoration:none}
+/* daily look-alike review (Dec 2026) */
+.twcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid #b5523b;background:light-dark(#fbefe9,#2c1c17);color:var(--ink);border-radius:12px;padding:12px 14px;margin:2px 0 16px;cursor:pointer}
+.twcard:active{transform:translateY(1px)}
+.twcard b{display:block;font:900 17px/1.2 InstrumentSans}.twcard small{display:block;font:700 14px/1.35 InstrumentSans;color:var(--muted);margin-top:2px}
+.twcard.off{cursor:default;border-color:var(--line);background:var(--card)}.twcard.off:active{transform:none}
+.twic{flex:none;width:52px;height:44px;color:var(--muted);display:grid;place-items:center}.twic svg{width:52px;height:44px}
+@media (hover:hover){.twcard:not(.off):hover{filter:brightness(1.04)}}
+.twname{display:inline-block;margin:-4px 0 14px;padding:6px 12px;border-radius:999px;background:var(--card);border:2px solid var(--line);font:900 17px/1.2 InstrumentSans}
+.twpick .opt img{aspect-ratio:1;object-fit:cover;width:100%}
+.twpick .opt span{display:block;font-size:14.5px;line-height:1.25}
+#mscroll>.twcard:first-child:not(.off){position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

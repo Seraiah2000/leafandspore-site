@@ -35,6 +35,10 @@
     c.days = uni(a.days, b.days, 40); c.rain = uni(a.rain, b.rain, 10);
     c.bd = Object.assign({}, a.bd || {}); for (const k in (b.bd || {})) c.bd[k] = Math.min(c.bd[k] || Infinity, b.bd[k]);
     const wa = a.wk, wb = b.wk; c.wk = !wa ? wb : !wb ? wa : wa.k === wb.k ? { k: wa.k, xp: Math.max(wa.xp || 0, wb.xp || 0) } : (wa.k > wb.k ? wa : wb);
+    /* look-alike review: per card, keep the copy scheduled furthest ahead (the one reviewed last); today's count is the higher one */
+    if (a.lk || b.lk) { c.lk = Object.assign({}, b.lk || {}); for (const k in (a.lk || {})) if (!c.lk[k] || (a.lk[k].next || 0) >= (c.lk[k].next || 0)) c.lk[k] = a.lk[k]; }
+    const da = a.lkd, db = b.lkd; c.lkd = !da ? db : !db ? da : da.d === db.d ? { d: da.d, n: Math.max(da.n || 0, db.n || 0) } : (da.d > db.d ? da : db);
+    c.lkn = Math.max(a.lkn || 0, b.lkn || 0);
     c.nick = a.nick || b.nick; c.lb = 'lb' in a ? a.lb : b.lb;
     return c;
   };
