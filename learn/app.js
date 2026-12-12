@@ -329,7 +329,7 @@ function welcome() {
       <img src="img/stickers/chanterelle.webp" alt="" class="mid" style="--r:0deg;--x:0px;--d:.25s">
     </div>
     <img class="wmark" src="img/mark.png" alt="">
-    <h1>Learn mushrooms in five minutes a day</h1>
+    <h1>Learn mushrooms the careful way</h1>
     <p class="wsub">Real photos, real look-alikes, and the species that grow where you live.</p>
     <ul class="wlist">
       <li><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>The checks that tell a keeper from a look-alike</li>
