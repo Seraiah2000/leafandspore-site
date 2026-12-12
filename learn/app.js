@@ -17,6 +17,8 @@ const PREVIEW_OK = location.hostname !== 'leafandspore.com' || /[?&]preview/.tes
 let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) return s; } catch (e) {} return null; })() || { done: {}, xp: 0, streak: 0, last: null, preview: PREVIEW_OK, snd: true };
 if (!PREVIEW_OK) S.preview = false;
 if (S.region && !('onb' in S)) S.onb = 1; /* people who started before the new onboarding */
+if (!S.days && S.last) S.days = Array.from({ length: Math.min(S.streak || 1, 40) }, (_, i) => { const d = new Date(S.last); d.setDate(d.getDate() - i); return d.getTime(); }).reverse(); /* and before the week strip */
+if (!S.best) S.best = S.streak || 0;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
@@ -52,6 +54,32 @@ try {
   }
 } catch (e) {}
 const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+/* ---------- spores, streak, rain days and the week's total: every way of earning goes through earn() ---------- */
+const DAY = 864e5;
+const dayGap = (a, b) => Math.round((a - b) / DAY); /* rounded, so clock changes don't break a streak */
+/* the week starts Monday (UTC, so a shared board agrees everywhere) */
+const weekId = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (d.getUTCDay() + 6) % 7)).toISOString().slice(0, 10); };
+/* the streak as it stands right now: 0 once a day has been missed with no rain day to cover it */
+function streakNow() {
+  if (!S.last) return 0; const g = dayGap(today(), S.last);
+  return g <= 1 || (g === 2 && S.frz > 0) ? S.streak : 0;
+}
+const weekXP = () => (S.wk && S.wk.k === weekId() ? S.wk.xp : 0);
+function earn(n) {
+  const t = today(), out = { rain: false, used: false };
+  if (S.last !== t) {
+    const g = S.last ? dayGap(t, S.last) : 0;
+    if (g === 1) S.streak = (S.streak || 0) + 1;
+    else if (g === 2 && S.frz > 0) { S.frz--; S.streak++; S.rain = [...(S.rain || []), t - DAY].slice(-10); out.used = true; }
+    else S.streak = 1;
+    S.last = t; S.days = [...(S.days || []), t].slice(-40);
+    if (S.streak % 7 === 0 && (S.frz || 0) < 2) { S.frz = (S.frz || 0) + 1; out.rain = true; }
+  }
+  S.best = Math.max(S.best || 0, S.streak);
+  S.xp += n;
+  const k = weekId(); if (!S.wk || S.wk.k !== k) S.wk = { k, xp: 0 }; S.wk.xp += n; S.bwk = Math.max(S.bwk || 0, S.wk.xp);
+  save(); return out;
+}
 const SKIP = { some: ['Beginner'], pro: ['Beginner', 'Intermediate'] };
 const basicsDone = () => (C.units[0] ? C.units[0].lessons.every(id => S.done[id]) : true);
 const isOpen = id => S.preview || ORDER.indexOf(id) === 0 || !!S.done[ORDER[ORDER.indexOf(id) - 1]]
@@ -98,10 +126,10 @@ function home() {
   <header class="mtop">
     <div class="brand"><img src="img/mark.png" alt="">Leaf &amp; Spore</div>
     <button class="regchip" id="regchip" aria-label="Region: ${esc(regionOf(S.region).name)}. Change region">${esc(regionOf(S.region).short || regionOf(S.region).name)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg>${S.streak}</span>
-    <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</span>
+    <button class="pill flame${S.last === today() ? '' : ' cold'}" data-you aria-label="Day streak: ${streakNow()}. See your progress"><svg><use href="#i-fire"/></svg>${streakNow()}</button>
+    <button class="pill sp" data-you aria-label="Spores earned: ${S.xp}. See your progress"><svg><use href="#i-spore"/></svg>${S.xp.toLocaleString()}</button>
   </header>
-  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'course' ? `${reviewCard()}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
+  <div class="mscroll" id="mscroll">${tab === 'field' ? '<div id="field"></div>' : tab === 'you' ? '<div id="you"></div>' : tab === 'course' ? `${reviewCard()}<div id="lsinstall"></div><p class="draftnote">${doneN} of ${ORDER.length} lessons done</p><div id="units"></div>
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
@@ -116,16 +144,19 @@ function home() {
     <button data-t="course"${tab === 'course' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27c6-2 2-7 8-9s3-8 9-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/><circle cx="8" cy="27" r="3.2" fill="var(--gold)"/><circle cx="25" cy="7" r="3.2" fill="currentColor"/></svg>Learn</button>
     <button data-t="cards"${tab === 'cards' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="15" height="20" rx="3" transform="rotate(-10 12 17)" fill="currentColor" opacity=".35"/><rect x="11" y="5" width="15" height="20" rx="3" fill="var(--gold)" stroke="currentColor" stroke-width="2"/></svg>Cards</button>
     <button data-t="field"${tab === 'field' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8.4-9-15a9 9 0 0 1 18 0c0 6.6-9 15-9 15z" fill="var(--gold)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="14" r="3.4" fill="currentColor"/></svg>Field</button>
+    <button data-t="you"${tab === 'you' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 17l-3 11 8-4 8 4-3-11" fill="currentColor" opacity=".35"/><circle cx="16" cy="12" r="8.5" fill="var(--gold)" stroke="currentColor" stroke-width="2"/><path d="M12.4 12.3l2.6 2.6 4.8-5.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>You</button>
   </nav>`;
+  app.querySelectorAll('[data-you]').forEach(b => b.onclick = () => { tab = 'you'; sfx('flip'); home(); });
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
   const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
-  if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { S.ch = S.ch || {}; S.ch[weekKey()] = 1; S.xp += 25; save(); sfx('win'); buzz([20, 40, 20]); toast('Nice work. +25 spores'); home(); }; }
+  if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { const r0 = rankOf(S.xp); S.ch = S.ch || {}; S.ch[weekKey()] = 1; earn(25); sfx('win'); buzz([20, 40, 20]); home(); toast(gains(r0, 'Nice work. +25 spores')); }; }
+  if (tab === 'you') buildYou();
   app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
   const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
-  const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd }; save(); if (window.__lsSync) __lsSync.reset(); home(); }; }
+  const rs = $('#rs'); if (rs) { let armed = false; rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear progress'; return; } S = { done: {}, xp: 0, streak: 0, last: null, preview: S.preview, snd: S.snd, nick: S.nick, lb: S.lb }; save(); if (window.__lsSync) __lsSync.reset(); home(); }; }
   acctBox();
 }
 const OFF = [0, -0.32, -0.46, -0.3, 0, 0.3, 0.46, 0.3];
@@ -236,7 +267,7 @@ function pickRegion(first) {
   };
 }
 /* ---------- spaced review: brings back mushrooms you're starting to forget ---------- */
-const DAY = 864e5, GAPS = [1, 3, 7, 16, 35];
+const GAPS = [1, 3, 7, 16, 35];
 let MISSED = new Set();
 const hasQuiz = id => L[id] && L[id].steps && L[id].steps.some(x => x.t === 'quiz') && L[id].kind !== 'review';
 function nextDue(id) { const r = (S.rv || {})[id], d = S.done[id]; return r ? r.next : (d && d.at ? d.at + DAY : Infinity); }
@@ -258,13 +289,12 @@ function reviewFinish(el) {
   LES.due.forEach(id => { const r = S.rv[id] || { n: 0 };
     if (MISSED.has(id)) { r.n = 0; r.next = now + DAY; again.push(id); } else { r.n = Math.min(r.n + 1, GAPS.length - 1); r.next = now + GAPS[r.n] * DAY; kept.push(id); }
     S.rv[id] = r; });
-  const t = today(); if (S.last !== t) { S.streak = S.last === t - DAY ? S.streak + 1 : 1; S.last = t; }
-  S.xp += xp; save();
+  const r0 = rankOf(S.xp); S.rvn = (S.rvn || 0) + 1; const ev = earn(xp), ups = upsHTML(r0, ev);
   el.innerHTML = `<div class="celebrate"><div class="confetti" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Review done</div>
     <div class="artwrap"><span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span></div>
     <div class="cname">${kept.length ? 'Still sharp' : 'Worth another look'}</div>
     <p class="cwhere">${kept.length ? `Locked in: ${kept.map(id => esc(L[id].title)).join(', ')}. They'll come back in a few days.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow: ${again.map(id => esc(L[id].title)).join(', ')}.` : ''}</p>
-    <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div></div></div>`;
+    <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}</div></div>`;
   document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
   sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
 }
@@ -392,7 +422,7 @@ function start(id) {
     <div class="prog" role="progressbar" aria-label="Lesson progress"><i id="prog"></i></div>
     <button class="snd" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="snd" id="rep" aria-label="Report a mistake" title="Report a mistake"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg><span id="streak">${Math.max(1, S.streak)}</span></span>
+    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg><span id="streak">${S.last === today() ? S.streak : streakNow() + 1}</span></span>
     <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg><span id="xp">0</span></span></div>
     <main id="stage"></main>`;
   dock.hidden = false;
@@ -730,9 +760,9 @@ const STEPS = {
   finish(el, s) {
     if (LES.id === '__review') { reviewFinish(el); return; }
     const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
-    const first = !S.done[LES.id];
-    if (S.last !== t) { S.streak = S.last === t - 864e5 ? S.streak + 1 : 1; S.last = t; }
-    S.done[LES.id] = { at: Date.now(), acc, xp }; S.xp += xp; save();
+    const first = !S.done[LES.id], r0 = rankOf(S.xp);
+    S.done[LES.id] = { at: Date.now(), acc, xp }; if (acc === 100 && tries >= 3) S.clean = 1;
+    const ev = earn(xp), ups = upsHTML(r0, ev);
     const got = ORDER.filter(id => S.done[id]).length, nx = ORDER[ORDER.indexOf(LES.id) + 1];
     const byWho = new Map(); LES.credits.forEach(c => { const k = c[0] + '\u0000' + c[1]; if (!byWho.has(k)) byWho.set(k, []); byWho.get(k).push(c[2]); });
     const cr = [...byWho].map(([k, urls]) => { const [who, lic] = k.split('\u0000'), u = urls.filter(Boolean);
@@ -749,7 +779,7 @@ const STEPS = {
         <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
         <div class="medal" style="--m:#79c783"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
         <div class="medal" style="--m:#ff8a3d"><small>Streak</small><b><svg style="color:#ff7a1a"><use href="#i-fire"/></svg><span data-n="${S.streak}">0</span></b></div>
-      </div>
+      </div>${ups}
       ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? '<br>' : ''}${esc(s.card.when)}</p>` : ''}
       ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
@@ -801,7 +831,23 @@ const BADGES = [
   { id: 'first', name: 'First find', how: 'Log any find', stk: 'img/stickers/hedgehog.webp' },
   { id: 'leaveit', name: 'Leave it', how: 'Walk away after a check fails', stk: 'img/stickers/jackolantern.webp' },
   { id: 'print', name: 'Spore printer', how: 'Log a find with a spore print', stk: 'img/stickers/blewit.webp' },
-  { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' }];
+  { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' },
+  { id: 'snap', name: 'Naturalist', how: 'Photograph five finds', stk: 'img/stickers/turkey_tail.webp' }];
+/* spores for getting outside and looking: up to three logged finds a day count, so it can't be farmed */
+function fieldBonus(n) {
+  const t = today(); if (!S.fx || S.fx.d !== t) S.fx = { d: t, n: 0 };
+  if (S.fx.n >= 3) { save(); return 0; }
+  S.fx.n++; earn(n); return n;
+}
+const fieldAwards = (f) => [award('first'), f.res === 'fail' || f.res === 'unsure' ? award('leaveit') : null, f.print ? award('print') : null, F.finds.length >= 5 ? award('five') : null, F.finds.filter(x => x.photo).length >= 5 ? award('snap') : null].filter(Boolean);
+/* a quick sighting: a photo of any mushroom, where it grows. No name is claimed and nothing is identified. */
+async function snapSighting(file) {
+  const photo = file && await shrink(file); if (!photo) { toast('That photo couldn\u2019t be read. Try again.'); return; }
+  const f = { id: null, at: Date.now(), res: 'seen', print: false, photo, loc: null }; F.finds.push(f);
+  if (!fsave()) { F.finds.pop(); fsave(); toast('This phone is out of room for more photos.'); return; }
+  const r0 = rankOf(S.xp), n = fieldBonus(10), got = fieldAwards(f);
+  sfx('win'); buzz([20, 40, 20]); tab = 'field'; home(); toast(gains(r0, n ? `Saved to your finds. +${n} spores` : 'Saved to your finds.', got));
+}
 const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal'); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); return c ? c.spots.map(x => `${x.t}. ${x.d}`) : []; };
 const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksOf(L[id]).length);
 const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -822,17 +868,21 @@ function buildField() {
     <p class="offnote" id="offnote" aria-live="polite"></p>
     ${challengeCard()}
     <button class="cta-big" id="found"><span>I think I found…</span><small>Go through each check</small></button>
+    <label class="snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span><b>Snap a mushroom</b><small>Photograph any mushroom where it grows. No need to pick it or name it.</small></span><input type="file" accept="image/*" capture="environment" id="snapin" class="sr"></label>
+    <p class="fnote snapnote">Logging what you see earns spores, with extra for your own photo, up to three finds a day. A photo is a record, not an ID.</p>
     ${now.length ? `<p class="kicker fk">In season in ${MONTH_FULL[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
       <p class="fnote">Based on when people have recorded each one. It's not a forecast.</p>` : ''}
     <p class="kicker fk">Field badges</p>
     <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned' : b.how}</small></div>`).join('')}</div>
     <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
-    ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : ''}" alt="">`}</div>
-      <div><b>${esc(L[f.id] ? L[f.id].title : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
-      <span class="res ${f.res}">${f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
+    ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
+      <div><b>${esc(L[f.id] ? L[f.id].title : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
+      <span class="res ${f.res}">${f.res === 'seen' ? 'Spotted · not identified' : f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
       : `<p class="fempty">No finds yet. When you're out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
     <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
   $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
+  $('#snapin').onchange = e => snapSighting(e.target.files[0]);
   box.querySelectorAll('.sea').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Learn this one first.'); return; } fieldCheck(b.dataset.id); });
 }
 function pickSpecies() {
@@ -891,8 +941,8 @@ function fieldCheck(id) {
         if ($('#floc').checked) f.loc = await roughLoc();
         F.finds.push(f);
         if (!fsave()) { f.photo = null; fsave(); }
-        const got = [award('first'), res !== 'pass' ? award('leaveit') : null, f.print ? award('print') : null, F.finds.length >= 5 ? award('five') : null].filter(Boolean);
-        if (got.length) badgeWin(got); else { tab = 'field'; home(); toast('Saved to your finds.'); }
+        const r0 = rankOf(S.xp), n = fieldBonus(f.photo ? 25 : 15), got = fieldAwards(f), msg = gains(r0, n ? `Saved to your finds. +${n} spores` : 'Saved to your finds.');
+        if (got.length) badgeWin(got, msg); else { tab = 'field'; home(); toast(msg); }
       };
     }
     window.scrollTo(0, 0);
@@ -902,14 +952,128 @@ function fieldCheck(id) {
 function roughLoc() {
   return new Promise(res => { try { navigator.geolocation.getCurrentPosition(p => res(`${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}`), () => res(null), { timeout: 8000, maximumAge: 600000 }); } catch (e) { res(null); } });
 }
-function badgeWin(list) {
+function badgeWin(list, msg) {
   const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
   el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Field badge</div>
     ${list.map(b => `<div class="artwrap"><span class="bcoin big"><img src="${b.stk}" alt=""></span></div><div class="cname">${b.name}</div><div class="clatin" style="font-style:normal">${b.how}</div>`).join('')}</div></div>`;
   document.body.classList.add('celebrating'); sfx('win'); buzz([20, 40, 20, 40, 60]); dock.hidden = false;
-  sheetState('', '', '', 'Continue', true); onGo = () => { tab = 'field'; home(); };
+  sheetState('', '', '', 'Continue', true); onGo = () => { tab = 'field'; home(); if (msg) toast(msg); };
 }
+/* ---------- RANKS, BADGES and the week's board: light extras around the lessons ---------- */
+/* ranks follow a mushroom's own life, from spore to a full flush */
+const RANKS = [
+  [0, 'Spore', 'Where every mushroom starts: one tiny cell on the wind.'],
+  [100, 'Hypha', 'The spore has landed and grown its first thread.'],
+  [300, 'Mycelium', 'Threads branch and join into a web through soil and wood.'],
+  [700, 'Pin', 'A knot of threads swells into a pinhead, the start of a mushroom.'],
+  [1300, 'Button', 'The young mushroom takes shape, its cap still closed.'],
+  [2200, 'Young cap', 'The cap opens and the underside shows for the first time.'],
+  [3500, 'Fruiting body', 'A full-grown mushroom, dropping spores of its own.'],
+  [5500, 'Full flush', 'A whole patch up at once. You know your woods.']];
+const rankOf = xp => { let r = 0; RANKS.forEach((k, i) => { if (xp >= k[0]) r = i; }); return r; };
+const G = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const RANK_ART = [
+  `<ellipse cx="24" cy="24" rx="5.5" ry="8" transform="rotate(24 24 24)" fill="var(--gold)" stroke="currentColor" stroke-width="2.4"/>`,
+  `<ellipse cx="12" cy="30" rx="4" ry="5.6" transform="rotate(24 12 30)" fill="var(--gold)" stroke="currentColor" stroke-width="2.4"/><path d="M16 27c5-5 7 2 12-3s6-8 10-8" ${G}/>`,
+  `<path d="M24 25c-5-1-9-6-14-5M24 25c2-6 8-7 9-13M24 25c6 1 9 6 15 4M24 25c-2 6-8 7-10 13M17 22c-1-4-4-5-5-9M30 15c3 0 5-2 8-2M33 27c1 4 4 5 5 9M19 33c-3 0-5 2-8 2" ${G}/><circle cx="24" cy="25" r="2.6" fill="var(--gold)" stroke="currentColor" stroke-width="2"/>`,
+  `<path d="M6 34h36M24 34V24" ${G}/><circle cx="24" cy="20" r="4.4" fill="var(--gold)" stroke="currentColor" stroke-width="2.4"/><path d="M24 34c-3 3-7 2-9 6M24 34c3 3 7 2 9 6" ${G} opacity=".55"/>`,
+  `<path d="M6 38h36" ${G}/><path d="M19 38v-9h10v9" ${G}/><path d="M14 29c0-9 4-15 10-15s10 6 10 15c-3 1.6-17 1.6-20 0z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`,
+  `<path d="M6 40h36" ${G}/><path d="M21 40V26h6v14" ${G}/><path d="M9 27c1-9 7-15 15-15s14 6 15 15c-6 2-24 2-30 0z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`,
+  `<path d="M6 41h36" ${G}/><path d="M21.5 41V25h5v16" ${G}/><path d="M5 23c3-8 10-12 19-12s16 4 19 12c-8 3-30 3-38 0z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25.5l-1.500 4M19 26l-.8 4.500M24 26.200V31M29 26l.8 4.500M34 25.500l1.500 4" ${G} stroke-width="1.8"/>`,
+  `<path d="M4 41h40" ${G}/><path d="M22 41V24h4v17M9.500 41V33h3v8M36 41V31h3v10" ${G}/><path d="M11 23c2-7 7-10 13-10s11 3 13 10c-6 2.400-20 2.400-26 0z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 33c1-4 4-6 7-6s6 2 7 6c-3 1.200-11 1.200-14 0zM31 31c1-4 3.500-6 6.500-6s5.500 2 6.500 6c-3 1.200-10 1.200-13 0z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`];
+const rankArt = i => `<svg viewBox="0 0 48 48" aria-hidden="true">${RANK_ART[i]}</svg>`;
+/* course badges: each is earned once and kept (S.bd). The field badges above sit beside them. */
+const CBADGES = [
+  { id: 'first', name: 'First card', how: 'Finish your first lesson', stk: 'img/stickers/chanterelle.webp', ok: x => x.done >= 1 },
+  { id: 'safety', name: 'Safety first', how: 'Finish the Foundations unit', stk: 'img/stickers/death_cap.webp', ok: x => x.basics },
+  { id: 'clean', name: 'Sharp eye', how: 'Finish a lesson with no misses', stk: 'img/stickers/lions_mane.webp', ok: x => !!S.clean },
+  { id: 's3', name: 'Three days running', how: 'Reach a 3-day streak', stk: 'img/stickers/puffball.webp', ok: x => x.best >= 3 },
+  { id: 's7', name: 'A week in the woods', how: 'Reach a 7-day streak', stk: 'img/stickers/morel.webp', ok: x => x.best >= 7 },
+  { id: 's30', name: 'Thirty days running', how: 'Reach a 30-day streak', stk: 'img/stickers/matsutake.webp', ok: x => x.best >= 30 },
+  { id: 'ten', name: 'Ten cards', how: 'Collect 10 cards', stk: 'img/stickers/oyster.webp', ok: x => x.done >= 10 },
+  { id: 'fifty', name: 'Fifty cards', how: 'Collect 50 cards', stk: 'img/stickers/cauliflower.webp', ok: x => x.done >= 50 },
+  { id: 'trees', name: 'Tree reader', how: 'Finish 5 tree lessons', stk: 'img/stickers/chaga.webp', ok: x => x.kind.tree >= 5 },
+  { id: 'where', name: 'Knows where to look', how: 'Finish 5 where-to-look lessons', stk: 'img/stickers/black_trumpet.webp', ok: x => x.kind.find >= 5 },
+  { id: 'review', name: 'Still sharp', how: 'Do 5 daily reviews', stk: 'img/stickers/hen.webp', ok: x => (S.rvn || 0) >= 5 },
+  { id: 'chal', name: 'Out the door', how: 'Do 3 weekly challenges', stk: 'img/stickers/shaggy_mane.webp', ok: x => Object.keys(S.ch || {}).length >= 3 }];
+function newBadges() {
+  S.bd = S.bd || {}; const ids = Object.keys(S.done).filter(id => L[id] && id !== '__review'), kind = {};
+  ids.forEach(id => kind[L[id].kind] = (kind[L[id].kind] || 0) + 1);
+  const x = { done: ids.length, kind, best: Math.max(S.best || 0, S.streak || 0), basics: ids.length > 0 && basicsDone() }, got = [];
+  for (const b of CBADGES) if (!S.bd[b.id] && b.ok(x)) { S.bd[b.id] = Date.now(); got.push(b); }
+  if (got.length) save(); lbPost(); return got;
+}
+/* what just changed, as one line for a toast (r0 is the rank before the spores were added) */
+function gains(r0, base, extra = []) {
+  const r = rankOf(S.xp), b = [...newBadges(), ...extra];
+  return base + (r > r0 ? ` New rank: ${RANKS[r][1]}.` : '') + (b.length ? ` Badge: ${b.map(x => x.name).join(', ')}.` : '');
+}
+/* the same, as rows on a celebration screen (ev is what earn() returned) */
+function upsHTML(r0, ev) {
+  const r = rankOf(S.xp), rows = [];
+  if (r > r0) rows.push(`<div class="up"><span class="upart rk">${rankArt(r)}</span><span><small>New rank</small><b>${RANKS[r][1]}</b></span></div>`);
+  newBadges().forEach(b => rows.push(`<div class="up"><span class="upart"><img src="${b.stk}" alt=""></span><span><small>Badge earned</small><b>${b.name}</b></span></div>`));
+  if (ev && ev.used) rows.push(`<div class="up"><span class="upart rk">${RAIN}</span><span><small>Streak kept</small><b>A rain day covered yesterday</b></span></div>`);
+  if (ev && ev.rain) rows.push(`<div class="up"><span class="upart rk">${RAIN}</span><span><small>${S.streak} days in a row</small><b>Rain day earned</b></span></div>`);
+  return rows.length ? `<div class="ups">${rows.join('')}</div>` : '';
+}
+const RAIN = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 27a8 8 0 0 1 1-16 11 11 0 0 1 21 3 6.500 6.500 0 0 1-1 13z" fill="var(--gold)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 33l-2 6M25 33l-2 6M33 33l-2 6" ${G}/></svg>`;
+function buildYou() {
+  newBadges(); /* catches up anyone who started before badges */
+  const box = $('#you'), r = rankOf(S.xp), nxt = RANKS[r + 1], st = streakNow(), t = today(), reg = regionOf(S.region);
+  const pct = nxt ? Math.round((S.xp - RANKS[r][0]) / (nxt[0] - RANKS[r][0]) * 100) : 100;
+  const days = new Set(S.days || []), rain = new Set(S.rain || []); if (S.last) days.add(S.last);
+  const strip = [...Array(7)].map((_, i) => { const d = new Date(t); d.setDate(d.getDate() - (6 - i)); const k = d.getTime(); return `<span class="${rain.has(k) ? 'rain' : days.has(k) ? 'on' : ''}${i === 6 ? ' now' : ''}"><i>${rain.has(k) ? RAIN : days.has(k) ? TICK : ''}</i>${'SMTWTFS'[d.getDay()]}</span>`; }).join('');
+  const all = [...CBADGES.map(b => [b, (S.bd || {})[b.id]]), ...BADGES.map(b => [b, F.badges[b.id]])], have = all.filter(x => x[1]).length;
+  box.innerHTML = `<h2 class="ctitle">Your progress</h2>
+    <div class="rankc"><div class="rktop"><span class="rkart">${rankArt(r)}</span><div><p class="kicker">Rank ${r + 1} of ${RANKS.length}</p><b class="rkname">${RANKS[r][1]}</b><p class="rkd">${RANKS[r][2]}</p></div></div>
+      <div class="rkbar" role="progressbar" aria-label="Progress to the next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+      <p class="rknext">${nxt ? `<b>${(nxt[0] - S.xp).toLocaleString()}</b> more spores to reach <b>${nxt[1]}</b>` : `<b>${S.xp.toLocaleString()}</b> spores. The top rank.`}</p>
+      <div class="rkrow">${RANKS.map((k, i) => `<span class="${i <= r ? 'got' : ''}${i === r ? ' cur' : ''}" title="${k[1]}: ${k[0].toLocaleString()} spores">${rankArt(i)}</span>`).join('')}</div></div>
+    <div class="strk"><div class="strkn${S.last === t ? '' : ' cold'}"><svg aria-hidden="true"><use href="#i-fire"/></svg><b>${st}</b><span>day streak${S.best > st ? `<small>Longest: ${S.best} days</small>` : ''}</span></div>
+      <div class="wkstrip" aria-hidden="true">${strip}</div>
+      <p class="fnote">${st && S.last !== t ? 'Do a lesson or a review today to keep your streak. ' : !st ? 'Finish a lesson to start a streak. ' : ''}${S.frz ? `You have ${S.frz === 1 ? 'a rain day' : S.frz + ' rain days'} saved. Each one covers a missed day.` : 'Every 7 days in a row earns a rain day, which covers one missed day.'}</p></div>
+    <p class="kicker fk">This week</p>
+    <div class="wkc"><b>${weekXP().toLocaleString()}</b><span>spores this week${(S.bwk || 0) > weekXP() ? `<small>Your best week: ${S.bwk.toLocaleString()}</small>` : weekXP() ? '<small>Your best week so far</small>' : '<small>A new week starts every Monday</small>'}</span></div>
+    <div id="board"></div>
+    <p class="kicker fk">Badges (${have} of ${all.length})</p>
+    <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned' : b.how}</small></div>`).join('')}</div>
+    <p class="fnote" style="margin-top:22px">Spores come from lessons, daily reviews, the weekly challenge and logging what you see outside.</p>`;
+  boardBox();
+}
+/* ---------- the week's board: optional, only for people who are logged in and choose to join (see sync.js and supabase.sql).
+   Learners appear under a made-up trail name, never an email. Scores are this week's spores, by region. ---------- */
+const TRAIL_A = ['Quiet', 'Mossy', 'Early', 'Patient', 'Misty', 'Careful', 'Wandering', 'Golden', 'Hidden', 'Autumn', 'Rainy', 'Steady', 'Curious', 'Lucky', 'Shady', 'Northern', 'Hollow', 'Dappled', 'Frosty', 'Humble'];
+const TRAIL_B = ['Chanterelle', 'Morel', 'Bolete', 'Hedgehog', 'Puffball', 'Oyster', 'Trumpet', 'Polypore', 'Milkcap', 'Russula', 'Hemlock', 'Madrone', 'Tanoak', 'Birch', 'Alder', 'Cedar', 'Spruce', 'Maple'];
+const trailName = () => TRAIL_A[Math.floor(Math.random() * TRAIL_A.length)] + ' ' + TRAIL_B[Math.floor(Math.random() * TRAIL_B.length)];
+function lbPost() {
+  if (!S.lb || !S.nick || !S.region || !window.__lsSync || !__lsSync.post) return Promise.resolve(false);
+  return __lsSync.post({ name: S.nick, region: S.region, week: weekId(), week_xp: Math.min(weekXP(), 20000), streak: streakNow() });
+}
+async function boardBox() {
+  const el = $('#board'), A = window.__lsAcct, reg = regionOf(S.region); if (!el) return;
+  if (!A || !A.ready) { el.innerHTML = ''; return; } /* accounts are not switched on */
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/">Log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
+  if (!S.lb || !S.nick) {
+    let nm = S.nick || trailName();
+    el.innerHTML = `<div class="lbjoin"><b>Join the ${esc(reg.name)} board</b><p>See how your week compares with other learners in your region. You appear under a trail name, never your email.</p>
+      <div class="lbname"><span id="lbn">${esc(nm)}</span><button class="reset" id="lbshuf">Pick another</button></div><button class="chgo" id="lbgo">Join the board</button></div>`;
+    $('#lbshuf').onclick = () => { nm = trailName(); $('#lbn').textContent = nm; sfx('flip'); };
+    $('#lbgo').onclick = () => { S.nick = nm; S.lb = 1; save(); sfx('ok'); boardBox(); };
+    return;
+  }
+  el.innerHTML = `<p class="lbnote">Loading the board\u2026</p>`;
+  await lbPost(); const rows = await __lsSync.board(S.region, weekId());
+  if (!$('#board')) return;
+  if (!rows) { $('#board').innerHTML = `<p class="lbnote">The board couldn\u2019t load just now. Your spores are still counted.</p>`; return; }
+  $('#board').innerHTML = `<div class="lbhead"><b>${esc(reg.name)} board</b><small>Spores this week</small></div>
+    ${rows.length ? `<ol class="lbl">${rows.map((x, i) => `<li${x.me ? ' class="me"' : ''}><span class="lbr">${i + 1}</span><span class="lbnm">${esc(x.name)}${x.me ? ' <em>you</em>' : ''}</span><span class="lbx">${(+x.week_xp || 0).toLocaleString()}</span></li>`).join('')}</ol>` : `<p class="lbnote">Nobody is on the board yet this week. Finish a lesson and you\u2019ll be first.</p>`}
+    <p class="fnote">You\u2019re on the board as ${esc(S.nick)}. It starts fresh every Monday.</p><button class="reset" id="lbleave">Leave the board</button>`;
+  $('#lbleave').onclick = async () => { S.lb = 0; save(); if (__lsSync.leave) await __lsSync.leave(); boardBox(); };
+}
+document.addEventListener('ls-account', () => boardBox());
 
 window.__course = { start, home, S: () => S, F: () => F, fieldCheck, setRegion, pickRegion };
+newBadges(); /* quietly credits what was already earned before badges existed, so only new ones are announced */
 home();
 }

@@ -1,6 +1,6 @@
 /* Course accounts and progress sync. Does nothing until /ls-config.js has Supabase keys; logging in is always optional.
    Saves the course (ls_course_v1) and field journal (ls_field_v1) to one row per learner; this device's copy stays the fallback.
-   Merge: lessons done and finds are combined, spores and streak take the higher number. Field photos never leave the device.
+   Merge: lessons done, finds and badges are combined, spores and streak take the higher number. Field photos never leave the device.
    Table and the delete-account function: see supabase.sql. The course reads window.__lsAcct to draw its account lines. */
 (async () => {
   const C = window.LS_CONFIG || {};
@@ -28,6 +28,14 @@
     c.xp = Math.max(a.xp || 0, b.xp || 0); c.streak = Math.max(a.streak || 0, b.streak || 0);
     c.last = Math.max(a.last || 0, b.last || 0) || null; c.region = a.region || b.region;
     if (a.onb || b.onb) c.onb = a.onb || b.onb;
+    /* streak extras, badges and the week's total (see earn() in app.js) */
+    const newer = (a.last || 0) >= (b.last || 0) ? a : b, uni = (x, y, n) => [...new Set([...(x || []), ...(y || [])])].sort((p, q) => p - q).slice(-n);
+    c.best = Math.max(a.best || 0, b.best || 0); c.rvn = Math.max(a.rvn || 0, b.rvn || 0); c.bwk = Math.max(a.bwk || 0, b.bwk || 0);
+    c.frz = newer.frz || 0; c.clean = a.clean || b.clean; c.fx = newer.fx;
+    c.days = uni(a.days, b.days, 40); c.rain = uni(a.rain, b.rain, 10);
+    c.bd = Object.assign({}, a.bd || {}); for (const k in (b.bd || {})) c.bd[k] = Math.min(c.bd[k] || Infinity, b.bd[k]);
+    const wa = a.wk, wb = b.wk; c.wk = !wa ? wb : !wb ? wa : wa.k === wb.k ? { k: wa.k, xp: Math.max(wa.xp || 0, wb.xp || 0) } : (wa.k > wb.k ? wa : wb);
+    c.nick = a.nick || b.nick; c.lb = 'lb' in a ? a.lb : b.lb;
     return c;
   };
   const mergeF = (a, b) => {
@@ -85,6 +93,10 @@
     push, user: A.user,
     /* "Reset progress": the cleared course replaces the account's copy instead of being merged back */
     reset: () => push(true),
+    /* the week's board (optional): this learner's own line, and the top of their region for the week */
+    post: async row => { try { const { error } = await sb.from('leaderboard').upsert(Object.assign({ user_id: uid, updated_at: new Date().toISOString() }, row)); return !error; } catch (e) { return false; } },
+    board: async (region, week) => { try { const { data, error } = await sb.rpc('leaderboard_week', { p_region: region, p_week: week }); return error ? null : (data || []); } catch (e) { return null; } },
+    leave: async () => { try { await sb.from('leaderboard').delete().eq('user_id', uid); } catch (e) {} },
     /* progress stays on this device after logging out */
     logout: async () => { await push(); try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} location.reload(); },
     remove: async () => {

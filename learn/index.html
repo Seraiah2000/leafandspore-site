@@ -725,6 +725,52 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
   .rcard:hover,.cta-big:hover,.next:hover,.revcard:hover{filter:brightness(1.05)}
   .pcard:active{cursor:grabbing}
 }
+
+/* ===== ranks, streak, badges and the week's board (the "You" tab) ===== */
+.mtop button.pill{border:0;background:none;color:inherit;padding:6px 0;margin:-6px 0;cursor:pointer;min-height:40px}
+.pill.flame.cold,.strkn.cold svg{color:var(--muted)}.pill.flame.cold svg{opacity:.55}
+.tabbar button{min-width:64px;padding:6px 10px;flex:1;max-width:110px}
+.rankc,.strk,.wkc,.lbjoin{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:16px;margin:10px 0 14px}
+.rktop{display:flex;gap:14px;align-items:center}
+.rkart{flex:none;width:76px;height:76px;border-radius:50%;background:var(--leafbg);display:grid;place-items:center;color:var(--ink)}.rkart svg{width:54px;height:54px}
+.rankc .kicker{margin:0}.rkname{display:block;font:900 28px/1.1 Newsreader,serif}.rkd{margin:4px 0 0;font:700 14px/1.35 InstrumentSans;color:var(--muted)}
+.rkbar{height:10px;border-radius:6px;background:var(--stone);overflow:hidden;margin:16px 0 8px}.rkbar i{display:block;height:100%;background:var(--gold);border-radius:6px;min-width:6px}
+.rknext{margin:0;font:700 14px InstrumentSans;color:var(--muted)}.rknext b{color:var(--ink)}
+.rkrow{display:flex;justify-content:space-between;gap:2px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.rkrow span{width:34px;height:34px;display:grid;place-items:center;color:var(--muted);opacity:.4;filter:grayscale(1)}.rkrow svg{width:30px;height:30px}
+.rkrow .got{opacity:1;filter:none;color:var(--ink)}.rkrow .cur{border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+.strkn{display:flex;align-items:center;gap:8px}.strkn svg{width:40px;height:40px;color:#e0762a;flex:none}
+.strkn b{font:900 40px/1 Newsreader,serif}.strkn span{font:800 16px InstrumentSans}.strkn small{display:block;font:700 13px InstrumentSans;color:var(--muted)}
+.wkstrip{display:flex;justify-content:space-between;margin:14px 0 4px}
+.wkstrip span{display:flex;flex-direction:column;align-items:center;gap:5px;font:800 12px InstrumentSans;color:var(--muted)}
+.wkstrip i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--mossink,#ffffff)}.wkstrip i svg{width:18px;height:18px}
+.wkstrip .on i{background:var(--leafdk);border-color:var(--leafdk);color:var(--bg)}.wkstrip .rain i{background:var(--leafbg);border-color:var(--leafdk);color:var(--ink)}.wkstrip .rain i svg{width:24px;height:24px}
+.wkstrip .now{color:var(--ink)}.wkstrip .now:not(.on) i{border-style:dashed;border-color:var(--gold)}
+.wkc{display:flex;align-items:center;gap:12px;margin-top:0}.wkc b{font:900 34px/1 Newsreader,serif;color:var(--goldink)}.wkc span{font:800 15px InstrumentSans}.wkc small{display:block;font:700 13px InstrumentSans;color:var(--muted)}
+.lbnote{font:700 14px/1.45 InstrumentSans;color:var(--muted);margin:0 0 6px}.lbnote a{color:var(--ink);text-underline-offset:3px}
+.lbjoin b{display:block;font:900 20px/1.2 Newsreader,serif}.lbjoin p{margin:6px 0 12px;font:700 14px/1.4 InstrumentSans;color:var(--muted)}
+.lbname{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px dashed var(--line);border-radius:10px;padding:4px 6px 4px 14px;margin-bottom:12px}
+.lbname span{font:900 18px Newsreader,serif}.lbname .reset{margin:0}
+.lbhead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 6px}.lbhead b{font:900 18px Newsreader,serif}.lbhead small{font:800 12px InstrumentSans;color:var(--muted)}
+.lbl{list-style:none;margin:0 0 8px;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.lbl li{display:flex;align-items:center;gap:10px;padding:10px 14px;font:800 15px InstrumentSans}.lbl li+li{border-top:1px solid var(--line)}
+.lbl .lbr{flex:none;width:26px;font:900 16px Newsreader,serif;color:var(--muted)}.lbl li:nth-child(-n+3) .lbr{color:var(--goldink)}
+.lbl .lbnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbl .lbx{font-weight:900}
+.lbl .me{background:var(--leafbg)}.lbl em{font:italic 700 13px Newsreader,serif;color:var(--muted);margin-left:4px}
+#you .badges{row-gap:16px}#field .badges{row-gap:14px}
+/* rank-ups and new badges on the celebration screen */
+.ups{display:grid;gap:8px;width:100%;max-width:340px;margin:18px 0 0}
+.up{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 14px 8px 8px;animation:pop2 .5s .9s both}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.upart{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1c2a21}.upart img{width:40px;height:40px;object-fit:contain}.upart svg{width:34px;height:34px}
+.upart.rk{background:#f6f3ec;--gold:#c98a3e}
+.up small{display:block;font:900 11px InstrumentSans;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.up b{display:block;font:900 17px/1.2 Newsreader,serif;color:#f6f3ec}
+/* field: the quick sighting button */
+.snap{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0 0;cursor:pointer;position:relative}
+.snap>svg{flex:none;width:34px;height:34px;color:var(--moss)}.snap b{display:block;font:900 17px/1.2 InstrumentSans}.snap small{display:block;font:700 13.5px/1.35 InstrumentSans;color:var(--muted);margin-top:2px}
+.snap:focus-within{outline:2px solid var(--gold);outline-offset:2px}.snapnote{margin:8px 2px 0}
+@media (prefers-reduced-motion:reduce){.up{animation:none}}
+@media (hover:hover) and (min-width:900px){.snap:hover,.mtop button.pill:hover{filter:brightness(1.05)}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
