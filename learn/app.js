@@ -12,6 +12,9 @@ const TWIN_UNIT = { title: 'Look-alikes', color: '#b5523b', dark: '#8a3a28', les
 const unitOf = id => id === '__review' ? REVIEW_UNIT : id === '__twins' ? TWIN_UNIT : C.units.find(u => u.lessons.includes(id));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* names: keep hyphenated words whole at line ends (no "jack-o’-" / "lantern" split) */
+const escName = s => esc(s).replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const KEY = 'ls_course_v1';
 /* Preview mode (every lesson open) is for drafting only: available off leafandspore.com, or with ?preview in the address */
 const PREVIEW_OK = location.hostname !== 'leafandspore.com' || /[?&]preview/.test(location.search);
@@ -586,7 +589,10 @@ function sheetState(kind, head, text, label, enabled = true) {
   go.textContent = label; go.disabled = !enabled;
 }
 const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
-function right(head, text, el, pts = 10) { tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
+function right(head, text, el, pts = 10) {
+  /* an answer note that starts "Right." or "Yes." gives that word as the heading, so the footer doesn't say "Yes." then "Right." */
+  const pm = !head && /^(Right|Yes|Correct)\.\s+/.exec(text || ''); if (pm) { head = pm[1] + '.'; text = text.slice(pm[0].length); }
+  tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
 function wrong(head, text) { if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
 function render() {
   document.body.classList.remove('celebrating');
@@ -611,7 +617,7 @@ const STEPS = {
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
     <p class="kicker" style="text-align:center">${esc(U.title)} · ${LES.kind === 'skill' ? 'Skill lesson' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1)}</p>
-    <h1 class="ltitle">${esc(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
+    <h1 class="ltitle">${escName(LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
@@ -654,7 +660,7 @@ const STEPS = {
   },
   lineup(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
-    <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${esc(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${esc(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
+    <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${escName(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${escName(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
     <div class="dots" id="lud">${s.looks.map(() => '<i></i>').join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     const seen = new Set();
@@ -690,7 +696,7 @@ const STEPS = {
   flags(el, s) {
     const need = s.traits.filter(t => t[1]).length;
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
-    <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${esc(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
+    <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
     <p class="muted" id="fx" aria-live="polite">Tap a trait.</p>`;
     sheetState('', '', '', 'Continue', false);
@@ -700,7 +706,7 @@ const STEPS = {
       const f = s.traits[b.dataset.i];
       if (f[1]) { b.classList.add('red'); found++; addXP(5, b); buzz(15); sfx('ok'); } else { b.classList.add('meh'); miss++; buzz([30, 40, 30]); sfx('no'); }
       $('#fx').innerHTML = `<b style="color:var(--ink)">${esc(f[0])}.</b> ${esc(f[2])}`;
-      if (found === need) { tries++; if (!miss) rights++; sheetState('ok', s.done[0] || `That\u2019s all ${need}`, s.done[1], 'Continue'); }
+      if (found === need) { tries++; if (!miss) rights++; sheetState('ok', s.done[0] || `That\u2019s all ${NUMW[need] || need}`, s.done[1], 'Continue'); }
     }));
   },
   multi(el, s) {
