@@ -593,7 +593,7 @@ function right(head, text, el, pts = 10) {
   /* an answer note that starts "Right." or "Yes." gives that word as the heading, so the footer doesn't say "Yes." then "Right." */
   const pm = !head && /^(Right|Yes|Correct)\.\s+/.exec(text || ''); if (pm) { head = pm[1] + '.'; text = text.slice(pm[0].length); }
   tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
-function wrong(head, text) { if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
+function wrong(head, text) { if (head && text && text.toLowerCase().startsWith(head.toLowerCase().replace(/[.!]$/, '') + '.')) text = text.slice(head.replace(/[.!]$/, '').length + 1).trim(); if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
 function render() {
   document.body.classList.remove('celebrating');
   const n = LES.steps.length;
@@ -713,7 +713,7 @@ const STEPS = {
     /* tap every answer that applies, then Check. opts: [{img?, name, ok}] */
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5), need = s.opts.filter(o => o.ok).length;
     const pics = s.opts.every(o => o.img);
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted" id="mhint">${esc(s.sub || `Tap every one that fits. There ${need === 1 ? 'is 1' : 'are ' + need}.`)}</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted" id="mhint">${esc(s.sub || `Tap every one that fits. There ${need === 1 ? 'is one' : 'are ' + (NUMW[need] || need)}.`)}</p>
     <div class="${pics ? 'pick trees multi' : 'ans multi'}">${order.map(i => { const o = s.opts[i]; return pics
       ? `<button class="opt" data-i="${i}" aria-pressed="false"><img src="${o.img}" alt=""><span>${esc(o.name)}</span><i class="mk" aria-hidden="true">✓</i></button>`
       : `<button class="an" data-i="${i}" aria-pressed="false">${esc(o.name)}<i class="mk" aria-hidden="true">✓</i></button>`; }).join('')}</div>`;
@@ -724,7 +724,7 @@ const STEPS = {
       if (!bad.length && !missed.length) { done = true; btns.forEach(b => { if (sel.has(+b.dataset.i)) b.classList.add('right'); }); right(s.right[0], s.right[1], btns.find(b => sel.has(+b.dataset.i)), 15); return; }
       btns.forEach(b => { const i = +b.dataset.i; if (bad.includes(i)) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); sel.delete(i); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); } });
       const why = bad.map(i => s.opts[i].why).filter(Boolean)[0];
-      wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You’re missing ${missed.length}. Keep going.`));
+      wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You’re missing ${NUMW[missed.length] || missed.length}. Keep going.`));
       const back = onGo; onGo = () => { back(); go.disabled = !sel.size; onGo = sel.size ? check : null; };
     };
     btns.forEach(b => b.addEventListener('click', () => {
@@ -793,6 +793,7 @@ const STEPS = {
   },
   season(el, s) {
     const M = s.months, max = Math.max(...M.map(m => m[1])), total = M.reduce((a, m) => a + m[1], 0);
+    const full = m => MONTH_FULL[MON.indexOf(m)] || m;
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Tap your guess.</p>
     <div class="months" id="mo">${M.map((m, i) => `<button data-i="${i}" aria-label="${m[0]}"><span></span>${m[0][0]}</button>`).join('')}</div>
     <p class="small muted" id="src" hidden>${total.toLocaleString()} ${esc(s.src)}</p>`;
@@ -802,10 +803,10 @@ const STEPS = {
       if (done) return; done = true;
       const i = +b.dataset.i; b.classList.add('me');
       $('#mo').classList.add('shown'); el.querySelectorAll('#mo span').forEach((sp, k) => sp.style.height = Math.max(6, M[k][1] / max * 170) + 'px');
-      el.querySelectorAll('#mo button').forEach((bb, k) => bb.setAttribute('aria-label', `${M[k][0]}: ${M[k][1]} records`));
+      el.querySelectorAll('#mo button').forEach((bb, k) => bb.setAttribute('aria-label', `${full(M[k][0])}: ${M[k][1]} records`));
       $('#src').hidden = false;
-      if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${M[i][0]}: ${M[i][1].toLocaleString()} records.`, b, 10);
-      else { wrong('Not quite', `${M[i][0]} had ${M[i][1].toLocaleString()} records. ${s.wrong}`); onGo = null; }
+      if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${full(M[i][0])}: ${M[i][1].toLocaleString()} records.`, b, 10);
+      else { wrong('Not quite', `${full(M[i][0])} had ${M[i][1].toLocaleString()} records. ${s.wrong}`); onGo = null; }
     }));
   },
   tree(el, s) {
@@ -879,7 +880,7 @@ const STEPS = {
       if (i >= DECK.length) return; card = card || deck.lastElementChild; const d = DECK[i];
       if (a === d[1]) {
         combo++; best = Math.max(best, combo); i++; addXP(5, card); buzz(15); sfx(combo >= 3 ? 'combo' : 'ok');
-        card.style.transition = 'transform .4s, opacity .4s'; card.style.transform = `translateX(${a ? 140 : -140}%) rotate(${a ? 22 : -22}deg)`; card.style.opacity = 0;
+        if (card.previousElementSibling) card.previousElementSibling.classList.add('next'); card.style.transition = 'transform .4s, opacity .4s'; card.style.transform = `translateX(${a ? 140 : -140}%) rotate(${a ? 22 : -22}deg)`; card.style.opacity = 0;
         $('#combo').innerHTML = (combo >= 3 ? `<span class="fire">${combo} in a row</span> ` : '') + `<span class="muted">${esc(d[2])}</span>`;
         setTimeout(() => { if (i < DECK.length) deal(); else { deck.innerHTML = '<p class="done">All sorted.</p>'; $('#left').textContent = '0 left'; tries++; if (!misses) rights++;
           sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, $('#combo')); } }, 320);

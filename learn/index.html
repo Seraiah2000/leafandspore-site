@@ -381,6 +381,11 @@ h2{font:900 25px/1.15 InstrumentSans,system-ui,sans-serif;letter-spacing:-.01em}
 .rb.nope{background:var(--coral);box-shadow:0 1px 0 var(--coraldk)}
 .rb.yes{background:var(--leaf);box-shadow:0 1px 0 var(--leafdk)}
 .pcard{border-radius:22px}
+/* polish Dec 13: cards under the top one read as a stack (plain card edges, not slivers of other photos); steps leave room for the answer footer */
+.pcard:not(:last-child){background:var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.pcard:not(:last-child) img{opacity:0}
+.pcard.next img{opacity:1;transition:opacity .25s}
+.step{padding-bottom:200px}
 .plus{color:var(--golddk);text-shadow:0 2px 0 var(--bg)}
 .meta{color:var(--muted);font-weight:700}.meta .w{color:light-dark(#c8321e,#ff6b55)}
 /* lesson intro */
