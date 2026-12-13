@@ -61,6 +61,8 @@ input[type=tel]:focus{outline:3px solid var(--gold);outline-offset:2px}
 html.ls-new .agree{display:grid}
 .swap{text-align:center;font-size:15px;margin:18px 0 0;color:var(--muted)}.swap a{color:var(--ink);font-weight:800;text-underline-offset:3px}
 .fine{color:var(--muted);font-size:13px;line-height:1.5;margin:22px 0 0;text-align:center}
+.fine a,.agree a{color:var(--ink);text-underline-offset:2px}
+#msg:empty,#msg2:empty{min-height:0;margin:0}
 
 /* buttons, Dec 11: flat, firm edge, small corners, sentence case */
 .btn,.go,.cta{border-radius:10px!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-weight:800!important}
@@ -98,7 +100,7 @@ html.ls-new .agree{display:grid}
         <button class="btn go" id="pgo" type="submit">Text me a code</button>
       </form>
       <button class="other alt" id="usephone" type="button">Use a phone number instead</button>
-      <p class="how" id="how">No password to remember. We'll email you a link and a code that log you in.</p>
+      <p class="how" id="how">No password needed. The email has a code too, in case the link doesn’t work.</p>
       <p id="msg" role="status" aria-live="polite"></p>
       <p class="swap" id="swap">New here? <a href="./?new">Create a free account</a></p>
     </div>
@@ -111,7 +113,7 @@ html.ls-new .agree{display:grid}
         <button class="btn go" id="cgo" type="submit">Continue with the code</button>
       </form>
       <p id="msg2" role="status" aria-live="polite"></p>
-      <button class="other" id="again" type="button">Start over</button>
+      <button class="other" id="again" type="button">Use a different email</button>
     </div>
     <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. Leaf &amp; Spore never tells you a mushroom is safe to eat. Have every find checked in person by someone qualified.</p>
   </div>
@@ -131,9 +133,9 @@ const NEW = /[?&](new|signup)\b/.test(location.search);
 if (NEW) {
   document.documentElement.classList.add('ls-new'); document.title = 'Sign up · Leaf & Spore';
   $('h1').textContent = 'Create your account';
-  $('sub').textContent = 'It’s free. Your lessons, cards and journal save to your account, so they follow you to any device. The course asks for your region next.';
+  $('sub').textContent = 'It’s free. Your lessons, cards and journal save to your account and follow you to any device.';
   $('go').textContent = 'Email me a sign-up link';
-  $('how').textContent = 'No password to make. We’ll email you a link and a code that finish your account.';
+  $('how').textContent = 'No password needed. The email has a code too, in case the link doesn’t work.';
   $('swap').innerHTML = 'Already have an account? <a href="./">Log in</a>';
 }
 /* sign up: the safety agreement has to be ticked before any of the buttons work */
@@ -171,6 +173,7 @@ const showSent = () => {
   $('sent-a').textContent = p ? 'We texted a code to' : 'We sent a link to';
   $('sent-b').textContent = p ? 'It can take a minute to arrive.' : 'Tap it on this device and you’re in. It can take a minute, and it might land in your spam or promotions folder.';
   $('cdl').textContent = p ? 'Type the code from the text' : 'Or type the code from the email';
+  $('again').textContent = p ? 'Use a different number' : 'Use a different email';
   say(''); $('sent-to').textContent = sentTo; $('form-view').style.display = 'none'; $('sent-view').style.display = 'block'; if (p) $('cd').focus();
 };
 $('f').addEventListener('submit', async e => {
@@ -216,7 +219,7 @@ $('cf').addEventListener('submit', async e => {
   $('cgo').disabled = true; m2.textContent = 'Checking…'; m2.className = '';
   const { error } = await sb.auth.verifyOtp(via === 'phone' ? { phone: sentTo, token, type: 'sms' } : { email: sentTo, token, type: 'email' });
   $('cgo').disabled = false;
-  if (error) { m2.textContent = 'That code didn’t work. Check it, or start over for a new one.'; m2.className = 'err'; return; }
+  if (error) { m2.textContent = 'That code didn’t work. Check it, or go back and ask for a new one.'; m2.className = 'err'; return; }
   location.replace(AFTER_LOGIN);
 });
 $('again').onclick = () => { $('cd').value = ''; $('msg2').textContent = ''; $('sent-view').style.display = 'none'; $('form-view').style.display = 'block'; $(via === 'phone' ? 'ph' : 'em').focus(); };
