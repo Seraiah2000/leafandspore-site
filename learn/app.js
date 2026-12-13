@@ -865,7 +865,7 @@ const STEPS = {
     sheetState('', '', '', 'Continue', false);
     const deck = $('#pdeck');
     const deal = () => {
-      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="jstamp s-yes">${esc(s.label)}</span><span class="jstamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
+      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
       const top = deck.lastElementChild; if (top) drag(top);
       $('#left').textContent = (DECK.length - i) + ' left';
     };
