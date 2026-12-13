@@ -808,6 +808,16 @@ a.reset.flink{display:block;text-align:center;text-decoration:none}
 .safeck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}
 .safeck a{color:var(--ink);text-underline-offset:3px}
 .safebox .repgo:disabled{opacity:.45;cursor:default}
+/* Field photos: pick from the gallery as well as the camera (Dec 13) */
+.snapalt{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;padding:9px 12px;border:2px dashed var(--line);border-radius:12px;font:800 14.5px/1.2 InstrumentSans;color:var(--muted);cursor:pointer;position:relative}
+.snapalt svg{width:20px;height:20px;flex:none;color:var(--moss)}
+.snapalt:focus-within,.fbtn:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.fslot{position:relative}
+.fpick{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;cursor:default}
+.fpick .cam{height:auto;flex:1}
+.fbtn{display:block;position:relative;text-align:center;padding:8px 6px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font:800 13px/1.15 InstrumentSans;color:var(--ink);cursor:pointer}
+.fchg{position:absolute;right:6px;bottom:6px;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font:800 12px InstrumentSans}
+@media (hover:hover) and (min-width:900px){.snapalt:hover,.fbtn:hover{border-color:var(--muted)}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

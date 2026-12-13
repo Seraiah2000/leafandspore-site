@@ -1003,6 +1003,7 @@ function buildField() {
     <button class="cta-big" id="found"><span>I think I found…</span><small>Go through each check</small></button>
     <label class="snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span><b>Snap a mushroom</b><small>Photograph any mushroom where it grows. No need to pick it or name it.</small></span><input type="file" accept="image/*" capture="environment" id="snapin" class="sr"></label>
+    <label class="snapalt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17l4.5-5 3.5 3.5 2.5-2.5L19 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></svg>Or add one from your photos<input type="file" accept="image/*" id="snapgal" class="sr"></label>
     <p class="fnote snapnote">Logging what you see earns spores, with extra for your own photo, up to three finds a day. A photo is a record, not an ID.</p>
     ${now.length ? `<p class="kicker fk">In season in ${MONTH_FULL[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
       <p class="fnote">Based on when people have recorded each one. It's not a forecast.</p>` : ''}
@@ -1016,6 +1017,7 @@ function buildField() {
     <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
   $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
   $('#snapin').onchange = e => snapSighting(e.target.files[0]);
+  $('#snapgal').onchange = e => snapSighting(e.target.files[0]);
   box.querySelectorAll('.sea').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Learn this one first.'); return; } fieldCheck(b.dataset.id); });
 }
 function pickSpecies() {
@@ -1027,6 +1029,8 @@ function pickSpecies() {
   box.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Do its lesson first, then come back.'); return; } fieldCheck(b.dataset.id); });
   $('#mscroll').scrollTop = 0;
 }
+// Camera or gallery: capture="environment" forces the camera on Android, so the second input has no capture
+const photoBtns = () => `<label class="fbtn">Take a photo<input type="file" accept="image/*" capture="environment" class="sr"></label><label class="fbtn">From your photos<input type="file" accept="image/*" class="sr"></label>`;
 function shrink(file) {
   return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 420 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); }; im.onerror = () => res(null); im.src = r.result; }; r.onerror = () => res(null); r.readAsDataURL(file); });
 }
@@ -1044,11 +1048,12 @@ function fieldCheck(id) {
     if (k < checks.length) {
       el.innerHTML = `<p class="kicker">${esc(l.title)} · Check ${k + 1} of ${checks.length}</p><h2 class="fq">${esc(checks[k])}</h2>
         <div class="fcmp"><figure><img src="${ref}" alt=""><figcaption>From the lesson</figcaption></figure>
-        <label class="fslot">${photos[k] ? `<img src="${photos[k]}" alt="Your photo">` : `<span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>`}
-        <input type="file" accept="image/*" capture="environment" hidden></label></div>
+        ${photos[k] ? `<label class="fslot"><img src="${photos[k]}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label>`
+          : `<div class="fslot fpick"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>
+${photoBtns()}</div>`}</div>
         <p class="muted" style="margin:0">Does yours match?</p>
         <div class="ans fans"><button class="an" data-a="yes">Yes, it matches</button><button class="an" data-a="no">No</button><button class="an" data-a="unsure">Not sure</button></div>`;
-      el.querySelector('input').onchange = async e => { const f = e.target.files[0]; if (!f) return; photos[k] = await shrink(f); show(); };
+      el.querySelectorAll('.fslot input').forEach(i => i.onchange = async e => { const f = e.target.files[0]; if (!f) return; photos[k] = await shrink(f); show(); });
       el.querySelectorAll('.fans .an').forEach(b => b.onclick = () => {
         ans[k] = b.dataset.a; sfx(b.dataset.a === 'yes' ? 'ok' : 'flip'); buzz(15);
         if (b.dataset.a !== 'yes') { k = checks.length; show(); return; }
