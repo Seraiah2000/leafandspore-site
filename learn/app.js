@@ -857,7 +857,7 @@ const STEPS = {
     sheetState('', '', '', 'Continue', false);
     const deck = $('#pdeck');
     const deal = () => {
-      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
+      deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="jstamp s-yes">${esc(s.label)}</span><span class="jstamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
       const top = deck.lastElementChild; if (top) drag(top);
       $('#left').textContent = (DECK.length - i) + ' left';
     };
@@ -965,7 +965,11 @@ const BADGES = [
   { id: 'leaveit', name: 'Leave it', how: 'Walk away after a check fails', stk: 'img/stickers/jackolantern.webp' },
   { id: 'print', name: 'Spore printer', how: 'Log a find with a spore print', stk: 'img/stickers/blewit.webp' },
   { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' },
-  { id: 'snap', name: 'Naturalist', how: 'Photograph five finds', stk: 'img/stickers/turkey_tail.webp' }];
+  { id: 'snap', name: 'Naturalist', how: 'Photograph five finds', stk: 'img/stickers/turkey_tail.webp' },
+  { id: 'stamp1', name: 'First stamp', how: 'Get an Observed stamp in your field journal', stk: 'img/stickers/chanterelle.webp' },
+  { id: 'stamp5', name: 'Five pages', how: 'Observed stamps on 5 species', stk: 'img/stickers/oyster.webp' },
+  { id: 'set', name: 'Full set', how: 'Stamp every page in one journal set', stk: 'img/stickers/king_bolete.webp' },
+  { id: 'stamp15', name: 'Field naturalist', how: 'Observed stamps on 15 species', stk: 'img/stickers/morel.webp' }];
 /* spores for getting outside and looking: up to three logged finds a day count, so it can't be farmed */
 function fieldBonus(n) {
   const t = today(); if (!S.fx || S.fx.d !== t) S.fx = { d: t, n: 0 };
@@ -976,22 +980,108 @@ const fieldAwards = (f) => [award('first'), f.res === 'fail' || f.res === 'unsur
 /* a quick sighting: a photo of any mushroom, where it grows. No name is claimed and nothing is identified. */
 async function snapSighting(file) {
   const photo = file && await shrink(file); if (!photo) { toast('That photo couldn\u2019t be read. Try again.'); return; }
+  sfx('flip'); pickSpecies(photo);
+}
+function saveSighting(photo) {
   const f = { id: null, at: Date.now(), res: 'seen', print: false, photo, loc: null }; F.finds.push(f);
   if (!fsave()) { F.finds.pop(); fsave(); toast('This phone is out of room for more photos.'); return; }
   const r0 = rankOf(S.xp), n = fieldBonus(10), got = fieldAwards(f);
   sfx('win'); buzz([20, 40, 20]); tab = 'field'; home(); toast(gains(r0, n ? `Saved to your finds. +${n} spores` : 'Saved to your finds.', got));
 }
-const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal'); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); return c ? c.spots.map(x => `${x.t}. ${x.d}`) : []; };
+/* the checks for one species: its "four checks" card, or the clues it teaches. Same list the lesson uses. */
+const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal' && /four checks/i.test(s.kicker || '')); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); if (c) return c.spots.map(x => `${x.t}. ${x.d}`); const r2 = l.steps.find(s => s.t === 'reveal'); return r2 ? r2.cards.map(c => c.d) : []; };
 const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksOf(L[id]).length);
 const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function inSeason() {
-  const m = new Date().getMonth();
-  return speciesList().filter(id => { const s = L[id].steps.find(x => x.t === 'season') || (L[id + '+find'] ? L[id + '+find'].steps.find(x => x.t === 'season') : null); if (!s) return false; const v = s.months.map(x => x[1]), mx = Math.max(...v); return v[m] >= .45 * mx; });
+const seasonStep = id => L[id].steps.find(x => x.t === 'season') || (L[id + '+find'] ? L[id + '+find'].steps.find(x => x.t === 'season') : null);
+/* how this month compares with when the species is usually recorded in the learner's region: 'peak', 'edge' or 'off' */
+function seasonNow(id) {
+  const s = seasonStep(id); if (!s) return null;
+  const v = s.months.map(x => x[1]), mx = Math.max(...v), m = new Date().getMonth(); if (!mx) return null;
+  const peak = MON.filter((_, i) => v[i] >= .45 * mx);
+  return { when: v[m] >= .45 * mx ? 'peak' : v[m] >= .12 * mx ? 'edge' : 'off', peak };
+}
+function inSeason() { return speciesList().filter(id => { const s = seasonNow(id); return s && s.when === 'peak'; }); }
+/* where it grows in this region, from the lesson's own cards ("Its trees" / "Its wood"), for the habitat check */
+function whereOf(id) {
+  const l = L[id], fl = L[id + '+find'], cards = [...l.steps, ...(fl ? fl.steps : [])].filter(s => s.t === 'reveal').flatMap(s => s.cards);
+  const t = cards.find(c => c.t === 'Its trees' || c.t === 'Its wood');
+  return { where: l.where || '', detail: t ? t.d.replace(/^Here, l/, 'L').replace(/^Check around/, 'Look around') : '' };
 }
 function award(id) {
   if (F.badges[id]) return null;
-  F.badges[id] = Date.now(); fsave(); return BADGES.find(b => b.id === id);
+  F.badges[id] = Date.now(); fsave(); return BADGES.find(b => b.id === id) || null;
+}
+/* the photo buttons: camera, or a photo already on the phone (a capture input alone forces the camera on Android) */
+const CAM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const GAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17l5-5 3.5 3.5L16 13l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></svg>';
+const jPhotoBtns = () => `<div class="jbtns"><label class="jbtn">${CAM_SVG}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" class="sr"></label><label class="jbtn">${GAL_SVG}<span>From your photos</span><input type="file" accept="image/*" class="sr"></label></div>`;
+const wirePhotos = (el, fn) => el.querySelectorAll('.jbtns input[type=file]').forEach(i => i.onchange = async e => { const f = e.target.files[0]; if (!f) return; const p = await shrink(f); if (!p) { toast('That photo couldn’t be read. Try another.'); return; } fn(p); });
+
+/* ---------- FIELD JOURNAL: one slot for each species in the learner's region. A slot is stamped "Observed" when
+   the learner's own photo of a find went through every one of that species' checks. It never says "identified". ---------- */
+const jDate = at => new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const stampOf = id => F.finds.find(f => f.id === id && f.obs);
+const stampPhoto = id => { const s = F.finds.filter(f => f.id === id && f.obs && f.photo); return s.length ? s[s.length - 1].photo : null; };
+/* sets: the course's own units ("Chanterelles", "Boletes"), with part 2s folded in */
+function journalSets() {
+  const m = new Map(), ok = new Set(speciesList());
+  for (const u of C.units) {
+    const ids = u.lessons.filter(id => ok.has(id)); if (!ids.length) continue;
+    const name = u.title.replace(/,?\s*part \d+$/i, '');
+    if (!m.has(name)) m.set(name, { name, ids: [] }); m.get(name).ids.push(...ids);
+  }
+  return [...m.values()];
+}
+const setKey = st => 'set:' + S.region + ':' + st.name;
+const jCount = () => { const ids = speciesList(); return { got: ids.filter(stampOf).length, of: ids.length }; };
+function journalCard() {
+  const { got, of } = jCount(), recent = F.finds.filter(f => f.obs && L[f.id] && ORDER.includes(f.id)).slice(-4).reverse();
+  return `<button class="jcard" id="jopen"><span class="jtxt"><span class="kicker">Field journal</span><b>${got} of ${of} found</b><small>Every species in the ${esc(regionOf(S.region).name)} has a page. Fill them with your own photos.</small>
+    <span class="jbar" aria-hidden="true"><i style="width:${of ? got / of * 100 : 0}%"></i></span></span>
+    <span class="jfan" aria-hidden="true">${recent.length ? recent.map(f => `<img src="${f.photo || L[f.id].stk || L[f.id].hero}" alt="">`).join('') : `<img class="st" src="img/stickers/chanterelle.webp" alt=""><img class="st" src="img/stickers/king_bolete.webp" alt="">`}</span></button>`;
+}
+function buildJournal() {
+  const box = $('#field'), learned = id => !!S.done[id] || S.preview, sets = journalSets(), { got, of } = jCount();
+  box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field</button>
+    <div class="jhead"><h2>Field journal</h2><p>${esc(regionOf(S.region).name)} · <b>${got} of ${of}</b> found</p></div>
+    <p class="jhow">Learn a species, then find one outside. Snap it, run its checks, and its page gets an <b>Observed</b> stamp. Observed means it matched what you learned. It never means it’s safe to eat.</p>
+    ${sets.map(st => { const n = st.ids.filter(stampOf).length, full = n === st.ids.length && st.ids.length > 1;
+      return `<section class="jset${full ? ' full' : ''}"><div class="jsh"><h3>${esc(st.name)}</h3><span>${full ? 'Set complete' : `${n} of ${st.ids.length}`}</span></div>
+      <div class="jgrid">${st.ids.map(id => { const l = L[id], s = stampOf(id), ph = s && stampPhoto(id), ok = learned(id);
+        return `<button class="jslot${s ? ' got' : ok ? '' : ' locked'}" data-id="${id}" aria-label="${esc(l.title)}: ${s ? 'observed ' + jDate(s.at) : ok ? 'not found yet' : 'learn it first'}">
+          <span class="jpic">${s ? `<img src="${ph || l.stk || l.hero}" alt=""${ph ? '' : ' class="st"'}>` : `<img class="st" src="${l.stk || l.hero}" alt="">`}${s ? '<span class="jstamp">Observed</span>' : ok ? '' : `<span class="jlock">${LOCK}</span>`}</span>
+          <b>${esc(l.title)}</b><small>${s ? jDate(s.at) : ok ? 'Not found yet' : 'Learn it first'}</small></button>`; }).join('')}</div></section>`; }).join('')}
+    <p class="fnote">Your photos stay on this phone. With an account, which pages are stamped is saved too, but not the photos.</p>`;
+  $('#fb').onclick = () => { sfx('flip'); buildField(); $('#mscroll').scrollTop = 0; };
+  box.querySelectorAll('.jslot').forEach(b => b.onclick = () => { const id = b.dataset.id; sfx('flip'); if (stampOf(id)) return journalPage(id); if (!learned(id)) { toast('Do its lesson first, then go find one.'); return; } fieldCheck(id); });
+  $('#mscroll').scrollTop = 0;
+}
+/* one species' page: every photo logged for it, its stamp, and a way to log another */
+function journalPage(id) {
+  const box = $('#field'), l = L[id], s = stampOf(id), mine = F.finds.filter(f => f.id === id).reverse(), sn = seasonNow(id);
+  box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field journal</button>
+    <div class="jpage"><div class="jpbig">${stampPhoto(id) ? `<img src="${stampPhoto(id)}" alt="Your photo of what you logged as ${esc(l.title)}">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}${s ? '<span class="jstamp big">Observed</span>' : ''}</div>
+    <h2>${esc(l.title)}</h2><p class="jlatin">${esc(l.latin || '')}</p>
+    <p class="jmeta">${s ? `First observed ${jDate(s.at)}${s.loc ? ' · near ' + esc(s.loc) : ''}` : ''}${sn ? `<br>Most records in the ${esc(regionOf(S.region).name)}: ${sn.peak.join(', ')}` : ''}</p></div>
+    <p class="jwarn"><b>Observed, not identified.</b> Your find matched every check you were taught. Before eating any wild mushroom, have it confirmed in person by an expert, like a mycological society ID table.</p>
+    <p class="kicker fk">Your log (${mine.length})</p>
+    <div class="finds">${mine.map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}</div>
+      <div><b>${jDate(f.at)}</b><small>${f.loc ? 'near ' + esc(f.loc) : '&nbsp;'}</small><span class="res ${f.res}">${f.obs ? 'Observed · passed every check' : f.res === 'pass' ? 'Passed every check · no photo' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>
+    <button class="btn jagain" id="jagain">Log another</button>`;
+  $('#fb').onclick = () => buildJournal();
+  $('#jagain').onclick = () => fieldCheck(id);
+  $('#mscroll').scrollTop = 0;
+}
+/* journal badges and set stamps that a new Observed stamp may have earned */
+function journalAwards(id, wasNew) {
+  if (!wasNew) return [];
+  const got = [award('stamp1')], n = F.finds.filter(f => f.obs).map(f => f.id).filter((x, i, a) => a.indexOf(x) === i).length;
+  if (n >= 5) got.push(award('stamp5')); if (n >= 15) got.push(award('stamp15'));
+  for (const st of journalSets()) if (st.ids.includes(id) && st.ids.length > 1 && st.ids.every(stampOf) && !F.badges[setKey(st)]) {
+    F.badges[setKey(st)] = Date.now(); fsave(); award('set');
+    got.push({ ...BADGES.find(b => b.id === 'set'), name: `${st.name}: set complete`, how: 'Every page in this set has an Observed stamp' }); }
+  return got.filter(Boolean);
 }
 function buildField() {
   const box = $('#field'), m = new Date().getMonth(), now = inSeason();
@@ -999,10 +1089,11 @@ function buildField() {
   box.innerHTML = `
     <div class="fhead"><h2>Field</h2><p>Take what you learned outside. This part is just for fun: it never tells you a mushroom is safe to eat.</p></div>
     <p class="offnote" id="offnote" aria-live="polite"></p>
+    ${journalCard()}
     ${challengeCard()}
     <button class="cta-big" id="found"><span>I think I found…</span><small>Go through each check</small></button>
     <label class="snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      <span><b>Snap a mushroom</b><small>Photograph any mushroom where it grows. No need to pick it or name it.</small></span><input type="file" accept="image/*" capture="environment" id="snapin" class="sr"></label>
+      <span><b>Snap a mushroom</b><small>Photograph any mushroom where it grows. Then pick what you think it is, or just save it.</small></span><input type="file" accept="image/*" capture="environment" id="snapin" class="sr"></label>
     <label class="snapalt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17l4.5-5 3.5 3.5 2.5-2.5L19 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></svg>Or add one from your photos<input type="file" accept="image/*" id="snapgal" class="sr"></label>
     <p class="fnote snapnote">Logging what you see earns spores, with extra for your own photo, up to three finds a day. A photo is a record, not an ID.</p>
     ${now.length ? `<p class="kicker fk">In season in ${MONTH_FULL[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
@@ -1012,21 +1103,26 @@ function buildField() {
     <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
     ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
       <div><b>${esc(L[f.id] ? L[f.id].title : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
-      <span class="res ${f.res}">${f.res === 'seen' ? 'Spotted · not identified' : f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
+      <span class="res ${f.res}">${f.res === 'seen' ? 'Spotted · not identified' : f.obs ? 'Observed · in your journal' : f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
       : `<p class="fempty">No finds yet. When you're out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
     <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
   $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
+  $('#jopen').onclick = () => { sfx('flip'); buildJournal(); };
   $('#snapin').onchange = e => snapSighting(e.target.files[0]);
   $('#snapgal').onchange = e => snapSighting(e.target.files[0]);
   box.querySelectorAll('.sea').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Learn this one first.'); return; } fieldCheck(b.dataset.id); });
 }
-function pickSpecies() {
-  const box = $('#field'), learned = id => !!S.done[id] || S.preview;
+function pickSpecies(photo) {
+  const box = $('#field'), learned = id => !!S.done[id] || S.preview, ids = speciesList(), now = new Set(inSeason());
+  const order = [...ids.filter(id => now.has(id)), ...ids.filter(id => !now.has(id))];
   box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field</button>
-    <h2 style="margin:6px 0 4px">What do you think it is?</h2><p class="muted" style="margin:0 0 14px">You can check the ones you've learned.</p>
-    <div class="binder">${speciesList().map(id => { const l = L[id], ok = learned(id); return `<button class="mini${ok ? '' : ' locked'}" data-id="${id}"><img src="${l.stk || l.hero}" alt=""><b>${ok ? esc(l.title) : esc(l.title) + '<br><small>Learn it first</small>'}</b></button>`; }).join('')}</div>`;
+    ${photo ? `<div class="jsnap"><img src="${photo}" alt="Your photo"></div>` : ''}
+    <h2 style="margin:6px 0 4px">${photo ? 'I think this is a…' : 'What do you think it is?'}</h2><p class="muted" style="margin:0 0 14px">Pick your best guess. Next you’ll run its checks, one by one. ${now.size ? 'In season now comes first.' : ''}</p>
+    ${photo ? `<button class="reset jjust" id="jjust">No idea, just save the photo</button>` : ''}
+    <div class="binder">${order.map(id => { const l = L[id], ok = learned(id), st = stampOf(id); return `<button class="mini jpick${ok ? '' : ' locked'}" data-id="${id}"><img src="${l.stk || l.hero}" alt=""><b>${esc(l.title)}${ok ? (now.has(id) ? '<br><small>In season</small>' : st ? '<br><small>In your journal</small>' : '') : '<br><small>Learn it first</small>'}</b></button>`; }).join('')}</div>`;
   $('#fb').onclick = () => buildField();
-  box.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Do its lesson first, then come back.'); return; } fieldCheck(b.dataset.id); });
+  const jj = $('#jjust'); if (jj) jj.onclick = () => saveSighting(photo);
+  box.querySelectorAll('.jpick').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Do its lesson first, then come back.'); return; } fieldCheck(b.dataset.id, photo); });
   $('#mscroll').scrollTop = 0;
 }
 // Camera or gallery: capture="environment" forces the camera on Android, so the second input has no capture
@@ -1034,21 +1130,33 @@ const photoBtns = () => `<label class="fbtn">Take a photo<input type="file" acce
 function shrink(file) {
   return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 420 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); }; im.onerror = () => res(null); im.src = r.result; }; r.onerror = () => res(null); r.readAsDataURL(file); });
 }
-function fieldCheck(id) {
-  const l = L[id], checks = checksOf(l), ref = (l.steps.find(s => s.t === 'clues') || {}).img || l.hero;
-  const ans = [], photos = []; let k = 0;
+function fieldCheck(id, photo0) {
+  const l = L[id], ref = (l.steps.find(s => s.t === 'clues') || {}).img || l.hero, w = whereOf(id), sn = seasonNow(id), rg = regionOf(S.region).name;
+  /* the species' own checks, then one about the spot, worded for the learner's region */
+  const checks = [...checksOf(l), ...(w.where ? [`Where it grows in the ${rg}: ${w.where.toLowerCase()}. Does that fit where yours is?${w.detail ? '|' + w.detail : ''}`] : [])];
+  const ans = [], photos = []; let main = photo0 || null, k = photo0 ? 0 : -1;
+  const seaNote = !sn ? '' : sn.when === 'peak' ? `<p class="jsea ok">In season now in the ${esc(rg)}.</p>` : sn.when === 'edge' ? `<p class="jsea">Early or late for the ${esc(rg)}. Most records: ${sn.peak.join(', ')}.</p>` : `<p class="jsea off">Unusual for ${MONTH_FULL[new Date().getMonth()]} in the ${esc(rg)}. Most records: ${sn.peak.join(', ')}. Take extra care.</p>`;
   app.classList.remove('home'); dock.hidden = false; document.body.classList.remove('celebrating');
   const U = unitOf(id); document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
   app.innerHTML = `<div class="top"><button class="x" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
     <div class="prog" role="progressbar" aria-label="Check progress"><i id="prog"></i></div><span class="pill sp"><img src="${l.stk || l.hero}" alt="" style="width:30px;height:30px;object-fit:contain"></span></div><main id="stage"></main>`;
-  $('#back').onclick = () => { if (k) { k--; ans.pop(); show(); } else { tab = 'field'; home(); } };
+  $('#back').onclick = () => { if (k > 0 || (k === 0 && !photo0)) { k--; ans.pop(); show(); } else { tab = 'field'; home(); } };
   const show = () => {
-    $('#prog').style.width = (k / checks.length * 100) + '%';
+    $('#prog').style.width = (Math.max(k, 0) / checks.length * 100) + '%';
     const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
-    if (k < checks.length) {
-      el.innerHTML = `<p class="kicker">${esc(l.title)} · Check ${k + 1} of ${checks.length}</p><h2 class="fq">${esc(checks[k])}</h2>
+    if (k < 0) {
+      /* first, the learner's own photo of the find: the journal stamp needs it */
+      el.innerHTML = `<p class="kicker">${esc(l.title)} · Your find</p><h2 class="fq">Snap your find</h2>
+        <p class="muted" style="margin:0 0 12px">Get the underside and the base of the stem in the shot if you can. Your photo goes on this species’ page in your journal.</p>
+        <div class="jshot">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns()}${seaNote}
+        <button class="reset jjust" id="jnoph">Go on without a photo (no journal stamp)</button>`;
+      wirePhotos(el, p => { main = p; sfx('ok'); show(); });
+      $('#jnoph').onclick = () => { main = null; k = 0; show(); };
+      dock.hidden = false; sheetState('', '', '', main ? 'Run the checks' : 'Add a photo first', !!main); onGo = () => { k = 0; show(); };
+    } else if (k < checks.length) {
+      el.innerHTML = `${k === 0 && photo0 ? seaNote : ''}<p class="kicker">${esc(l.title)} · Check ${k + 1} of ${checks.length}</p><h2 class="fq">${esc(checks[k].split('|')[0])}</h2>${checks[k].includes('|') ? `<p class="muted jdet">${esc(checks[k].split('|')[1])}</p>` : ''}
         <div class="fcmp"><figure><img src="${ref}" alt=""><figcaption>From the lesson</figcaption></figure>
-        ${photos[k] ? `<label class="fslot"><img src="${photos[k]}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label>`
+        ${photos[k] || main ? `<label class="fslot"><img src="${photos[k] || main}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label>`
           : `<div class="fslot fpick"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>
 ${photoBtns()}</div>`}</div>
         <p class="muted" style="margin:0">Does yours match?</p>
@@ -1061,26 +1169,34 @@ ${photoBtns()}</div>`}</div>
       });
       dock.hidden = true;
     } else {
-      const failAt = ans.findIndex(a => a !== 'yes'), res = failAt < 0 ? 'pass' : ans[failAt] === 'no' ? 'fail' : 'unsure';
+      const failAt = ans.findIndex(a => a !== 'yes'), res = failAt < 0 ? 'pass' : ans[failAt] === 'no' ? 'fail' : 'unsure', shot = main || photos.find(Boolean), obs = res === 'pass' && !!shot;
       $('#prog').style.width = '100%'; dock.hidden = false;
       const head = res === 'pass' ? `It passed all ${checks.length} checks` : res === 'fail' ? 'Leave it' : 'Not sure counts as no';
       const body = res === 'pass' ? 'That’s a good sign, not a green light. Get your first finds of any kind confirmed in person, at a mycological society ID table, before eating any.'
-        : res === 'fail' ? `Check ${failAt + 1} didn’t match: “${checks[failAt]}” Walking away is the right call.`
+        : res === 'fail' ? `Check ${failAt + 1} didn’t match: “${checks[failAt].split('|')[0]}” Walking away is the right call.`
         : `You weren’t sure about check ${failAt + 1}. Leave it, or take photos to an ID table and ask.`;
-      el.innerHTML = `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
-        <h2>${head}</h2><p>${esc(body)}</p></div>
-        ${photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
+      el.innerHTML = (obs ? `<div class="fres pass jobs"><div class="jpbig sm"><img src="${shot}" alt="Your photo"><span class="jstamp big">Observed</span></div>
+        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${checks.length} checks for ${esc(l.title.toLowerCase())}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
+        : `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
+        <h2>${head}</h2><p>${esc(body)}</p></div>`) + `
+        ${!obs && res === 'pass' ? '<p class="fnote" style="text-align:center">Add your own photo next time to stamp it in your journal.</p>' : ''}
+        ${!obs && photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
         <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What color it is helps an expert check it.</small></span></label>
         <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometer. Stays on this phone.</small></span></label>
         <p class="fnote">Poison Control: 1-800-222-1222</p>`;
-      sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', res === 'pass' ? 'Save it to your journal.' : 'Save it to your journal anyway.', 'Save find', true);
+      sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', obs ? 'Stamp it in your journal.' : 'Save it to your finds.', obs ? 'Stamp it' : 'Save find', true);
       onGo = async () => {
-        const f = { id, at: Date.now(), res, print: $('#fprint').checked, photo: photos.find(Boolean) || null, loc: null };
+        const wasNew = obs && !stampOf(id);
+        const f = { id, at: Date.now(), res, print: $('#fprint').checked, photo: shot || null, loc: null };
+        if (obs) f.obs = 1;
         if ($('#floc').checked) f.loc = await roughLoc();
         F.finds.push(f);
         if (!fsave()) { f.photo = null; fsave(); }
-        const r0 = rankOf(S.xp), n = fieldBonus(f.photo ? 25 : 15), got = fieldAwards(f), msg = gains(r0, n ? `Saved to your finds. +${n} spores` : 'Saved to your finds.');
-        if (got.length) badgeWin(got, msg); else { tab = 'field'; home(); toast(msg); }
+        /* a species' first stamp is worth +20 on top, once per species, so it can't be farmed */
+        const r0 = rankOf(S.xp), n = fieldBonus(f.photo ? 25 : 15) + (wasNew ? (earn(20), 20) : 0), got = [...fieldAwards(f), ...journalAwards(id, wasNew)];
+        const msg = gains(r0, obs ? (n ? `Stamped in your journal. +${n} spores` : 'Stamped in your journal.') : n ? `Saved to your finds. +${n} spores` : 'Saved to your finds.');
+        const after = () => { tab = 'field'; home(); if (obs) journalPage(id); toast(msg); };
+        if (got.length) badgeWin(got, null, after); else after();
       };
     }
     window.scrollTo(0, 0);
@@ -1090,12 +1206,12 @@ ${photoBtns()}</div>`}</div>
 function roughLoc() {
   return new Promise(res => { try { navigator.geolocation.getCurrentPosition(p => res(`${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}`), () => res(null), { timeout: 8000, maximumAge: 600000 }); } catch (e) { res(null); } });
 }
-function badgeWin(list, msg) {
+function badgeWin(list, msg, after) {
   const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
   el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Field badge</div>
     ${list.map(b => `<div class="artwrap"><span class="bcoin big"><img src="${b.stk}" alt=""></span></div><div class="cname">${b.name}</div><div class="clatin" style="font-style:normal">${b.how}</div>`).join('')}</div></div>`;
   document.body.classList.add('celebrating'); sfx('win'); buzz([20, 40, 20, 40, 60]); dock.hidden = false;
-  sheetState('', '', '', 'Continue', true); onGo = () => { tab = 'field'; home(); if (msg) toast(msg); };
+  sheetState('', '', '', 'Continue', true); onGo = after || (() => { tab = 'field'; home(); if (msg) toast(msg); });
 }
 /* ---------- RANKS, BADGES and the week's board: light extras around the lessons ---------- */
 /* ranks follow a mushroom's own life, from spore to a full flush */

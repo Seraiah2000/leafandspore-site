@@ -818,6 +818,58 @@ a.reset.flink{display:block;text-align:center;text-decoration:none}
 .fbtn{display:block;position:relative;text-align:center;padding:8px 6px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font:800 13px/1.15 InstrumentSans;color:var(--ink);cursor:pointer}
 .fchg{position:absolute;right:6px;bottom:6px;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font:800 12px InstrumentSans}
 @media (hover:hover) and (min-width:900px){.snapalt:hover,.fbtn:hover{border-color:var(--muted)}}
+/* field journal: one page per species in the region; a rubber "Observed" stamp when the learner's own photo passed every check */
+.jcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px 14px 14px 16px;margin:0 0 14px;cursor:pointer;font:inherit}
+.jcard .jtxt{flex:1;min-width:0}.jcard .kicker{display:block;margin:0 0 4px}
+.jcard b{display:block;font:900 22px/1.1 Newsreader,serif}.jcard small{display:block;font:700 13.5px/1.35 InstrumentSans;color:var(--muted);margin-top:4px}
+.jbar{display:block;height:8px;border-radius:9px;background:var(--stone);margin-top:10px;overflow:hidden}.jbar i{display:block;height:100%;background:var(--gold);border-radius:9px;min-width:0}
+.jfan{flex:none;display:flex;width:92px;height:84px;position:relative}
+.jfan img{position:absolute;width:58px;height:58px;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.2);top:12px}
+.jfan img:nth-child(1){left:0;transform:rotate(-8deg)}.jfan img:nth-child(2){left:22px;transform:rotate(5deg);top:6px}.jfan img:nth-child(3){left:36px;transform:rotate(-3deg);top:18px}.jfan img:nth-child(4){left:10px;transform:rotate(9deg);top:24px}
+.jfan img.st{object-fit:contain;border:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 2px rgb(0 0 0/.2))}
+.jhead h2{margin:4px 0 2px}.jhead p{margin:0;color:var(--muted);font-weight:700}.jhead p b{color:var(--ink)}
+.jhow{font:600 15px/1.45 InstrumentSans;margin:10px 0 6px;color:var(--muted)}.jhow b{color:var(--ink)}
+.jset{margin-top:22px}.jsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.jsh h3{margin:0;font:900 19px/1.2 Newsreader,serif}.jsh span{font:900 12px InstrumentSans;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.jset.full .jsh span{color:var(--coraldk)}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jslot{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px dashed var(--line);background:none;border-radius:12px;padding:8px 6px 10px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.jslot.got{border-style:solid;background:var(--card)}
+.jpic{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.jpic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.jpic img.st{width:78%;height:78%;object-fit:contain;border-radius:0;filter:grayscale(1) opacity(.3)}
+.jslot.got .jpic img.st{filter:drop-shadow(0 3px 2px rgb(0 0 0/.2))}
+.jslot.got .jpic img:not(.st){border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.18);transform:rotate(-2deg)}
+.jslot.locked .jpic img.st{filter:grayscale(1) opacity(.14)}
+.jlock{position:absolute;width:26px;height:26px;color:var(--muted)}.jlock svg{width:100%;height:100%}
+.jslot b{font:900 12px/1.2 InstrumentSans;text-align:center}.jslot small{font:700 11px/1.2 InstrumentSans;color:var(--muted);text-align:center}
+.jslot.locked b{color:var(--muted)}
+.jstamp{position:absolute;right:-4px;bottom:6px;transform:rotate(-12deg);font:900 10.5px/1 InstrumentSans;letter-spacing:.12em;text-transform:uppercase;color:var(--coraldk);border:2px solid currentColor;border-radius:5px;padding:4px 5px 3px;background:light-dark(rgb(255 250 245/.82),rgb(30 20 18/.8));box-shadow:inset 0 0 0 1.5px light-dark(rgb(255 250 245/.82),rgb(30 20 18/.8)),inset 0 0 0 3px currentColor;opacity:.92}
+@media (prefers-color-scheme:dark){.jstamp{color:#ff9a88}}
+.jstamp.big{font-size:17px;padding:7px 10px 6px;right:8px;bottom:14px;border-width:3px}
+.jpage{text-align:center}.jpage h2{margin:14px 0 0}.jlatin{margin:2px 0 0;font:italic 600 15px Newsreader,serif;color:var(--muted)}
+.jmeta{margin:8px 0 0;font:700 13.5px/1.45 InstrumentSans;color:var(--muted)}
+.jpbig{position:relative;width:min(300px,82%);margin:8px auto 0;aspect-ratio:1}
+.jpbig img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:5px solid #fff;box-shadow:0 4px 14px rgb(0 0 0/.2);transform:rotate(-1.5deg)}
+.jpbig img.st{object-fit:contain;border:0;box-shadow:none;filter:drop-shadow(0 4px 3px rgb(0 0 0/.2))}
+.jpbig.sm{width:min(240px,70%);margin-bottom:12px}
+.jwarn{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--coralbg);font:600 14px/1.45 InstrumentSans}.jwarn b{font-weight:900}
+.jagain{width:100%;margin:18px 0 6px}
+.jsnap{width:120px;margin:4px 0 8px}.jsnap img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:4px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.2);transform:rotate(-2deg)}
+.jjust{display:block;margin:0 0 12px}
+.jshot{border:2px dashed var(--line);border-radius:14px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:var(--card)}
+.jshot img{width:100%;height:100%;object-fit:cover}.jshot span{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font:800 14px InstrumentSans}.jshot svg{width:38px;height:38px}
+.jbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.jbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--card);font:900 15px InstrumentSans;cursor:pointer;padding:6px 10px;text-align:center}
+.jbtn svg{width:24px;height:24px;flex:none;color:var(--moss)}.jbtn:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.jsea{margin:10px 0 4px;font:800 13.5px/1.4 InstrumentSans;padding:8px 12px;border-radius:10px;background:var(--stone);color:var(--ink)}
+.jsea.ok{background:var(--leafbg);color:var(--leafdk)}.jsea.off{background:var(--coralbg);color:var(--coraldk)}
+@media (prefers-color-scheme:dark){.jsea.ok{color:#a1da95}.jsea.off{color:#ff9a88}}
+.jdet{margin:-4px 0 12px;font-weight:700}
+.fres.jobs h2{margin-top:4px}
+@media (hover:hover){.jcard:hover,.jslot:hover,.jbtn:hover{border-color:var(--muted)}}
+.mini.jpick.locked b{font-size:12px}
+@media (min-width:900px){.jgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
