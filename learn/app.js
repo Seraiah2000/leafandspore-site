@@ -160,7 +160,7 @@ function home() {
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   const tg = $('#twgo'); if (tg) tg.onclick = () => { sfx('ok'); startTwins(); };
   if (tab === 'course') { if (window.LSInstall && (doneN > 0 || /[?&]install/.test(location.search) || LSInstall.inApp)) LSInstall.mount($('#lsinstall'), 'course'); buildTrail(nx); }
-  if (tab === 'field') { buildField(); offlineNote(); const cg = $('#chgo'); if (cg) cg.onclick = () => { const r0 = rankOf(S.xp); S.ch = S.ch || {}; S.ch[weekKey()] = 1; earn(25); sfx('win'); buzz([20, 40, 20]); home(); toast(gains(r0, 'Nice work. +25 spores')); }; }
+  if (tab === 'field') { buildField(); offlineNote(); const cc = $('.chal'); if (cc) wirePhotos(cc, challengeDone); }
   if (tab === 'you') buildYou();
   app.querySelectorAll('.mini').forEach(b => b.onclick = () => { if (!S.done[b.dataset.id] && !isOpen(b.dataset.id)) { toast('Finish the lessons before it first.'); return; } start(b.dataset.id); });
   const pv = $('#pv'); if (pv) pv.onchange = () => { S.preview = pv.checked; save(); home(); };
@@ -392,12 +392,20 @@ const CHALLENGES = [
   ['After the rain', 'Go out two or three days after a good rain and count how many kinds of mushroom you see.'],
   ['Ring check', 'Find a mushroom with a ring on its stem. Look at the base too, gently, without picking.'],
   ['Three of a kind', 'Find three mushrooms that look different from each other and photograph each underside.'],
-  ['Join the club', 'Look up your nearest mushroom club and its next walk or ID table.']];
+  ['Join the club', 'Look up your nearest mushroom club and its next walk or ID table. Snap the flyer, the page, or the walk itself.']];
 const weekKey = () => { const d = new Date(), j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-' + Math.floor(((d - j) / DAY + j.getDay()) / 7); };
+const chPhoto = wk => { const f = F.finds.filter(x => x.ch === wk && x.photo).pop(); return f ? f.photo : null; };
+/* finishing the week's challenge takes a photo (camera or gallery); it's saved to the finds, labeled with the challenge */
+function challengeDone(photo) {
+  const wk = weekKey(), c = CHALLENGES[+wk.split('-')[1] % CHALLENGES.length], r0 = rankOf(S.xp);
+  const f = { id: null, at: Date.now(), res: 'seen', print: false, photo, loc: null, ch: wk, chn: c[0] }; F.finds.push(f);
+  if (!fsave()) { f.photo = null; fsave(); }
+  S.ch = S.ch || {}; S.ch[wk] = 1; earn(25); sfx('win'); buzz([20, 40, 20]); home(); toast(gains(r0, 'Challenge done. +25 spores', fieldAwards(f)));
+}
 function challengeCard() {
   const wk = weekKey(), n = +wk.split('-')[1], c = CHALLENGES[n % CHALLENGES.length], done = (S.ch || {})[wk];
   return `<div class="chal${done ? ' done' : ''}"><p class="kicker">This week's challenge</p><b>${c[0]}</b><p>${c[1]}</p>
-    ${done ? '<p class="chdone">Done this week. A new one comes Sunday.</p>' : '<button class="chgo" id="chgo">I did it</button>'}<p class="chnote">Look, don't taste. Nothing here means a mushroom is safe to eat.</p></div>`;
+    ${done ? `${chPhoto(wk) ? `<img class="chpic" src="${chPhoto(wk)}" alt="Your photo for this challenge">` : ''}<p class="chdone">Done this week. A new one comes Sunday.</p>` : `<p class="chhow">Snap a photo to finish it.</p>${jPhotoBtns()}`}<p class="chnote">Look, don't taste. Nothing here means a mushroom is safe to eat.</p></div>`;
 }
 /* ---------- share card: a picture of a collected card for Instagram or a text ---------- */
 async function shareCard(id) {
@@ -1102,8 +1110,8 @@ function buildField() {
     <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned' : b.how}</small></div>`).join('')}</div>
     <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
     ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
-      <div><b>${esc(L[f.id] ? L[f.id].title : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
-      <span class="res ${f.res}">${f.res === 'seen' ? 'Spotted · not identified' : f.obs ? 'Observed · in your journal' : f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
+      <div><b>${esc(L[f.id] ? L[f.id].title : f.chn ? 'Challenge: ' + f.chn : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ' · near ' + f.loc : ''}</small>
+      <span class="res ${f.res}">${f.chn ? 'Weekly challenge' : f.res === 'seen' ? 'Spotted · not identified' : f.obs ? 'Observed · in your journal' : f.res === 'pass' ? 'Passed all checks · get it confirmed' : f.res === 'fail' ? 'A check failed · left it' : 'Not sure · left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
       : `<p class="fempty">No finds yet. When you're out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
     <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
   $('#found').onclick = () => { sfx('flip'); pickSpecies(); };
