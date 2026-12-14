@@ -1347,5 +1347,16 @@ document.addEventListener('ls-account', () => boardBox());
 
 window.__course = { start, home, S: () => S, F: () => F, fieldCheck, setRegion, pickRegion };
 newBadges(); /* quietly credits what was already earned before badges existed, so only new ones are announced */
+/* /learn/?region=pac (or ?region=pacific-coast), from the region pages and the home page: skip the region picker.
+   Someone already partway through another region is switched and told so; the region button switches back. */
+(() => {
+  const m = location.search.match(/[?&]region=([a-z-]+)/); if (!m) return;
+  const SLUGS = { 'pacific-coast': 'pac', 'mountain-west': 'mtn', southwest: 'sw', 'midwest-great-lakes': 'mw', northeast: 'ne', 'south-southeast': 'se' };
+  const r = regionOf(SLUGS[m[1]] || m[1]);
+  try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])region=[a-z-]+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+  if (!r || r.id === S.region) return;
+  const was = S.onb && S.region; setRegion(r.id);
+  if (was) setTimeout(() => toast(`Switched to ${r.name}`), 400);
+})();
 home();
 }
