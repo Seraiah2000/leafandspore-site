@@ -1134,9 +1134,10 @@ function pickSpecies(photo) {
   const order = [...ids.filter(id => now.has(id)), ...ids.filter(id => !now.has(id))];
   box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field</button>
     ${photo ? `<div class="jsnap"><img src="${photo}" alt="Your photo"></div>` : ''}
-    <h2 style="margin:6px 0 4px">${photo ? 'I think this is a…' : 'What do you think it is?'}</h2><p class="muted" style="margin:0 0 14px">Pick your best guess. Next you’ll run its checks, one by one. ${now.size ? 'In season now comes first.' : ''}</p>
+    <h2 style="margin:6px 0 4px">${photo ? 'I think this is a…' : 'What do you think it is?'}</h2><p class="muted" style="margin:0 0 14px">Pick your best guess. Next you’ll run its checks, one by one.</p>
     ${photo ? `<button class="reset jjust" id="jjust">No idea, just save the photo</button>` : ''}
-    <div class="binder">${order.map(id => { const l = L[id], ok = learned(id), st = stampOf(id); return `<button class="mini jpick${ok ? '' : ' locked'}" data-id="${id}"><img src="${l.stk || l.hero}" alt=""><b>${esc(l.title)}${ok ? (now.has(id) ? '<br><small>In season</small>' : st ? '<br><small>In your journal</small>' : '') : '<br><small>Learn it first</small>'}</b></button>`; }).join('')}</div>`;
+    ${[[order.filter(id => now.has(id)), `In season in ${MONTH_FULL[new Date().getMonth()]}`], [order.filter(id => !now.has(id)), 'Other months']].filter(g => g[0].length).map((g, i, all) => `${all.length > 1 ? `<p class="kicker fk">${g[1]}</p>` : ''}
+    <div class="binder">${g[0].map(id => { const l = L[id], ok = learned(id), st = stampOf(id); return `<button class="mini jpick${ok ? '' : ' locked'}" data-id="${id}"><img src="${l.stk || l.hero}" alt=""><b>${esc(l.title)}${ok ? (st ? '<br><small>In your journal</small>' : '') : '<br><small>Learn it first</small>'}</b></button>`; }).join('')}</div>`).join('')}`;
   $('#fb').onclick = () => buildField();
   const jj = $('#jjust'); if (jj) jj.onclick = () => saveSighting(photo);
   box.querySelectorAll('.jpick').forEach(b => b.onclick = () => { if (!learned(b.dataset.id)) { toast('Do its lesson first, then come back.'); return; } fieldCheck(b.dataset.id, photo); });
@@ -1164,7 +1165,7 @@ function fieldCheck(id, photo0) {
     if (k < 0) {
       /* first, the learner's own photo of the find: the journal stamp needs it */
       el.innerHTML = `<p class="kicker">${esc(l.title)} · Your find</p><h2 class="fq">Snap your find</h2>
-        <p class="muted" style="margin:0 0 12px">Get the underside and the base of the stem in the shot if you can. Your photo goes on this species’ page in your journal.</p>
+        <p class="muted" style="margin:0 0 12px">Get the underside and the base of the stem in the shot if you can. Your photo goes on its page in your journal.</p>
         <div class="jshot">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns()}${seaNote}
         <button class="reset jjust" id="jnoph">Go on without a photo (no journal stamp)</button>`;
       wirePhotos(el, p => { main = p; sfx('ok'); show(); });
@@ -1188,12 +1189,13 @@ ${photoBtns()}</div>`}</div>
     } else {
       const failAt = ans.findIndex(a => a !== 'yes'), res = failAt < 0 ? 'pass' : ans[failAt] === 'no' ? 'fail' : 'unsure', shot = main || photos.find(Boolean), obs = res === 'pass' && !!shot;
       $('#prog').style.width = '100%'; dock.hidden = false;
-      const head = res === 'pass' ? `It passed all ${checks.length} checks` : res === 'fail' ? 'Leave it' : 'Not sure counts as no';
+      const nw = NUMW[checks.length] || checks.length, nth = i => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'][i] || `number ${i + 1}`;
+      const head = res === 'pass' ? `It passed all ${nw} checks` : res === 'fail' ? 'Leave it' : 'Not sure counts as no';
       const body = res === 'pass' ? 'That’s a good sign, not a green light. Get your first finds of any kind confirmed in person, at a mycological society ID table, before eating any.'
-        : res === 'fail' ? `Check ${failAt + 1} didn’t match: “${checks[failAt].split('|')[0]}” Walking away is the right call.`
-        : `You weren’t sure about check ${failAt + 1}. Leave it, or take photos to an ID table and ask.`;
+        : res === 'fail' ? `The ${nth(failAt)} check didn’t match: “${checks[failAt].split('|')[0]}” Walking away is the right call.`
+        : `You weren’t sure about the ${nth(failAt)} check. Leave it, or take photos to an ID table and ask.`;
       el.innerHTML = (obs ? `<div class="fres pass jobs"><div class="jpbig sm"><img src="${shot}" alt="Your photo"><span class="jstamp big">Observed</span></div>
-        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${checks.length} checks for ${esc(l.title.toLowerCase())}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
+        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
         : `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
         <h2>${head}</h2><p>${esc(body)}</p></div>`) + `
         ${!obs && res === 'pass' ? '<p class="fnote" style="text-align:center">Add your own photo next time to stamp it in your journal.</p>' : ''}
@@ -1201,7 +1203,7 @@ ${photoBtns()}</div>`}</div>
         <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What color it is helps an expert check it.</small></span></label>
         <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometer. Stays on this phone.</small></span></label>
         <p class="fnote">Poison Control: 1-800-222-1222</p>`;
-      sheetState('ok', res === 'pass' ? 'Nice work checking' : 'Good call', obs ? 'Stamp it in your journal.' : 'Save it to your finds.', obs ? 'Stamp it' : 'Save find', true);
+      sheetState('ok', res === 'pass' ? 'Every check done' : 'Good call', obs ? 'Your photo goes on its journal page.' : res === 'pass' ? 'It goes in your finds with the result.' : 'It goes in your finds, marked “left it.”', obs ? 'Stamp it' : 'Save find', true);
       onGo = async () => {
         const wasNew = obs && !stampOf(id);
         const f = { id, at: Date.now(), res, print: $('#fprint').checked, photo: shot || null, loc: null };
