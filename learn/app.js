@@ -882,7 +882,7 @@ const STEPS = {
         combo++; best = Math.max(best, combo); i++; addXP(5, card); buzz(15); sfx(combo >= 3 ? 'combo' : 'ok');
         if (card.previousElementSibling) card.previousElementSibling.classList.add('next'); card.style.transition = 'transform .4s, opacity .4s'; card.style.transform = `translateX(${a ? 140 : -140}%) rotate(${a ? 22 : -22}deg)`; card.style.opacity = 0;
         $('#combo').innerHTML = (combo >= 3 ? `<span class="fire">${combo} in a row</span> ` : '') + `<span class="muted">${esc(d[2])}</span>`;
-        setTimeout(() => { if (i < DECK.length) deal(); else { deck.innerHTML = '<p class="done">All sorted.</p>'; $('#left').textContent = '0 left'; tries++; if (!misses) rights++;
+        setTimeout(() => { if (!deck.isConnected) return; /* left the step before the card flew off */ if (i < DECK.length) deal(); else { deck.innerHTML = '<p class="done">All sorted.</p>'; $('#left').textContent = '0 left'; tries++; if (!misses) rights++;
           sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, $('#combo')); } }, 320);
       } else {
         combo = 0; misses++; buzz([30, 40, 30]); sfx('no');
