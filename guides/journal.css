@@ -147,3 +147,6 @@ footer .col a{display:inline-block;margin:0 16px 4px 0}
 }
 /* Dec 15: tables with other columns name their own phone labels (the El Nino table was showing "Spring" and "Summer") */
 @media(max-width:560px){.art .regions td[data-l]::before{content:attr(data-l)}}
+
+/* Dec 15: three guide cards fill the row */
+@media(min-width:821px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
