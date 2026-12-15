@@ -19,7 +19,13 @@
     if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
     else q.push([path, title]);
   }
-  window.lsT = function (name, title) { if (!off && name) send(slug(name), title); };
+  window.lsT = function (name, title) {
+    if (off || !name) return;
+    var n = slug(name); send(n, title);
+    // hero A/B test (home page): repeat the steps it should move under ab/hero-<variant>/...
+    var ab; try { ab = localStorage.getItem('ls_ab_hero'); } catch (e) {}
+    if (ab && /^(cta\/home|lesson\/first-|email\/)/.test(n)) send('ab/hero-' + ab + '/' + n.split('/').slice(0, 2).join('/'), title);
+  };
   if (off) return;
 
   window.goatcounter = { endpoint: 'https://' + CODE + '.goatcounter.com/count' };
