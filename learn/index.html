@@ -878,6 +878,16 @@ a.reset.flink{display:block;text-align:center;text-decoration:none}
 .chhow{color:var(--muted);font-size:14px}.chal .jbtns{margin:10px 0 0}
 .chpic{display:block;width:120px;aspect-ratio:1;object-fit:cover;border-radius:6px;border:4px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.2);transform:rotate(-2deg);margin:12px 0 4px}
 .chal.done{display:block;text-align:left;height:auto;font:inherit;margin:6px 0 16px}.chal.done p{font-family:InstrumentSans,system-ui,sans-serif}.chal.done .chdone{font-size:16px}.chal.done .chnote{font-size:13px}
+/* polish Dec 15: welcome, pickers and the links under the map */
+.nw{white-space:nowrap;font-style:inherit}
+.wsub,.rhead p,.rpick .draftnote,.acct .draftnote,.locmsg,.wacct{text-wrap:balance}
+.wlist li,.rcard small,.lvcard small,.fcard p,.cmt{text-wrap:pretty}
+.rlist.lvl{display:grid;padding:0;margin:0;letter-spacing:normal;text-transform:none;border-radius:0} /* .lvl is also the small level tag */
+.node .name{z-index:1;padding:1px 5px;border-radius:6px;background:var(--bg)}
+.rvfan img.ph{border-radius:50%;object-fit:cover;width:38px;height:38px;border:2px solid #ffffff}
+.settings>.reset,.settings>a.reset.flink,#wkbox>.reset{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;margin:0 auto;padding:0 8px;font:800 15px/1.3 InstrumentSans,system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.repbtns .reset{margin:0 8px 0 0}
+.wmail .cmmsg{color:light-dark(#a8321f,#ffb3a3)}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

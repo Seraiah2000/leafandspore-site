@@ -317,8 +317,8 @@ function reviewFinish(el) {
 }
 function reviewCard() {
   const due = dueList(); if (!due.length) return '';
-  const fan = due.slice(0, 3).map(id => L[id].stk || L[id].round || L[id].hero);
-  return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
+  const fan = due.slice(0, 3).map(id => [L[id].stk || L[id].round || L[id].hero, !L[id].stk]);
+  return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map(([f, ph], j) => `<img${ph ? ' class="ph"' : ''} src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
     <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${due.length} lessons are`} starting to fade. About two minutes.</small></span></button>`;
 }
 /* ---------- Daily look-alike review (Dec 2026): spaced repetition on each mushroom and its dangerous twin.
@@ -384,7 +384,7 @@ const TWIN_ICON = '<svg viewBox="0 0 48 48"><rect x="6" y="11" width="19" height
 function foundingCard(doneN) {
   if (doneN < 3 || S.fres || localStorage.getItem('ls_founding') || (S.fdx && Date.now() - S.fdx < 30 * 864e5)) return '';
   return `<div class="fcard"><p class="kicker">Founding members</p>
-    <p><b>Keep $29.99 a year for Plus, for good.</b> Plus is the paid layer we're planning on top of this course. Reserve the founding price now, with no card. Nothing in the free course changes.</p>
+    <p><b>Keep $29.99 a year for Plus, for good.</b> Plus is the paid layer we’re planning on top of this course. Reserve the founding price now, with no card. Nothing in the free course changes.</p>
     <div class="frow"><a class="fgo" href="../founding/?from=app">See the offer</a><button class="fno" id="fdx">Not now</button></div></div>`;
 }
 /* ---------- weekly field challenge: something to look for outside. Never about eating. ---------- */
@@ -471,10 +471,10 @@ function welcome() {
     </div>
     <img class="wmark" src="img/mark.png" alt="">
     <h1>Learn mushrooms the careful way</h1>
-    <p class="wsub">Real photos, real look-alikes, and the species that grow where you live.</p>
+    <p class="wsub">The mushrooms that grow where you live, and the look-alikes to know.</p>
     <ul class="wlist">
-      <li><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>The checks that tell a keeper from a look-alike</li>
-      <li><span><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Which trees, slopes and seasons to look in</li>
+      <li><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><div>The checks that tell a keeper from a <i class="nw">look-alike</i></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Where to look: the trees, slopes and seasons</li>
       <li><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8.5 12.5)" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="11" height="15" rx="2.5" fill="currentColor"/></svg></span>A collectible card for every mushroom you learn</li>
     </ul>
     <button class="btn wgo" id="wgo">Get started</button>
@@ -485,13 +485,13 @@ function welcome() {
 function pickLevel() {
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
   const opts = [
-    ['new', 'img/stickers/puffball.webp', 'I’m brand new', 'Start from the ground up.'],
+    ['new', 'img/stickers/puffball.webp', 'I’m brand new', 'Lessons open one at a time, starting with the basics.'],
     ['some', 'img/stickers/chanterelle.webp', 'I know a few', 'I’ve found a mushroom or two. Beginner lessons open after the basics.'],
     ['pro', 'img/stickers/king_bolete.webp', 'I forage often', 'Beginner and intermediate lessons open after the basics.']];
   app.innerHTML = `<div class="mscroll rpick">${obTop(2)}
-    <div class="rhead"><h1>How well do you know mushrooms?</h1><p>No wrong answer. It decides which lessons open first.</p></div>
+    <div class="rhead"><h1>How well do you know mushrooms?</h1><p>Your answer decides which lessons open first.</p></div>
     <div class="rlist lvl">${opts.map(o => `<button class="lvcard${S.level === o[0] ? ' on' : ''}" data-l="${o[0]}"><img src="${o[1]}" alt=""><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div>
-    <p class="draftnote" style="margin-top:18px">Everyone starts with three short safety lessons, even experts.</p>
+    <p class="draftnote" style="margin-top:18px">Everyone starts with the same five short lessons, even experts.</p>
     <p class="draftnote agree">The course teaches you to recognize mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
     sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
@@ -953,7 +953,7 @@ const KIT_FORM = 'https://app.kit.com/forms/10290186/subscriptions';
 function mailForm(light) {
   const r = regionOf(S.region) || REGIONS[0];
   return `<form class="cmail${light ? ' wmail' : ''}" id="cmail" novalidate>
-    <p class="kicker">What's up this week</p><p class="cmt">A short weekly email for the ${esc(r.name)}: what's fruiting now, where to look, and one look-alike to know. Optional. Unsubscribe anytime.</p>
+    <p class="kicker">What’s up this week</p><p class="cmt">A short weekly email for the ${esc(r.name)}: what’s fruiting now, where to look, and one look-alike to know. Optional. Unsubscribe anytime.</p>
     <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
     <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
 }
@@ -961,7 +961,7 @@ function wireMail(cm, done) {
   if (!cm) return;
   cm.addEventListener('submit', async e => {
     e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Please enter a valid email address.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'That email address doesn’t look right.'; return; }
     msg.textContent = 'Sending…';
     try {
       const r0 = regionOf(S.region) || REGIONS[0], body = new FormData();
@@ -970,7 +970,7 @@ function wireMail(cm, done) {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
       else msg.textContent = 'That didn’t go through. Try again in a minute.';
-    } catch (err) { msg.textContent = 'Something went wrong. Please try again.'; }
+    } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
   });
 }
 /* ---------- FIELD: for fun, outdoors. Guided checks, badges and a finds journal. Never says a mushroom is safe to eat. ---------- */
