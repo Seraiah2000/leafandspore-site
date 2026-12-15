@@ -141,6 +141,22 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .qend .again{background:none;border:0;padding:6px 2px;font:700 16px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .qend .small{font-size:14px;color:var(--muted)}
 .quiz.fin .qtop .qn,.quiz.fin #qh,.quiz.fin .ask,.quiz.fin .pair,.quiz.fin .verdict{display:none}
+.hpick{margin:0 0 30px}
+@media (max-width:900px){.scrollcue,.hphoto ~ .scrollcue{display:none}}
+.hq{font-size:17px;color:#e6eadf;margin-bottom:12px}.hq b{color:var(--cream)}
+.hpair{display:flex;gap:12px}
+.hp{position:relative;width:118px;height:118px;padding:0;border:2px solid rgba(246,244,239,.55);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;transition:transform .12s,border-color .12s}
+.hp img{width:100%;height:100%!important;object-fit:cover;display:block}
+.hp span{position:absolute;left:7px;bottom:7px;background:var(--cream);color:var(--ink);font:900 13px/1 var(--body);padding:6px 9px;border-radius:8px}
+.hp:hover{transform:translateY(-2px);border-color:var(--gold)}
+.qsign{margin-top:18px;padding-top:16px;border-top:1px solid #e4ded3}
+.qsign b{display:block;font:600 20px/1.25 var(--disp)}
+.qsign form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qsign select,.qsign input{flex:1 1 160px;min-width:0;font:500 16px/1.2 var(--body);padding:12px;border:1px solid #cfc7b9;border-radius:9px;background:#fff;color:var(--ink)}
+.qsign .btn{font-size:16px;padding:13px 18px}
+.qsign .qm{flex-basis:100%;min-height:1.4em;font-size:15px;color:#2f6a3c;margin:0}
+@media (max-width:520px){.hp{width:96px;height:96px}.hpick{margin-bottom:22px}.hq{font-size:16px}.qsign .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.hp{transition:none}}
 @media (max-width:520px){.qend .row .btn{align-self:stretch;justify-content:center;width:100%}}
 @media (prefers-reduced-motion:reduce){.pick .tag,.pips i{transition:none}}
 .credit{font-size:13px;color:#abbaaf;margin-top:16px;text-align:right}
@@ -300,10 +316,16 @@ footer nav a{color:var(--cream)}
     <div class="hcopy">
       <p class="kick">A mushroom foraging course</p>
       <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
-      <p class="lede">Learn the mushrooms that grow near you: how to check each one, what it gets mixed up with, and where and when to look.</p>
+      <p class="lede">Learn the mushrooms near you, and the look-alikes that can kill you.</p>
+      <div class="hpick" role="group" aria-labelledby="hpq">
+        <p class="hq" id="hpq">Quick test: <b>tap the death cap.</b></p>
+        <div class="hpair">
+          <button type="button" class="hp" data-i="0"><img src="field/quiz-coccora.jpg" alt="Mushroom A: a yellow cap with a thick white patch" width="800" height="800" fetchpriority="high"><span>A</span></button>
+          <button type="button" class="hp" data-i="1"><img src="field/quiz-deathcap.jpg" alt="Mushroom B: a smooth yellow-green cap on a white stem" width="800" height="800" fetchpriority="high"><span>B</span></button>
+        </div>
+      </div>
       <a class="btn big" href="learn/?go">Learn your first mushroom <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p class="note">No account needed. App Store and Google Play versions coming soon.</p>
-      <div id="lsinstall" style="margin-top:26px;max-width:520px"></div>
+      <p class="note">No account needed.</p>
     </div>
   </div>
   <a class="scrollcue" href="#try" aria-label="Test your eye on five look-alike pairs"><span>Or test your eye: 5 deadly look-alikes</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -449,10 +471,8 @@ footer nav a{color:var(--cream)}
   </div>
 </div>
 
-<script src="learn/install.js"></script>
 <script>
 {
-if (window.LSInstall) LSInstall.mount(document.getElementById('lsinstall'), 'site');
 /* quiz: five look-alike pairs */
 const q = document.getElementById('quiz'), v = document.getElementById('qv'), ask = document.getElementById('qa'),
   qh = document.getElementById('qh'), qn = document.getElementById('qn'), pips = [...document.querySelectorAll('#pips i')],
@@ -528,11 +548,20 @@ function finish(){
   qend.innerHTML = `<p class="score">${score}<small> of ${n} spotted</small></p><p>${msg}</p>
     ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
     <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="again" type="button">Try again</button></div>
-    <p class="small" style="margin-top:14px"><a href="look-alikes/">All ten look-alike pairs</a></p>`;
+    <p class="small" style="margin-top:14px"><a href="look-alikes/">All ten look-alike pairs</a></p>
+    <div class="qsign"><b>Get one deadly twin a week</b><p class="small">Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p>
+    <form novalidate><select aria-label="Your region">${document.getElementById('wreg').innerHTML}</select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="btn" type="submit">Send it</button><p class="qm" role="status" aria-live="polite"></p></form></div>`;
+  const sf = qend.querySelector('.qsign form');
+  sf.addEventListener('submit', e => { e.preventDefault(); kit(sf.querySelector('input').value.trim(), sf.querySelector('select').value, sf.querySelector('.qm'), sf, 'twins'); });
   qend.hidden = false;
   qend.querySelector('.again').addEventListener('click', () => { i = 0; score = 0; pips.forEach(d => d.className = ''); show(0); qh.focus(); });
   qend.querySelector('.score').setAttribute('tabindex', '-1'); qend.querySelector('.score').focus({preventScroll: true});
 }
+document.querySelectorAll('.hp').forEach(h => h.addEventListener('click', () => {
+  if (i === 0 && !q.classList.contains('done')) picks[+h.dataset.i].click();
+  document.getElementById('try').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  qh.focus({preventScroll: true});
+}));
 show(0);
 
 /* regions */
@@ -551,20 +580,19 @@ map.addEventListener('click', e => { const p = e.target.closest('[data-r]'); if 
 
 /* signup */
 const f = document.getElementById('wl'), msg = document.getElementById('msg');
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  const em = document.getElementById('em').value.trim(), reg = document.getElementById('wreg').value;
+async function kit(em, reg, msg, f){
   if (!reg){ msg.textContent = 'Pick your region so we send the right week.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent = 'That email address doesn’t look right.'; return; }
   msg.textContent = 'Sending…';
   try {
     const body = new FormData(); body.append('email_address', em); body.append('fields[region]', reg);
-    const r = await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
+    const r = await fetch(document.getElementById('wl').dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; f.reset(); }
     else { msg.textContent = 'That didn’t go through. Try again in a minute.'; }
   } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
-});
+}
+f.addEventListener('submit', e => { e.preventDefault(); kit(document.getElementById('em').value.trim(), document.getElementById('wreg').value, msg, f); });
 }
 </script>
 </body>
