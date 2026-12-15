@@ -142,7 +142,6 @@ function home() {
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
-    <a class="reset flink" href="../founding/?from=app">Founding member price for Plus</a>
     <button class="reset" id="rs">Reset progress</button>
     <div class="acct" id="acct"></div>
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
@@ -383,6 +382,7 @@ const TWIN_ICON = '<svg viewBox="0 0 48 48"><rect x="6" y="11" width="19" height
 /* ---------- Founding member pre-sale (Dec 2026): a quiet card after a few lessons, linking to /founding/. Nothing is sold in the app
    and nothing in the free course changes. Hidden for 30 days after "Not now", and for good once reserved on this device. ---------- */
 function foundingCard(doneN) {
+  return ''; /* Dec 15 2026: paused. The course is free; no paid offers in the app or on the site. */
   if (doneN < 3 || S.fres || localStorage.getItem('ls_founding') || (S.fdx && Date.now() - S.fdx < 30 * 864e5)) return '';
   return `<div class="fcard"><p class="kicker">Founding members</p>
     <p><b>Keep $29.99 a year for Plus, for good.</b> Plus is the paid layer we’re planning on top of this course. Reserve the founding price now, with no card. Nothing in the free course changes.</p>
@@ -444,7 +444,7 @@ async function shareCard(id) {
 function acctBox() {
   const el = $('#acct'), A = window.__lsAcct; if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; }
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/?new">Sign up</a> or <a href="../login/">log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
   el.innerHTML = `<p class="draftnote">Signed in as ${esc(A.user)}. Your progress saves to your account.</p>
     <button class="reset" id="lo">Log out</button><button class="reset" id="del">Delete account</button><p class="draftnote" id="acmsg" role="status"></p>`;
   $('#lo').onclick = () => { $('#lo').textContent = 'Logging out\u2026'; __lsSync.logout(); };
@@ -1336,7 +1336,7 @@ function lbPost() {
 async function boardBox() {
   const el = $('#board'), A = window.__lsAcct, reg = regionOf(S.region); if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; } /* accounts are not switched on */
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/?new">Sign up</a> or <a href="../login/">log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
   if (!S.lb || !S.nick) {
     let nm = S.nick || trailName();
     el.innerHTML = `<div class="lbjoin"><b>Join the ${esc(reg.name)} board</b><p>See how your week compares with other learners in your region. You appear under a trail name, never your email.</p>
