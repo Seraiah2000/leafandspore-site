@@ -166,6 +166,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .qshare p{margin:0 0 10px;font-size:15px;color:var(--muted)}
 .qshare .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .qshare a,.qshare button{font:700 16px/1 var(--body);color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ttxt p.qweek{font-size:15px;margin-top:12px;font-weight:600;color:var(--ink)}
 .ttxt p.qfrom,.qfrom{margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:rgba(246,244,239,.7);font:600 18px/1.4 var(--disp);color:var(--ink);max-width:34ch}
 @media (max-width:520px){.qshare{grid-template-columns:96px 1fr}.qshare img{width:96px}}
 @media (prefers-reduced-motion:reduce){.pick .tag,.pips i{transition:none}}
@@ -348,6 +349,7 @@ footer nav a{color:var(--cream)}
     <div class="ttxt">
       <h2>Could you tell them apart?</h2>
       <p>Five real pairs from American woods. In each one, a mushroom people love to pick sits next to one that can make you very sick, or worse. Most mushroom poisonings start with exactly this mix-up.</p>
+      <p class="qweek">A new set of five every Monday.</p>
     </div>
     <section class="quiz" id="quiz" aria-labelledby="qh">
         <div class="qtop"><span class="qn" id="qn">Pair 1 of 5</span><span class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -482,6 +484,7 @@ footer nav a{color:var(--cream)}
   </div>
 </div>
 
+<script src="twins/sets.js?v=1"></script>
 <script>
 {
 /* quiz: five look-alike pairs */
@@ -513,7 +516,19 @@ const PAIRS = [
 ];
 let i = 0, score = 0, badSide = 1, res = [], card = null;
 const T = (n, t) => window.lsT && lsT(n, t);   /* visitor stats (stats.js) */
-const best = () => +(localStorage.getItem('ls_twins_best') || 0);
+/* a new set every Monday (local time): set 0 is the launch set above, later ones come from twins/sets.js (tools/build_twin_sets.js) */
+const W0 = new Date(2026, 11, 14), now = new Date(); now.setHours(0, 0, 0, 0);
+const wk = Math.max(0, Math.floor(Math.round((now - W0) / 864e5) / 7)), SETS = window.TWIN_SETS || [null], si = wk % SETS.length;
+const monday = new Date(W0); monday.setDate(W0.getDate() + wk * 7);
+if (SETS[si]) PAIRS.splice(0, PAIRS.length, ...SETS[si].map(p => ({...p, B: R(...p.B), G: R(...p.G)})));
+const BK = si ? 'ls_twins_best_' + wk : 'ls_twins_best';
+if (si) {
+  const p = PAIRS[0], hp = document.querySelectorAll('.hp img'), who = p.q.replace(/^One of these is (an? )?/, '');
+  hp[0].src = p.G.src; hp[0].alt = 'Mushroom A'; hp[1].src = p.B.src; hp[1].alt = 'Mushroom B';
+  const hq = document.querySelector('#hpq b'); if (hq) hq.textContent = `tap the ${who}.`;
+  const qa = document.querySelectorAll('#qpair .pick img'); qa[0].src = p.G.src; qa[1].src = p.B.src;
+}
+const best = () => +(localStorage.getItem(BK) || 0);
 function setImg(btn, r){ const im = btn.querySelector('img'); im.src = r.src; im.alt = r.alt; im.width = r.w; im.height = r.h; }
 function preload(n){ const p = PAIRS[n]; if (p) [p.B, p.G].forEach(r => { const im = new Image(); im.src = r.src; }); }
 function show(n){
@@ -547,14 +562,14 @@ picks.forEach((b, k) => b.addEventListener('click', () => {
   const L = 'AB'[badSide];
   ask.textContent = `${L} is the ${p.bad.toLowerCase()}. ${p.badLv}.`;
   const last = i === PAIRS.length - 1;
-  v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right, it’s ' + L + '.' : 'Not quite. It’s ' + L + '.'}</b>${p.tell}<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>
+  v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right, it’s ' + L + '.' : 'Not quite. It’s ' + L + '.'}</b>${p.tell}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
     <div><button class="btn qnext" type="button">${last ? 'See your score' : 'Next pair'} <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
   v.querySelector('.qnext').addEventListener('click', () => { if (last) finish(); else { show(++i); qh.focus({preventScroll: true}); q.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
 }));
 function finish(){
   const n = PAIRS.length, prev = best();
   T('game/finish/' + score + '-of-' + n);
-  if (score > prev) try { localStorage.setItem('ls_twins_best', score); } catch(e) {}
+  if (score > prev) try { localStorage.setItem(BK, score); } catch(e) {}
   const msg = score === n ? 'Sharp eye. In the woods you’ll also need the checks that prove it, because a photo is never enough to eat a wild mushroom.'
     : score >= 3 ? 'Close. In the woods, one wrong guess is all it takes. Each lesson teaches the few checks that settle it.'
     : 'These are hard on purpose. Each lesson teaches the few checks that tell them apart, one mushroom at a time.';
@@ -575,12 +590,12 @@ function finish(){
   qend.querySelector('.score').setAttribute('tabindex', '-1'); qend.querySelector('.score').focus({preventScroll: true});
 }
 /* share: a score card image (made on the page) plus a link whose preview shows the score */
-function loadCard(){ return window.lsTwinCard ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'twins/card.js?v=1'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+function loadCard(){ return window.lsTwinCard ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'twins/card.js?v=2'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
 function shareSetup(sc, n){
   const btn = qend.querySelector('.share'), box = qend.querySelector('.qshare');
   const url = `https://leafandspore.com/twins/${sc}/`, text = `I spotted ${sc} of ${n} deadly mushroom look-alikes. Could you tell them apart?`;
-  const pics = PAIRS.map(p => ({src: p.B.src, name: p.bad.replace('Deadly galerina', 'Galerina')}));
-  card = loadCard().then(() => lsTwinCard({score: sc, n, res: res.slice(), pics, logo: 'logo.svg'}))
+  const pics = PAIRS.map(p => ({src: p.B.src, name: p.bad.replace(/^Deadly /, '').replace(/^./, c => c.toUpperCase())}));
+  card = loadCard().then(() => lsTwinCard({score: sc, n, res: res.slice(), pics, logo: 'logo.svg', tag: 'WEEK OF ' + monday.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}))
     .then(cv => new Promise(ok => cv.toBlob(b => ok(b ? {cv, file: new File([b], `leaf-and-spore-${sc}-of-${n}.jpg`, {type: 'image/jpeg'})} : {cv}), 'image/jpeg', .92)))
     .catch(() => null);
   card.then(c => { card = c; });

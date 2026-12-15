@@ -57,7 +57,8 @@ function print(c, im, name, cx, cy, s, rot, mark, R, fs){
   c.shadowColor = 'transparent';
   coverDraw(c, im, -s / 2, -s / 2, s);
   c.fillStyle = INK; c.font = `600 ${fs}px InstrumentSans, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  c.fillText(name, 0, s / 2 + fs * 1.35, s + m);
+  let f = fs; do { c.font = `600 ${f}px InstrumentSans, system-ui, sans-serif`; } while (c.measureText(name).width > s + m && --f > 12);
+  c.fillText(name, 0, s / 2 + fs * 1.35);
   /* tape */
   c.save(); c.translate((R() - .5) * s * .2, -s / 2 - m); c.rotate((R() - .5) * 0.25);
   c.fillStyle = 'rgba(232,220,190,.82)'; c.fillRect(-s * 0.2, -s * 0.06, s * 0.4, s * 0.12);
@@ -109,7 +110,7 @@ window.lsTwinCard = async function(o){
   c.fillText('Leaf & Spore', L + ls + 16, top + ls * 0.66);
   c.fillStyle = MUTED; c.font = sans(700, wide ? 17 : 20); c.textAlign = 'right';
   if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
-  c.fillText('DEADLY LOOK-ALIKES', w - L, top + ls * 0.62);
+  c.fillText(o.tag || 'DEADLY LOOK-ALIKES', w - L, top + ls * 0.62);
   if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
 
   const n = o.n || 5, pics = o.pics, res = o.res || pics.map(() => null);
