@@ -114,12 +114,22 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 .go{border-radius:14px;box-shadow:none}
 .mast .open{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid var(--golddk)}
 [style*="var(--lip)"],.card,.lk,.tile{box-shadow:none}
+/* Dec 15 polish: even line ends, tags that wrap cleanly, calmer quick answers */
+p,li,figcaption{text-wrap:pretty}
+.row .peak,.card p,h3{text-wrap:balance}
+.row .peak b{white-space:nowrap}
+.tag{margin-left:0}
+section[aria-labelledby="faq"] h3{margin-top:24px}
+section[aria-labelledby="faq"] h3+p{margin:4px 0 0}
+.soon{border:0;border-top:1px solid var(--rule);border-radius:0;padding:26px 0 0}
+a[href^="tel:"]{white-space:nowrap}
+@media(max-width:350px){.mast{padding-left:14px;padding-right:14px}.brand{font-size:17px;gap:6px}.brand img{width:28px;height:28px}.mast .open{padding:10px 12px;font-size:12.5px}}
 </style>
 </head>
 <body>
 <header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="" width="128" height="128">Leaf &amp; Spore</a><a class="open" href="/learn/">Start the course</a></header>
 <section class="cover" style="--img:url(/mushrooms/img/black_trumpet.jpg)" aria-label="Black trumpet">
-<span class="cr">Photo: <a href="https://www.inaturalist.org/observations/146999876">Alan Rockefeller</a> · CC BY 4.0</span>
+<span class="cr">Photo: <a href="https://www.inaturalist.org/observations/146999876">Alan Rockefeller</a>, CC BY 4.0</span>
 <div class="col"><p class="eyebrow">Season guide</p><h1>Black trumpet season</h1><p class="latin">Craterellus calicornucopioides</p></div>
 </section>
 <main class="col">
@@ -139,7 +149,7 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 <p class="note">From 123 past finds in this region.</p></div></div></section>
 <section class="band" aria-labelledby="where"><h2 id="where">Where to look</h2><p><b>California.</b> Mixed woods with tanoak, coast live oak and madrone, often in mossy, shady spots. A winter and spring mushroom here.</p>
 <p class="muted" style="margin-top:14px">Learn the trees first. You can spot them all year, long before anything fruits.</p><p class="state">California</p><ul class="trees"><li><b>Tanoak</b><i>Notholithocarpus densiflorus</i></li><li><b>Coast live oak</b><i>Quercus agrifolia</i></li></ul></section>
-<section class="band" aria-labelledby="look"><h2 id="look">What they look like</h2><p class="muted">Real finds, each identified to species on iNaturalist. Look at the underside, the stem and the base, not just the color.</p><div class="gal"><figure><img src="/learn/img/inat/black_trumpet_1.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy" width="500" height="334"><figcaption><i>Craterellus calicornucopioides</i> · <a href="https://www.inaturalist.org/observations/5888116">Alan Rockefeller</a>, CC BY 4.0</figcaption></figure><figure><img src="/learn/img/inat/black_trumpet_2.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy" width="375" height="500"><figcaption><i>Craterellus calicornucopioides</i> · <a href="https://www.inaturalist.org/observations/105535908">Cricket Raspet</a>, CC BY 4.0</figcaption></figure></div></section>
+<section class="band" aria-labelledby="look"><h2 id="look">What they look like</h2><p class="muted">Real finds, each identified to species on iNaturalist. Look at the underside, the stem and the base, not just the color.</p><div class="gal"><figure><img src="/learn/img/inat/black_trumpet_1.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy" width="500" height="334"><figcaption><i>Craterellus calicornucopioides</i>. Photo: <a href="https://www.inaturalist.org/observations/5888116">Alan Rockefeller</a>, CC BY 4.0</figcaption></figure><figure><img src="/learn/img/inat/black_trumpet_2.jpg" alt="Black trumpet: Craterellus calicornucopioides" loading="lazy" width="375" height="500"><figcaption><i>Craterellus calicornucopioides</i>. Photo: <a href="https://www.inaturalist.org/observations/105535908">Cricket Raspet</a>, CC BY 4.0</figcaption></figure></div></section>
 <section class="band" aria-labelledby="sure"><h2 id="sure">How to check it</h2>
 <p class="muted">Beginner-friendly: hard to spot, easy to ID</p>
 <div class="two"><div><h3>Every one of these</h3><ol class="checks"><li>Dark grey to black, shaped like a funnel or a little trumpet.</li><li>Underneath is smooth or faintly wrinkled. No gills.</li><li>Hollow all the way down.</li><li>Usually in tight clusters on the ground under tanoak, live oak or madrone.</li></ol></div><div><h3>Easy to confuse with</h3><div class="look"><div><h3>No known poisonous look-alikes commonly reported</h3><p>The challenge is seeing them. They blend into dark leaf litter, so when you find one, stop and look carefully around it.</p></div></div></div></div></section>
@@ -147,9 +157,9 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 <p style="margin:12px 0 0">If someone may have eaten a poisonous mushroom, call Poison Control at <a href="tel:18002221222"><b>1-800-222-1222</b></a> (US). These guides were written from published sources and are not yet reviewed by a mycologist. Check every find with an expert.</p></section>
 <section class="band" aria-labelledby="faq"><h2 id="faq">Quick answers</h2><h3>When is black trumpet season in California?</h3><p>Across California, black trumpets are found mostly from December to February, peaking in January, based on past records of real finds. Timing shifts by area and with recent rain; the chart on this page shows each area.</p><h3>What trees do black trumpets grow near in California?</h3><p>Look near tanoak and coast live oak. Learning these trees first lets you scout spots all year.</p></section>
 <section class="go"><h2>Learn them before you pick them</h2>
-<p class="muted" style="max-width:60ch">The Leaf &amp; Spore course has a lesson on black trumpets, with the checks to run on every one, the look-alikes that grow beside them, and their trees and months for your part of the country. It uses real photos throughout.</p>
-<a class="cta" href="/learn/">Start the course, free</a>
-<p class="state" style="margin-top:34px">Other season guides</p><ul class="more"><li><a href="/mushrooms/chanterelle/">Golden chanterelle</a></li><li><a href="/mushrooms/morel/">Morel</a></li><li><a href="/mushrooms/king-bolete/">King bolete</a></li><li><a href="/mushrooms/hedgehog/">Hedgehog mushroom</a></li><li><a href="/mushrooms/">All</a></li></ul></section>
+<p class="muted" style="max-width:60ch">The Leaf &amp; Spore course has a lesson on black trumpets, with the checks to run on every one, the look-alikes that grow beside them, and their trees and months for your part of the country.</p>
+<a class="cta" href="/learn/?region=pac">Start the course, free</a>
+<p class="state" style="margin-top:34px">Other season guides</p><ul class="more"><li><a href="/mushrooms/chanterelle/">Golden chanterelle</a></li><li><a href="/mushrooms/morel/">Morel</a></li><li><a href="/mushrooms/king-bolete/">King bolete</a></li><li><a href="/mushrooms/hedgehog/">Hedgehog mushroom</a></li></ul><p style="margin:14px 0 0"><a href="/mushrooms/">See every region</a></p></section>
 </main>
 <footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made by BeanChair LLC. Timing from GBIF records (iNaturalist and herbarium collections).<nav class="fl" aria-label="More"><a href="/learn/">The course</a><a href="/guides/">Beginner guides</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav></div></footer>
 </body>

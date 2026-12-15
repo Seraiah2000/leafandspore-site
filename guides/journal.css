@@ -150,3 +150,14 @@ footer .col a{display:inline-block;margin:0 16px 4px 0}
 
 /* Dec 15: three guide cards fill the row */
 @media(min-width:821px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Dec 15 polish: quick answers are ruled rows at the width of the text, questions set as questions */
+.nw{white-space:nowrap}
+p,li,figcaption,.d{text-wrap:pretty}
+.art>.pair.qa{max-width:680px;margin:0;padding:18px 0;background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none}
+.art h2+.pair.qa{border-top:0;padding-top:4px}
+.art .pair.qa>b:first-child{margin:0 0 4px;font:800 18px/1.35 InstrumentSans,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);text-wrap:balance}
+.art .pair b:not(:first-child){display:inline;font-weight:800} /* bold words inside a sentence stay in the sentence */
+.band2 .cta{justify-self:start}
+a[href^="tel:"]{white-space:nowrap}
+@media(max-width:350px){.mast{padding-left:14px;padding-right:14px}.brand{font-size:17px;gap:6px}.brand img{width:28px;height:28px}.mast .open{padding:10px 12px;font-size:12.5px}}

@@ -113,6 +113,16 @@ figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}fi
 .go{border-radius:14px;box-shadow:none}
 .mast .open{border-radius:10px;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:800;border:2px solid var(--golddk)}
 [style*="var(--lip)"],.card,.lk,.tile{box-shadow:none}
+/* Dec 15 polish: even line ends, tags that wrap cleanly, calmer quick answers */
+p,li,figcaption{text-wrap:pretty}
+.row .peak,.card p,h3{text-wrap:balance}
+.row .peak b{white-space:nowrap}
+.tag{margin-left:0}
+section[aria-labelledby="faq"] h3{margin-top:24px}
+section[aria-labelledby="faq"] h3+p{margin:4px 0 0}
+.soon{border:0;border-top:1px solid var(--rule);border-radius:0;padding:26px 0 0}
+a[href^="tel:"]{white-space:nowrap}
+@media(max-width:350px){.mast{padding-left:14px;padding-right:14px}.brand{font-size:17px;gap:6px}.brand img{width:28px;height:28px}.mast .open{padding:10px 12px;font-size:12.5px}}
 </style>
 </head>
 <body>
