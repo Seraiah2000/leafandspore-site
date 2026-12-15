@@ -158,6 +158,16 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 @media (max-width:520px){.hp{width:96px;height:96px}.hpick{margin-bottom:22px}.hq{font-size:16px}.qsign .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.hp{transition:none}}
 @media (max-width:520px){.qend .row .btn{align-self:stretch;justify-content:center;width:100%}}
+.qend .btn.share{background:none;border-color:var(--ink);color:var(--ink)}
+.qend .btn.share:hover{background:#f1ece2}
+.qend .btn.share[aria-busy=true]{opacity:.6}
+.qshare{margin-top:16px;display:grid;grid-template-columns:150px 1fr;gap:14px 18px;align-items:center}
+.qshare img{width:150px;height:auto!important;border-radius:6px;box-shadow:0 10px 22px -14px rgba(43,27,19,.6)}
+.qshare p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.qshare .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.qshare a,.qshare button{font:700 16px/1 var(--body);color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ttxt p.qfrom,.qfrom{margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:rgba(246,244,239,.7);font:600 18px/1.4 var(--disp);color:var(--ink);max-width:34ch}
+@media (max-width:520px){.qshare{grid-template-columns:96px 1fr}.qshare img{width:96px}}
 @media (prefers-reduced-motion:reduce){.pick .tag,.pips i{transition:none}}
 .credit{font-size:13px;color:#abbaaf;margin-top:16px;text-align:right}
 
@@ -501,7 +511,7 @@ const PAIRS = [
     G: R('learn/img/app/yellowfoot.jpg', 'Small brown-capped mushrooms with yellow stems among needles', 900, 675, 'Yellowfoot: Ken-ichi Ueda, CC BY 4.0'),
     tell: 'The galerina has thin, true gills, often a ring, and a rusty brown spore print. It carries the same poison as the death cap. A yellowfoot has blunt, forking ridges and a hollow yellow-orange stem.' }
 ];
-let i = 0, score = 0, badSide = 1;
+let i = 0, score = 0, badSide = 1, res = [], card = null;
 const T = (n, t) => window.lsT && lsT(n, t);   /* visitor stats (stats.js) */
 const best = () => +(localStorage.getItem('ls_twins_best') || 0);
 function setImg(btn, r){ const im = btn.querySelector('img'); im.src = r.src; im.alt = r.alt; im.width = r.w; im.height = r.h; }
@@ -531,6 +541,7 @@ picks.forEach((b, k) => b.addEventListener('click', () => {
   picks[badSide].classList.add(right ? 'right' : 'wrong');
   tag(picks[badSide], p.bad, true); tag(picks[1 - badSide], p.good, false);
   if (right) score++;
+  res[i] = right;
   if (i === 0) T('game/start');
   pips[i].classList.remove('now'); pips[i].classList.add(right ? 'ok' : 'no');
   const L = 'AB'[badSide];
@@ -551,15 +562,57 @@ function finish(){
   qcred.textContent = '';
   qend.innerHTML = `<p class="score">${score}<small> of ${n} spotted</small></p><p>${msg}</p>
     ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
-    <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="again" type="button">Try again</button></div>
+    <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="btn share" type="button">Share your score</button><button class="again" type="button">Try again</button></div>
+    <div class="qshare" hidden></div>
     <p class="small" style="margin-top:14px"><a href="look-alikes/">All ten look-alike pairs</a></p>
     <div class="qsign"><b>Get one deadly twin a week</b><p class="small">Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p>
     <form novalidate><select aria-label="Your region">${document.getElementById('wreg').innerHTML}</select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="btn" type="submit">Send it</button><p class="qm" role="status" aria-live="polite"></p></form></div>`;
   const sf = qend.querySelector('.qsign form');
   sf.addEventListener('submit', e => { e.preventDefault(); kit(sf.querySelector('input').value.trim(), sf.querySelector('select').value, sf.querySelector('.qm'), sf, 'twins'); });
   qend.hidden = false;
-  qend.querySelector('.again').addEventListener('click', () => { T('game/again'); i = 0; score = 0; pips.forEach(d => d.className = ''); show(0); qh.focus(); });
+  shareSetup(score, n);
+  qend.querySelector('.again').addEventListener('click', () => { T('game/again'); i = 0; score = 0; res = []; pips.forEach(d => d.className = ''); show(0); qh.focus(); });
   qend.querySelector('.score').setAttribute('tabindex', '-1'); qend.querySelector('.score').focus({preventScroll: true});
+}
+/* share: a score card image (made on the page) plus a link whose preview shows the score */
+function loadCard(){ return window.lsTwinCard ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'twins/card.js?v=1'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+function shareSetup(sc, n){
+  const btn = qend.querySelector('.share'), box = qend.querySelector('.qshare');
+  const url = `https://leafandspore.com/twins/${sc}/`, text = `I spotted ${sc} of ${n} deadly mushroom look-alikes. Could you tell them apart?`;
+  const pics = PAIRS.map(p => ({src: p.B.src, name: p.bad.replace('Deadly galerina', 'Galerina')}));
+  card = loadCard().then(() => lsTwinCard({score: sc, n, res: res.slice(), pics, logo: 'logo.svg'}))
+    .then(cv => new Promise(ok => cv.toBlob(b => ok(b ? {cv, file: new File([b], `leaf-and-spore-${sc}-of-${n}.jpg`, {type: 'image/jpeg'})} : {cv}), 'image/jpeg', .92)))
+    .catch(() => null);
+  card.then(c => { card = c; });
+  function fallback(c){
+    box.hidden = false;
+    const src = c && c.cv ? c.cv.toDataURL('image/jpeg', .9) : '';
+    box.innerHTML = `${src ? `<img src="${src}" alt="Your score card: ${sc} of ${n} deadly look-alikes spotted">` : ''}<div><p>Post the card, or send the link. It opens the same five pairs.</p>
+      <div class="acts">${src ? `<a download="leaf-and-spore-${sc}-of-${n}.jpg" href="${src}">Save the card</a>` : ''}<button type="button" class="copy">Copy link</button></div></div>`;
+    box.querySelector('.copy').addEventListener('click', e => {
+      const b = e.currentTarget;
+      (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => b.textContent = 'Link copied', () => { prompt('Copy this link', url); });
+    });
+  }
+  btn.addEventListener('click', async () => {
+    if (card && typeof card.then === 'function'){ btn.setAttribute('aria-busy', 'true'); await card; btn.removeAttribute('aria-busy'); }
+    const c = card && typeof card.then !== 'function' ? card : null;
+    const withFile = c && c.file && navigator.canShare && navigator.canShare({files: [c.file]});
+    if (navigator.share && matchMedia('(pointer:coarse)').matches){ /* phones: the native share sheet; computers get the save/copy panel */
+      T('game/share/native');
+      try { await navigator.share(withFile ? {files: [c.file], title: 'Could you tell them apart?', text: text + ' ' + url} : {title: 'Could you tell them apart?', text, url}); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    T('game/share/panel'); fallback(c);
+  });
+}
+{
+  const s = new URLSearchParams(location.search).get('s');
+  if (/^[0-5]$/.test(s || '')){
+    const t = document.querySelector('.ttxt'), m = document.createElement('p');
+    addEventListener('load', () => T('game/from-share/' + s));
+    m.className = 'qfrom'; m.textContent = `A friend spotted ${s} of 5. Can you beat that?`; t.appendChild(m);
+  }
 }
 document.querySelectorAll('.hp').forEach(h => h.addEventListener('click', () => {
   if (i === 0 && !q.classList.contains('done')) picks[+h.dataset.i].click();
