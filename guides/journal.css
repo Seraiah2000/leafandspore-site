@@ -145,3 +145,5 @@ footer .col a{display:inline-block;margin:0 16px 4px 0}
 .art .regions td:nth-child(3)::before{content:"Summer"}
 .art .regions td:nth-child(4)::before{content:"Fall, winter"}
 }
+/* Dec 15: tables with other columns name their own phone labels (the El Nino table was showing "Spring" and "Summer") */
+@media(max-width:560px){.art .regions td[data-l]::before{content:attr(data-l)}}
