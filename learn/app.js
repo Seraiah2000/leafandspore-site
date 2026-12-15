@@ -31,7 +31,7 @@ const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
-function setRegion(id) { const r = regionOf(id) || REGIONS[0]; const changed = S.region !== r.id; S.region = r.id; save(); C.units = r.units; ORDER = C.units.flatMap(u => u.lessons); if (changed && typeof saveOffline === 'function' && OFFL.state !== 'off') saveOffline(); }
+function setRegion(id) { const r = regionOf(id) || REGIONS[0]; const changed = S.region !== r.id; S.region = r.id; save(); if (changed && window.lsT) lsT('region/' + r.id, r.name); C.units = r.units; ORDER = C.units.flatMap(u => u.lessons); if (changed && typeof saveOffline === 'function' && OFFL.state !== 'off') saveOffline(); }
 if (S.region) setRegion(S.region); else { C.units = REGIONS[0].units; ORDER = C.units.flatMap(u => u.lessons); }
 /* ---------- works without signal: save the region's lessons and photos on the phone ---------- */
 function regionFiles(r) {
@@ -495,7 +495,7 @@ function pickLevel() {
     <p class="draftnote" style="margin-top:18px">Everyone starts with the same five short lessons, even experts.</p>
     <p class="draftnote agree">The course teaches you to recognize mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
-    sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
+    sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course'; if (window.lsT) lsT('onboard/level/' + b.dataset.l);
     b.classList.add('on'); setTimeout(() => start(nextUp()), 180);
   });
   obBack(() => pickRegion(true));

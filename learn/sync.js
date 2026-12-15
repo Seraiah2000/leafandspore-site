@@ -16,6 +16,7 @@
   try { await lib(); sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY); session = (await sb.auth.getSession()).data.session; }
   catch (e) { A.ready = true; tell(); return; }
   A.ready = true;
+  if (session && window.lsT) try { if (!localStorage.getItem('ls_stat_acct')) { localStorage.setItem('ls_stat_acct', '1'); lsT('account/signed-in'); } } catch (e) {}   // visitor stats: first sign-in on this device
   if (!session) { tell(); return; }
 
   const uid = session.user.id, K = 'ls_course_v1', FK = 'ls_field_v1', UK = 'ls_sync_uid';
