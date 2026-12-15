@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="8Jq04EmKgejCV5fg_brp525b74S1UxknTP-Ncmhg4wo">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#15261a">
+<meta name="theme-color" content="#cc3b22">
 <meta name="description" content="A mushroom foraging course. Each lesson covers one mushroom: how to check it, what it gets mixed up with, and the trees, ground and season to find it in where you live.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leaf &amp; Spore"><meta property="og:locale" content="en_US">
@@ -303,6 +303,150 @@ footer nav a{color:var(--cream)}
   .hphoto{height:56svh;max-height:none}
   .hcopy{justify-content:center;padding-bottom:90px}
 }
+
+/* ================= Poster look (Dec 2026): red block, heavy Fraunces, ink outlines, cut-out stickers ================= */
+@font-face{font-family:Fraunces;font-weight:700;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:900;font-display:swap;src:url(fonts/fraunces-latin-900-normal.woff2) format('woff2')}
+:root{--red:#cc3b22;--ink:#1d1714;--cream:#fbf3e2;--paper:#f4ecdc;--sun:#f2c230;--sky:#a7cbea;--muted:#5b4d44;--gold:#f2c230;--golddk:#1d1714;
+  --disp:Fraunces,Georgia,serif;--hard:6px 7px 0 var(--ink)}
+body{background:var(--paper);color:var(--ink);font-weight:600}
+h1,h2,h3{font-family:var(--disp);font-weight:900;letter-spacing:-.025em;line-height:.98}
+h2{font-size:clamp(36px,5.2vw,62px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.btn{background:var(--red);color:#fff8ea;border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);padding:16px 26px;transition:transform .08s,box-shadow .08s,background-color .12s}
+.btn:hover{background:#b9331c}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);background:#b9331c}
+
+/* hero */
+.hero{background:var(--red);color:var(--cream);min-height:100vh;min-height:100svh}
+.hero::before{display:none}
+.top{position:static;padding:22px 0}
+.brand{font:900 24px/1 var(--disp)}
+.top .brand,.top a.in,.top .tnav a{text-shadow:none}
+.top a.in.up{border:0;background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 16px}
+.top a.lk:hover,.top a.in:hover{border-color:var(--cream)}
+.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:24px 0 96px}
+.hcopy{max-width:none;padding:0;display:block;margin:0}
+.hero h1{font-size:clamp(60px,8.6vw,132px);line-height:.86;letter-spacing:-.035em;color:var(--cream)}
+.hero h1 .g{font-style:normal;font-weight:900;color:var(--ink);letter-spacing:inherit}
+.lede{font-size:21px;line-height:1.45;max-width:24em;margin:28px 0 30px;color:#fff3e4}
+.hero .btn.big{background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 6px 0 var(--ink);font:800 19px/1 var(--body);padding:19px 28px}
+.hero .btn.big:hover{background:#fff}
+.hero .btn.big:active{background:#fff;transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.note{color:#ffe1d4;font-size:15px;margin-top:20px}
+.hcard{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:28px;padding:26px;transform:rotate(2deg);box-shadow:10px 12px 0 var(--ink)}
+.hpick{margin:0}
+.hq{color:var(--ink);font:900 clamp(26px,2.6vw,34px)/1 var(--disp);letter-spacing:-.015em;margin:0}
+.hq b{color:var(--ink);display:inline-block}.hq b::first-letter{text-transform:uppercase}
+.hsub{font-size:16px;color:var(--muted);margin:8px 0 16px}
+.hpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{width:auto;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:18px;transition:transform .1s}
+.hp span{left:10px;bottom:10px;width:38px;height:38px;padding:0;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:900 17px/1 var(--disp);background:var(--cream)}
+.hp:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--ink)}
+.hmore{display:inline-block;margin-top:16px;font:800 15.5px/1.2 var(--body);color:var(--ink);text-underline-offset:4px}
+.stk{position:absolute;pointer-events:none;filter:drop-shadow(4px 6px 0 rgba(29,23,20,.32))}
+.hero .s1{width:170px;left:44%;bottom:34px;transform:rotate(-10deg)}
+.hero .s2{width:120px;right:4%;bottom:26px;transform:rotate(9deg)}
+.hero .s3{width:120px;right:5%;top:92px;transform:rotate(12deg)}
+
+/* the game */
+.tryit{background:var(--paper);border-bottom:0;padding:104px 0 110px}
+.ttxt p{color:var(--muted)}
+.ttxt p.qweek{display:inline-block;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;transform:rotate(-2deg);margin-top:20px}
+.ttxt p.qfrom,.qfrom{border-left:0;border:2.5px solid var(--ink);border-radius:16px;background:var(--sky);font:900 19px/1.3 var(--disp)}
+.quiz{background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:var(--hard);padding:24px}
+.quiz h2{font-size:28px;letter-spacing:-.015em;line-height:1.08}
+.pick{border:2.5px solid var(--ink);border-radius:16px}
+.pick .lab{width:36px;height:36px;padding:0;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:900 16px/1 var(--disp)}
+.pick .tag{border:2px solid var(--ink);border-radius:999px}
+.pips i{background:#e3d8c3}.pips i.now{background:var(--ink)}
+.verdict b.v{font:900 23px/1.15 var(--disp)}
+.qend .score{font:900 60px/1 var(--disp)}
+.qend .btn.share{background:var(--cream);color:var(--ink)}
+.qsign{border-top:2px dashed #cdbfa6}.qsign b{font:900 21px/1.2 var(--disp)}
+.qsign select,.qsign input{border:2px solid var(--ink);border-radius:12px}
+
+/* not a photo ID app */
+.why{background:var(--sun);color:var(--ink);border-block:3px solid var(--ink)}
+.why .wgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:0;width:min(1160px,100% - 2*clamp(20px,5vw,64px));margin-inline:auto;gap:64px;align-items:center;padding:96px 0}
+.why figure{aspect-ratio:4/5;border:3px solid var(--ink);border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:var(--hard)}
+.why .txt{padding:0;max-width:none}
+.why h2{color:var(--ink);margin-bottom:24px}
+.why p{color:#33261f;font-size:19px;max-width:34em}
+.why .pull{font:900 clamp(24px,2.6vw,32px)/1.12 var(--disp);letter-spacing:-.015em;color:var(--ink);margin:26px 0 0}
+
+/* one mushroom per lesson */
+.lesson{padding:108px 0 104px}
+.steps li{border-top:2.5px solid var(--ink)}.steps li:last-child{border-bottom:2.5px solid var(--ink)}
+.steps li::before{border:2.5px solid var(--ink);background:var(--cream);font:900 19px/1 var(--disp)}
+.steps li:nth-child(2)::before{background:var(--sun)}.steps li:nth-child(3)::before{background:var(--sky)}.steps li:nth-child(4)::before{background:var(--red);color:#fff8ea}
+.phones{height:auto;display:grid;place-items:center;position:relative;padding:20px 0}
+.phones img.p2{position:static;transform:rotate(3deg);width:300px;border:3px solid var(--ink);border-radius:36px;box-shadow:10px 12px 0 var(--ink);background:var(--cream)}
+.phones .stk.a{width:150px;left:2%;top:8%;transform:rotate(-12deg);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none}
+.phones .stk.b{width:130px;right:2%;bottom:6%;transform:rotate(10deg);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none}
+
+/* regions */
+.regions{background:var(--cream);border-block:3px solid var(--ink)}
+.rlist button{border:2.5px solid transparent;border-radius:16px}
+.rlist button i{border:2px solid var(--ink);border-radius:50%}
+.rlist button:hover,.rlist button[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.map .r{stroke:var(--ink);stroke-width:2}.map .st{stroke:var(--ink);opacity:.35}
+.map .r-pac{fill:#f2c230}.map .r-mtn{fill:#a7cbea}.map .r-sw{fill:#e8873a}.map .r-mw{fill:#8cc08a}.map .r-ne{fill:#b79ad6}.map .r-se{fill:#cc3b22}.map .r-hi{fill:#e3d8c3}
+
+/* what's in the course */
+.inside{padding:104px 0 48px}
+.facts{gap:22px;margin-top:44px}
+.facts>div{background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:var(--hard)}
+.facts>div:nth-child(3n+2){background:var(--sun)}.facts>div:nth-child(3n){background:var(--sky)}
+.facts h3{display:block;font-size:26px;line-height:1.05;letter-spacing:-.015em}
+.facts h3 img{width:84px;height:84px;margin-bottom:10px;filter:drop-shadow(3px 4px 0 rgba(29,23,20,.28))}
+.facts p{color:#33261f;font-size:16.5px;line-height:1.5}
+
+/* safety */
+.safe{padding:64px 0 104px}
+.safebox{background:var(--ink);border-radius:28px;box-shadow:8px 9px 0 var(--red)}
+.safebox p{color:#eadfcd}.safebox .pc{color:var(--sun)}
+
+/* weekly email + footer */
+.end{background:var(--red);color:var(--cream)}.end::before{display:none}
+.join p{color:#fff3e4}
+input,select{border:2.5px solid var(--ink);border-radius:14px;background-color:var(--cream)}
+.end .btn{background:var(--ink);color:var(--cream);box-shadow:0 5px 0 rgba(29,23,20,.45)}
+#msg{color:var(--cream);font-weight:800}
+footer{border-top:2.5px solid var(--ink);color:#ffe1d4}
+
+@media (min-width:901px) and (max-width:1180px){.hero h1{font-size:76px}.hcopy{max-width:none}}
+@media (max-width:900px){
+  .top{position:static;left:auto;right:auto}
+  .hgrid{grid-template-columns:1fr;gap:38px;padding:8px 0 64px}
+  .hcopy{padding:0;margin:0}
+  .hero h1{font-size:clamp(58px,13vw,96px)}
+  .hcard{max-width:520px;transform:rotate(1.5deg)}
+  .hero .stk{display:none}
+  .why .wgrid{grid-template-columns:1fr;gap:44px;padding:72px 0}
+  .why figure{height:auto;min-height:0;max-height:none;aspect-ratio:4/3;max-width:440px;width:88%}
+  .why .txt{padding:0}
+  .phones{height:auto;max-width:none}
+  .phones img.p2{width:250px;border-width:3px;border-radius:32px}
+  .phones .stk.a{width:110px;left:0}.phones .stk.b{width:100px;right:0}
+}
+@media (max-width:520px){
+  .hero h1{font-size:60px}
+  .lede{font-size:18px;margin:18px 0 22px}
+  .hero .btn.big{width:100%;justify-content:center}
+  .note{text-align:center;margin-top:16px}
+  .hcard{padding:18px;border-radius:22px;box-shadow:6px 8px 0 var(--ink)}
+  .hp{width:auto;height:auto}
+  .quiz{padding:16px;border-radius:22px}
+  .phones{height:auto}.phones img.p2{width:220px}
+  .facts>div{padding:22px}
+}
+@media (max-width:520px) and (max-height:740px){.hero h1{font-size:52px}.hcopy{margin-top:0}}
+@media (min-width:521px) and (max-width:900px){.hcopy{padding-bottom:0}}
+.brand{white-space:nowrap}
+@media (max-width:480px){.top .brand{font-size:19px}}
+@media (max-width:400px){.top .brand{font-size:17px}}
+.rlist button[data-r=pac]{--c:#f2c230!important}.rlist button[data-r=mtn]{--c:#a7cbea!important}.rlist button[data-r=sw]{--c:#e8873a!important}.rlist button[data-r=mw]{--c:#8cc08a!important}.rlist button[data-r=ne]{--c:#b79ad6!important}.rlist button[data-r=se]{--c:#cc3b22!important}
 </style>
 <script src="ls-config.js" onerror="void 0"></script>
 <script>(function(){var C=window.LS_CONFIG||{};if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)document.documentElement.classList.add('ls-accounts')})()</script>
@@ -314,34 +458,33 @@ footer nav a{color:var(--cream)}
 </head>
 <body>
 <header class="hero">
-  <figure class="hphoto">
-    <picture>
-      <source media="(max-width:900px)" srcset="field/hero-chanterelle-m.jpg">
-      <img src="field/hero-chanterelle.jpg" alt="A cluster of golden chanterelles in oak leaf litter, with a small orange salamander at their base" width="1600" height="1431" fetchpriority="high">
-    </picture>
-    <figcaption><span class="sp">Golden chanterelles, and a salamander. </span>Photo: Alan Rockefeller, CC BY</figcaption>
-  </figure>
   <div class="wrap hwrap">
     <div class="top">
       <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
       <nav class="tnav" aria-label="Site"><a class="lk" href="guides/">Learn</a><a class="in" href="login/">Log in</a><a class="in up" href="login/?new">Sign up</a></nav>
     </div>
-    <div class="hcopy">
-      <p class="kick">A mushroom foraging course</p>
-      <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
-      <p class="lede">Learn the mushrooms near you, and the look-alikes that can kill you.</p>
-      <div class="hpick" role="group" aria-labelledby="hpq">
-        <p class="hq" id="hpq">Quick test: <b>tap the death cap.</b></p>
-        <div class="hpair">
+    <div class="hgrid">
+      <div class="hcopy">
+        <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
+        <p class="lede">Learn the mushrooms near you, and the look-alikes that can kill you. One mushroom per lesson.</p>
+        <a class="btn big" id="herobtn" href="learn/?go"><span id="herobtxt">Learn your first mushroom</span> <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><script>/* A/B test (Dec 15): hero button wording. Each device keeps its variant (ls_ab_hero); stats.js tags its course clicks, lesson 1 and email signups with it. To end the test, delete this script and keep the winner. */(function(){var v;try{v=localStorage.getItem("ls_ab_hero");if(v!=="a"&&v!=="b"){v=Math.random()<.5?"a":"b";localStorage.setItem("ls_ab_hero",v)}}catch(e){return}if(v==="b")document.getElementById("herobtxt").textContent="Learn to tell them apart";addEventListener("load",function(){window.lsT&&lsT("ab/hero-"+v+"/view")})})()</script>
+        <p class="note">No account needed.</p>
+      </div>
+      <div class="hcard">
+        <div class="hpick" role="group" aria-labelledby="hpq">
+          <p class="hq" id="hpq"><b>tap the death cap.</b></p>
+          <p class="hsub">People mix these two up. Pick the dangerous one.</p>
+          <div class="hpair">
           <button type="button" class="hp" data-i="0"><img src="field/quiz-coccora.jpg" alt="Mushroom A: a yellow cap with a thick white patch" width="800" height="800" fetchpriority="high"><span>A</span></button>
           <button type="button" class="hp" data-i="1"><img src="field/quiz-deathcap.jpg" alt="Mushroom B: a smooth yellow-green cap on a white stem" width="800" height="800" fetchpriority="high"><span>B</span></button>
         </div>
+        </div>
+        <a class="hmore" href="#try">Five pairs, new every Monday</a>
       </div>
-      <a class="btn big" id="herobtn" href="learn/?go"><span id="herobtxt">Learn your first mushroom</span> <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><script>/* A/B test (Dec 15): hero button wording. Each device keeps its variant (ls_ab_hero); stats.js tags its course clicks, lesson 1 and email signups with it. To end the test, delete this script and keep the winner. */(function(){var v;try{v=localStorage.getItem("ls_ab_hero");if(v!=="a"&&v!=="b"){v=Math.random()<.5?"a":"b";localStorage.setItem("ls_ab_hero",v)}}catch(e){return}if(v==="b")document.getElementById("herobtxt").textContent="Learn to tell them apart";addEventListener("load",function(){window.lsT&&lsT("ab/hero-"+v+"/view")})})()</script>
-      <p class="note">No account needed.</p>
     </div>
   </div>
-  <a class="scrollcue" href="#try" aria-label="Test your eye on five look-alike pairs"><span>Or test your eye: 5 deadly look-alikes</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <img class="stk s1" src="stk/chanterelle.webp" alt="" width="640" height="640">
+  <img class="stk s2" src="stk/morel_e.webp" alt="" width="640" height="640">
 </header>
 
 <main>
@@ -392,9 +535,9 @@ footer nav a{color:var(--cream)}
     <a class="btn" href="learn/?go">Try the first lesson</a>
   </div>
   <div class="phones" aria-hidden="true">
-    <img class="p1" src="shots/course-trail.jpg" alt="" loading="lazy" width="600" height="1200">
     <img class="p2" src="shots/course-lesson.jpg" alt="" loading="lazy" width="600" height="1200">
-    <img class="p3" src="shots/course-lookalikes.jpg" alt="" loading="lazy" width="600" height="1200">
+    <img class="stk a" src="stk/king_bolete.webp" alt="" loading="lazy" width="640" height="640">
+    <img class="stk b" src="stk/hedgehog.webp" alt="" loading="lazy" width="640" height="640">
   </div>
 </div></section>
 
