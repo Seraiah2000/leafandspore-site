@@ -164,6 +164,7 @@ const notReady = () => say('Accounts aren\'t switched on yet. For now your progr
 const oauth = provider => async () => {
   if (!agreed()) return;
   if (!sb) return notReady();
+  if (window.lsT) lsT('account/try/' + provider);
   const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: AFTER_LOGIN } });
   if (error) say('That didn\'t work. Please try again, or use your email instead.', 'err');
 };
@@ -187,7 +188,7 @@ $('f').addEventListener('submit', async e => {
   const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: AFTER_LOGIN } });
   $('go').disabled = false;
   if (error) { say('That didn\'t go through. Please try again in a minute.', 'err'); return; }
-  via = 'email'; sentTo = em; showSent();
+  via = 'email'; sentTo = em; showSent(); if (window.lsT) lsT('account/try/email');
 });
 /* phone: a code by text. US numbers can be typed without the +1. */
 let byPhone = false;
@@ -209,7 +210,7 @@ $('pf').addEventListener('submit', async e => {
   const { error } = await sb.auth.signInWithOtp({ phone: ph });
   $('pgo').disabled = false;
   if (error) { say('That didn\'t go through. Check the number, or use your email instead.', 'err'); return; }
-  via = 'phone'; sentTo = ph; showSent();
+  via = 'phone'; sentTo = ph; showSent(); if (window.lsT) lsT('account/try/phone');
 });
 /* the code works where the link can't: an installed app, or mail opened on another device */
 $('cf').addEventListener('submit', async e => {
