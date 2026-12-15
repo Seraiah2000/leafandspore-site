@@ -148,7 +148,8 @@ function home() {
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
     <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
     <div class="binder">${ORDER.map(id => { const l = L[id], img = l.stk || l.round || l.hero, got = !!S.done[id];
-      return `<button class="mini${got ? '' : ' locked'}${l.stk ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : `<img src="${img}" alt="">`}<b>${got ? esc(l.title) : '?'}</b></button>`; }).join('')}</div>`}
+      const of = l.kind === 'find' && L[l.of || id.replace('+find', '')], duo = of && of.stk && /^img\/trees/.test(l.round || ''); /* where to look: the mushroom, with its tree as a small round photo */
+      return `<button class="mini${got ? '' : ' locked'}${l.stk || duo ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : duo ? `<span class="duo"><img src="${of.stk}" alt=""><img class="dtree" src="${l.round}" alt=""></span>` : `<img src="${img}" alt="">`}<b>${got ? escName(l.title) : '?'}</b></button>`; }).join('')}</div>`}
   </div>
   <nav class="tabbar" aria-label="Sections">
     <button data-t="course"${tab === 'course' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27c6-2 2-7 8-9s3-8 9-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/><circle cx="8" cy="27" r="3.2" fill="var(--gold)"/><circle cx="25" cy="7" r="3.2" fill="currentColor"/></svg>Learn</button>
@@ -585,7 +586,7 @@ function addXP(n, el) {
 const sheet = $('#sheet'), go = $('#go');
 function sheetState(kind, head, text, label, enabled = true) {
   sheet.className = 'sheet' + (kind ? ' ' + kind : '');
-  $('#mh').textContent = head || ''; $('#mt').textContent = text || '';
+  $('#mh').innerHTML = escName(head); $('#mt').innerHTML = escName(text);
   $('#bico').innerHTML = `<use href="#i-${kind === 'no' ? 'no' : 'ok'}"/>`;
   go.textContent = label; go.disabled = !enabled;
 }
@@ -617,7 +618,7 @@ const STEPS = {
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
-    <p class="kicker" style="text-align:center">${esc(U.title)}${LES.kind === 'review' && LES.id !== '__review' ? '' : ' · ' + (LES.kind === 'skill' ? 'Skill lesson' : LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : LES.kind === 'find' ? 'Where to look' : 'Lesson ' + (here + 1))}</p>
+    <p class="kicker" style="text-align:center">${esc(U.title)}${LES.kind === 'find' || (LES.kind === 'review' && LES.id !== '__review') ? '' : ' · ' + (LES.kind === 'skill' ? 'Skill lesson' : LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : 'Lesson ' + (here + 1))}</p>
     <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' || LES.level === 'Review' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
@@ -639,7 +640,7 @@ const STEPS = {
   meettree(el, s) { STEPS.clues(el, s); },
   reveal(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
-    <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${esc(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
+    <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${escName(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     const seen = new Set();
     el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
@@ -857,7 +858,7 @@ const STEPS = {
   quiz(el, s) {
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5);
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
-    <div class="ans">${order.map(i => `<button class="an" data-i="${i}">${esc(s.opts[i])}</button>`).join('')}</div>`;
+    <div class="ans">${order.map(i => `<button class="an" data-i="${i}">${escName(s.opts[i])}</button>`).join('')}</div>`;
     sheetState('', '', '', 'Check', false);
     let done = false;
     el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
@@ -923,18 +924,18 @@ const STEPS = {
     el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
       <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card' : first ? 'New card' : 'Lesson done'}</div>
       <div class="artwrap">${art}</div>
-      <div class="cname">${esc(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
+      <div class="cname">${escName(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
       <div class="medals">
         <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
         <div class="medal" style="--m:#79c783"><small>Accuracy</small><b><span data-n="${acc}">0</span>%</b></div>
         <div class="medal" style="--m:#ff8a3d"><small>Streak</small><b><svg style="color:#ff7a1a"><use href="#i-fire"/></svg><span data-n="${S.streak}">0</span></b></div>
       </div>${ups}
-      ${s.card.where || s.card.when ? `<p class="cwhere">${esc(s.card.where)}${s.card.where && s.card.when ? '<br>' : ''}${esc(s.card.when)}</p>` : ''}
-      ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="qwarn">${esc(s.quest.warn)}</p></div>` : ''}
+      ${(LES.kind === 'species' || LES.kind === 'find') && (s.card.where || s.card.when) ? `<dl class="cwhere">${s.card.where ? `<div><dt>Where</dt><dd>${escName(s.card.where)}</dd></div>` : ''}${s.card.when ? `<div><dt>When</dt><dd>${esc(fullMonths(s.card.when))}</dd></div>` : ''}</dl>` : ''}
+      ${s.quest ? `<div class="quest"><p class="kicker">${esc(s.quest.title)}</p><ul>${s.quest.items.map(x => `<li>${escName(x)}</li>`).join('')}</ul><p class="qwarn">${escName(s.quest.warn)}</p></div>` : ''}
       ${got === 1 && first ? `<p class="cfirst">You started a streak. Come back tomorrow for lesson two and keep it going.</p>` : ''}
       <button class="cshare" id="cshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this card</button>
-      ${nx ? `<p class="cnext">Next lesson<b>${esc(L[nx].title)}</b></p>` : ''}
+      ${nx ? `<p class="cnext">Next lesson<b>${escName(L[nx].title)}</b></p>` : ''}
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
@@ -1009,6 +1010,8 @@ function saveSighting(photo) {
 const checksOf = l => { const r = l.steps.find(s => s.t === 'reveal' && /four checks/i.test(s.kicker || '')); if (r) return r.cards.map(c => c.d); const c = l.steps.find(s => s.t === 'clues'); if (c) return c.spots.map(x => `${x.t}. ${x.d}`); const r2 = l.steps.find(s => s.t === 'reveal'); return r2 ? r2.cards.map(c => c.d) : []; };
 const speciesList = () => ORDER.filter(id => L[id].kind === 'species' && checksOf(L[id]).length);
 const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/* "Dec to Jan" on a card reads "December to January" */
+const fullMonths = s => String(s).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => MONTH_FULL[MON.indexOf(m)]);
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const seasonStep = id => L[id].steps.find(x => x.t === 'season') || (L[id + '+find'] ? L[id + '+find'].steps.find(x => x.t === 'season') : null);
 /* ['Jan','Feb','Nov','Dec'] -> "November to February" */

@@ -899,6 +899,18 @@ a.reset.flink{display:block;text-align:center;text-decoration:none}
 .jslot.locked .jpic img.st{filter:grayscale(1) opacity(.24)}
 .res.seen,.res.print{background:light-dark(#efe9dc,#29332c);color:light-dark(#4d4a3c,#d9d3c4)} /* no check was run: not green */
 .brand img{flex:none}@media (max-width:350px){.mtop .brand{font-size:0;gap:0}} /* smallest phones: the logo alone, the name ran into the region button */
+/* polish Dec 15, third run: Cards tab, lesson start and card screens */
+.mini .duo{position:relative;width:84px;height:84px;flex:none}
+.mini .duo img:first-child{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.mini .duo .dtree{position:absolute;right:-8px;bottom:-4px;width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #ffffff}
+.mini.locked .duo img{filter:grayscale(1) opacity(.25)}
+.mini .rvic{width:70px;height:70px;margin:7px 0}
+.mini b,.lblurb,.cname,.cnext b,.ctitle{text-wrap:balance}
+.quest li,.qwarn,.celebrate .credits,.sheet p{text-wrap:pretty}
+dl.cwhere{width:100%;margin:20px 0 0;border-top:1px solid rgba(255,255,255,.16);text-align:left;font:500 15px/1.35 InstrumentSans;color:#f6f3ec}
+dl.cwhere div{display:flex;gap:16px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.16)}
+dl.cwhere dt{flex:none;width:56px;color:#a6b8ac}.cwhere dd{margin:0}
+@media (max-width:350px){.binder{gap:8px}.mini{padding:8px 3px}.mini>img,.mini .duo,.mini .duo img:first-child{width:72px;height:72px}.mini .fan{width:80px;height:72px}.mini .fan img{width:46px;height:46px}.mini .fan img:nth-child(1){margin-left:-18px}.mini .fan img:nth-child(3){margin-left:18px}.mini .duo .dtree{right:-3px;width:34px;height:34px}.mini.photo>img,.mini .rvic{width:62px;height:62px;margin:5px 0}.medals{gap:8px}.medal{width:86px;height:86px}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
