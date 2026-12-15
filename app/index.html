@@ -11,6 +11,7 @@
 try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope.indexOf('/app/') > -1) r.unregister(); }); }); } catch (e) {}
 location.replace('/learn/');
 </script>
+<script src="/stats.js" defer></script>
 </head>
 <body><p>Leaf &amp; Spore is now a course. <a href="/learn/">Go to the course</a>.</p></body>
 </html>

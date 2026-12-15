@@ -527,6 +527,7 @@ function start(id) {
   if (!S.safe) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
   if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
   LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
+  if (window.lsT && !S.done[id]) { if (!doneAny()) lsT('lesson/first-start', LES.title); lsT('lesson/start/' + id, LES.title); }   // visitor stats (stats.js)
   document.title = LES.title + ' · Leaf & Spore course';
   const U = unitOf(id);
   document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
@@ -912,6 +913,7 @@ const STEPS = {
     if (LES.id === '__twins') { twinFinish(el); return; }
     const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
     const first = !S.done[LES.id], r0 = rankOf(S.xp);
+    if (window.lsT && first) { if (!doneAny()) lsT('lesson/first-done', LES.title); lsT('lesson/done/' + LES.id, LES.title); }   // visitor stats (stats.js)
     S.done[LES.id] = { at: Date.now(), acc, xp }; if (acc === 100 && tries >= 3) S.clean = 1;
     const ev = earn(xp), ups = upsHTML(r0, ev);
     const got = ORDER.filter(id => S.done[id]).length, nx = ORDER[ORDER.indexOf(LES.id) + 1];
