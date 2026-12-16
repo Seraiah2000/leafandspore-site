@@ -10,7 +10,7 @@
 window.LS_CONFIG = {
   SUPABASE_URL: 'https://anpuxffwzhuhvpcmjwbv.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_vCbbLhqZx3WOnNCGq5gg7Q_iDl2yXej',
-  GOOGLE_LOGIN: false,
+  GOOGLE_LOGIN: true,
   APPLE_LOGIN: false,
   PHONE_LOGIN: false,
   COURSE_PATH: '/learn/',
