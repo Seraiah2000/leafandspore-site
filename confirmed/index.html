@@ -36,6 +36,12 @@ h1,h2{text-wrap:balance}p,li{text-wrap:pretty}</style><script src="/stats.js" de
 <li>One short email a week: what’s fruiting near you, where to look, and one look-alike to know.</li>
 <li>It comes from hello@leafandspore.com. Add it to your contacts so it doesn’t end up in spam.</li>
 <li>Reply anytime. A real person reads it.</li></ol></div>
-<a class="btn" href="../learn/">Start a lesson</a>
+<a class="btn" id="go1" href="../learn/?go">Start lesson 1</a>
+<p class="small" id="regpick">Or start in your region: <a href="../learn/?region=pac">Pacific Coast</a> · <a href="../learn/?region=mtn">Mountain West</a> · <a href="../learn/?region=sw">Southwest</a> · <a href="../learn/?region=mw">Midwest &amp; Great Lakes</a> · <a href="../learn/?region=ne">Northeast</a> · <a href="../learn/?region=se">South &amp; Southeast</a></p>
+<script>/* Dec 16: the region picked at signup (saved on this device by the signup form) opens lesson 1 for that region. */
+(function(){var M={"Pacific Coast":"pac","Mountain West":"mtn","Southwest":"sw","Midwest & Great Lakes":"mw","Northeast":"ne","South & Southeast":"se"},r;
+try{r=localStorage.getItem("ls_signup_region")}catch(e){}
+var b=document.getElementById("go1");if(r&&M[r]){b.href="../learn/?region="+M[r];b.textContent="Start lesson 1 for the "+r;document.getElementById("regpick").hidden=true}
+addEventListener("load",function(){window.lsT&&lsT("email/confirmed",r||"")})})()</script>
 <p class="small">Changed your mind? Every email has an unsubscribe link.</p>
 </main></body></html>
