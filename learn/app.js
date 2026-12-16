@@ -420,23 +420,28 @@ async function shareCard(id) {
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   try { await Promise.all(['900 80px Newsreader', 'italic 700 40px Newsreader', '800 34px InstrumentSans', '900 30px InstrumentSans'].map(f => document.fonts.load(f))); } catch (e) {}
-  g.fillStyle = '#1c2a21'; g.fillRect(0, 0, W, H);
-  const topo = await load('../field/topo.svg'); if (topo) { g.globalAlpha = .22; g.drawImage(topo, -200, -100, W + 400, H + 200); g.globalAlpha = 1; }
+  /* Poster brand (Dec 16 2026): flat sun yellow, ink type, the sticker with a hard ink shadow */
+  const INK = '#1D1714', CREAM = '#FBF3E2';
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const pill = (t, cx, y, px, fill, ink) => { g.font = `800 ${px}px InstrumentSans, sans-serif`; const w = g.measureText(t).width + px * 1.6, h = px * 2;
+    g.fillStyle = INK; rr(cx - w / 2 + 5, y + 6, w, h, h / 2); g.fill(); g.fillStyle = fill; rr(cx - w / 2, y, w, h, h / 2); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; rr(cx - w / 2, y, w, h, h / 2); g.stroke();
+    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, cx, y + h / 2 + 2); g.textBaseline = 'alphabetic'; };
+  try { await document.fonts.load('900 80px Fraunces'); } catch (e) {}
+  g.fillStyle = '#F2C230'; g.fillRect(0, 0, W, H);
   const mark = await load('img/mark.png'); if (mark) g.drawImage(mark, 80, 80, 88, 88);
-  g.fillStyle = '#f6f4ef'; g.font = '900 46px Newsreader, Georgia, serif'; g.textBaseline = 'middle'; g.fillText('Leaf & Spore', 190, 126);
+  g.fillStyle = INK; g.font = '900 46px Fraunces, Georgia, serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Leaf & Spore', 186, 126);
   const art = await load(l.stk || l.round || l.hero);
-  if (art) { const m = 620, r = Math.min(m / art.width, m / art.height), w = art.width * r, h = art.height * r;
-    g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
-    if (!l.stk) { g.beginPath(); g.arc(W / 2, 560, 290, 0, 7); g.closePath(); g.clip(); g.drawImage(art, W / 2 - 290, 270, 580, 580); } else g.drawImage(art, (W - w) / 2, 560 - h / 2, w, h);
-    g.restore(); }
+  if (art) { const m = 600, r = Math.min(m / art.width, m / art.height), w = art.width * r, h = art.height * r;
+    if (!l.stk) { g.fillStyle = INK; g.beginPath(); g.arc(W / 2 + 10, 572, 290, 0, 7); g.fill(); g.save(); g.beginPath(); g.arc(W / 2, 560, 290, 0, 7); g.closePath(); g.clip(); g.drawImage(art, W / 2 - 290, 270, 580, 580); g.restore(); g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.arc(W / 2, 560, 290, 0, 7); g.stroke(); }
+    else { g.save(); g.shadowColor = INK; g.shadowBlur = 0; g.shadowOffsetX = 10; g.shadowOffsetY = 13; g.drawImage(art, (W - w) / 2, 560 - h / 2, w, h); g.restore(); } }
   const card = (l.steps.find(x => x.t === 'finish') || {}).card || {};
+  pill('Card collected', W / 2, 890, 30, CREAM, INK);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#e59d43'; g.font = '900 30px InstrumentSans, sans-serif'; g.fillText('CARD COLLECTED', W / 2, 970);
-  g.fillStyle = '#f6f4ef'; g.font = '900 84px Newsreader, Georgia, serif'; g.fillText(card.name || l.title, W / 2, 1060, W - 120);
-  g.fillStyle = '#d1e4d7'; g.font = 'italic 700 40px Newsreader, Georgia, serif'; g.fillText(card.latin || l.latin || '', W / 2, 1118, W - 120);
+  g.fillStyle = INK; g.font = '900 92px Fraunces, Georgia, serif'; g.fillText(card.name || l.title, W / 2, 1068, W - 120);
+  g.font = 'italic 600 40px InstrumentSans, sans-serif'; g.fillText(card.latin || l.latin || '', W / 2, 1126, W - 120);
   const got = ORDER.filter(x => S.done[x]).length;
-  g.font = '800 34px InstrumentSans, sans-serif'; g.fillStyle = '#d1e4d7'; g.fillText(`${got} of ${ORDER.length} cards in my collection`, W / 2, 1190);
-  g.fillStyle = '#e59d43'; g.font = '900 34px InstrumentSans, sans-serif'; g.fillText('leafandspore.com', W / 2, 1272);
+  g.font = '800 34px InstrumentSans, sans-serif'; g.fillText(`${got} of ${ORDER.length} cards in my collection`, W / 2, 1192);
+  pill('leafandspore.com', W / 2, 1228, 32, '#CC3B22', CREAM);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
   const name = `leaf-and-spore-${id.replace(/[^a-z0-9_]/gi, '')}.png`, file = new File([blob], name, { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `I just learned the ${card.name || l.title} on Leaf & Spore. leafandspore.com` }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
