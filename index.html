@@ -473,7 +473,6 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
         <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
         <p class="lede">Learn the mushrooms near you, and the look-alikes that can kill you. One mushroom per lesson.</p>
         <a class="btn big" id="herobtn" href="learn/?go"><span id="herobtxt">Learn your first mushroom</span> <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><script>/* A/B test (Dec 15): hero button wording. Each device keeps its variant (ls_ab_hero); stats.js tags its course clicks, lesson 1 and email signups with it. To end the test, delete this script and keep the winner. */(function(){var v;try{v=localStorage.getItem("ls_ab_hero");if(v!=="a"&&v!=="b"){v=Math.random()<.5?"a":"b";localStorage.setItem("ls_ab_hero",v)}}catch(e){return}if(v==="b")document.getElementById("herobtxt").textContent="Learn to tell them apart";addEventListener("load",function(){window.lsT&&lsT("ab/hero-"+v+"/view")})})()</script>
-        <p class="note">No account needed.</p>
       </div>
       <div class="hcard">
         <div class="hpick" role="group" aria-labelledby="hpq">
