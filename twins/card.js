@@ -1,146 +1,109 @@
-/* Leaf & Spore: score card for the "Could you tell them apart?" game.
+/* Leaf & Spore: score card for the "Could you tell them apart?" game, in the Poster brand
+   (flat sun yellow, Fraunces 900, ink outlines, hard ink shadows, framed real photos).
    lsTwinCard({score, n, res, pics, w, h}) -> Promise<canvas>
    res: array of true/false per pair (or null to leave the photos unmarked)
    pics: [{src, name}] the deadly half of each pair, in game order */
 (function(){
-const INK = '#171e19', MUTED = '#4d5d52', PAPER = '#f4f0e7', FOREST = '#21382b', GOLD = '#e39030', OK = '#2f6a3c', NO = '#a8402b';
+const INK = '#1D1714', CREAM = '#FBF3E2', SUN = '#F2C230', RED = '#CC3B22', OK = '#3F7A4C', NO = '#B4452F';
 const load = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
 
 /* seeded random so every card of a score looks the same */
 function rnd(seed){ let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 
-function paper(c, w, h, R){
-  c.fillStyle = PAPER; c.fillRect(0, 0, w, h);
-  /* soft uneven tone, like rag paper */
-  for (let k = 0; k < 14; k++){
-    const x = R() * w, y = R() * h, r = (0.25 + R() * 0.45) * Math.max(w, h);
-    const g = c.createRadialGradient(x, y, 0, x, y, r);
-    const a = 0.025 + R() * 0.03;
-    g.addColorStop(0, R() < 0.5 ? `rgba(181,140,90,${a})` : `rgba(255,255,255,${a * 1.6})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  }
-  /* fibres and flecks */
-  const n = Math.round(w * h / 900);
-  for (let k = 0; k < n; k++){
-    const x = R() * w, y = R() * h;
-    c.fillStyle = R() < 0.7 ? `rgba(80,60,40,${0.04 + R() * 0.07})` : `rgba(255,255,255,${0.2 + R() * 0.3})`;
-    if (R() < 0.12){ c.save(); c.translate(x, y); c.rotate(R() * Math.PI); c.fillRect(0, 0, 4 + R() * 9, 0.8); c.restore(); }
-    else c.fillRect(x, y, 1 + R() * 1.4, 1 + R() * 1.4);
-  }
-}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
-/* a hand-ruled frame: two lines, each a little wobbly */
-function frame(c, x, y, w, h, R){
-  c.strokeStyle = 'rgba(23,30,25,.78)'; c.lineCap = 'round';
-  const line = (x1, y1, x2, y2, lw) => {
-    c.lineWidth = lw; c.beginPath(); c.moveTo(x1 + (R() - .5) * 2, y1 + (R() - .5) * 2);
-    const steps = 6;
-    for (let s = 1; s <= steps; s++){ const t = s / steps; c.lineTo(x1 + (x2 - x1) * t + (R() - .5) * 1.6, y1 + (y2 - y1) * t + (R() - .5) * 1.6); }
-    c.stroke();
-  };
-  const box = (d, lw) => { line(x + d, y + d, x + w - d, y + d, lw); line(x + w - d, y + d, x + w - d, y + h - d, lw); line(x + w - d, y + h - d, x + d, y + h - d, lw); line(x + d, y + h - d, x + d, y + d, lw); };
-  box(0, 2.6); box(9, 1.1);
+/* a filled, ink-outlined rounded box with a hard ink shadow down and to the right */
+function box(c, x, y, w, h, r, fill, lw, sh){
+  if (sh){ c.fillStyle = INK; rr(c, x + sh, y + sh * 1.15, w, h, r); c.fill(); }
+  c.fillStyle = fill; rr(c, x, y, w, h, r); c.fill();
+  c.strokeStyle = INK; c.lineWidth = lw; c.lineJoin = 'round'; rr(c, x, y, w, h, r); c.stroke();
 }
 
 function coverDraw(c, im, x, y, s){
-  if (!im){ c.fillStyle = '#d8d0c2'; c.fillRect(x, y, s, s); return; }
+  if (!im){ c.fillStyle = '#E3D6BD'; c.fillRect(x, y, s, s); return; }
   const r = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - r) / 2, sy = (im.naturalHeight - r) / 2;
   c.drawImage(im, sx, sy, r, r, x, y, s, s);
 }
 
-/* mounted print with a strip of tape, plus an ink stamp if we know the result */
-function print(c, im, name, cx, cy, s, rot, mark, R, fs){
-  const m = Math.round(s * 0.06);
+/* a pill label; returns its width */
+function pill(c, text, x, y, font, px, fill, ink, align, lw, sh){
+  c.font = font; const tw = c.measureText(text).width, h = px * 1.9, w = tw + px * 1.5;
+  const x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  box(c, x0, y, w, h, h / 2, fill, lw || 3, sh || 0);
+  c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x0 + w / 2, y + h / 2 + px * 0.04); c.textBaseline = 'alphabetic';
+  return w;
+}
+
+/* framed photo on a cream card with its name, plus a round right/wrong mark if we know the result */
+function print(c, im, name, cx, cy, s, rot, mark, fs){
+  const m = Math.round(s * 0.07), cw = s + 2 * m, ch = s + 2 * m + fs * 1.75, rad = s * 0.12;
   c.save(); c.translate(cx, cy); c.rotate(rot);
-  c.shadowColor = 'rgba(43,27,19,.28)'; c.shadowBlur = s * 0.07; c.shadowOffsetY = s * 0.03;
-  c.fillStyle = '#fbfaf6'; c.fillRect(-s / 2 - m, -s / 2 - m, s + 2 * m, s + 2 * m + fs * 1.9);
-  c.shadowColor = 'transparent';
-  coverDraw(c, im, -s / 2, -s / 2, s);
-  c.fillStyle = INK; c.font = `600 ${fs}px InstrumentSans, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  let f = fs; do { c.font = `600 ${f}px InstrumentSans, system-ui, sans-serif`; } while (c.measureText(name).width > s + m && --f > 12);
-  c.fillText(name, 0, s / 2 + fs * 1.35);
-  /* tape */
-  c.save(); c.translate((R() - .5) * s * .2, -s / 2 - m); c.rotate((R() - .5) * 0.25);
-  c.fillStyle = 'rgba(232,220,190,.82)'; c.fillRect(-s * 0.2, -s * 0.06, s * 0.4, s * 0.12);
-  c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(-s * 0.2, -s * 0.06, s * 0.4, s * 0.03);
-  c.restore();
+  box(c, -cw / 2, -s / 2 - m, cw, ch, rad, CREAM, 4, 7);
+  c.save(); rr(c, -s / 2, -s / 2, s, s, rad * 0.6); c.clip(); coverDraw(c, im, -s / 2, -s / 2, s); c.restore();
+  c.strokeStyle = INK; c.lineWidth = 3; rr(c, -s / 2, -s / 2, s, s, rad * 0.6); c.stroke();
+  c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  let f = fs; do { c.font = `600 ${f}px InstrumentSans, system-ui, sans-serif`; } while (c.measureText(name).width > s && --f > 12);
+  c.fillText(name, 0, s / 2 + fs * 1.42);
   if (mark !== null && mark !== undefined){
-    const r = s * 0.2, col = mark ? OK : NO;
-    c.save(); c.translate(s / 2 - r * 0.55, s / 2 - r * 0.7); c.rotate(-0.2 + R() * 0.3);
-    c.globalAlpha = 0.93;
-    c.fillStyle = 'rgba(251,250,246,.9)'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
-    c.strokeStyle = col; c.lineWidth = r * 0.13; c.beginPath(); c.arc(0, 0, r * 0.86, 0, 7); c.stroke();
-    c.lineWidth = r * 0.04; c.beginPath(); c.arc(0, 0, r * 0.66, 0, 7); c.stroke();
-    c.lineWidth = r * 0.17; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
-    if (mark){ c.moveTo(-r * .32, r * .02); c.lineTo(-r * .08, r * .27); c.lineTo(r * .35, -r * .25); }
-    else { c.moveTo(-r * .26, -r * .26); c.lineTo(r * .26, r * .26); c.moveTo(r * .26, -r * .26); c.lineTo(-r * .26, r * .26); }
+    const r = s * 0.17, mx = s / 2 - r * 0.2, my = -s / 2 + r * 0.2;
+    c.fillStyle = INK; c.beginPath(); c.arc(mx + 4, my + 5, r, 0, 7); c.fill();
+    c.fillStyle = mark ? OK : NO; c.beginPath(); c.arc(mx, my, r, 0, 7); c.fill();
+    c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.arc(mx, my, r, 0, 7); c.stroke();
+    c.strokeStyle = CREAM; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+    if (mark){ c.moveTo(mx - r * .42, my + r * .04); c.lineTo(mx - r * .12, my + r * .34); c.lineTo(mx + r * .44, my - r * .3); }
+    else { c.moveTo(mx - r * .32, my - r * .32); c.lineTo(mx + r * .32, my + r * .32); c.moveTo(mx + r * .32, my - r * .32); c.lineTo(mx - r * .32, my + r * .32); }
     c.stroke();
-    /* worn ink: knock a few specks out */
-    c.beginPath(); c.arc(0, 0, r * 0.95, 0, 7); c.clip();
-    c.globalAlpha = 1; c.fillStyle = 'rgba(251,250,246,.75)';
-    for (let k = 0; k < 40; k++) c.fillRect((R() - .5) * r * 1.9, (R() - .5) * r * 1.9, 1.5 + R() * 2.5, 1.5 + R() * 2.5);
-    c.restore();
   }
   c.restore();
 }
 
-function underline(c, x1, x2, y, R){
-  c.strokeStyle = GOLD; c.lineWidth = 7; c.lineCap = 'round'; c.globalAlpha = .9;
-  c.beginPath(); c.moveTo(x1, y + 2); c.quadraticCurveTo((x1 + x2) / 2, y - 4 + R() * 6, x2, y); c.stroke();
-  c.globalAlpha = 1;
-}
-
 window.lsTwinCard = async function(o){
   const w = o.w || 1080, h = o.h || 1350, wide = w > h, R = rnd(1000 + o.score * 17 + (o.res || []).reduce((a, v, k) => a + (v ? 1 << k : 0), 0));
-  try { await Promise.all(['600 100px Newsreader', 'italic 500 100px Newsreader', '600 30px InstrumentSans', '800 30px InstrumentSans'].map(f => document.fonts.load(f))); } catch(e) {}
+  try { await Promise.all(['900 100px Fraunces', '600 30px InstrumentSans', '800 30px InstrumentSans'].map(f => document.fonts.load(f))); } catch(e) {}
   const [logo, ...ims] = await Promise.all([load(o.logo || '/logo.svg'), ...o.pics.map(p => load(p.src))]);
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const c = cv.getContext('2d');
-  paper(c, w, h, R);
-  const P = Math.round(Math.min(w, h) * (wide ? 0.05 : 0.055));
-  frame(c, P, P, w - 2 * P, h - 2 * P, R);
-  const serif = (wt, px, it) => `${it ? 'italic ' : ''}${wt} ${px}px Newsreader, Georgia, serif`;
+  c.fillStyle = SUN; c.fillRect(0, 0, w, h);
+  const P = Math.round(Math.min(w, h) * (wide ? 0.075 : 0.07));
+  const head = px => `900 ${px}px Fraunces, Georgia, serif`;
   const sans = (wt, px) => `${wt} ${px}px InstrumentSans, system-ui, sans-serif`;
+  const track = v => { if (c.letterSpacing !== undefined) c.letterSpacing = v; };
   c.textBaseline = 'alphabetic';
 
   /* brand line */
-  const L = P + (wide ? 44 : 58), top = P + (wide ? 44 : 58), ls = wide ? 52 : 64;
+  const L = P, top = P, ls = wide ? 60 : 76;
   if (logo) c.drawImage(logo, L, top, ls, ls);
-  c.fillStyle = FOREST; c.font = serif(600, wide ? 30 : 36); c.textAlign = 'left';
-  c.fillText('Leaf & Spore', L + ls + 16, top + ls * 0.66);
-  c.fillStyle = MUTED; c.font = sans(700, wide ? 17 : 20); c.textAlign = 'right';
-  if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
-  c.fillText(o.tag || 'DEADLY LOOK-ALIKES', w - L, top + ls * 0.62);
-  if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
+  c.fillStyle = INK; c.font = head(wide ? 32 : 40); c.textAlign = 'left';
+  c.fillText('Leaf & Spore', L + ls + 16, top + ls * 0.68);
+  /* the tag arrives in capitals ("WEEK OF DEC 14"); the brand sets labels in sentence case */
+  const tag = String(o.tag || 'Deadly look-alikes').toLowerCase().replace(/^./, m => m.toUpperCase()).replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/g, m => m[0].toUpperCase() + m.slice(1));
+  const tpx = wide ? 20 : 24;
+  c.save(); c.translate(w - P, top + ls / 2); c.rotate(-0.035); pill(c, tag, 0, -tpx * 0.95, sans(800, tpx), tpx, CREAM, INK, 'right', 3, 0); c.restore();
 
   const n = o.n || 5, pics = o.pics, res = o.res || pics.map(() => null);
   const scoreTxt = `${o.score} of ${n}`;
   if (!wide){
     c.textAlign = 'left'; c.fillStyle = INK;
-    c.font = serif(500, 54, true); c.fillText(o.lead || 'I spotted', L, 272);
-    c.font = serif(600, 220); c.fillText(scoreTxt, L - 8, 458);
-    c.font = serif(500, 54); c.fillText('deadly look-alikes', L, 530);
-    /* prints: 3 over 2 */
-    const s = 190, gx = 290, row1 = 704, row2 = 956;
-    const pos = [[w / 2 - gx, row1], [w / 2, row1 + 14], [w / 2 + gx, row1 - 6], [w / 2 - gx / 2, row2], [w / 2 + gx / 2, row2 + 10]];
-    pics.forEach((p, k) => print(c, ims[k], p.name, pos[k][0], pos[k][1], s, (R() - .5) * 0.09, res[k], R, 25));
-    c.textAlign = 'center'; c.fillStyle = INK; c.font = serif(600, 40);
-    c.fillText('Could you tell them apart?', w / 2, h - P - 92);
-    c.font = sans(800, 32); c.fillStyle = FOREST;
-    const url = 'leafandspore.com', uw = c.measureText(url).width;
-    c.fillText(url, w / 2, h - P - 42); underline(c, w / 2 - uw / 2, w / 2 + uw / 2, h - P - 31, R);
+    c.font = head(58); c.fillText(o.lead || 'I spotted', L, 268);
+    track('-6px'); c.font = head(236); c.fillText(scoreTxt, L - 8, 462); track('0px');
+    c.font = head(58); c.fillText('deadly look-alikes', L, 540);
+    /* photos: 3 over 2 */
+    const s = 196, gx = 296, row1 = 712, row2 = 968;
+    const pos = [[w / 2 - gx, row1], [w / 2, row1], [w / 2 + gx, row1], [w / 2 - gx / 2, row2], [w / 2 + gx / 2, row2]];
+    pics.forEach((p, k) => print(c, ims[k], p.name, pos[k][0], pos[k][1], s, (R() - .5) * 0.07, res[k], 25));
+    c.textAlign = 'center'; c.fillStyle = INK; c.font = head(40);
+    c.fillText('Could you tell them apart?', w / 2, h - P - 86);
+    pill(c, 'leafandspore.com', w / 2, h - P - 56, sans(800, 30), 30, RED, CREAM, 'center', 4, 5);
   } else {
     c.textAlign = 'left'; c.fillStyle = INK;
-    c.font = serif(500, 40, true); c.fillText(o.lead || 'I spotted', L, 224);
-    c.font = serif(600, 168); c.fillText(scoreTxt, L - 6, 380);
-    c.font = serif(500, 40); c.fillText('deadly look-alikes', L, 438);
-    c.font = serif(600, 30); c.fillText('Could you tell them apart?', L, h - P - 84);
-    c.font = sans(800, 26); c.fillStyle = FOREST;
-    const url = 'leafandspore.com', uw = c.measureText(url).width;
-    c.fillText(url, L, h - P - 40); underline(c, L, L + uw, h - P - 30, R);
-    const s = 150, x0 = 770, gx = 178, y1 = 250, y2 = 452;
-    const pos = [[x0 - gx / 2, y1], [x0 + gx / 2 + 4, y1 + 10], [x0 + gx * 1.5 + 6, y1 - 4], [x0, y2], [x0 + gx + 8, y2 + 8]];
-    pics.forEach((p, k) => print(c, ims[k], p.name, pos[k][0], pos[k][1], s, (R() - .5) * 0.1, res[k], R, 18));
+    c.font = head(42); c.fillText(o.lead || 'I spotted', L, 226);
+    track('-4px'); c.font = head(176); c.fillText(scoreTxt, L - 6, 376); track('0px');
+    c.font = head(42); c.fillText('deadly look-alikes', L, 438);
+    c.font = head(28); c.fillText('Could you tell them apart?', L, h - P - 62);
+    pill(c, 'leafandspore.com', L, h - P - 44, sans(800, 23), 23, RED, CREAM, 'left', 3, 4);
+    const s = 150, x0 = 778, gx = 186, y1 = 252, y2 = 462;
+    const pos = [[x0 - gx / 2, y1], [x0 + gx / 2, y1], [x0 + gx * 1.5, y1], [x0, y2], [x0 + gx, y2]];
+    pics.forEach((p, k) => print(c, ims[k], p.name, pos[k][0], pos[k][1], s, (R() - .5) * 0.08, res[k], 18));
   }
   return cv;
 };
