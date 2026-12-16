@@ -119,7 +119,8 @@
   /* one-time tip the first time a lesson opens on a computer */
   const TIP = 'ls_desk_tip_v1';
   const tip = () => {
-    if (!desk()) return; try { if (localStorage.getItem(TIP)) return; localStorage.setItem(TIP, 1); } catch (e) { return; }
+    if (!desk() || innerWidth < 600) return; /* a narrow window has no room for it: it would cover the question */
+    try { if (localStorage.getItem(TIP)) return; localStorage.setItem(TIP, 1); } catch (e) { return; }
     const el = document.createElement('div'); el.className = 'toast hs-tip on'; el.setAttribute('role', 'status');
     el.innerHTML = 'Keyboard: <kbd>1</kbd>–<kbd>9</kbd> to answer, <kbd>Enter</kbd> to check and continue';
     document.body.append(el); setTimeout(() => el.classList.remove('on'), 5200); setTimeout(() => el.remove(), 5800);

@@ -1089,6 +1089,11 @@ body.celebrating .sheet{background:transparent;border-top-color:transparent}
 #mscroll>.revcard,#mscroll>.twcard:first-child:not(.off){box-shadow:var(--sh)}
 .twic{color:var(--k)}
 .pv{box-shadow:none}.pv small{color:var(--brown)}
+/* Dec 16 design: the two tick rows on a field result are ruled rows, not boxes */
+.pv.ftog{margin:0;padding:15px 2px;border:0;border-top:2px solid var(--k);border-radius:0;background:none}
+.fres+.pv.ftog,.fthumbs+.pv.ftog,.fnote+.pv.ftog{margin-top:8px}
+.pv.ftog+.pv.ftog{margin-top:-16px} /* cancels the step's own gap */
+.pv.ftog+.fnote{margin:-16px 0 0;padding-top:14px;border-top:2px solid var(--k)}
 .acct:not(:empty){border-top:3px solid var(--k)}
 .mscroll{padding-right:18px}
 

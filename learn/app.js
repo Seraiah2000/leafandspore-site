@@ -180,7 +180,7 @@ function buildTrail(nx) {
   for (const u of C.units) {
     const anyOpen = u.lessons.some(id => S.done[id] || isOpen(id));
     const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#ffffff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
-    b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title)}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
+    b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title).replace(/ (\d+)$/, '&nbsp;$1')}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
     box.append(b);
     const tr = document.createElement('div'); tr.className = 'trail'; tr.style.height = (u.lessons.length * step + 30) + 'px';
     const pts = [];
