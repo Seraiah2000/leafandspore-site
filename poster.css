@@ -97,3 +97,17 @@ footer{border-top:3px solid var(--ink)!important}
 .card img.hstk,img.hstk{border:0!important;border-radius:0!important;box-shadow:none!important}
 .btn.go,a.btn{background:var(--red)!important;color:#fff8ea!important;box-shadow:0 4px 0 var(--ink)!important;text-transform:none!important;letter-spacing:0!important}
 .kicker{letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important;font-weight:800!important}
+
+/* Dec 16 polish: the weekly signup is a ruled section on the page's own column (was a gray frame, off to one side) */
+.wkx{--wkw:840px;box-sizing:border-box;width:calc(100% - 40px)!important;max-width:840px!important;margin:60px auto 8px!important;padding:0!important;border:0!important;border-radius:0!important}
+main.col>.wkx{width:100%!important}
+.wide+.wkx{--wkw:1080px;max-width:1080px!important}
+.col:has(>.art)+.wkx{--wkw:680px}
+.wkx::before{content:"";display:block;height:3px;max-width:var(--wkw);margin:0 0 26px;background:var(--ink)}
+.wkx h2{font-size:clamp(26px,3.6vw,34px)!important;line-height:1.08!important;margin:0 0 8px!important}
+.wkx p{max-width:60ch;margin:0!important;font:500 17px/1.5 InstrumentSans,system-ui,sans-serif!important}
+.wkx form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:start;max-width:680px;margin:14px 0 0}
+.wkx select,.wkx input{width:100%;min-width:0;height:48px;box-sizing:border-box;padding:0 14px!important;font:600 16px InstrumentSans,system-ui,sans-serif!important;color:var(--ink)!important}
+.wkx .wkm{grid-column:1/-1;min-height:1.4em;font-weight:600!important}
+.wkx .cta{margin:0!important;justify-content:center}
+@media(max-width:620px){.wkx form{grid-template-columns:minmax(0,1fr)}}
