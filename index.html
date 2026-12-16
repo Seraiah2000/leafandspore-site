@@ -128,9 +128,6 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 #qh:focus{outline:none}
 .pick.right{outline:5px solid #3f7a4c;outline-offset:-5px}
 .pick.wrong{outline:5px solid #b4452f;outline-offset:-5px}
-.pick .tag{position:absolute;right:10px;top:10px;font:800 13px/1 var(--body);padding:7px 10px;border-radius:8px;background:var(--cream);color:var(--ink);opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
-.pick .tag.bad{background:#b4452f;color:#fff}
-.quiz.done .pick .tag{opacity:1;transform:none}
 .verdict b.v.ok{color:#2f6a3c}.verdict b.v.no{color:#a03b27}
 .verdict .see{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink)}
 .qnext{margin-top:14px;font-size:17px;padding:14px 22px}
@@ -170,7 +167,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .ttxt p.qweek{font-size:15px;margin-top:12px;font-weight:600;color:var(--ink)}
 .ttxt p.qfrom,.qfrom{margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:rgba(246,244,239,.7);font:600 18px/1.4 var(--disp);color:var(--ink);max-width:34ch}
 @media (max-width:520px){.qshare{grid-template-columns:96px 1fr}.qshare img{width:96px}}
-@media (prefers-reduced-motion:reduce){.pick .tag,.pips i{transition:none}}
+@media (prefers-reduced-motion:reduce){.pips i{transition:none}}
 .credit{font-size:13px;color:#abbaaf;margin-top:16px;text-align:right}
 
 /* ---------- photo: why not a photo app ---------- */
@@ -359,13 +356,25 @@ h2{font-size:clamp(36px,5.2vw,62px)}
 .quiz h2{font-size:28px;letter-spacing:-.015em;line-height:1.08}
 .pick{border:2.5px solid var(--ink);border-radius:16px}
 .pick .lab{width:36px;height:36px;padding:0;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:900 16px/1 var(--disp)}
-.pick .tag{border:2px solid var(--ink);border-radius:999px}
 .pips i{background:#e3d8c3}.pips i.now{background:var(--ink)}
 .verdict b.v{font:900 23px/1.15 var(--disp)}
 .qend .score{font:900 60px/1 var(--disp)}
 .qend .btn.share{background:var(--cream);color:var(--ink)}
 .qsign{border-top:2px dashed #cdbfa6}.qsign b{font:900 21px/1.2 var(--disp)}
 .qsign select,.qsign input{border:2px solid var(--ink);border-radius:12px}
+
+/* Dec 16 polish: game card. Names sit under the photos (they covered the mushroom), one left edge, ink rules */
+.quiz #qh,.quiz .ask,.quiz .qtop,.quiz .verdict,.quiz .qend{padding-left:0;padding-right:0}
+.quiz .qcred{margin-left:0;margin-right:0}
+.qtop{letter-spacing:0;text-transform:none;font-size:14px;font-weight:800}
+.pair .nm{margin-top:-4px;font:900 17px/1.15 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.pair .nm.bad{color:#a03b27}
+.pick[aria-pressed=true]:not(.right):not(.wrong){outline-color:var(--ink)}
+.qsign{border-top:3px solid var(--ink)}
+.qsign select,.qsign input{border:2.5px solid var(--ink);border-radius:14px;background:var(--cream)}
+.qsign .qm:empty{min-height:0}
+.qend .btn{text-align:center}
+.qend .score small{color:var(--ink)}
 
 /* not a photo ID app */
 .why{background:var(--sun);color:var(--ink);border-block:3px solid var(--ink)}
@@ -497,7 +506,7 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
   <div class="wrap tgrid">
     <div class="ttxt">
       <h2>Could you tell them apart?</h2>
-      <p>Five real pairs from American woods. In each one, a mushroom people love to pick sits next to one that can make you very sick, or worse. Most mushroom poisonings start with exactly this mix-up.</p>
+      <p>Five real pairs from American woods. In each one, a mushroom people love to pick sits next to one that can make you very sick, or worse. <span style="white-space:nowrap">Mix-ups</span> like these put foragers in the hospital.</p>
       <p class="qweek">A new set of five every Monday.</p>
     </div>
     <section class="quiz" id="quiz" aria-labelledby="qh">
@@ -634,7 +643,7 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
   </div>
 </div>
 
-<script src="twins/sets.js?v=2"></script>
+<script src="twins/sets.js?v=3"></script>
 <script>
 {
 /* quiz: five look-alike pairs */
@@ -674,7 +683,7 @@ if (SETS[si]) PAIRS.splice(0, PAIRS.length, ...SETS[si].map(p => ({...p, B: R(..
 const BK = si ? 'ls_twins_best_' + wk : 'ls_twins_best';
 if (si) {
   const p = PAIRS[0], hp = document.querySelectorAll('.hp img'), who = p.q.replace(/^One of these is (an? )?/, '');
-  hp[0].src = p.G.src; hp[0].alt = 'Mushroom A'; hp[1].src = p.B.src; hp[1].alt = 'Mushroom B';
+  hp[0].src = p.G.src; hp[0].alt = 'Mushroom A: ' + p.G.alt; hp[1].src = p.B.src; hp[1].alt = 'Mushroom B: ' + p.B.alt;
   const hq = document.querySelector('#hpq b'); if (hq) hq.textContent = `tap the ${who}.`;
   const qa = document.querySelectorAll('#qpair .pick img'); qa[0].src = p.G.src; qa[1].src = p.B.src;
 }
@@ -688,29 +697,30 @@ function show(n){
   picks.forEach((b, k) => {
     setImg(b, k === badSide ? p.B : p.G);
     b.setAttribute('aria-pressed', 'false'); b.removeAttribute('aria-disabled'); b.classList.remove('right', 'wrong');
-    const t = b.querySelector('.tag'); if (t) t.remove();
   });
+  q.querySelectorAll('.nm').forEach(t => t.remove());
   qn.textContent = `Pair ${n + 1} of ${PAIRS.length}`;
   qh.textContent = p.q;
   ask.textContent = 'Pick the one you think it is.';
   pips.forEach((d, k) => d.classList.toggle('now', k === n));
-  const cr = [p.B.cred, p.G.cred].filter(Boolean); qcred.textContent = (cr.length > 1 ? 'Photos: ' : 'Photo, ') + cr.join('. ') + ', via iNaturalist';
+  const cr = [p.B.cred, p.G.cred].filter(Boolean); qcred.textContent = (cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ' + cr.join('. ') + '.';
   preload(n + 1);
 }
-function tag(b, txt, bad){ const t = document.createElement('span'); t.className = 'tag' + (bad ? ' bad' : ''); t.textContent = txt; b.appendChild(t); }
+function tag(txt, bad){ const t = document.createElement('span'); t.className = 'nm' + (bad ? ' bad' : ''); t.textContent = txt; document.getElementById('qpair').appendChild(t); }
 picks.forEach((b, k) => b.addEventListener('click', () => {
   if (q.classList.contains('done')) return;
   const p = PAIRS[i], right = k === badSide;
   b.setAttribute('aria-pressed', 'true'); q.classList.add('done');
   picks.forEach(x => x.setAttribute('aria-disabled', 'true'));
   picks[badSide].classList.add(right ? 'right' : 'wrong');
-  tag(picks[badSide], p.bad, true); tag(picks[1 - badSide], p.good, false);
+  [0, 1].forEach(x => tag(x === badSide ? p.bad : p.good, x === badSide));
   if (right) score++;
   res[i] = right;
   if (i === 0) T('game/start');
   pips[i].classList.remove('now'); pips[i].classList.add(right ? 'ok' : 'no');
   const L = 'AB'[badSide];
-  ask.textContent = `${L} is the ${p.bad.toLowerCase()}. ${p.badLv}.`;
+  /* the name as the question says it, so Smith’s and Agaricus keep their capitals */
+  ask.textContent = `${L} is ${p.q.replace('One of these is ', '')}. ${{'Some deadly': 'Some are deadly', 'Makes many people sick': 'It makes many people sick'}[p.badLv] || p.badLv}.`;
   const last = i === PAIRS.length - 1;
   v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right, it’s ' + L + '.' : 'Not quite. It’s ' + L + '.'}</b>${p.tell}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
     <div><button class="btn qnext" type="button">${last ? 'See your score' : 'Next pair'} <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
@@ -752,7 +762,7 @@ function shareSetup(sc, n){
   function fallback(c){
     box.hidden = false;
     const src = c && c.cv ? c.cv.toDataURL('image/jpeg', .9) : '';
-    box.innerHTML = `${src ? `<img src="${src}" alt="Your score card: ${sc} of ${n} deadly look-alikes spotted">` : ''}<div><p>Post the card, or send the link. It opens the same five pairs.</p>
+    box.innerHTML = `${src ? `<img src="${src}" alt="Your score card: ${sc} of ${n} deadly look-alikes spotted">` : ''}<div><p>Post the card, or send the link. It opens this week’s five pairs.</p>
       <div class="acts">${src ? `<a download="leaf-and-spore-${sc}-of-${n}.jpg" href="${src}">Save the card</a>` : ''}<button type="button" class="copy">Copy link</button></div></div>`;
     box.querySelector('.copy').addEventListener('click', e => {
       const b = e.currentTarget;

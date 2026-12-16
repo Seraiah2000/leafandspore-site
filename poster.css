@@ -137,3 +137,12 @@ main.col>.wkx{width:100%!important}
 .rule{background:var(--ink)!important;border-radius:24px!important;box-shadow:8px 9px 0 var(--red)!important;padding:26px 28px!important}
 .rule b{color:var(--cream)!important;font-size:26px!important}.rule p{color:var(--cream)!important}.rule a{color:var(--sun)!important}
 .ls i{font-family:InstrumentSans,system-ui,sans-serif!important}
+
+
+/* Dec 16 polish, third run: small pages (terms, privacy, accessibility, login and the like). Logo and link stay on one line each on small phones; clearer headings and tighter lists on the text pages */
+.top .brand,.top .back{white-space:nowrap}
+@media(max-width:360px){.top .brand{font-size:19px!important}.top .brand img{width:36px;height:36px}.top .back{font-size:14px}}
+main:has(>h1+.date)>h2{font-size:26px!important;line-height:1.1!important;margin:44px 0 10px!important}
+main:has(>h1+.date) ul{padding-left:20px;margin:0 0 12px}
+main:has(>h1+.date) li{margin-bottom:8px}
+main:has(>h1+.date) :is(p,li){text-wrap:pretty}
