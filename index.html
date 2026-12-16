@@ -810,7 +810,7 @@ async function kit(em, reg, msg, f, spot){
     const body = new FormData(); body.append('email_address', em); body.append('fields[region]', reg);
     const r = await fetch(document.getElementById('wl').dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; T('email/' + (spot || 'footer') + '/' + reg); f.reset(); }
+    if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; T('email/' + (spot || 'footer') + '/' + reg); try { localStorage.setItem('ls_signup_region', reg); } catch(e) {} f.reset(); }
     else { msg.textContent = 'That didn’t go through. Try again in a minute.'; }
   } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
 }

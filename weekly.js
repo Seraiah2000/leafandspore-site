@@ -13,6 +13,7 @@ document.querySelectorAll('form.wkf').forEach(f => f.addEventListener('submit', 
     if (r.ok && j.status === 'success') {
       msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; f.reset();
       if (window.lsT) lsT('email/' + (f.dataset.spot || 'page') + '/' + reg);
+      try { localStorage.setItem('ls_signup_region', reg); } catch (e) {}   // lets /confirmed/ open lesson 1 for this region
     } else msg.textContent = 'That didn’t go through. Try again in a minute.';
   } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
 }));
