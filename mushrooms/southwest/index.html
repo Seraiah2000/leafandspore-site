@@ -150,6 +150,17 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}footer .fl a{
 @media(max-width:380px){.finds,.dead,.cal{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="/poster.css?v=1">
+<style>
+.wkx{max-width:680px;margin:48px auto 8px;padding:24px 20px;border:1px solid rgba(127,127,127,.3);border-radius:14px;color:inherit;font-family:InstrumentSans,system-ui,sans-serif}
+.wkx h2{margin:0 0 6px;font:800 24px/1.2 Newsreader,Georgia,serif}
+.wkx p{margin:0;font-weight:500;line-height:1.5}
+.wkx form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;margin-top:14px}
+.wkx select,.wkx input{font:600 16px InstrumentSans,system-ui,sans-serif;color:#1f2721;background:#fff;border:2px solid #dfdad1;border-radius:10px;padding:11px 12px;min-width:0}
+.wkx select:focus,.wkx input:focus{outline:3px solid #e39030;outline-offset:1px}
+.wkx button{font:800 16px InstrumentSans,system-ui,sans-serif;color:#1f2721;background:#e39030;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.wkx .wkm{grid-column:1/-1;min-height:1.4em;font-weight:600}
+@media(max-width:620px){.wkx form{grid-template-columns:minmax(0,1fr)}.wkx{margin:40px 16px 8px}}
+</style>
 </head>
 <body>
 <header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="" width="128" height="128">Leaf &amp; Spore</a><nav aria-label="Site"><a class="nl" href="/guides/">Guides</a><a class="nl" href="/mushrooms/">Season guides</a><a class="open" href="/learn/?region=sw">Start the course</a></nav></header>
@@ -170,7 +181,8 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}footer .fl a{
 
 <section class="sec"><h2>Look-alike pairs for the Southwest</h2><ul class="links"><li><a href="/look-alikes/morel-vs-false-morel/">Morel or false morel</a></li><li><a href="/look-alikes/morel-vs-verpa/">Morel or Verpa</a></li><li><a href="/look-alikes/giant-puffball-vs-amanita-egg/">Giant puffball or Amanita egg</a></li><li><a href="/look-alikes/giant-puffball-vs-earthball/">Giant puffball or earthball</a></li><li><a href="/look-alikes/oyster-mushroom-vs-angel-wings/">Oyster mushroom or angel wings</a></li><li><a href="/look-alikes/shaggy-mane-vs-inky-cap/">Shaggy mane or common inky cap</a></li></ul></section>
 <section class="sec"><h2>Other regions</h2><ul class="links"><li><a href="/mushrooms/pacific-coast/">Pacific Coast</a></li><li><a href="/mushrooms/mountain-west/">Mountain West</a></li><li><a href="/mushrooms/midwest-great-lakes/">Midwest &amp; Great Lakes</a></li><li><a href="/mushrooms/northeast/">Northeast</a></li><li><a href="/mushrooms/south-southeast/">South &amp; Southeast</a></li></ul></section>
-</div></main>
+</div><section class="wkx" id="weekly"><h2>Get one deadly twin a week</h2><p>Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p><form class="wkf" data-spot="season-southwest" novalidate><select aria-label="Your region"><option value="">Your region</option><option>Pacific Coast</option><option>Mountain West</option><option>Southwest</option><option>Midwest &amp; Great Lakes</option><option>Northeast</option><option>South &amp; Southeast</option></select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cta" type="submit">Send it</button><p class="wkm" role="status" aria-live="polite"></p></form></section><script src="/weekly.js" defer></script>
+</main>
 <footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made by BeanChair LLC.<div class="fl"><a href="/mushrooms/pacific-coast/">Pacific Coast</a><a href="/mushrooms/mountain-west/">Mountain West</a><a href="/mushrooms/southwest/">Southwest</a><a href="/mushrooms/midwest-great-lakes/">Midwest</a><a href="/mushrooms/northeast/">Northeast</a><a href="/mushrooms/south-southeast/">South</a><a href="/look-alikes/">Look-alike pairs</a><a href="/guides/">Beginner guides</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></div></footer>
 <script>
 (function(){
