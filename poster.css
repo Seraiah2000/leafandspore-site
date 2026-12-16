@@ -111,3 +111,7 @@ main.col>.wkx{width:100%!important}
 .wkx .wkm{grid-column:1/-1;min-height:1.4em;font-weight:600!important}
 .wkx .cta{margin:0!important;justify-content:center}
 @media(max-width:620px){.wkx form{grid-template-columns:minmax(0,1fr)}}
+
+/* Dec 16 polish, second run: the logo clears the header button on small phones */
+@media(max-width:380px){.mast{padding-left:14px!important;padding-right:14px!important}.mast .brand{font-size:19px;gap:7px}.mast .open{padding:10px 13px;font-size:13px}}
+@media(max-width:340px){.mast .brand{font-size:17px;gap:6px}.mast .open{padding:10px 12px;font-size:12.5px}}
