@@ -159,7 +159,7 @@ function home() {
   app.querySelectorAll('[data-you]').forEach(b => b.onclick = () => { tab = 'you'; sfx('flip'); home(); });
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
-  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
+  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail'), null, 'course-cards-tab'); b.querySelector('#cmem').focus(); };
   const fx = $('#fdx'); if (fx) fx.onclick = () => { S.fdx = Date.now(); save(); home(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   const tg = $('#twgo'); if (tg) tg.onclick = () => { sfx('ok'); startTwins(); };
@@ -941,7 +941,8 @@ const STEPS = {
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
-    wireMail(el.querySelector('#cmail'));
+    if (el.querySelector('#cmail') && window.lsT) lsT('email-ask/course-after-lesson-' + got);   // visitor stats: how often the ask is shown
+    wireMail(el.querySelector('#cmail'), null, 'course-after-lesson-' + got);
     document.body.classList.add('celebrating');
     $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -960,7 +961,7 @@ function mailForm(light) {
     <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
     <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
 }
-function wireMail(cm, done) {
+function wireMail(cm, done, spot) {
   if (!cm) return;
   cm.addEventListener('submit', async e => {
     e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
@@ -971,7 +972,7 @@ function wireMail(cm, done) {
       body.append('email_address', em); body.append('fields[region]', r0.name);
       const r = await fetch(KIT_FORM, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
+      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); if (window.lsT) lsT('email/' + (spot || 'course') + '/' + r0.name); try { localStorage.setItem('ls_signup_region', r0.name); } catch (e) {} cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
       else msg.textContent = 'That didn’t go through. Try again in a minute.';
     } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
   });
