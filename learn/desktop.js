@@ -44,6 +44,26 @@
     upd(); setTimeout(upd, 300);
   }
 
+  /* ---------- wide screens: the Learn tab's review cards and settings sit in a side column that stays put while the map scrolls ---------- */
+  const wide = matchMedia('(min-width:1000px)');
+  const rail = () => {
+    const sc = document.getElementById('mscroll'), units = document.getElementById('units'); if (!sc || !units || units.parentNode !== sc && !sc.querySelector(':scope>.rail')) return;
+    const r = sc.querySelector(':scope>.rail');
+    if (wide.matches && !r) {
+      const a = document.createElement('div'); a.className = 'rail';
+      const kids = [...sc.children].filter(c => c !== units); kids.forEach(c => { if (units.compareDocumentPosition(c) & 4) c.dataset.after = 1; a.append(c); });
+      sc.append(a);
+    } else if (!wide.matches && r) {
+      [...r.children].forEach(c => { if (c.dataset.after) sc.append(c); else sc.insertBefore(c, units); }); r.remove();
+    }
+  };
+  if (wide.addEventListener) wide.addEventListener('change', rail);
+  /* a lesson's big photo: tell the stylesheet its shape, so it can be sized to fit the window without cropping */
+  const shape = () => document.querySelectorAll('.step>.ph:not([data-ar])').forEach(p => {
+    const m = /([\d.]+)\s*\/\s*([\d.]+)/.exec(getComputedStyle(p).aspectRatio || ''); p.dataset.ar = 1;
+    if (m && +m[2]) p.style.setProperty('--ar', (m[1] / m[2]).toFixed(4));
+  });
+
   /* ---------- watch the app as it redraws ---------- */
   const STRIPS = '.lineup,.mstrip,.srow';
   const scan = n => {
@@ -52,6 +72,7 @@
     if (n.nodeType === 1) { if (n.matches(STRIPS)) strip(n); n.querySelectorAll(STRIPS).forEach(strip); }
   };
   const mo = new MutationObserver(list => {
+    rail(); shape();
     if (!desk()) return;
     for (const m of list) {
       if (m.type === 'characterData') fixNode(m.target);
@@ -61,6 +82,7 @@
   const start = () => {
     ['app', 'dock'].forEach(id => { const el = document.getElementById(id); if (el) { mo.observe(el, { childList: true, subtree: true, characterData: true }); scan(el); } });
     mo.observe(document.body, { childList: true });   // toasts and the report sheet are added to <body>
+    rail();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
