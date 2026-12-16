@@ -1214,6 +1214,89 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 /* dark phones: the poster look is light only, so undo the old dark-mode tints */
 @media (prefers-color-scheme:dark){.msg b,.sheet.no .msg b{color:var(--cream)}.sp{color:var(--k)}.trait.red{color:var(--cream)}.res,.res.fail,.res.unsure{color:var(--k)}.jstamp{color:var(--red)}.jsea.ok,.jsea.off{color:var(--k)}}
 @media (min-width:900px){.sheet{padding-bottom:26px}}
+/* ===== wide screens: the computer layout (Dec 16 2026) =====
+   Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
+   the four sections move to a side menu, the lesson map sits beside its review cards and settings,
+   cards / field / progress use the width, and a lesson gets a wide column with a full-width answer bar.
+   Looks only: no wording, lesson logic or stats change. Keep this block last (after poster.css). */
+@media (min-width:1000px){
+  /* --- home: top bar across, side menu, wide main area --- */
+  .app.home{max-width:none}
+  .app.home:has(>.tabbar){display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .app.home:has(>.tabbar)>.mtop{grid-column:1/-1;padding:12px 32px}
+  .app.home>.mtop .brand{font-size:23px;margin-right:auto}.app.home>.mtop .brand img{width:38px;height:38px}
+  .app.home>.mtop .pill{font-size:18px}
+  .app.home>.tabbar{grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;gap:10px;padding:26px 18px;border-top:0;border-right:3px solid var(--k)}
+  .app.home>.tabbar button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;max-width:none;min-height:60px;padding:8px 16px;font-size:18px}
+  .app.home>.tabbar svg{width:36px;height:36px;flex:none}
+  .app.home:has(>.tabbar)>.mscroll{grid-column:2;grid-row:2;padding:30px 44px 90px;scrollbar-gutter:stable}
+  .app.home>.mscroll>.ctitle,.app.home>.mscroll>.ctitle+.draftnote,.app.home>.mscroll>.binder,#field,#you{max-width:1040px;margin-left:auto;margin-right:auto}
+  .ctitle,.fhead h2{font-size:38px}
+
+  /* Learn: the map on the left; review cards, the lesson count and settings in a side column that stays put (desktop.js wraps them in .rail) */
+  .app.home>.mscroll:has(>#units){display:grid;grid-template-columns:minmax(0,540px) minmax(0,360px);justify-content:center;column-gap:72px;align-items:start;padding-top:0;padding-bottom:0}
+  .mscroll>#units{grid-column:1;grid-row:1;padding:30px 0 90px}
+  .mscroll>.rail{grid-column:2;grid-row:1;position:sticky;top:0;max-height:calc(100dvh - 70px);overflow-y:auto;padding:30px 8px 30px 0;scrollbar-width:thin}
+  .rail>.settings{margin-top:20px;padding-top:18px;border-top:3px solid var(--k)}
+  .rail>.draftnote{text-align:left;margin:4px 0 0;font-size:17px;font-weight:800;color:var(--k)}
+
+  /* Field: journal and the two ways to log a find on the left, the week's challenge on the right */
+  #field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  #field>*{grid-column:1/-1;min-width:0}
+  #field>.jcard{grid-column:1;grid-row:3}
+  #field>.cta-big{grid-column:1;grid-row:4}
+  #field>.snap{grid-column:1;grid-row:5}
+  #field>.snapalt{grid-column:1;grid-row:6}
+  #field>.snapnote{grid-column:1;grid-row:7}
+  #field>.chal{grid-column:2;grid-row:3/span 5;margin-top:0}
+  #field .badges,#you .badges{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+
+  /* You: rank and streak side by side */
+  #you{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+  #you>*{grid-column:1/-1;min-width:0}
+  #you>.rankc{grid-column:1}
+  #you>.strk{grid-column:2}
+
+  /* Cards: as many across as fit */
+  .binder{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px}
+
+  /* --- onboarding --- */
+  .mscroll.welcome,.mscroll.rpick{width:100%;padding-top:48px}
+  .mscroll.rpick>*{max-width:820px;margin-left:auto;margin-right:auto}
+  .welcome h1{font-size:64px;max-width:12ch}
+  .wsub{font-size:20px;max-width:34ch}
+  @media (max-height:860px){.mscroll.welcome{padding-top:22px}.welcome h1{font-size:46px}.welcome .wfan{transform:scale(.8);margin-bottom:-14px}.wlist{margin-bottom:18px}}
+  .rhead h1{font-size:48px}.rhead p{font-size:19px}
+  .rlist{grid-template-columns:1fr 1fr;gap:18px}
+  .rlist.lvl{grid-template-columns:1fr;max-width:560px}
+  .mscroll.rpick>.locbtn{max-width:400px;display:flex}
+
+  /* --- lessons: a wide column and a full-width answer bar --- */
+  .app{max-width:780px;padding:20px 30px 0}
+  .top{height:64px;gap:14px}
+  .step{gap:20px;padding-top:20px}
+  .step h2{font-size:34px}
+  .an{font-size:18px;padding:17px 20px}
+  .ltitle{font-size:54px}
+  .lineup,.mstrip{margin-left:-30px;margin-right:-30px;padding-left:30px;padding-right:30px}
+  .flip{flex-basis:46%}
+  .mstrip figure{flex-basis:58%}
+  .pdeck{height:min(440px,46vh)}
+  .sheet{max-width:none;display:flex;align-items:center;justify-content:flex-end;gap:28px;padding:18px max(30px,calc(50vw - 360px)) 26px}
+  .sheet .msg{flex:1;min-width:0;margin-bottom:0}
+  .sheet .btn{flex:none;width:auto;min-width:240px;padding-left:36px;padding-right:36px}
+  body:has(.lhero) .sheet{justify-content:center} /* a lesson's opening screen is centered, so its Start button is too */
+  body.celebrating .sheet{justify-content:center;background:var(--sun);border-top-color:var(--k)} /* a solid bar, so Continue never floats over the lesson summary */
+  .cwrap{max-width:560px;padding-top:44px}
+  .toast{bottom:124px}
+  .hs-tip,.hs-tip.on{top:auto;bottom:118px;left:max(30px,calc(50vw - 360px));transform:none;max-width:420px;border-radius:16px;font-size:14.5px;text-align:left} /* the keyboard tip sits just above the answer bar, at the left */
+  /* big photos are sized to fit the window, so the question, the photo and the answer bar show together */
+  .step{--mh:max(360px,calc(100dvh - 480px));padding-bottom:140px}
+  .step>.ph{align-self:center;width:min(100%,calc(var(--mh) * var(--ar,1.3333)))} /* --ar = the photo's own shape, set by desktop.js */
+  .step>.cmp{align-self:center;width:min(100%,calc(var(--mh) * .8))}
+  .step>.count,.step>.ph+.count+.muted,.step>.cmp+.muted{align-self:center;width:100%;max-width:560px;text-align:center}
+  .pick.trees.multi{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
