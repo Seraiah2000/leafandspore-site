@@ -27,7 +27,9 @@ if (!S.best) S.best = S.streak || 0;
 /* Safety agreement: asked once before the first lesson (or at sign up). Kept on this device under its own key so
    "Reset progress" doesn't clear it, and copied into the course record so it saves to the account too. */
 const SAFE_KEY = 'ls_safety_v1';
-const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY)); if (s && s.at) return s; } catch (e) {} return null; };
+const SAFE_V = 2;   /* bump to ask everyone to agree again after an important change to the terms (v2: Dec 16 2026 terms) */
+const safeOk = s => !!(s && s.at && (s.v || 1) >= SAFE_V);
+const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY)); if (safeOk(s)) return s; } catch (e) {} return null; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
@@ -507,7 +509,7 @@ function safetyGate(then) {
   const old = document.getElementById('safesheet'); if (old) old.remove();
   const wrap = document.createElement('div'); wrap.id = 'safesheet'; wrap.className = 'repwrap';
   wrap.innerHTML = `<div class="repbox safebox" role="dialog" aria-modal="true" aria-labelledby="safeh">
-    <h2 id="safeh">Before your first lesson</h2>
+    <h2 id="safeh">${(S.safe && S.safe.at) || (() => { try { return localStorage.getItem(SAFE_KEY); } catch (e) { return null; } })() ? 'We updated our terms' : 'Before your first lesson'}</h2>
     <p class="repsub">Leaf &amp; Spore teaches you what to look for. It doesn\u2019t identify mushrooms, and nothing in it means a mushroom is safe to eat. Some wild mushrooms can kill, and some of them look a lot like edible ones.</p>
     <label class="safeck"><input type="checkbox" id="safeok"><span>I understand Leaf &amp; Spore is for learning only. I\u2019ll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn\u2019t liable for it, as the <a href="../terms/" target="_blank" rel="noopener">terms of use</a> say.</span></label>
     <div class="repbtns"><button class="reset" id="safeno">Not now</button><button class="repgo" id="safego" disabled>I agree</button></div></div>`;
@@ -517,14 +519,14 @@ function safetyGate(then) {
   $('#safeno').onclick = close;
   $('#safeok').onchange = e => { $('#safego').disabled = !e.target.checked; };
   $('#safego').onclick = () => {
-    const s = { v: 1, at: Date.now() };
+    const s = { v: SAFE_V, at: Date.now() };
     try { localStorage.setItem(SAFE_KEY, JSON.stringify(s)); } catch (e) {}
     S.safe = s; save(); close(); then();
   };
   $('#safeok').focus();
 }
 function start(id) {
-  if (!S.safe) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
+  if (!safeOk(S.safe)) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
   if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
   LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
   if (window.lsT && !S.done[id]) { if (!doneAny()) lsT('lesson/first-start', LES.title); lsT('lesson/start/' + id, LES.title); }   // visitor stats (stats.js)

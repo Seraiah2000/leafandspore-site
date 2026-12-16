@@ -144,7 +144,7 @@ if (NEW) {
 const agreed = () => {
   if (!NEW) return true;
   if (!$('ok').checked) { $('agree').classList.add('need'); say('Please tick the box above first.', 'err'); $('ok').focus(); return false; }
-  try { if (!localStorage.getItem('ls_safety_v1')) localStorage.setItem('ls_safety_v1', JSON.stringify({ v: 1, at: Date.now() })); } catch (e) {}
+  try { const o = JSON.parse(localStorage.getItem('ls_safety_v1') || 'null'); if (!(o && o.at && (o.v || 1) >= 2)) localStorage.setItem('ls_safety_v1', JSON.stringify({ v: 2, at: Date.now() })); } catch (e) {}
   return true;
 };
 $('ok').onchange = () => { $('agree').classList.remove('need'); say(''); };
