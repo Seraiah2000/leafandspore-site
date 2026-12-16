@@ -77,7 +77,7 @@ footer{border-top:3px solid var(--ink)!important}
 .cover h1{font-size:clamp(44px,6.4vw,84px)!important;color:var(--cream)}
 .cover .eyebrow{color:var(--cream)!important}
 .cover .latin{font-style:italic;font-weight:600!important;color:#fff3e4;opacity:1!important}
-.cr{position:static!important;display:block;max-width:1160px;margin:0 auto;padding:10px 20px 0;text-align:right;color:#ffe1d4!important;font-size:12px!important}
+.cr{position:static!important;display:block;max-width:1160px;margin:0 auto;padding:10px 20px 0;text-align:right;color:#fff3ee!important;font-size:12px!important}
 .mo i{background:var(--red)!important;opacity:.35;border-radius:6px 6px 0 0}.mo.pk i{opacity:1}
 .mo b{border-top:2px solid var(--ink)!important}
 .row .peak b{color:var(--ink)!important}
