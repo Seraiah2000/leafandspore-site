@@ -42,7 +42,7 @@
     c.lkn = Math.max(a.lkn || 0, b.lkn || 0);
     c.nick = a.nick || b.nick; c.lb = 'lb' in a ? a.lb : b.lb;
     /* safety agreement: keep the earliest time it was accepted */
-    const sf = [a.safe, b.safe].filter(x => x && x.at).sort((x, y) => x.at - y.at)[0]; if (sf) c.safe = sf;
+    const sf = [a.safe, b.safe].filter(x => x && x.at).sort((x, y) => ((y.v || 1) - (x.v || 1)) || (x.at - y.at))[0]; if (sf) c.safe = sf;
     return c;
   };
   const mergeF = (a, b) => {
@@ -73,8 +73,9 @@
     if (other) { if (!mc) localStorage.removeItem(K); if (!mf) localStorage.removeItem(FK); }
     /* agreed at sign up on this device: goes into the account. Agreed on another device: not asked again here. */
     let ls = null; try { ls = JSON.parse(localStorage.getItem('ls_safety_v1')); } catch (e) {}
-    if (mc && ls && ls.at && !(mc.safe && mc.safe.at <= ls.at)) mc.safe = ls;
-    if (mc && mc.safe && !(ls && ls.at)) localStorage.setItem('ls_safety_v1', JSON.stringify(mc.safe));
+    const sv = x => (x && x.at) ? (x.v || 1) : 0;   /* newest terms version wins; within a version, the earliest agreement */
+    if (mc && ls && ls.at && (sv(ls) > sv(mc.safe) || (sv(ls) === sv(mc.safe) && !(mc.safe.at <= ls.at)))) mc.safe = ls;
+    if (mc && mc.safe && sv(mc.safe) > sv(ls)) localStorage.setItem('ls_safety_v1', JSON.stringify(mc.safe));
     if (mc) localStorage.setItem(K, JSON.stringify(mc));
     if (mf) localStorage.setItem(FK, JSON.stringify(mf));
     localStorage.setItem(UK, uid);

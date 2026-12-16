@@ -27,7 +27,9 @@ if (!S.best) S.best = S.streak || 0;
 /* Safety agreement: asked once before the first lesson (or at sign up). Kept on this device under its own key so
    "Reset progress" doesn't clear it, and copied into the course record so it saves to the account too. */
 const SAFE_KEY = 'ls_safety_v1';
-const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY)); if (s && s.at) return s; } catch (e) {} return null; };
+const SAFE_V = 2;   /* bump to ask everyone to agree again after an important change to the terms (v2: Dec 16 2026 terms) */
+const safeOk = s => !!(s && s.at && (s.v || 1) >= SAFE_V);
+const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY)); if (safeOk(s)) return s; } catch (e) {} return null; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
@@ -159,7 +161,7 @@ function home() {
   app.querySelectorAll('[data-you]').forEach(b => b.onclick = () => { tab = 'you'; sfx('flip'); home(); });
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
-  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
+  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail'), null, 'course-cards-tab'); b.querySelector('#cmem').focus(); };
   const fx = $('#fdx'); if (fx) fx.onclick = () => { S.fdx = Date.now(); save(); home(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   const tg = $('#twgo'); if (tg) tg.onclick = () => { sfx('ok'); startTwins(); };
@@ -512,7 +514,7 @@ function safetyGate(then) {
   const old = document.getElementById('safesheet'); if (old) old.remove();
   const wrap = document.createElement('div'); wrap.id = 'safesheet'; wrap.className = 'repwrap';
   wrap.innerHTML = `<div class="repbox safebox" role="dialog" aria-modal="true" aria-labelledby="safeh">
-    <h2 id="safeh">Before your first lesson</h2>
+    <h2 id="safeh">${(S.safe && S.safe.at) || (() => { try { return localStorage.getItem(SAFE_KEY); } catch (e) { return null; } })() ? 'We updated our terms' : 'Before your first lesson'}</h2>
     <p class="repsub">Leaf &amp; Spore teaches you what to look for. It doesn\u2019t identify mushrooms, and nothing in it means a mushroom is safe to eat. Some wild mushrooms can kill, and some of them look a lot like edible ones.</p>
     <label class="safeck"><input type="checkbox" id="safeok"><span>I understand Leaf &amp; Spore is for learning only. I\u2019ll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn\u2019t liable for it, as the <a href="../terms/" target="_blank" rel="noopener">terms of use</a> say.</span></label>
     <div class="repbtns"><button class="reset" id="safeno">Not now</button><button class="repgo" id="safego" disabled>I agree</button></div></div>`;
@@ -522,14 +524,14 @@ function safetyGate(then) {
   $('#safeno').onclick = close;
   $('#safeok').onchange = e => { $('#safego').disabled = !e.target.checked; };
   $('#safego').onclick = () => {
-    const s = { v: 1, at: Date.now() };
+    const s = { v: SAFE_V, at: Date.now() };
     try { localStorage.setItem(SAFE_KEY, JSON.stringify(s)); } catch (e) {}
     S.safe = s; save(); close(); then();
   };
   $('#safeok').focus();
 }
 function start(id) {
-  if (!S.safe) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
+  if (!safeOk(S.safe)) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
   if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
   LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
   if (window.lsT && !S.done[id]) { if (!doneAny()) lsT('lesson/first-start', LES.title); lsT('lesson/start/' + id, LES.title); }   // visitor stats (stats.js)
@@ -946,7 +948,8 @@ const STEPS = {
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
       <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
-    wireMail(el.querySelector('#cmail'));
+    if (el.querySelector('#cmail') && window.lsT) lsT('email-ask/course-after-lesson-' + got);   // visitor stats: how often the ask is shown
+    wireMail(el.querySelector('#cmail'), null, 'course-after-lesson-' + got);
     document.body.classList.add('celebrating');
     $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -965,7 +968,7 @@ function mailForm(light) {
     <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
     <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
 }
-function wireMail(cm, done) {
+function wireMail(cm, done, spot) {
   if (!cm) return;
   cm.addEventListener('submit', async e => {
     e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
@@ -976,7 +979,7 @@ function wireMail(cm, done) {
       body.append('email_address', em); body.append('fields[region]', r0.name);
       const r = await fetch(KIT_FORM, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
+      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); if (window.lsT) lsT('email/' + (spot || 'course') + '/' + r0.name); try { localStorage.setItem('ls_signup_region', r0.name); } catch (e) {} cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
       else msg.textContent = 'That didn’t go through. Try again in a minute.';
     } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
   });
