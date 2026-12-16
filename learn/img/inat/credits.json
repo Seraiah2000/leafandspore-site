@@ -9075,5 +9075,222 @@
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/119521703",
   "added": "2026-12-16 no-repeat pass"
+ },
+ "witches_butter_1.jpg": {
+  "key": "witches_butter",
+  "taxon": "Tremella mesenterica",
+  "by": "Hill Craddock",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333535428"
+ },
+ "witches_butter_2.jpg": {
+  "key": "witches_butter",
+  "taxon": "Tremella mesenterica",
+  "by": "Quinn Shemet",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/334169329"
+ },
+ "witches_butter_3.jpg": {
+  "key": "witches_butter",
+  "taxon": "Tremella mesenterica",
+  "by": "Ben Gruhot",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/334483894"
+ },
+ "witches_butter_4.jpg": {
+  "key": "witches_butter",
+  "taxon": "Tremella mesenterica",
+  "by": "Aaron Kreisberg",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333798435"
+ },
+ "scarlet_cup_1.jpg": {
+  "key": "scarlet_cup",
+  "taxon": "Sarcoscypha austriaca",
+  "by": "William J. Deml",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/342375578"
+ },
+ "scarlet_cup_2.jpg": {
+  "key": "scarlet_cup",
+  "taxon": "Sarcoscypha austriaca",
+  "by": "Crystella",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/344059221"
+ },
+ "scarlet_cup_3.jpg": {
+  "key": "scarlet_cup",
+  "taxon": "Sarcoscypha austriaca",
+  "by": "Hannah Jones",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/344329771"
+ },
+ "scarlet_cup_4.jpg": {
+  "key": "scarlet_cup",
+  "taxon": "Sarcoscypha austriaca",
+  "by": "Sierra Weir",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/345770926"
+ },
+ "orange_jelly_1.jpg": {
+  "key": "orange_jelly",
+  "taxon": "Dacrymyces chrysospermus",
+  "by": "Zac Peterson",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333991991"
+ },
+ "orange_jelly_2.jpg": {
+  "key": "orange_jelly",
+  "taxon": "Dacrymyces chrysospermus",
+  "by": "Shelby Lyn Sanders",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/340476126"
+ },
+ "orange_jelly_3.jpg": {
+  "key": "orange_jelly",
+  "taxon": "Dacrymyces chrysospermus",
+  "by": "Megan \u201cMoe\u201d Morelock",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333189667"
+ },
+ "golden_ear_1.jpg": {
+  "key": "golden_ear",
+  "taxon": "Naematelia aurantia",
+  "by": "harrier",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333406503"
+ },
+ "golden_ear_2.jpg": {
+  "key": "golden_ear",
+  "taxon": "Naematelia aurantia",
+  "by": "Timothy McNitt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/334699691"
+ },
+ "orange_peel_1.jpg": {
+  "key": "orange_peel",
+  "taxon": "Aleuria aurantia",
+  "by": "Hayes Valentine",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/401314169"
+ },
+ "orange_peel_2.jpg": {
+  "key": "orange_peel",
+  "taxon": "Aleuria aurantia",
+  "by": "Nina Grauley",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/412546182"
+ },
+ "orange_peel_3.jpg": {
+  "key": "orange_peel",
+  "taxon": "Aleuria aurantia",
+  "by": "reagan peschke",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333477557"
+ },
+ "stalked_scarlet_1.jpg": {
+  "key": "stalked_scarlet",
+  "taxon": "Sarcoscypha occidentalis",
+  "by": "Lydia Dexter",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/366139517"
+ },
+ "mica_cap_1.jpg": {
+  "key": "mica_cap",
+  "taxon": "Coprinellus micaceus",
+  "by": "Leora Fitz",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/347088516"
+ },
+ "mica_cap_2.jpg": {
+  "key": "mica_cap",
+  "taxon": "Coprinellus micaceus",
+  "by": "Brian C. Hunt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/347113578"
+ },
+ "mica_cap_3.jpg": {
+  "key": "mica_cap",
+  "taxon": "Coprinellus micaceus",
+  "by": "Maria Aghazarian",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/348150957"
+ },
+ "mica_cap_4.jpg": {
+  "key": "mica_cap",
+  "taxon": "Coprinellus micaceus",
+  "by": "Alex",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/339984186"
+ },
+ "brick_cap_1.jpg": {
+  "key": "brick_cap",
+  "taxon": "Hypholoma lateritium",
+  "by": "Michael Nerrie",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/400824521"
+ },
+ "brick_cap_2.jpg": {
+  "key": "brick_cap",
+  "taxon": "Hypholoma lateritium",
+  "by": "martin_livezey",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/412053942"
+ },
+ "brick_cap_3.jpg": {
+  "key": "brick_cap",
+  "taxon": "Hypholoma lateritium",
+  "by": "Deana Tempest Thomas",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/413628619"
+ },
+ "brick_cap_4.jpg": {
+  "key": "brick_cap",
+  "taxon": "Hypholoma lateritium",
+  "by": "Stena Lieb",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/395277381"
+ },
+ "sulphur_tuft_1.jpg": {
+  "key": "sulphur_tuft",
+  "taxon": "Hypholoma fasciculare",
+  "by": "Ryan Donnelly",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/334920801"
+ },
+ "sulphur_tuft_2.jpg": {
+  "key": "sulphur_tuft",
+  "taxon": "Hypholoma fasciculare",
+  "by": "jerryn",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/335500446"
+ },
+ "sulphur_tuft_3.jpg": {
+  "key": "sulphur_tuft",
+  "taxon": "Hypholoma fasciculare",
+  "by": "reagan peschke",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/336516126"
+ },
+ "sulphur_tuft_4.jpg": {
+  "key": "sulphur_tuft",
+  "taxon": "Hypholoma fasciculare",
+  "by": "Annette Herz",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/333554191"
+ },
+ "pale_brittlestem_1.jpg": {
+  "key": "pale_brittlestem",
+  "taxon": "Candolleomyces candolleanus",
+  "by": "reagan peschke",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/343038329"
+ },
+ "pale_brittlestem_2.jpg": {
+  "key": "pale_brittlestem",
+  "taxon": "Candolleomyces candolleanus",
+  "by": "Jacob Weston",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/366101667"
  }
 }
