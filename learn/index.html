@@ -1219,6 +1219,12 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 /* dark phones: the poster look is light only, so undo the old dark-mode tints */
 @media (prefers-color-scheme:dark){.msg b,.sheet.no .msg b{color:var(--cream)}.sp{color:var(--k)}.trait.red{color:var(--cream)}.res,.res.fail,.res.unsure{color:var(--k)}.jstamp{color:var(--red)}.jsea.ok,.jsea.off{color:var(--k)}}
 @media (min-width:900px){.sheet{padding-bottom:26px}}
+/* Dec 17 polish: lesson steps. Traits that aren't red flags are true, so they're set back, not crossed out; ticking a card no longer nudges the ones below; header icons share one line */
+.trait.meh{opacity:1;text-decoration:none;background:var(--tan);color:var(--brown);border-color:var(--brown);box-shadow:none}.trait.meh .fl{visibility:hidden}
+.rc .rd,.rc.on .rd{margin-top:0}.rc b+.rd,.rc.on b+.rd{margin-top:3px}
+.snd{display:grid;place-items:center}
+.dots[hidden]{display:none}
+@media (max-width:899px){.flip:only-child{flex-basis:100%}} /* one look-alike: the card takes the full width */
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,

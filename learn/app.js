@@ -594,9 +594,18 @@ function addXP(n, el) {
 const sheet = $('#sheet'), go = $('#go');
 function sheetState(kind, head, text, label, enabled = true) {
   sheet.className = 'sheet' + (kind ? ' ' + kind : '');
+  if (kind && /[a-z\u2019]$/i.test(head || '')) head += '.';   // every answer heading ends the same way
   $('#mh').innerHTML = escName(head); $('#mt').innerHTML = escName(text);
   $('#bico').innerHTML = `<use href="#i-${kind === 'no' ? 'no' : 'ok'}"/>`;
   go.textContent = label; go.disabled = !enabled;
+}
+/* after a tap, scroll just enough that the explanation isn't hidden behind the answer bar (short phones) */
+function keepSeen(el) {
+  requestAnimationFrame(() => {
+    if (!el || !el.isConnected) return;
+    const d = el.getBoundingClientRect().bottom + 16 - dock.getBoundingClientRect().top;
+    if (d > 0) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 }
 const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
 function right(head, text, el, pts = 10) {
@@ -635,7 +644,7 @@ const STEPS = {
   clues(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
     ${s.spots.map((h, i) => `<button class="dot" style="left:${h.x}%;top:${h.y}%" data-i="${i}" aria-label="Clue ${i + 1}"></button>`).join('')}</div>
-    <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the glowing spots.')}</p>`;
+    <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the yellow spots.')}</p>`;
     sheetState('', '', '', 'Continue', false);
     const seen = new Set();
     el.querySelectorAll('.dot').forEach(b => b.addEventListener('click', () => {
@@ -643,6 +652,7 @@ const STEPS = {
       el.querySelectorAll('.count i')[seen.size - 1].className = 'on';
       $('#ct').innerHTML = `<b style="color:var(--ink)">${esc(h.t)}.</b> ${esc(h.d)}`; addXP(5, b); buzz(15); sfx('ok');
       if (seen.size === s.spots.length) { rights++; tries++; sheetState('ok', s.done[0], s.done[1], 'Continue'); }
+      keepSeen($('#ct'));
     }));
   },
   meettree(el, s) { STEPS.clues(el, s); },
@@ -671,7 +681,7 @@ const STEPS = {
   lineup(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
     <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${escName(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${escName(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
-    <div class="dots" id="lud">${s.looks.map(() => '<i></i>').join('')}</div>`;
+    <div class="dots" id="lud"${s.looks.length > 1 ? '' : ' hidden'}>${s.looks.map(() => '<i></i>').join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     const seen = new Set();
     el.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
@@ -717,6 +727,7 @@ const STEPS = {
       if (f[1]) { b.classList.add('red'); found++; addXP(5, b); buzz(15); sfx('ok'); } else { b.classList.add('meh'); miss++; buzz([30, 40, 30]); sfx('no'); }
       $('#fx').innerHTML = `<b style="color:var(--ink)">${esc(f[0])}.</b> ${esc(f[2])}`;
       if (found === need) { tries++; if (!miss) rights++; sheetState('ok', s.done[0] || `That\u2019s all ${NUMW[need] || need}`, s.done[1], 'Continue'); }
+      keepSeen($('#fx'));
     }));
   },
   multi(el, s) {
