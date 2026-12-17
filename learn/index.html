@@ -1225,6 +1225,25 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .snd{display:grid;place-items:center}
 .dots[hidden]{display:none}
 @media (max-width:899px){.flip:only-child{flex-basis:100%}} /* one look-alike: the card takes the full width */
+/* Dec 17 polish, second part: sorting, season, tree picker, compare, put-in-order */
+.sheet.idle{display:none}
+.combo .fire{color:var(--red)}
+.drecap{list-style:none;margin:0;padding:0;border-top:2.5px solid var(--k)}
+.drecap li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--k);font-size:15.5px;line-height:1.35;color:var(--brown)}
+.drecap img{width:64px;height:64px;object-fit:cover;border:2px solid var(--k);border-radius:12px;display:block}
+.drecap b{display:block;color:var(--k)}.drecap em{display:block;font-style:normal;font-weight:700;color:var(--red)}
+.months.shown button.hit span{background:var(--ok)}
+.cmp .lab:last-of-type{color:var(--cream)}
+.ordw{min-height:1.4em;margin:0}
+@media (max-width:899px){
+  .pdeck{height:clamp(150px,calc(100dvh - 436px),350px)}
+  .step>.cmp{max-height:max(280px,calc(100dvh - 380px))}
+  .pick.trees:not(.multi){grid-template-columns:1fr;gap:12px}
+  .pick.trees:not(.multi) .opt{display:grid;grid-template-columns:minmax(0,58%) 1fr;align-items:center;gap:14px}
+  .pick.trees:not(.multi) .opt img{aspect-ratio:auto;height:clamp(84px,calc((100dvh - 376px)/3),170px)}
+  .pick.trees:not(.multi) .opt span{font-size:18px;padding:0 8px 0 0}
+}
+@media (min-width:900px){.hs-tip,.hs-tip.on{max-width:none;white-space:nowrap}}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,

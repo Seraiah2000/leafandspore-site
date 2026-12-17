@@ -642,7 +642,7 @@ const STEPS = {
     sheetState('', '', '', 'Start', true);
   },
   clues(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
     ${s.spots.map((h, i) => `<button class="dot" style="left:${h.x}%;top:${h.y}%" data-i="${i}" aria-label="Clue ${i + 1}"></button>`).join('')}</div>
     <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the yellow spots.')}</p>`;
     sheetState('', '', '', 'Continue', false);
@@ -657,7 +657,7 @@ const STEPS = {
   },
   meettree(el, s) { STEPS.clues(el, s); },
   reveal(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
     <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${escName(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     const seen = new Set();
@@ -668,7 +668,7 @@ const STEPS = {
     }));
   },
   pair(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub || '')}</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub || '')}</p>
     <div class="pick"><button class="opt" data-k="a"><img src="${s.a.img}" alt="Photo A"><span>A</span></button><button class="opt" data-k="b"><img src="${s.b.img}" alt="Photo B"><span>B</span></button></div>`;
     sheetState('', '', '', 'Check', false);
     let done = false;
@@ -679,7 +679,7 @@ const STEPS = {
     }));
   },
   lineup(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
     <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${escName(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${escName(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
     <div class="dots" id="lud"${s.looks.length > 1 ? '' : ' hidden'}>${s.looks.map(() => '<i></i>').join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
@@ -693,7 +693,7 @@ const STEPS = {
     }));
   },
   tap(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><div class="ph" id="jp" style="aspect-ratio:${s.ratio};cursor:crosshair"><img src="${s.img}" alt=""></div>`;
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><div class="ph" id="jp" style="aspect-ratio:${s.ratio};cursor:crosshair"><img src="${s.img}" alt=""></div>`;
     sheetState('', '', '', 'Check', false);
     let done = false; const z = s.zone, nz = s.near;
     $('#jp').addEventListener('click', e => {
@@ -705,7 +705,7 @@ const STEPS = {
     });
   },
   compare(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="cmp" id="cmp"><img src="${s.a.img}" alt="${esc(s.a.label)}"><img class="r" src="${s.b.img}" alt="${esc(s.b.label)}">
     <span class="ln"></span><span class="lab" style="left:12px">${esc(s.a.label)}</span><span class="lab" style="right:12px;background:var(--coraldk)">${esc(s.b.label)}</span>
     <input type="range" min="0" max="100" value="50" aria-label="Compare the two photos"></div><p class="muted">${esc(s.text)}</p>`;
@@ -715,7 +715,7 @@ const STEPS = {
   },
   flags(el, s) {
     const need = s.traits.filter(t => t[1]).length;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
     <p class="muted" id="fx" aria-live="polite">Tap a trait.</p>`;
@@ -734,7 +734,7 @@ const STEPS = {
     /* tap every answer that applies, then Check. opts: [{img?, name, ok}] */
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5), need = s.opts.filter(o => o.ok).length;
     const pics = s.opts.every(o => o.img);
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted" id="mhint">${esc(s.sub || `Tap every one that fits. There ${need === 1 ? 'is one' : 'are ' + (NUMW[need] || need)}.`)}</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted" id="mhint">${esc(s.sub || `Tap every one that fits. There ${need === 1 ? 'is one' : 'are ' + (NUMW[need] || need)}.`)}</p>
     <div class="${pics ? 'pick trees multi' : 'ans multi'}">${order.map(i => { const o = s.opts[i]; return pics
       ? `<button class="opt" data-i="${i}" aria-pressed="false"><img src="${o.img}" alt=""><span>${esc(o.name)}</span><i class="mk" aria-hidden="true">✓</i></button>`
       : `<button class="an" data-i="${i}" aria-pressed="false">${esc(o.name)}<i class="mk" aria-hidden="true">✓</i></button>`; }).join('')}</div>`;
@@ -758,7 +758,7 @@ const STEPS = {
   tf(el, s) {
     /* a run of statements, each answered with one of two labels. items: [[text, 1|0, why]] */
     const A = s.labels || ['True', 'Myth']; let i = 0, misses = 0;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="tfcard" id="tfc" aria-live="polite"></div><p class="tfwhy" id="tfw" aria-live="polite"></p>
     <div class="tfrow"><button class="an tfb" data-a="1">${esc(A[0])}</button><button class="an tfb" data-a="0">${esc(A[1])}</button></div>
     <p class="muted" id="tfl" style="text-align:center"></p>`;
@@ -787,8 +787,8 @@ const STEPS = {
     /* tap the steps in the right order. items are given in the correct order. */
     const order = s.items.map((o, i) => i).sort(() => Math.random() - .5); let k = 0, misses = 0;
     if (order.every((v, i) => v === i)) order.reverse();
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">${esc(s.sub || 'Tap them in order, first to last.')}</p>
-    <ol class="ordone" id="ordone"></ol><div class="ordpool">${order.map(i => `<button class="an ordb" data-i="${i}">${esc(s.items[i][0])}</button>`).join('')}</div><p class="tfwhy" id="ordw" aria-live="polite"></p>`;
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub || 'Tap them in order, first to last.')}</p>
+    <ol class="ordone" id="ordone"></ol><p class="tfwhy ordw" id="ordw" aria-live="polite"></p><div class="ordpool">${order.map(i => `<button class="an ordb" data-i="${i}">${esc(s.items[i][0])}</button>`).join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     el.querySelectorAll('.ordb').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i;
@@ -799,7 +799,7 @@ const STEPS = {
   },
   meet(el, s) {
     /* get to know one tree: a strip of photos (leaf, bark, whole tree), then its tells to tick off */
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.latin ? `<p class="mlatin">${esc(s.latin)}</p>` : ''}
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${s.latin ? `<p class="mlatin">${esc(s.latin)}</p>` : ''}
     <div class="mstrip" tabindex="0" aria-label="Photos of ${esc(s.h)}. Swipe for more.">${s.photos.map(p => `<figure><img src="${p.img}" alt="${esc(s.h)}${p.cap ? ': ' + esc(p.cap.toLowerCase()) : ''}">${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}</figure>`).join('')}</div>
     ${s.photos.length > 1 ? `<p class="mswipe">Swipe for ${s.photos.length - 1} more photo${s.photos.length > 2 ? 's' : ''}.</p>` : ''}
     <p class="muted">Read each tell, then tap to tick it.</p>
@@ -815,7 +815,7 @@ const STEPS = {
   season(el, s) {
     const M = s.months, max = Math.max(...M.map(m => m[1])), total = M.reduce((a, m) => a + m[1], 0);
     const full = m => MONTH_FULL[MON.indexOf(m)] || m;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2><p class="muted">Tap your guess.</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">Tap your guess.</p>
     <div class="months" id="mo">${M.map((m, i) => `<button data-i="${i}" aria-label="${m[0]}"><span></span>${m[0][0]}</button>`).join('')}</div>
     <p class="small muted" id="src" hidden>${total.toLocaleString()} ${esc(s.src)}</p>`;
     sheetState('', '', '', 'Check', false);
@@ -826,19 +826,22 @@ const STEPS = {
       $('#mo').classList.add('shown'); el.querySelectorAll('#mo span').forEach((sp, k) => sp.style.height = Math.max(6, M[k][1] / max * 170) + 'px');
       el.querySelectorAll('#mo button').forEach((bb, k) => bb.setAttribute('aria-label', `${full(M[k][0])}: ${M[k][1]} records`));
       $('#src').hidden = false;
+      if (s.ok.includes(i)) b.classList.add('hit');
       if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${full(M[i][0])}: ${M[i][1].toLocaleString()} records.`, b, 10);
       else { wrong('Not quite', `${full(M[i][0])} had ${M[i][1].toLocaleString()} records. ${s.wrong}`); onGo = null; }
+      keepSeen($('#src'));
     }));
   },
   tree(el, s) {
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="pick trees">${s.opts.map((t, i) => `<button class="opt" data-ok="${t.ok}" data-i="${i}"><img src="${t.img}" alt="${s.names === false ? 'Photo ' + 'ABC'[i] : ''}"><span>${s.names === false ? 'ABC'[i] : esc(t.name)}</span></button>`).join('')}</div>`;
     sheetState('', '', '', 'Check', false);
     let done = false;
     el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
       if (done) return;
       if (b.dataset.ok === '1') { done = true; b.classList.add('right'); if (s.names === false) el.querySelectorAll('.opt').forEach(o => o.querySelector('span').textContent = s.opts[o.dataset.i].name); right(s.right[0], s.right[1], b, 10); }
-      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); if (s.names === false) b.querySelector('span').textContent = s.opts[b.dataset.i].name; wrong('Not this one', s.wrong); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); const o = s.opts[b.dataset.i]; if (s.names === false) b.querySelector('span').textContent = o.name; wrong(s.names === false ? o.name : 'Not this one', s.wrong); }
+      keepSeen(b);
     }));
   },
   twin(el, s) {
@@ -876,7 +879,7 @@ const STEPS = {
   },
   quiz(el, s) {
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5);
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
     <div class="ans">${order.map(i => `<button class="an" data-i="${i}">${escName(s.opts[i])}</button>`).join('')}</div>`;
     sheetState('', '', '', 'Check', false);
     let done = false;
@@ -888,26 +891,35 @@ const STEPS = {
   },
   swipe(el, s) {
     const DECK = s.deck; let i = 0, combo = 0, best = 0, misses = 0;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="pdeck" id="pdeck"></div><p class="combo" id="combo" aria-live="polite"></p>
     <div class="round"><button class="rb nope" data-a="0" aria-label="No"><svg><use href="#i-no"/></svg></button><span class="left" id="left">${DECK.length} left</span><button class="rb yes" data-a="1" aria-label="Yes"><svg><use href="#i-ok"/></svg></button></div>`;
-    sheetState('', '', '', 'Continue', false);
-    const deck = $('#pdeck');
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // nothing to continue to yet, so the photo gets the room
+    const deck = $('#pdeck'), missed = new Set();
     const deal = () => {
       deck.innerHTML = DECK.slice(i, i + 3).reverse().map((d, k, arr) => `<div class="pcard" style="--d:${arr.length - 1 - k}"><img src="${d[0]}" alt="Photo ${i + arr.length - k} of ${DECK.length}" draggable="false"><span class="stamp s-yes">${esc(s.label)}</span><span class="stamp s-no">${esc(s.nolabel || 'NOPE')}</span></div>`).join('');
       const top = deck.lastElementChild; if (top) drag(top);
       $('#left').textContent = (DECK.length - i) + ' left';
+    };
+    /* when the deck is empty: every photo again with its line, the missed ones marked. Photos that share a line share a row. */
+    const recap = () => {
+      const rows = new Map(); DECK.forEach(d => { const r = rows.get(d[2]) || rows.set(d[2], []).get(d[2]); r.push(d); });
+      const line = t => { const m = /^([^:]{3,40}): (.+)$/.exec(t); return m ? `<b>${escName(m[1])}</b> ${escName(m[2].charAt(0).toUpperCase() + m[2].slice(1))}` : escName(t); };
+      el.querySelector('h2').textContent = 'What you sorted'; deck.remove(); $('#combo').remove(); el.querySelector('.round').remove();
+      const ul = document.createElement('ul'); ul.className = 'drecap';
+      ul.innerHTML = [...rows].map(([t, ds]) => { const miss = ds.filter(d => missed.has(d)); return `<li><img src="${(miss[0] || ds[0])[0]}" alt=""><span>${line(t)}${miss.length ? '<em>Missed</em>' : ''}</span></li>`; }).join('');
+      el.append(ul); window.scrollTo(0, 0);
     };
     const answer = (a, card) => {
       if (i >= DECK.length) return; card = card || deck.lastElementChild; const d = DECK[i];
       if (a === d[1]) {
         combo++; best = Math.max(best, combo); i++; addXP(5, card); buzz(15); sfx(combo >= 3 ? 'combo' : 'ok');
         if (card.previousElementSibling) card.previousElementSibling.classList.add('next'); card.style.transition = 'transform .4s, opacity .4s'; card.style.transform = `translateX(${a ? 140 : -140}%) rotate(${a ? 22 : -22}deg)`; card.style.opacity = 0;
-        $('#combo').innerHTML = (combo >= 3 ? `<span class="fire">${combo} in a row</span> ` : '') + `<span class="muted">${esc(d[2])}</span>`;
-        setTimeout(() => { if (!deck.isConnected) return; /* left the step before the card flew off */ if (i < DECK.length) deal(); else { deck.innerHTML = '<p class="done">All sorted.</p>'; $('#left').textContent = '0 left'; tries++; if (!misses) rights++;
-          sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, $('#combo')); } }, 320);
+        $('#combo').innerHTML = (combo >= 3 ? `<span class="fire">${combo} in a row.</span> ` : '') + `<span class="muted">${esc(d[2])}</span>`;
+        setTimeout(() => { if (!deck.isConnected) return; /* left the step before the card flew off */ if (i < DECK.length) deal(); else { recap(); tries++; if (!misses) rights++;
+          sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, el.querySelector('h2')); } }, 320);
       } else {
-        combo = 0; misses++; buzz([30, 40, 30]); sfx('no');
+        combo = 0; misses++; missed.add(d); buzz([30, 40, 30]); sfx('no');
         $('#combo').innerHTML = `<span style="color:var(--coral)">${s.msg ? s.msg[d[1] ? 0 : 1] : d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.'}</span> <span class="muted">${esc(d[2])}</span>`;
         card.style.transition = 'transform .3s'; card.style.transform = ''; card.querySelectorAll('.stamp').forEach(t => t.style.opacity = 0);
         card.animate([{ transform: 'translateX(-10px) rotate(-2deg)' }, { transform: 'translateX(10px) rotate(2deg)' }, { transform: 'none' }], { duration: 320 });
