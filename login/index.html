@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log in · Leaf &amp; Spore</title>
 <meta name="description" content="Log in to Leaf &amp; Spore to save your course progress, cards and field journal across your devices.">
-<meta name="theme-color" content="#f8f6f1">
+<meta name="theme-color" content="#f4ecdc">
 <link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="../favicon.png?v=3" type="image/png">
 <link rel="preload" href="../fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -72,6 +72,26 @@ html.ls-new .agree{display:grid}
 <meta name="robots" content="noindex">
 <script src="/stats.js" defer></script>
 <link rel="stylesheet" href="/poster.css?v=1">
+<style>
+/* Dec 17 polish: one left edge, sticker without the empty space around it, messages next to what they're about */
+.card{padding:28px 26px 26px}
+.card .hstk{width:124px;height:74px;object-fit:cover;margin:0 0 16px -4px;filter:drop-shadow(3px 4px 0 #1d1714)}
+h1,.sub,.sent,.how,.swap,.fine,#msg,#msg2{text-align:left}
+h1{font-size:36px;margin-bottom:12px;text-wrap:balance}.sent h2{font-size:32px}
+.sub{line-height:1.5}.sub,.how,.fine{text-wrap:pretty}
+#sent-to{color:var(--ink);overflow-wrap:anywhere}
+.agree{background:var(--paper);border-radius:14px;margin-bottom:16px}
+.agree input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2.5px solid var(--ink);border-radius:7px;background:var(--cream);cursor:pointer}
+.agree input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.500 10.500l3.800 3.800 7.200-8.300' fill='none' stroke='%23fbf3e2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.agree.need{border-color:var(--red)}.agree.need input{border-color:var(--red)}
+.m{margin:-4px 0 16px;font-size:15px;font-weight:700;color:#b3301d}.m:empty{margin:0}
+#msg.err,#msg2.err{font-weight:700;color:#b3301d}
+input[type=email]::placeholder,input[type=tel]::placeholder,input#cd::placeholder{color:var(--muted);opacity:1}
+.how{margin-top:14px}.alt{margin:6px 0 0}.other{padding:0}
+.swap{margin-top:16px}
+.fine{margin-top:20px;padding-top:16px;border-top:2px solid var(--ink)}
+@media(max-width:360px){.card{padding:24px 20px 22px}h1{font-size:32px}.sent h2{font-size:29px}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="../"><img src="../mark.png" alt="" width="128" height="128">Leaf &amp; Spore</a><a class="back" href="../">Back to the site</a></header>
@@ -81,7 +101,8 @@ html.ls-new .agree{display:grid}
       <img class="hstk" src="../stk/chanterelle.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
       <h1 id="h1">Welcome back</h1>
       <p class="sub" id="sub">Log in to pick up your lessons, cards and journal on any device.</p>
-      <label class="agree" id="agree"><input type="checkbox" id="ok"><span>I understand Leaf &amp; Spore is for learning only. It doesn't identify mushrooms, and nothing in it means a mushroom is safe to eat. I'll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn't liable for it, as the <a href="../terms/">terms of use</a> say.</span></label>
+      <label class="agree" id="agree"><input type="checkbox" id="ok"><span>I understand Leaf &amp; Spore is for learning only. It doesn’t identify mushrooms, and nothing in it means a mushroom is safe to eat. I’ll have every find checked in person by someone qualified before I eat it. What I pick and eat is my own decision and risk, and BeanChair LLC isn’t liable for it, as the <a href="../terms/">terms of use</a> say.</span></label>
+      <p id="msga" class="m" role="status" aria-live="polite"></p>
       <div class="prov">
       <button class="btn google" id="google" type="button">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#e0921e" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#ff3d00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#56a559" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
@@ -101,14 +122,14 @@ html.ls-new .agree{display:grid}
         <input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-0123">
         <button class="btn go" id="pgo" type="submit">Text me a code</button>
       </form>
-      <button class="other alt" id="usephone" type="button">Use a phone number instead</button>
-      <p class="how" id="how">No password needed. The email has a code too, in case the link doesn’t work.</p>
       <p id="msg" role="status" aria-live="polite"></p>
+      <p class="how" id="how">No password needed. The email has a code too, in case the link doesn’t work.</p>
+      <button class="other alt" id="usephone" type="button">Use a phone number instead</button>
       <p class="swap" id="swap">New here? <a href="./?new">Create an account</a></p>
     </div>
     <div class="sent" id="sent-view">
       <h2 id="sent-h">Check your email</h2>
-      <p class="sub"><span id="sent-a">We sent a link to</span> <b id="sent-to"></b>. <span id="sent-b">Tap it on this device and you're in. It can take a minute, and it might land in your spam or promotions folder.</span></p>
+      <p class="sub"><span id="sent-a">We sent a link to</span> <b id="sent-to"></b>. <span id="sent-b">Tap it on this device and you’re in. It can take a minute, and it might land in your spam or promotions folder.</span></p>
       <form class="code" id="cf" novalidate>
         <label for="cd" id="cdl">Or type the code from the email</label>
         <input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
@@ -135,7 +156,7 @@ const NEW = /[?&](new|signup)\b/.test(location.search);
 if (NEW) {
   document.documentElement.classList.add('ls-new'); document.title = 'Sign up · Leaf & Spore';
   $('h1').textContent = 'Create your account';
-  $('sub').textContent = 'It’s free. Your lessons, cards and journal save to your account and follow you to any device.';
+  $('sub').textContent = 'Save your lessons, cards and journal, and open them on any device.';
   $('go').textContent = 'Email me a sign-up link';
   $('how').textContent = 'No password needed. The email has a code too, in case the link doesn’t work.';
   $('swap').innerHTML = 'Already have an account? <a href="./">Log in</a>';
@@ -143,11 +164,11 @@ if (NEW) {
 /* sign up: the safety agreement has to be ticked before any of the buttons work */
 const agreed = () => {
   if (!NEW) return true;
-  if (!$('ok').checked) { $('agree').classList.add('need'); say('Please tick the box above first.', 'err'); $('ok').focus(); return false; }
+  if (!$('ok').checked) { $('agree').classList.add('need'); say(''); $('msga').textContent = 'Please read this and tick the box first.'; $('ok').focus(); return false; }
   try { const o = JSON.parse(localStorage.getItem('ls_safety_v1') || 'null'); if (!(o && o.at && (o.v || 1) >= 2)) localStorage.setItem('ls_safety_v1', JSON.stringify({ v: 2, at: Date.now() })); } catch (e) {}
   return true;
 };
-$('ok').onchange = () => { $('agree').classList.remove('need'); say(''); };
+$('ok').onchange = () => { $('agree').classList.remove('need'); $('msga').textContent = ''; say(''); };
 let sb = null, sentTo = '', via = 'email';
 if (SUPABASE_URL && SUPABASE_ANON_KEY) {
   try {
@@ -161,13 +182,13 @@ if (SUPABASE_URL && SUPABASE_ANON_KEY) {
     if (data.session) location.replace(AFTER_LOGIN);
   } catch (e) { sb = null; }
 }
-const notReady = () => say('Accounts aren\'t switched on yet. For now your progress saves on this phone.', 'err');
+const notReady = () => say('This page didn’t finish loading. Check your connection, then reload it.', 'err');
 const oauth = provider => async () => {
   if (!agreed()) return;
   if (!sb) return notReady();
   if (window.lsT) lsT('account/try/' + provider);
   const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: AFTER_LOGIN } });
-  if (error) say('That didn\'t work. Please try again, or use your email instead.', 'err');
+  if (error) say('That didn’t work. Try again, or use your email instead.', 'err');
 };
 $('google').onclick = oauth('google'); $('apple').onclick = oauth('apple');
 const showSent = () => {
@@ -182,13 +203,13 @@ const showSent = () => {
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const em = $('em').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('Please enter a valid email address.', 'err'); $('em').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('That email address doesn’t look right.', 'err'); $('em').focus(); return; }
   if (!agreed()) return;
   if (!sb) return notReady();
   $('go').disabled = true; say('Sending…');
   const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: AFTER_LOGIN } });
   $('go').disabled = false;
-  if (error) { say('That didn\'t go through. Please try again in a minute.', 'err'); return; }
+  if (error) { say('That didn’t go through. Check your connection and try again in a minute.', 'err'); return; }
   via = 'email'; sentTo = em; showSent(); if (window.lsT) lsT('account/try/email');
 });
 /* phone: a code by text. US numbers can be typed without the +1. */
@@ -210,7 +231,7 @@ $('pf').addEventListener('submit', async e => {
   $('pgo').disabled = true; say('Sending…');
   const { error } = await sb.auth.signInWithOtp({ phone: ph });
   $('pgo').disabled = false;
-  if (error) { say('That didn\'t go through. Check the number, or use your email instead.', 'err'); return; }
+  if (error) { say('That didn’t go through. Check the number, or use your email instead.', 'err'); return; }
   via = 'phone'; sentTo = ph; showSent(); if (window.lsT) lsT('account/try/phone');
 });
 /* the code works where the link can't: an installed app, or mail opened on another device */
