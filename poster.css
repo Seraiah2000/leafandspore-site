@@ -146,3 +146,8 @@ main:has(>h1+.date)>h2{font-size:26px!important;line-height:1.1!important;margin
 main:has(>h1+.date) ul{padding-left:20px;margin:0 0 12px}
 main:has(>h1+.date) li{margin-bottom:8px}
 main:has(>h1+.date) :is(p,li){text-wrap:pretty}
+
+/* Dec 17 qa: month charts. The month name took its room out of the tallest bars, so every bar over about 80% drew the same height. The bars now scale inside the space above the names. */
+.strip .mo{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+.strip .mo i{align-self:end}
+.card .strip{height:66px}

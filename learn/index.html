@@ -1231,7 +1231,7 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .drecap{list-style:none;margin:0;padding:0;border-top:2.5px solid var(--k)}
 .drecap li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--k);font-size:15.5px;line-height:1.35;color:var(--brown)}
 .drecap img{width:64px;height:64px;object-fit:cover;border:2px solid var(--k);border-radius:12px;display:block}
-.drecap b{display:block;color:var(--k)}.drecap em{display:block;font-style:normal;font-weight:700;color:var(--red)}
+.drecap b{display:block;color:var(--k)}.drecap em{display:block;font-style:normal;font-weight:700;color:#b02e17}
 .months.shown button.hit span{background:var(--ok)}
 .cmp .lab:last-of-type{color:var(--cream)}
 .ordw{min-height:1.4em;margin:0}
@@ -1244,6 +1244,10 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
   .pick.trees:not(.multi) .opt span{font-size:18px;padding:0 8px 0 0}
 }
 @media (min-width:900px){.hs-tip,.hs-tip.on{max-width:none;white-space:nowrap}}
+/* Dec 17 qa: in "tap every one that fits" steps a right answer kept the yellow of a tapped one under its cream text, so it couldn't be read; photos in that grid start at the top of their card */
+.multi button.sel.right{background:var(--ok);color:var(--cream)}
+.pick.trees.multi .opt{display:flex;flex-direction:column;justify-content:flex-start}
+@media (max-width:360px){.pick.trees.multi .opt{padding-left:5px;padding-right:5px}.pick.trees.multi .opt span{padding:8px 1px 8px 2px;font-size:12.5px;letter-spacing:-.015em}.pick.trees:not(.multi) .opt span{font-size:16.5px}}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,
