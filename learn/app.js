@@ -1193,12 +1193,14 @@ const photoBtns = () => `<label class="fbtn">Take a photo<input type="file" acce
 function shrink(file) {
   return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 420 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); }; im.onerror = () => res(null); im.src = r.result; }; r.onerror = () => res(null); r.readAsDataURL(file); });
 }
+/* "on the Pacific Coast", "in the Southwest" */
+const rgIn = n => (/Coast$/.test(n) ? 'on the ' : 'in the ') + n;
 function fieldCheck(id, photo0) {
   const l = L[id], ref = (l.steps.find(s => s.t === 'clues') || {}).img || l.hero, w = whereOf(id), sn = seasonNow(id), rg = regionOf(S.region).name;
   /* the species' own checks, then one about the spot, worded for the learner's region */
-  const checks = [...checksOf(l), ...(w.where ? [`Where it grows in the ${rg}: ${w.where.toLowerCase()}. Does that fit where yours is?${w.detail ? '|' + w.detail : ''}`] : [])];
+  const checks = [...checksOf(l), ...(w.where ? [`Where it grows ${rgIn(rg)}: ${w.where.toLowerCase()}. Does that fit where yours is?${w.detail ? '|' + w.detail : ''}`] : [])];
   const ans = [], photos = []; let main = photo0 || null, k = photo0 ? 0 : -1;
-  const seaNote = !sn ? '' : sn.when === 'peak' ? `<p class="jsea ok">In season now in the ${esc(rg)}.</p>` : sn.when === 'edge' ? `<p class="jsea">Early or late for the ${esc(rg)}. Most records: ${monthSpan(sn.peak)}.</p>` : `<p class="jsea off">Unusual for ${MONTH_FULL[new Date().getMonth()]} in the ${esc(rg)}. Most records: ${monthSpan(sn.peak)}. Take extra care.</p>`;
+  const seaNote = !sn ? '' : sn.when === 'peak' ? `<p class="jsea ok">In season now ${esc(rgIn(rg))}.</p>` : sn.when === 'edge' ? `<p class="jsea">Early or late ${esc(rgIn(rg))}. Most records: ${monthSpan(sn.peak)}.</p>` : `<p class="jsea off">Unusual for ${MONTH_FULL[new Date().getMonth()]} ${esc(rgIn(rg))}. Most records: ${monthSpan(sn.peak)}. Take extra care.</p>`;
   app.classList.remove('home'); dock.hidden = false; document.body.classList.remove('celebrating');
   const U = unitOf(id); document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
   app.innerHTML = `<div class="top"><button class="x" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
@@ -1209,15 +1211,15 @@ function fieldCheck(id, photo0) {
     const st = $('#stage'); st.innerHTML = ''; const el = document.createElement('section'); el.className = 'step'; st.append(el);
     if (k < 0) {
       /* first, the learner's own photo of the find: the journal stamp needs it */
-      el.innerHTML = `<p class="kicker">${esc(l.title)} · Your find</p><h2 class="fq">Snap your find</h2>
+      el.innerHTML = `<p class="kicker">${esc(l.title)}</p><h2 class="fq">Snap your find</h2>
         <p class="muted" style="margin:0 0 12px">Get the underside and the base of the stem in the shot if you can. Your photo goes on its page in your journal.</p>
-        <div class="jshot">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns()}${seaNote}
+        <div class="jshot${main ? '' : ' empty'}">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns()}${seaNote}
         <button class="reset jjust" id="jnoph">Go on without a photo (no journal stamp)</button>`;
       wirePhotos(el, p => { main = p; sfx('ok'); show(); });
       $('#jnoph').onclick = () => { main = null; k = 0; show(); };
       dock.hidden = false; sheetState('', '', '', main ? 'Run the checks' : 'Add a photo first', !!main); onGo = () => { k = 0; show(); };
     } else if (k < checks.length) {
-      el.innerHTML = `${k === 0 && photo0 ? seaNote : ''}<p class="kicker">${esc(l.title)} · Check ${k + 1} of ${checks.length}</p><h2 class="fq">${esc(checks[k].split('|')[0])}</h2>${checks[k].includes('|') ? `<p class="muted jdet">${esc(checks[k].split('|')[1])}</p>` : ''}
+      el.innerHTML = `${k === 0 && photo0 ? seaNote : ''}<p class="kicker">${esc(l.title)}, check ${k + 1} of ${checks.length}</p><h2 class="fq${checks[k].split('|')[0].length > 70 ? ' long' : ''}">${esc(checks[k].split('|')[0])}</h2>${checks[k].includes('|') ? `<p class="muted jdet">${esc(checks[k].split('|')[1])}</p>` : ''}
         <div class="fcmp"><figure><img src="${ref}" alt=""><figcaption>From the lesson</figcaption></figure>
         ${photos[k] || main ? `<label class="fslot"><img src="${photos[k] || main}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label>`
           : `<div class="fslot fpick"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>
@@ -1237,7 +1239,7 @@ ${photoBtns()}</div>`}</div>
       const nw = NUMW[checks.length] || checks.length, nth = i => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'][i] || `number ${i + 1}`;
       const head = res === 'pass' ? `It passed all ${nw} checks` : res === 'fail' ? 'Leave it' : 'Not sure counts as no';
       const body = res === 'pass' ? 'That’s a good sign, not a green light. Get your first finds of any kind confirmed in person, at a mycological society ID table, before eating any.'
-        : res === 'fail' ? `The ${nth(failAt)} check didn’t match: “${checks[failAt].split('|')[0]}” Walking away is the right call.`
+        : res === 'fail' ? `The ${nth(failAt)} check didn’t match: “${checks[failAt].split('|')[0]}”`
         : `You weren’t sure about the ${nth(failAt)} check. Leave it, or take photos to an ID table and ask.`;
       el.innerHTML = (obs ? `<div class="fres pass jobs"><div class="jpbig sm"><img src="${shot}" alt="Your photo"><span class="jstamp big">Observed</span></div>
         <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
@@ -1247,7 +1249,7 @@ ${photoBtns()}</div>`}</div>
         ${!obs && photos.filter(Boolean).length ? `<div class="fthumbs">${photos.filter(Boolean).map(p => `<img src="${p}" alt="Your photo">`).join('')}</div>` : ''}
         <label class="pv ftog"><input type="checkbox" id="fprint"> <span><b>I took a spore print</b><br><small>What color it is helps an expert check it.</small></span></label>
         <label class="pv ftog"><input type="checkbox" id="floc"> <span><b>Save a rough location</b><br><small>Rounded to about a kilometer. Stays on this phone.</small></span></label>
-        <p class="fnote">Poison Control: 1-800-222-1222</p>`;
+        <p class="fnote fpc">Poison Control: <a href="tel:18002221222">1-800-222-1222</a></p>`;
       sheetState('ok', res === 'pass' ? 'Every check done' : 'Good call', obs ? 'Your photo goes on its journal page.' : res === 'pass' ? 'It goes in your finds with the result.' : 'It goes in your finds, marked “left it.”', obs ? 'Stamp it' : 'Save find', true);
       onGo = async () => {
         const wasNew = obs && !stampOf(id);
