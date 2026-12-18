@@ -15,6 +15,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 /* names: keep hyphenated words whole at line ends (no "jack-o’-" / "lantern" split) */
 const escName = s => esc(s).replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+/* lesson names inside a sentence: "The golden rules, how mushrooms live and myths that poison people" */
+const lcName = t => /^(Pacific|Western|Eastern|American|Caesar’s|Smith’s|Zeller’s|Douglas|Hygrophorus)\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+const nameList = a => { const x = andList(a.map(t => lcName(t).replace(' head and comb', ' head or comb'))); return x.charAt(0).toUpperCase() + x.slice(1); };
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const KEY = 'ls_course_v1';
 /* Preview mode (every lesson open) is for drafting only: available off leafandspore.com, or with ?preview in the address */
@@ -298,7 +301,7 @@ function startReview() {
   due.forEach(id => shuf(L[id].steps.filter(x => x.t === 'quiz')).slice(0, due.length < 3 ? 2 : 1).forEach(q => qs.push({ ...q, src: id, kicker: L[id].title })));
   const sw = L[due[0]].steps.find(x => x.t === 'swipe');
   const steps = [{ t: 'intro' }, ...shuf(qs).slice(0, 5), ...(sw ? [{ ...sw, src: due[0] }] : []), { t: 'finish' }];
-  L.__review = { id: '__review', title: 'Daily review', latin: andList(due.map(id => L[id].title)), level: 'Review', kind: 'review', chips: [`${steps.length - 2} questions`, '', ''],
+  L.__review = { id: '__review', title: 'Daily review', latin: nameList(due.map(id => L[id].title)), level: 'Review', kind: 'review', chips: [`${steps.length - 2} questions`, '', ''],
     blurb: 'A few questions from lessons you did a while ago, so they stick. About two minutes.', fan: due.slice(0, 3).map(id => L[id].stk || L[id].round || L[id].hero), steps, credits: [], due };
   MISSED = new Set(); start('__review');
 }
@@ -312,7 +315,7 @@ function reviewFinish(el) {
   el.innerHTML = `<div class="celebrate"><div class="confetti" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Review done</div>
     <div class="artwrap"><span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span></div>
     <div class="cname">${again.length ? 'Worth another look' : 'Still sharp'}</div>
-    <p class="cwhere">${kept.length ? `${esc(andList(kept.map(id => L[id].title)))}: next review in a few days.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow: ${esc(andList(again.map(id => L[id].title)))}.` : ''}</p>
+    <p class="cwhere">${kept.length ? `Back in a few days:${kept.map(id => `<br>${escName(L[id].title)}`).join('')}` : ''}${again.length ? `${kept.length ? '<br><br>' : ''}Back tomorrow:${again.map(id => `<br>${escName(L[id].title)}`).join('')}` : ''}</p>
     <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}</div></div>`;
   document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
   sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
@@ -351,7 +354,7 @@ function startTwins() {
   const shuf = a => a.map(x => [Math.random(), x]).sort((p, r) => p[0] - r[0]).map(x => x[1]);
   const steps = [{ t: 'intro' }, ...shuf(cards).map((c, i) => ({ t: 'twin', c, mode: i % 2 ? 'photo' : 'name', show: Math.random() < .5 ? 'sp' : 'tw', n: i + 1, of: cards.length })), { t: 'finish' }];
   const fan = [...new Set(cards.map(c => c.stk))].slice(0, 3);
-  L.__twins = { id: '__twins', title: 'Look-alike review', latin: andList([...new Set(cards.map(c => c.sp))]), level: 'Review', kind: 'twins', chips: [`${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`, '', ''],
+  L.__twins = { id: '__twins', title: 'Look-alike review', latin: nameList([...new Set(cards.map(c => c.sp))]), level: 'Review', kind: 'twins', chips: [`${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`, '', ''],
     blurb: 'Each card is a mushroom from your lessons and the dangerous one it gets mistaken for. Tell them apart, and the ones you miss come back sooner.', fan, steps, credits: [], cards };
   TRES = {}; TRETRY = new Set(); start('__twins');
 }
@@ -635,8 +638,8 @@ const STEPS = {
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
-    <p class="kicker" style="text-align:center">${esc(U.title)}${LES.kind === 'find' || (LES.kind === 'review' && LES.id !== '__review') ? '' : ' · ' + (LES.kind === 'skill' ? 'Skill lesson' : LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : 'Lesson ' + (here + 1))}</p>
-    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin">${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
+    <p class="kicker" style="text-align:center">${LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'twins' ? `${String(NUMW[twinCap()] || twinCap()).replace(/^./, c => c.toUpperCase())} cards a day` : esc(U.title)}${LES.id === '__review' || LES.kind === 'twins' || LES.kind === 'find' || (LES.kind === 'review' && LES.id !== '__review') ? '' : ' · ' + (LES.kind === 'skill' ? 'Skill lesson' : LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : 'Lesson ' + (here + 1))}</p>
+    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin"${/^(review|twins)$/.test(LES.kind) ? ' style="font-style:normal;text-wrap:balance"' : ''}>${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' || LES.level === 'Review' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
