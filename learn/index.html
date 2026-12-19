@@ -1264,6 +1264,13 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .wacct{max-width:360px;margin-left:auto;margin-right:auto}
 .mscroll.rpick>.draftnote{max-width:560px;margin-left:auto;margin-right:auto}
 .node .name small{display:block;font-weight:500;font-size:12.5px}
+/* Dec 19 polish, third run, Cards tab: cards sit under their unit's name with a count, and a card not yet collected never shows its photo (round photos and the sticker beside a tree were in full colour) */
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 12px;padding-top:12px;border-top:2.5px solid var(--k);font:900 19px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.bgroup:first-child .bhead{margin-top:14px}
+.bhead small{flex:none;font:700 14px/1.2 InstrumentSans,system-ui,sans-serif;color:var(--brown);letter-spacing:0}
+.binder .mini.locked>img,.binder .mini.locked .duo img,.binder .mini.locked .duo .dtree{filter:grayscale(1) opacity(.25)}
+.binder .mini.locked.photo>img,.binder .mini.locked .duo .dtree{border-color:var(--tan)}
+@media (min-width:1000px){.app.home>.mscroll>.bgroup{max-width:1040px;margin-left:auto;margin-right:auto}}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,
