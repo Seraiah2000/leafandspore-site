@@ -151,3 +151,11 @@ main:has(>h1+.date) :is(p,li){text-wrap:pretty}
 .strip .mo{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 .strip .mo i{align-self:end}
 .card .strip{height:66px}
+
+/* Dec 19 polish, second run: season pages and guides. Ink text on the blue course card (brand: ink on blue); at 320px the card's button fits on one line; numbered steps in guides are a ruled list, not a stack of boxes. */
+.go .muted,.go .state{color:var(--ink)!important}
+@media (max-width:360px){.go{padding:22px 16px!important}.go .cta{padding:0 14px!important;font-size:15px!important}}
+.art .steps{gap:0!important}
+.art .steps li{background:none!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 14px 50px!important}
+.art .steps li:last-child{border-bottom:2px solid var(--ink)!important}
+.art .steps li::before{left:0!important}
