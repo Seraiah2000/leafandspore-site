@@ -196,7 +196,7 @@ function buildTrail(nx) {
       const img = l.kind === 'review' ? REVIEW_ICON.replace('<svg ', '<svg class="s icon" ')
         : l.fan ? l.fan.map((f, j) => `<img class="s" src="${f}" alt="" style="--r:${(j - (l.fan.length - 1) / 2) * 16}deg;margin-left:${(j - (l.fan.length - 1) / 2) * 20}px;width:64px;height:64px">`).join('')
         : l.stk ? `<img class="s" src="${l.stk}" alt="" style="--r:${i % 2 ? 6 : -6}deg">` : `<img class="s round" src="${l.round || l.hero}" alt="">`;
-      btn.innerHTML = `<span class="coin"></span>${img}${done ? `<span class="tick">${TICK}</span>` : ''}${now ? `<span class="bubble">${doneAny() ? 'NEXT' : 'START'}</span>` : ''}<span class="name">${esc(l.kind === 'review' ? 'Unit review' : l.kind === 'find' ? 'Where to look' : l.title)}</span>`;
+      btn.innerHTML = `<span class="coin"></span>${img}${done ? `<span class="tick">${TICK}</span>` : ''}${now ? `<span class="bubble">${doneAny() ? 'NEXT' : 'START'}</span>` : ''}<span class="name">${l.kind === 'find' ? `Where to look<small>${escName(l.title.replace(/: where to look$/, ''))}</small>` : esc(l.kind === 'review' ? 'Unit review' : l.title)}</span>`;
       btn.setAttribute('aria-label', `${l.title}${done ? ', done' : st === 'lock' ? ', locked' : ''}`);
       btn.onclick = () => {
         if (st === 'lock') { btn.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); buzz([20, 30, 20]); toast(`Finish “${L[ORDER[ORDER.indexOf(id) - 1]].title}” first.`); return; }
