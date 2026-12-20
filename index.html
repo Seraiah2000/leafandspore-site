@@ -728,7 +728,7 @@ picks.forEach((b, k) => b.addEventListener('click', () => {
   /* the name as the question says it, so Smith’s and Agaricus keep their capitals */
   ask.textContent = `${L} is ${p.q.replace('One of these is ', '')}. ${{'Some deadly': 'Some are deadly', 'Makes many people sick': 'It makes many people sick'}[p.badLv] || p.badLv}.`;
   const last = i === PAIRS.length - 1;
-  v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right, it’s ' + L + '.' : 'Not quite. It’s ' + L + '.'}</b>${p.tell}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
+  v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right.' : 'Not quite.'}</b>${p.tell.replace(/[A-Za-z’]+(?:-[A-Za-z’]+)+/g, w => `<span style="white-space:nowrap">${w}</span>`)}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
     <div><button class="btn qnext" type="button">${last ? 'See your score' : 'Next pair'} <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
   v.querySelector('.qnext').addEventListener('click', () => { if (last) finish(); else { show(++i); qh.focus({preventScroll: true}); q.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
 }));
@@ -745,7 +745,7 @@ function finish(){
     ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
     <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="btn share" type="button">Share your score</button><button class="again" type="button">Try again</button></div>
     <div class="qshare" hidden></div>
-    <p class="small" style="margin-top:14px"><a href="look-alikes/">All ten look-alike pairs</a></p>
+    <p class="small" style="margin-top:14px"><a href="look-alikes/">Every look-alike pair, side by side</a></p>
     <div class="qsign"><b>Get one deadly twin a week</b><p class="small">Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p>
     <form novalidate><select aria-label="Your region">${document.getElementById('wreg').innerHTML}</select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="btn" type="submit">Send it</button><p class="qm" role="status" aria-live="polite"></p></form></div>`;
   const sf = qend.querySelector('.qsign form');
