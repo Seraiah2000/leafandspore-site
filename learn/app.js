@@ -17,6 +17,12 @@ const escName = s => esc(s).replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 /* lesson names inside a sentence: "The golden rules, how mushrooms live and myths that poison people" */
 const lcName = t => /^(Pacific|Western|Eastern|American|Caesar’s|Smith’s|Zeller’s|Douglas|Hygrophorus)\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+/* Subtitles (Dec 20 polish): italic only for Latin names; dot-joined lists and capitalised tree lists read as sentences */
+const isLatin = (l, s) => l.kind === 'species' || /^[A-Z][a-z]+ and [A-Z][a-z]+$/.test(s || '');
+const subLine = (l, s) => { s = String(s || ''); if (s.includes(' \u00b7 ')) return andList(s.split(' \u00b7 ').map((x, i) => i ? lcName(x) : x));
+  if (l.kind !== 'tree' || !s.includes(', ')) return s; const a = s.split(', ').map((x, i) => i && !/^(American|California|Pacific|Sitka|Monterey|Bishop|Jeffrey|Engelmann|Gambel|Douglas)\b/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+  return / (and|or) /.test(a[a.length - 1]) ? a.join(', ') : andList(a); };
+const flameTo = n => { const f = $('#streak'); if (!f || f.textContent === String(n)) return; f.textContent = n; f.parentNode.classList.remove('bump'); void f.offsetWidth; f.parentNode.classList.add('bump'); };
 const nameList = a => { const x = andList(a.map(t => lcName(t).replace(' head and comb', ' head or comb'))); return x.charAt(0).toUpperCase() + x.slice(1); };
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const KEY = 'ls_course_v1';
@@ -319,7 +325,7 @@ function reviewFinish(el) {
     <div class="cname">${again.length ? 'Worth another look' : 'Still sharp'}</div>
     <p class="cwhere">${kept.length ? `Back in a few days:${kept.map(id => `<br>${escName(L[id].title)}`).join('')}` : ''}${again.length ? `${kept.length ? '<br><br>' : ''}Back tomorrow:${again.map(id => `<br>${escName(L[id].title)}`).join('')}` : ''}</p>
     <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}</div></div>`;
-  document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
+  document.body.classList.add('celebrating'); flameTo(S.streak); sfx('win'); buzz([20, 40, 20]);
   sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
 }
 function reviewCard() {
@@ -374,7 +380,7 @@ function twinFinish(el) {
     <p class="cwhere">${kept.length ? `You told ${kept.length === LES.cards.length ? (kept.length === 1 ? 'the pair' : `all ${NUMW[kept.length] || kept.length} pairs`) : `${NUMW[kept.length] || kept.length} of ${NUMW[LES.cards.length] || LES.cards.length} pairs`} apart.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow:${again.map(c => `<br>${escName(c.sp)} or ${escName(c.tw)}`).join('')}` : ''}</p>
     <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}
     <p class="cnext">${more.left && more.list.length ? `${Math.min(more.left, more.list.length)} more ready today` : 'Next look-alike cards tomorrow'}</p></div></div>`;
-  document.body.classList.add('celebrating'); $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20]);
+  document.body.classList.add('celebrating'); flameTo(S.streak); sfx('win'); buzz([20, 40, 20]);
   sheetState('', '', '', 'Back to the course', true); onGo = () => { tab = 'course'; home(); };
 }
 function twinCard() {
@@ -548,7 +554,7 @@ function start(id) {
     <div class="prog" role="progressbar" aria-label="Lesson progress"><i id="prog"></i></div>
     <button class="snd" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sw" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="snd" id="rep" aria-label="Report a mistake" title="Report a mistake"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg><span id="streak">${S.last === today() ? S.streak : streakNow() + 1}</span></span>
+    <span class="pill flame" title="Day streak"><svg><use href="#i-fire"/></svg><span id="streak">${streakNow()}</span></span>
     <span class="pill sp" title="Spores earned"><svg><use href="#i-spore"/></svg><span id="xp">0</span></span></div>
     <main id="stage"></main>`;
   dock.hidden = false;
@@ -659,12 +665,12 @@ const pick = arr => arr.map(x => x);
 
 const STEPS = {
   intro(el) {
-    const U = unitOf(LES.id), here = U.lessons.indexOf(LES.id);
+    const U = unitOf(LES.id);
     const art = LES.fan ? `<span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span>`
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
-    <p class="kicker" style="text-align:center">${LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'twins' ? `${String(NUMW[twinCap()] || twinCap()).replace(/^./, c => c.toUpperCase())} cards a day` : esc(U.title)}${LES.id === '__review' || LES.kind === 'twins' || LES.kind === 'find' || (LES.kind === 'review' && LES.id !== '__review') ? '' : ' · ' + (LES.kind === 'skill' ? 'Skill lesson' : LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'review' ? 'Unit review' : LES.kind === 'twins' ? 'Daily review' : LES.kind === 'tree' ? 'Tree lesson' : 'Lesson ' + (here + 1))}</p>
-    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin"${/^(review|twins)$/.test(LES.kind) ? ' style="font-style:normal;text-wrap:balance"' : ''}>${esc(LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
+    <p class="kicker" style="text-align:center">${LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'twins' ? `${String(NUMW[twinCap()] || twinCap()).replace(/^./, c => c.toUpperCase())} cards a day` : esc(U.title)}</p>
+    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin"${isLatin(LES, LES.latin) ? '' : ' style="font-style:normal;text-wrap:balance"'}>${esc(subLine(LES, LES.latin))}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' || LES.level === 'Review' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
@@ -984,7 +990,7 @@ const STEPS = {
     el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
       <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card' : first ? 'New card' : 'Lesson done'}</div>
       <div class="artwrap">${art}</div>
-      <div class="cname">${escName(s.card.name)}</div><div class="clatin">${esc(s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
+      <div class="cname">${escName(s.card.name)}</div><div class="clatin"${isLatin(LES, s.card.latin) ? '' : ' style="font-style:normal"'}>${esc(subLine(LES, s.card.latin))}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
       <div class="medals">
         <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
@@ -997,12 +1003,12 @@ const STEPS = {
       <button class="cshare" id="cshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this card</button>
       ${nx ? `<p class="cnext">Next lesson<b>${escName(L[nx].title)}</b></p>` : ''}
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
-      <p class="credits">Photos from iNaturalist: ${cr}. Not yet reviewed by a mycologist.</p></div></div>`;
+      <p class="credits">Photos from iNaturalist: ${cr}.<span class="crev">Not yet reviewed by a mycologist.</span></p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
     if (el.querySelector('#cmail') && window.lsT) lsT('email-ask/course-after-lesson-' + got);   // visitor stats: how often the ask is shown
     wireMail(el.querySelector('#cmail'), null, 'course-after-lesson-' + got);
     document.body.classList.add('celebrating');
-    $('#streak').textContent = S.streak; sfx('win'); buzz([20, 40, 20, 40, 60]);
+    flameTo(S.streak); sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const cf = el.querySelector('.confetti'), cols = ['#e39030', '#59a966', '#f6f3ec', '#dec18c', '#7cc4ff'];
       for (let i = 0; i < 60; i++) { const d = document.createElement('i'); d.style.left = Math.random() * 100 + '%'; d.style.background = cols[i % 5]; d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = (.3 + Math.random() * 1.2) + 's'; cf.append(d); } }
