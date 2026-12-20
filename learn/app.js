@@ -631,6 +631,29 @@ go.addEventListener('click', () => {
   if (onGo) { const f = onGo; onGo = null; f(); return; }
   if (step < LES.steps.length - 1) { step++; render(); } else home();
 });
+/* Whole-mushroom framing (sre, Dec 20 2026): a lesson photo must show the whole mushroom, not a crop that cuts off
+   the cap or base. Plain photo boxes take the photo's own shape (within limits); any fixed frame that would still cut
+   off more than about a fifth of the photo shows the whole photo on a cream mat instead. Clue and tap photos already
+   use their exact shape and keep it, and tree photos are left as they are. */
+const FIT_SEL = '.ph img, .fr img, .prof img, .pcard img, .pick .opt img';
+function fitPhoto(im) {
+  if (im.dataset.fit || !/img\/(inat|look|sample)\//.test(im.getAttribute('src') || '') || /\/(tree_|tree_x_)/.test(im.src)) return;
+  const box = im.closest('.ph');
+  if (box && (box.id === 'jp' || box.querySelector('.dot'))) return;
+  const go = () => {
+    const iw = im.naturalWidth, ih = im.naturalHeight; if (!iw || !ih) return;
+    im.dataset.fit = '1'; const ia = iw / ih;
+    if (box) box.style.aspectRatio = String(Math.min(1.6, Math.max(.75, ia)));
+    requestAnimationFrame(() => {
+      const r = im.getBoundingClientRect(); if (!r.width || !r.height) return;
+      const ba = r.width / r.height, keep = Math.min(ia / ba, ba / ia);
+      if (keep < .8) { im.style.objectFit = 'contain'; im.style.background = 'var(--cream)'; }
+    });
+  };
+  if (im.complete) go(); else im.addEventListener('load', go, { once: true });
+}
+function fitPhotos(root) { root.querySelectorAll(FIT_SEL).forEach(fitPhoto); }
+new MutationObserver(() => { const st = document.getElementById('stage'); if (st) fitPhotos(st); }).observe(document.documentElement, { childList: true, subtree: true });
 const ph = (img, alt, ratio) => `<div class="ph"${ratio ? ` style="aspect-ratio:${ratio}"` : ''}><img src="${img}" alt="${esc(alt || '')}">`;
 const pick = arr => arr.map(x => x);
 
