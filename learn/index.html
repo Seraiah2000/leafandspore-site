@@ -1271,6 +1271,10 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .binder .mini.locked>img,.binder .mini.locked .duo img,.binder .mini.locked .duo .dtree{filter:grayscale(1) opacity(.25)}
 .binder .mini.locked.photo>img,.binder .mini.locked .duo .dtree{border-color:var(--tan)}
 @media (min-width:1000px){.app.home>.mscroll>.bgroup{max-width:1040px;margin-left:auto;margin-right:auto}}
+/* Dec 20 polish, You tab and field journal: a species page's log is a ruled list (was a stack of cards with shadows), and a find with no photo shows the sticker without a photo frame */
+.finds.jlog{gap:0;border-top:2.5px solid var(--k)}
+.finds.jlog .find{border:0;border-bottom:1.5px solid var(--tan);border-radius:0;background:none;box-shadow:none;padding:12px 0}
+.finds.jlog .fph:has(>img.st){border-color:transparent;background:none}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,

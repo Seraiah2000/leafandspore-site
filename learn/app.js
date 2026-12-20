@@ -1107,7 +1107,8 @@ const wirePhotos = (el, fn) => el.querySelectorAll('.jbtns input[type=file]').fo
 
 /* ---------- FIELD JOURNAL: one slot for each species in the learner's region. A slot is stamped "Observed" when
    the learner's own photo of a find went through every one of that species' checks. It never says "identified". ---------- */
-const jDate = at => new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+/* "Dec 17" this year, "Dec 17, 2025" for older ones */
+const jDate = at => { const d = new Date(at); return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }); };
 const stampOf = id => F.finds.find(f => f.id === id && f.obs);
 const stampPhoto = id => { const s = F.finds.filter(f => f.id === id && f.obs && f.photo); return s.length ? s[s.length - 1].photo : null; };
 /* sets: the course's own units ("Chanterelles", "Boletes"), with part 2s folded in */
@@ -1153,7 +1154,7 @@ function journalPage(id) {
     <p class="jmeta">${s ? `First observed ${jDate(s.at)}${s.loc ? ', near ' + esc(s.loc) : ''}` : ''}${sn ? `<br>Most ${esc(regionOf(S.region).name)} records: ${monthSpan(sn.peak)}` : ''}</p></div>
     <p class="jwarn"><b>Observed, not identified.</b> Your find matched every check you were taught. Before eating any wild mushroom, have it confirmed in person by an expert, like a mycological society ID table.</p>
     <p class="kicker fk">Your log (${mine.length})</p>
-    <div class="finds">${mine.map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}</div>
+    <div class="finds jlog">${mine.map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}</div>
       <div><b>${jDate(f.at)}</b>${f.loc ? `<small>Near ${esc(f.loc)}</small>` : ''}<span class="res ${f.res}">${f.obs ? 'Observed, passed every check' : f.res === 'pass' ? 'Passed every check, no photo' : f.res === 'fail' ? 'A check failed, left it' : 'Not sure, left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>
     <button class="btn jagain" id="jagain">Log another</button>`;
   $('#fb').onclick = () => buildJournal();
@@ -1186,10 +1187,10 @@ function buildField() {
     ${now.length ? `<p class="kicker fk">In season in ${MONTH_FULL[m]}</p><div class="srow">${now.map(id => `<button class="sea" data-id="${id}"><img src="${L[id].stk || L[id].hero}" alt=""><span>${esc(L[id].title)}</span></button>`).join('')}</div>
       <p class="fnote">Based on when people have recorded each one. It’s not a forecast.</p>` : ''}
     <p class="kicker fk">Field badges</p>
-    <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned' : escName(b.how)}</small></div>`).join('')}</div>
+    <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned ' + jDate(F.badges[b.id]) : escName(b.how)}</small></div>`).join('')}</div>
     <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
     ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
-      <div><b>${esc(L[f.id] ? L[f.id].title : f.chn ? 'Challenge: ' + f.chn : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${new Date(f.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}${f.loc ? ', near ' + f.loc : ''}</small>
+      <div><b>${esc(L[f.id] ? L[f.id].title : f.chn ? 'Challenge: ' + f.chn : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${jDate(f.at)}${f.loc ? ', near ' + f.loc : ''}</small>
       <span class="res ${f.res}">${f.chn ? 'Weekly challenge' : f.res === 'seen' ? 'Spotted, not identified' : f.obs ? 'Observed, in your journal' : f.res === 'pass' ? 'Passed all checks, get it confirmed' : f.res === 'fail' ? 'A check failed, left it' : 'Not sure, left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
       : `<p class="fempty">No finds yet. When you’re out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
     <p class="fnote">Finds stay on this phone. Locations are rounded to about a kilometer.</p>`;
@@ -1335,7 +1336,7 @@ const CBADGES = [
   { id: 's3', name: 'Three days running', how: 'Reach a three-day streak', stk: 'img/stickers/puffball.webp', ok: x => x.best >= 3 },
   { id: 's7', name: 'A week in the woods', how: 'Reach a seven-day streak', stk: 'img/stickers/morel.webp', ok: x => x.best >= 7 },
   { id: 's30', name: 'Thirty days running', how: 'Reach a 30-day streak', stk: 'img/stickers/matsutake.webp', ok: x => x.best >= 30 },
-  { id: 'ten', name: 'Ten cards', how: 'Collect 10 cards', stk: 'img/stickers/oyster.webp', ok: x => x.done >= 10 },
+  { id: 'ten', name: 'Ten cards', how: 'Collect ten cards', stk: 'img/stickers/oyster.webp', ok: x => x.done >= 10 },
   { id: 'fifty', name: 'Fifty cards', how: 'Collect 50 cards', stk: 'img/stickers/cauliflower.webp', ok: x => x.done >= 50 },
   { id: 'trees', name: 'Tree reader', how: 'Finish five tree lessons', stk: 'img/stickers/chaga.webp', ok: x => x.kind.tree >= 5 },
   { id: 'where', name: 'Knows where to look', how: 'Finish five where-to-look lessons', stk: 'img/stickers/black_trumpet.webp', ok: x => x.kind.find >= 5 },
@@ -1370,7 +1371,7 @@ function buildYou() {
   const pct = nxt ? Math.round((S.xp - RANKS[r][0]) / (nxt[0] - RANKS[r][0]) * 100) : 100;
   const days = new Set(S.days || []), rain = new Set(S.rain || []); if (S.last) days.add(S.last);
   const strip = [...Array(7)].map((_, i) => { const d = new Date(t); d.setDate(d.getDate() - (6 - i)); const k = d.getTime(); return `<span class="${rain.has(k) ? 'rain' : days.has(k) ? 'on' : ''}${i === 6 ? ' now' : ''}"><i>${rain.has(k) ? RAIN : days.has(k) ? TICK : ''}</i>${'SMTWTFS'[d.getDay()]}</span>`; }).join('');
-  const all = [...CBADGES.map(b => [b, (S.bd || {})[b.id]]), ...BADGES.map(b => [b, F.badges[b.id]])], have = all.filter(x => x[1]).length;
+  const all0 = [...CBADGES.map(b => [b, (S.bd || {})[b.id]]), ...BADGES.map(b => [b, F.badges[b.id]])], all = [...all0.filter(x => x[1]), ...all0.filter(x => !x[1])], have = all.filter(x => x[1]).length; /* earned first */
   box.innerHTML = `<h2 class="ctitle">Your progress</h2>
     <div class="rankc"><div class="rktop"><span class="rkart">${rankArt(r)}</span><div><p class="kicker">Rank ${r + 1} of ${RANKS.length}</p><b class="rkname">${RANKS[r][1]}</b><p class="rkd">${RANKS[r][2]}</p></div></div>
       <div class="rkbar" role="progressbar" aria-label="Progress to the next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
@@ -1383,7 +1384,7 @@ function buildYou() {
     <div class="wkc"><b>${weekXP().toLocaleString()}</b><span>spores${(S.bwk || 0) > weekXP() ? `<small>Your best week: ${S.bwk.toLocaleString()}</small>` : weekXP() ? '<small>Your best week so far</small>' : '<small>A new week starts every Monday</small>'}</span></div>
     <div id="board"></div>
     <p class="kicker fk">Badges (${have} of ${all.length})</p>
-    <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned' : escName(b.how)}</small></div>`).join('')}</div>
+    <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned ' + jDate(at) : escName(b.how)}</small></div>`).join('')}</div>
     <p class="fnote" style="margin-top:22px">Spores come from lessons, daily reviews, look-alike reviews, the weekly challenge and logging what you see outside.</p>`;
   boardBox();
 }
