@@ -726,7 +726,7 @@ picks.forEach((b, k) => b.addEventListener('click', () => {
   pips[i].classList.remove('now'); pips[i].classList.add(right ? 'ok' : 'no');
   const L = 'AB'[badSide];
   /* the name as the question says it, so Smith’s and Agaricus keep their capitals */
-  ask.textContent = `${L} is ${p.q.replace('One of these is ', '')}. ${{'Some deadly': 'Some are deadly', 'Makes many people sick': 'It makes many people sick'}[p.badLv] || p.badLv}.`;
+  ask.textContent = `${L} is ${p.q.replace('One of these is ', '')}. ${{'Some deadly': 'Some are deadly', 'Makes some people sick': 'It makes some people sick'}[p.badLv] || p.badLv}.`;
   const last = i === PAIRS.length - 1;
   v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right.' : 'Not quite.'}</b>${p.tell.replace(/[A-Za-z’]+(?:-[A-Za-z’]+)+/g, w => `<span style="white-space:nowrap">${w}</span>`)}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
     <div><button class="btn qnext" type="button">${last ? 'See your score' : 'Next pair'} <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
