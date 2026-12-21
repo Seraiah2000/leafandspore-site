@@ -91,6 +91,9 @@ input[type=email]::placeholder,input[type=tel]::placeholder,input#cd::placeholde
 .swap{margin-top:16px}
 .fine{margin-top:20px;padding-top:16px;border-top:2px solid var(--ink)}
 @media(max-width:360px){.card{padding:24px 20px 22px}h1{font-size:32px}.sent h2{font-size:29px}}
+/* Dec 21 polish: a field that failed turns red; the code box's sample digits read as a hint, not a typed code */
+input[aria-invalid=true]{border-color:#b3301d!important}input[aria-invalid=true]:focus-visible{outline-color:#b3301d!important}
+input#cd::placeholder{opacity:.45}
 </style>
 </head>
 <body>
@@ -152,6 +155,8 @@ const SUPABASE_ANON_KEY = CFG.SUPABASE_ANON_KEY || '';
 const AFTER_LOGIN = new URL(CFG.COURSE_PATH || '../', location.href).href;
 const $ = id => document.getElementById(id), msg = $('msg');
 const say = (t, cls = '') => { msg.textContent = t; msg.className = cls; };
+const bad = (id, on) => on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+['em', 'ph', 'cd'].forEach(id => $(id).addEventListener('input', () => bad(id, false)));
 const NEW = /[?&](new|signup)\b/.test(location.search);
 if (NEW) {
   document.documentElement.classList.add('ls-new'); document.title = 'Sign up · Leaf & Spore';
@@ -198,12 +203,12 @@ const showSent = () => {
   $('sent-b').textContent = p ? 'It can take a minute to arrive.' : 'Tap it on this device and you’re in. It can take a minute, and it might land in your spam or promotions folder.';
   $('cdl').textContent = p ? 'Type the code from the text' : 'Or type the code from the email';
   $('again').textContent = p ? 'Use a different number' : 'Use a different email';
-  say(''); $('sent-to').textContent = sentTo; $('form-view').style.display = 'none'; $('sent-view').style.display = 'block'; if (p) $('cd').focus();
+  say(''); $('sent-to').replaceChildren(...sentTo.split(/(?=@)/).flatMap((s, i) => i ? [document.createElement('wbr'), s] : [s])); document.title = (p ? 'Check your texts' : 'Check your email') + ' · Leaf & Spore'; $('form-view').style.display = 'none'; $('sent-view').style.display = 'block'; if (p) $('cd').focus();
 };
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const em = $('em').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('That email address doesn’t look right.', 'err'); $('em').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say('That email address doesn’t look right.', 'err'); bad('em', true); $('em').focus(); return; }
   if (!agreed()) return;
   if (!sb) return notReady();
   $('go').disabled = true; say('Sending…');
@@ -225,7 +230,7 @@ $('pf').addEventListener('submit', async e => {
   e.preventDefault();
   const raw = $('ph').value.trim(), d = raw.replace(/\D/g, '');
   const ph = raw.startsWith('+') && d.length >= 8 ? '+' + d : d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : '';
-  if (!ph) { say('Please enter your mobile number with its area code.', 'err'); $('ph').focus(); return; }
+  if (!ph) { say('Type your mobile number with its area code.', 'err'); bad('ph', true); $('ph').focus(); return; }
   if (!agreed()) return;
   if (!sb) return notReady();
   $('pgo').disabled = true; say('Sending…');
@@ -238,15 +243,15 @@ $('pf').addEventListener('submit', async e => {
 $('cf').addEventListener('submit', async e => {
   e.preventDefault();
   const m2 = $('msg2'), token = $('cd').value.replace(/\D/g, '');
-  if (token.length < 6) { m2.textContent = 'Type the whole code.'; m2.className = 'err'; $('cd').focus(); return; }
+  if (token.length < 6) { m2.textContent = 'Type the whole code.'; m2.className = 'err'; bad('cd', true); $('cd').focus(); return; }
   if (!sb) return;
   $('cgo').disabled = true; m2.textContent = 'Checking…'; m2.className = '';
   const { error } = await sb.auth.verifyOtp(via === 'phone' ? { phone: sentTo, token, type: 'sms' } : { email: sentTo, token, type: 'email' });
   $('cgo').disabled = false;
-  if (error) { m2.textContent = 'That code didn’t work. Check it, or go back and ask for a new one.'; m2.className = 'err'; return; }
+  if (error) { m2.textContent = 'That code didn’t work. Check it, or go back and ask for a new one.'; m2.className = 'err'; bad('cd', true); return; }
   location.replace(AFTER_LOGIN);
 });
-$('again').onclick = () => { $('cd').value = ''; $('msg2').textContent = ''; $('sent-view').style.display = 'none'; $('form-view').style.display = 'block'; $(via === 'phone' ? 'ph' : 'em').focus(); };
+$('again').onclick = () => { document.title = (NEW ? 'Sign up' : 'Log in') + ' · Leaf & Spore'; $('cd').value = ''; bad('cd', false); $('msg2').textContent = ''; $('sent-view').style.display = 'none'; $('form-view').style.display = 'block'; $(via === 'phone' ? 'ph' : 'em').focus(); };
 </script>
 <script src="/fit.js" defer></script>
 </body>
