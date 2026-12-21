@@ -728,14 +728,15 @@ const STEPS = {
   },
   tap(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><div class="ph" id="jp" style="aspect-ratio:${s.ratio};cursor:crosshair"><img src="${s.img}" alt=""></div>`;
-    sheetState('', '', '', 'Check', false);
+    const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };   // tapping answers, so no bar until there's something to say
+    wait();
     let done = false; const z = s.zone, nz = s.near;
     $('#jp').addEventListener('click', e => {
       if (done) return;
       const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       if (x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3]) { done = true; burst(e.clientX, e.clientY, 18); right(s.right[0], s.right[1], null, 15); }
-      else if (nz && x >= nz[0] && x <= nz[2] && y >= nz[1] && y <= nz[3]) wrong('Close', nz[4]);
-      else wrong('Look again', s.wrong);
+      else if (nz && x >= nz[0] && x <= nz[2] && y >= nz[1] && y <= nz[3]) { wrong('Close', nz[4]); onGo = wait; }
+      else { wrong('Look again', s.wrong); onGo = wait; }
     });
   },
   compare(el, s) {
@@ -825,7 +826,7 @@ const STEPS = {
     <ol class="ordone" id="ordone"></ol><p class="tfwhy ordw" id="ordw" aria-live="polite"></p><div class="ordpool">${order.map(i => `<button class="an ordb" data-i="${i}">${esc(s.items[i][0])}</button>`).join('')}</div>`;
     sheetState('', '', '', 'Continue', false);
     el.querySelectorAll('.ordb').forEach(b => b.addEventListener('click', () => {
-      const i = +b.dataset.i;
+      const i = +b.dataset.i; el.querySelectorAll('.ordb.wrong').forEach(w => w.classList.remove('wrong'));   // red means "not yet", not "never"
       if (i === k) { const li = document.createElement('li'); li.innerHTML = `<b>${esc(s.items[i][0])}</b>${s.items[i][1] ? `<span>${esc(s.items[i][1])}</span>` : ''}`; $('#ordone').append(li); b.remove(); k++; addXP(5, li); buzz(15); sfx('ok'); $('#ordw').textContent = '';
         if (k === s.items.length) { tries++; if (!misses) rights++; sheetState('ok', s.done ? s.done[0] : 'In order', s.done ? s.done[1] : '', 'Continue'); } }
       else { misses++; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); buzz([30, 40, 30]); sfx('no'); $('#ordw').innerHTML = `<span style="color:var(--coral)">Not yet.</span> ${esc(s.hint || 'Something else comes before that.')}`; }
@@ -852,7 +853,7 @@ const STEPS = {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">Tap your guess.</p>
     <div class="months" id="mo">${M.map((m, i) => `<button data-i="${i}" aria-label="${m[0]}"><span></span>${m[0][0]}</button>`).join('')}</div>
     <p class="small muted" id="src" hidden>${total.toLocaleString()} ${esc(s.src)}</p>`;
-    sheetState('', '', '', 'Check', false);
+    sheetState('', '', '', 'Check', false); sheet.classList.add('idle');   // tapping a month answers, so no bar until then
     let done = false;
     el.querySelectorAll('#mo button').forEach(b => b.addEventListener('click', () => {
       if (done) return; done = true;
@@ -869,12 +870,13 @@ const STEPS = {
   tree(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
     <div class="pick trees">${s.opts.map((t, i) => `<button class="opt" data-ok="${t.ok}" data-i="${i}"><img src="${t.img}" alt="${s.names === false ? 'Photo ' + 'ABC'[i] : ''}"><span>${s.names === false ? 'ABC'[i] : esc(t.name)}</span></button>`).join('')}</div>`;
-    sheetState('', '', '', 'Check', false);
+    const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };   // tapping a tree answers, so no bar until then
+    wait();
     let done = false;
     el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
       if (done) return;
       if (b.dataset.ok === '1') { done = true; b.classList.add('right'); if (s.names === false) el.querySelectorAll('.opt').forEach(o => o.querySelector('span').textContent = s.opts[o.dataset.i].name); right(s.right[0], s.right[1], b, 10); }
-      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); const o = s.opts[b.dataset.i]; if (s.names === false) b.querySelector('span').textContent = o.name; wrong(s.names === false ? o.name : 'Not this one', s.wrong); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); const o = s.opts[b.dataset.i]; if (s.names === false) b.querySelector('span').textContent = o.name; wrong(s.names === false ? o.name : 'Not this one', s.wrong); onGo = wait; }
       keepSeen(b);
     }));
   },

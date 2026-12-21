@@ -1280,6 +1280,10 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 /* Dec 21 polish, lesson steps, third pass: a quiz answer you got wrong steps back (tan, can't be picked again) once you tap Got it, instead of staying red beside the right one; a red-flag profile photo that doesn't fill its frame sits on the card's ink, not on cream bars */
 .an.out{background:var(--tan);color:var(--brown);border-color:var(--brown);box-shadow:none;cursor:default;animation:none}
 .prof img[style*="contain"]{background:var(--k)!important}
+/* Dec 21 polish, other step types, third pass: a swipe photo that doesn't fill its card sits on ink, like the red-flag photos; on computers the deck is narrower, so portrait and square photos get less mat; the order list takes no room until the first pick */
+.pcard:last-child img[style*="contain"],.pcard.next img[style*="contain"]{background:var(--k)!important}
+.ordone:empty{margin:0}
+@media (min-width:900px){.pdeck{width:100%;max-width:560px;margin-left:auto;margin-right:auto}}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,
