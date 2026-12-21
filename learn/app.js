@@ -919,8 +919,12 @@ const STEPS = {
     let done = false;
     el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
       if (done) return; const i = +b.dataset.i;
+      el.querySelectorAll('.an.wrong').forEach(x => { if (x !== b) { x.classList.remove('wrong'); x.classList.add('out'); } });
       if (i === s.a) { done = true; b.classList.add('right'); right(null, s.why[i], b, 10); }
-      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not quite', s.why[i]); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled = true; wrong('Not quite', s.why[i]);
+        /* Dec 21 polish: once read, the wrong pick steps back (tan) instead of staying red beside the right answer */
+        const back = onGo; onGo = () => { back(); b.classList.remove('wrong'); b.classList.add('out'); }; }
+      keepSeen(b);
     }));
   },
   swipe(el, s) {
