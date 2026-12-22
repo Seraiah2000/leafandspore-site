@@ -649,7 +649,7 @@ function fitPhoto(im) {
   const go = () => {
     const iw = im.naturalWidth, ih = im.naturalHeight; if (!iw || !ih) return;
     im.dataset.fit = '1'; const ia = iw / ih;
-    if (box) box.style.aspectRatio = String(Math.min(1.6, Math.max(.75, ia)));
+    if (box) { const a = Math.min(1.6, Math.max(.75, ia)); box.style.aspectRatio = String(a); box.style.setProperty('--ar', a.toFixed(4)); }   /* --ar: phones size quiz photos by it (Dec 22 polish) */
     requestAnimationFrame(() => {
       const r = im.getBoundingClientRect(); if (!r.width || !r.height) return;
       const ba = r.width / r.height, keep = Math.min(ia / ba, ba / ia);
@@ -884,7 +884,7 @@ const STEPS = {
     const c = s.c, kick = `${s.retry ? 'One more look' : `Card ${s.n} of ${s.of}`} · ${c.dead ? 'Deadly twin' : /\s/.test(c.lvl) ? `Twin: ${c.lvl.toLowerCase()}` : `${c.lvl} twin`}`;
     const name = k => k === 'sp' ? c.sp : c.tw, img = k => k === 'sp' ? c.spImg : c.twImg;
     const twd = `${c.tell.charAt(0).toLowerCase() + c.tell.slice(1)}${c.vs ? ' ' + c.vs : ''}`, how = `${c.tw}: ${twd}`;
-    const isIt = (pre, k) => k === 'tw' ? `${pre} ${how}` : `${pre} ${c.sp}. ${how}`;
+    const isIt = (pre, k) => k === 'tw' ? how : `${c.sp}. ${how}`;   /* Dec 22 polish: was "This one is Western jack-o’-lantern: …" (no article); the name line says it */
     const miss = text => { if (!s.retry) { if (!(c.key in TRES)) TRES[c.key] = false;
         if (!TRETRY.has(c.key)) { TRETRY.add(c.key); LES.steps.splice(LES.steps.length - 1, 0, { ...s, retry: true, mode: s.mode === 'name' ? 'photo' : 'name', show: s.show === 'sp' ? 'tw' : 'sp' }); $('#prog').style.width = (step / (LES.steps.length - 1) * 100) + '%'; } }
       wrong('Not quite', text); };
@@ -898,7 +898,9 @@ const STEPS = {
       el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
         if (done) return;
         if (b.dataset.k === s.show) { done = true; b.classList.add('right'); hit(b, s.show === 'tw' ? c.tell : how, `${name(s.show)}.`); }
-        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); miss(isIt('This one is', s.show)); }
+        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled = true; miss(isIt('This one is', s.show));
+          /* Dec 22 polish: like the quiz, the wrong name steps back (tan) after Got it instead of staying red beside the right one */
+          const back = onGo; onGo = () => { if (back) back(); b.classList.remove('wrong'); b.classList.add('out'); }; }
       }));
     } else {
       const side = Math.random() < .5 ? ['sp', 'tw'] : ['tw', 'sp'];
