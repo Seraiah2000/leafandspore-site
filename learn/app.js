@@ -1203,7 +1203,7 @@ function buildField() {
     <p class="kicker fk">Field badges</p>
     <div class="badges">${BADGES.map(b => `<div class="bdg${F.badges[b.id] ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${F.badges[b.id] ? 'Earned ' + jDate(F.badges[b.id]) : escName(b.how)}</small></div>`).join('')}</div>
     <p class="kicker fk">Your finds${F.finds.length ? ` (${F.finds.length})` : ''}</p>
-    ${F.finds.length ? `<div class="finds">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
+    ${F.finds.length ? `<div class="finds jlog">${F.finds.slice().reverse().map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${L[f.id] ? (L[f.id].stk || L[f.id].hero) : 'img/stickers/puffball.webp'}" alt="">`}</div>
       <div><b>${esc(L[f.id] ? L[f.id].title : f.chn ? 'Challenge: ' + f.chn : f.res === 'seen' ? 'A mushroom' : f.id)}</b><small>${jDate(f.at)}${f.loc ? ', near ' + f.loc : ''}</small>
       <span class="res ${f.res}">${f.chn ? 'Weekly challenge' : f.res === 'seen' ? 'Spotted, not identified' : f.obs ? 'Observed, in your journal' : f.res === 'pass' ? 'Passed all checks, get it confirmed' : f.res === 'fail' ? 'A check failed, left it' : 'Not sure, left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>`
       : `<p class="fempty">No finds yet. When you’re out with a mushroom in front of you, tap “I think I found” and it gets saved here.</p>`}
@@ -1261,7 +1261,7 @@ function fieldCheck(id, photo0) {
     } else if (k < checks.length) {
       el.innerHTML = `${k === 0 && photo0 ? seaNote : ''}<p class="kicker">${esc(l.title)}, check ${k + 1} of ${checks.length}</p><h2 class="fq${checks[k].split('|')[0].length > 70 ? ' long' : ''}">${esc(checks[k].split('|')[0])}</h2>${checks[k].includes('|') ? `<p class="muted jdet">${esc(checks[k].split('|')[1])}</p>` : ''}
         <div class="fcmp"><figure><img src="${ref}" alt=""><figcaption>From the lesson</figcaption></figure>
-        ${photos[k] || main ? `<label class="fslot"><img src="${photos[k] || main}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label>`
+        ${photos[k] || main ? `<div class="fmine"><label class="fslot"><img src="${photos[k] || main}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label><p class="fcap">Yours</p></div>`
           : `<div class="fslot fpick"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>
 ${photoBtns()}</div>`}</div>
         <p class="muted" style="margin:0">Does yours match?</p>
@@ -1282,7 +1282,7 @@ ${photoBtns()}</div>`}</div>
         : res === 'fail' ? `The ${nth(failAt)} check didn’t match: “${checks[failAt].split('|')[0]}”`
         : `You weren’t sure about the ${nth(failAt)} check. Leave it, or take photos to an ID table and ask.`;
       el.innerHTML = (obs ? `<div class="fres pass jobs"><div class="jpbig sm"><img src="${shot}" alt="Your photo"><span class="jstamp big">Observed</span></div>
-        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
+        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for the ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
         : `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
         <h2>${head}</h2><p>${esc(body)}</p></div>`) + `
         ${!obs && res === 'pass' ? '<p class="fnote" style="text-align:center">Add your own photo next time to stamp it in your journal.</p>' : ''}

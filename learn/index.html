@@ -1288,6 +1288,10 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 @media (max-width:999px){.step>.ph:has(+ .ans){align-self:center;width:min(100%,calc(max(200px,100dvh - 500px) * var(--ar,1.3333)))}}
 .twpick .opt img[style*="contain"]{background:var(--k)!important} /* a twin photo that doesn't fill its tile sits on ink, like the swipe and red-flag photos */
 @media (min-width:1000px){.step>.ph:has(+ .ans){width:min(100%,calc(max(220px,100dvh - 600px) * var(--ar,1.3333)))}} /* same on computers: the third answer sat under the answer bar */
+/* Dec 22 polish, second run, Field check: your photo is captioned like the lesson's; on short screens the result photo and icon shrink so the result text shows above the answer bar; on computers your photo doesn't push the buttons off the screen */
+.fcap{font:800 12px InstrumentSans;color:var(--muted);margin:5px 0 0;text-align:center}
+@media (max-height:700px){.jpbig.sm{width:min(150px,46%);margin-top:0}.fic{width:64px;height:64px;margin-bottom:8px}.fic svg{width:38px;height:38px}.fres h2{font-size:23px}}
+@media (min-width:1000px){.jshot:not(.empty){aspect-ratio:auto;height:min(44vh,360px)}}
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,
