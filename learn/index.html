@@ -1378,6 +1378,9 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 /* Dec 23 polish, welcome and pickers: on computers the settings links, sign-up line and footer links in the side column start on the same edge as the lesson count above them */
 @media (min-width:1000px){.rail>.settings>.reset,.rail #wkbox>.reset,.rail .settings>a.reset.flink{margin:0;padding:0;justify-content:flex-start}.rail .acct,.rail .acct .draftnote,.rail .settings>.draftnote{text-align:left}.rail .cfoot{justify-content:flex-start}}
 @media (max-width:360px){.welcome h1{font-size:35px;max-width:none}} /* 320px: "the" sat alone on a line in "Learn mushrooms the careful way" */
+
+/* Dec 23 polish, third run, Cards tab: card names a little bigger on computers, where the cards are wider */
+@media (min-width:1000px){.binder .mini:not(.locked) b{font-size:13.5px}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

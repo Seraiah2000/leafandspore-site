@@ -138,6 +138,8 @@ const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let tab = 'course';
 /* Cards tab: one group per unit, with "part 2" units folded into the unit before them (Dec 19 polish) */
+/* Dec 23 polish: inside its own group a review card drops the group name ("Review", "Review, part 2"); the aria-label keeps the full title */
+function cardName(l, gt) { const m = l.kind === 'review' && l.title.indexOf(gt) === 0 && /^(?:, part (\d+))?: review$/i.exec(l.title.slice(gt.length)); return m ? 'Review' + (m[1] ? ', part ' + m[1] : '') : l.title; }
 function cardGroups() { const gs = []; C.units.forEach(u => { const m = /^(.*), part \d+$/.exec(u.title), last = gs[gs.length - 1]; if (m && last && last.title === m[1]) last.ids.push(...u.lessons); else gs.push({ title: u.title, ids: [...u.lessons] }); }); return gs; }
 function home() {
   if (!S.region || !S.onb) { if (!S.region && !/[?&]go\b/.test(location.search)) welcome(); else if (!S.region) pickRegion(true); else pickLevel(); return; }
@@ -160,8 +162,8 @@ function home() {
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
     <h2 class="ctitle">Your cards</h2><p class="draftnote">${cards.length} of ${ORDER.length} collected</p>
     ${cardGroups().map(g => `<section class="bgroup"><h3 class="bhead">${esc(g.title)}<small>${g.ids.filter(id => S.done[id]).length} of ${g.ids.length}</small></h3><div class="binder">${g.ids.map(id => { const l = L[id], img = l.stk || l.round || l.hero, got = !!S.done[id];
-      const of = l.kind === 'find' && L[l.of || id.replace('+find', '')], duo = of && of.stk && /^img\/trees/.test(l.round || ''); /* where to look: the mushroom, with its tree as a small round photo */
-      return `<button class="mini${got ? '' : ' locked'}${l.stk || duo ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : duo ? `<span class="duo"><img src="${of.stk}" alt=""><img class="dtree" src="${l.round}" alt=""></span>` : `<img src="${img}" alt="">`}<b>${got ? escName(l.title) : '?'}</b></button>`; }).join('')}</div></section>`).join('')}`}
+      const of = l.kind === 'find' && L[l.of || id.replace('+find', '')], duo = of && of.stk && /^img\/(trees|inat\/tree_x)/.test(l.round || ''); /* where to look: the mushroom, with its tree as a small round photo */
+      return `<button class="mini${got ? '' : ' locked'}${l.stk || duo ? '' : ' photo'}" data-id="${id}" aria-label="${esc(l.title)}${got ? '' : ', not collected yet'}">${l.kind === 'review' ? `<span class="rvic" style="--c:${unitOf(id).color};--cd:${unitOf(id).dark}">${REVIEW_ICON}</span>` : l.fan ? `<span class="fan">${l.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - 1) * 14}deg">`).join('')}</span>` : duo ? `<span class="duo"><img src="${of.stk}" alt=""><img class="dtree" src="${l.round}" alt=""></span>` : `<img src="${img}" alt="">`}<b>${got ? escName(cardName(l, g.title)) : '?'}</b></button>`; }).join('')}</div></section>`).join('')}`}
   </div>
   <nav class="tabbar" aria-label="Sections">
     <button data-t="course"${tab === 'course' ? ' aria-current="page"' : ''}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27c6-2 2-7 8-9s3-8 9-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/><circle cx="8" cy="27" r="3.2" fill="var(--gold)"/><circle cx="25" cy="7" r="3.2" fill="currentColor"/></svg>Learn</button>
