@@ -191,7 +191,7 @@ function buildTrail(nx) {
   for (const u of C.units) {
     const anyOpen = u.lessons.some(id => S.done[id] || isOpen(id));
     const b = document.createElement('div'); b.className = 'ubanner' + (anyOpen ? '' : ' lock'); if (anyOpen) b.style.cssText = `--ub:${u.color};--ubd:${u.dark};--ut:${inkOn(u.color)};--lvbg:${inkOn(u.color) === '#ffffff' ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.35)'}`;
-    b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title).replace(/ (\d+)$/, '&nbsp;$1')}</b><span class="lv">${esc(u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
+    b.innerHTML = `<small>Unit ${C.units.indexOf(u) + 1}</small><b>${esc(u.title).replace(/ (\d+)$/, '&nbsp;$1')}</b><span class="lv">${esc(u.level === 'Everyone first' ? 'All levels' : u.level)}</span><div class="stk">${u.stk.map(s => `<img src="${s}" alt="">`).join('')}</div>`;
     box.append(b);
     const tr = document.createElement('div'); tr.className = 'trail'; tr.style.height = (u.lessons.length * step + 30) + 'px';
     const pts = [];
@@ -276,7 +276,7 @@ function pickRegion(first) {
     <div class="rlist">${REGIONS.map(r => `<button class="rcard${S.region === r.id ? ' on' : ''}" data-r="${r.id}" style="--ub:${r.color};--ubd:${r.dark};--ut:${inkOn(r.color)}">
       <img src="${r.stk}" alt=""><span><b>${esc(r.name)}</b><small>${esc(r.states)}</small></span></button>`).join('')}</div>
     ${first ? '' : '<button class="reset" id="rcancel">Cancel</button>'}
-    <p class="draftnote" style="margin-top:18px">Your progress on shared lessons carries over between regions. Hawaii isn\u2019t covered yet: most of its mushrooms are different from the mainland\u2019s.</p></div>`;
+    <p class="draftnote" style="margin-top:18px">Your progress on shared lessons carries over between regions. Hawaii isn\u2019t covered yet. Most of its mushrooms are different from the mainland\u2019s.</p></div>`;
   app.querySelectorAll('.rcard').forEach(b => b.onclick = () => { sfx('ok'); setRegion(b.dataset.r); tab = 'course'; if (first && !S.onb) pickLevel(); else home(); });
   obBack(() => welcome());
   const c = $('#rcancel'); if (c) c.onclick = () => home();
@@ -497,7 +497,7 @@ function welcome() {
       <li><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8.5 12.5)" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="11" height="15" rx="2.5" fill="currentColor"/></svg></span>A collectible card for every mushroom you learn</li>
     </ul>
     <button class="btn wgo" id="wgo">Get started</button>
-    <p class="draftnote wacct">No account needed. To keep your progress on every device, <a href="../login/?new">sign up free</a> or <a href="../login/">log in</a>.</p>
+    <p class="draftnote wacct">No account needed. To keep your progress on every device, <a href="../login/?new">sign up</a> or <a href="../login/">log in</a>.</p>
   </div>`;
   $('#wgo').onclick = () => { sfx('ok'); pickRegion(true); };
 }
