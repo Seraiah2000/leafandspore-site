@@ -159,3 +159,11 @@ main:has(>h1+.date) :is(p,li){text-wrap:pretty}
 .art .steps li{background:none!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 14px 50px!important}
 .art .steps li:last-child{border-bottom:2px solid var(--ink)!important}
 .art .steps li::before{left:0!important}
+
+/* Dec 23 polish, second run: guides' numbered steps start on the text edge (rules were inset 22px);
+   a hero photo narrowed to its own shape has its credit centred under it on computers, and on phones
+   the credit starts on the photo's edge instead of 20px inside it. */
+.art .steps{padding-left:0!important;margin-left:0!important}
+.art .steps li{margin-left:0!important}
+.hero:has(img[style*="width: auto"]) figcaption{text-align:center}
+@media(max-width:700px){.hero figcaption{margin:8px 2px 0!important}}
