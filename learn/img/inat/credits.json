@@ -9292,5 +9292,21 @@
   "by": "Jacob Weston",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/366101667"
+ },
+ "cortinarius_x_1.jpg": {
+  "key": "cortinarius_x",
+  "taxon": "Cortinarius traganus",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/255214626",
+  "added": "2026-12-23 design, blewit pair page"
+ },
+ "cortinarius_x_2.jpg": {
+  "key": "cortinarius_x",
+  "taxon": "Cortinarius traganus",
+  "by": "Ken Buegeleisen",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/266500348",
+  "added": "2026-12-23 design, blewit pair page"
  }
 }
