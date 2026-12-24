@@ -9308,5 +9308,13 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/266500348",
   "added": "2026-12-23 design, blewit pair page"
+ },
+ "amanita_egg_cut_1.jpg": {
+  "key": "amanita_egg_cut",
+  "taxon": "Amanita phalloides",
+  "by": "P Holroyd",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/100832236",
+  "added": "2026-12-24 design: young death cap cut top to bottom, photo 168332396, scaled"
  }
 }
