@@ -1061,10 +1061,10 @@ const BADGES = [
   { id: 'print', name: 'Spore printer', how: 'Log a find with a spore print', stk: 'img/stickers/blewit.webp' },
   { id: 'five', name: 'Five finds', how: 'Log five finds', stk: 'img/stickers/king_bolete.webp' },
   { id: 'snap', name: 'Naturalist', how: 'Photograph five finds', stk: 'img/stickers/turkey_tail.webp' },
-  { id: 'stamp1', name: 'First stamp', how: 'Get an Observed stamp in your field journal', stk: 'img/stickers/chanterelle.webp' },
-  { id: 'stamp5', name: 'Five pages', how: 'Get Observed stamps on five species', stk: 'img/stickers/oyster.webp' },
-  { id: 'set', name: 'Full set', how: 'Stamp every page in one journal set', stk: 'img/stickers/king_bolete.webp' },
-  { id: 'stamp15', name: 'Field naturalist', how: 'Get Observed stamps on 15 species', stk: 'img/stickers/morel.webp' }];
+  { id: 'stamp1', name: 'First stamp', how: 'Get an Observed stamp in your field journal', stk: 'img/stickers/lobster.webp' },
+  { id: 'stamp5', name: 'Five pages', how: 'Get Observed stamps on five species', stk: 'img/stickers/scarlet_cup.webp' },
+  { id: 'set', name: 'Full set', how: 'Stamp every page in one journal set', stk: 'img/stickers/chicken.webp' },
+  { id: 'stamp15', name: 'Field naturalist', how: 'Get Observed stamps on 15 species', stk: 'img/stickers/wine_cap.webp' }];
 /* spores for getting outside and looking: up to three logged finds a day count, so it can't be farmed */
 function fieldBonus(n) {
   const t = today(); if (!S.fx || S.fx.d !== t) S.fx = { d: t, n: 0 };
@@ -1398,10 +1398,10 @@ function buildYou() {
       <p class="fnote">${st && S.last !== t ? 'Do a lesson or a review today to keep your streak. ' : !st ? 'Finish a lesson to start a streak. ' : ''}${S.frz ? (S.frz === 1 ? 'You have a rain day saved, which covers one missed day.' : `You have ${NUMW[S.frz] || S.frz} rain days saved. Each one covers a missed day.`) : 'Every 7 days in a row earns a rain day, which covers one missed day.'}</p></div>
     <p class="kicker fk">This week</p>
     <div class="wkc"><b>${weekXP().toLocaleString()}</b><span>spores${(S.bwk || 0) > weekXP() ? `<small>Your best week: ${S.bwk.toLocaleString()}</small>` : weekXP() ? '<small>Your best week so far</small>' : '<small>A new week starts every Monday</small>'}</span></div>
+    <p class="fnote spnote">Spores come from lessons, daily reviews, look-alike reviews, the weekly challenge and logging what you see outside.</p>
     <div id="board"></div>
     <p class="kicker fk">Badges (${have} of ${all.length})</p>
-    <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned ' + jDate(at) : escName(b.how)}</small></div>`).join('')}</div>
-    <p class="fnote" style="margin-top:22px">Spores come from lessons, daily reviews, look-alike reviews, the weekly challenge and logging what you see outside.</p>`;
+    <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned ' + jDate(at) : escName(b.how)}</small></div>`).join('')}</div>`;
   boardBox();
 }
 /* ---------- the week's board: optional, only for people who are logged in and choose to join (see sync.js and supabase.sql).

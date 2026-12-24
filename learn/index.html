@@ -1381,6 +1381,15 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 
 /* Dec 23 polish, third run, Cards tab: card names a little bigger on computers, where the cards are wider */
 @media (min-width:1000px){.binder .mini:not(.locked) b{font-size:13.5px}}
+/* Dec 24 polish, You tab and field journal: spores note under This week; rank marks fit at 320px; journal grid, intro and species page sized for computers */
+#you .spnote{margin:-6px 0 16px;padding:0;border:0;max-width:560px}
+@media (max-width:360px){.rkrow{gap:0}.rkrow span{width:29px;height:29px}.rkrow svg{width:25px;height:25px}}
+@media (min-width:1000px){
+  .jgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+  .jslot b{font-size:14px}.jslot small{font-size:12.5px}
+  .jhow{max-width:620px}
+  #field:has(> .jpage){max-width:680px;margin:0 auto}
+}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
