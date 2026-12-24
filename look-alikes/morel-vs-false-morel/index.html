@@ -144,6 +144,10 @@ h1,h2,h3,.same b{text-wrap:balance}p,li,td,.c{text-wrap:pretty}.nw{white-space:n
 .cr3 .c{font-size:18px;line-height:1.35}.cr3 figure img{aspect-ratio:4/5}
 .duo2{gap:14px}.go .cta{width:100%;justify-content:center;text-align:center}
 .big .pl a{grid-template-columns:72px 72px minmax(0,1fr)}.big .pl img{width:72px;height:72px}.big .pl a>span{font-size:20px}}
+/* Dec 24 polish: check numbers on the text edge; pair names balanced so "or" isn't left alone */
+.chk{padding:0;list-style:none;counter-reset:chk}.chk li{counter-increment:chk;position:relative;padding-left:28px}
+.chk li::before{content:counter(chk) ".";position:absolute;left:0;top:5px;font:800 16px/1.85 InstrumentSans,sans-serif;color:var(--goldink)}
+.pl a>span{text-wrap:balance}
 /* Dec 16 polish */
 .ahead h1 .w{display:inline-block}.same b,.pl small{font-weight:800}
 .cr3 .l{color:var(--ink);font-weight:800}
