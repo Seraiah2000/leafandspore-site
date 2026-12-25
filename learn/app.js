@@ -13,7 +13,7 @@ const unitOf = id => id === '__review' ? REVIEW_UNIT : id === '__twins' ? TWIN_U
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* names: keep hyphenated words whole at line ends (no "jack-o’-" / "lantern" split) */
-const escName = s => esc(s).replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
+const escName = s => esc(s).replace(/\(((?:[A-Z][a-z]+|[A-Z]\.) [a-z]+)\)/g, '(<i class="lt">$1</i>)').replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 /* lesson names inside a sentence: "The golden rules, how mushrooms live and myths that poison people" */
 const lcName = t => /^(Pacific|Western|Eastern|American|Caesar’s|Smith’s|Zeller’s|Douglas|Hygrophorus)\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
@@ -706,12 +706,16 @@ const STEPS = {
   pair(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub || '')}</p>
     <div class="pick"><button class="opt" data-k="a"><img src="${s.a.img}" alt="Photo A"><span>A</span></button><button class="opt" data-k="b"><img src="${s.b.img}" alt="Photo B"><span>B</span></button></div>`;
-    sheetState('', '', '', 'Check', false);
+    /* Dec 25 polish: tapping a photo answers, so no grey Check bar until there's something to say */
+    const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };
+    wait();
     let done = false;
     el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
-      if (done) return;
-      if (b.dataset.k === s.ok) { done = true; b.classList.add('right'); el.querySelectorAll('.opt span').forEach((sp, i) => sp.textContent = (i ? s.b : s.a).after); right(s.right[0], s.right[1], b, 15); }
-      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not quite', s.wrong); }
+      if (done || b.classList.contains('out')) return;
+      if (b.dataset.k === s.ok) { done = true; b.classList.add('right'); el.querySelectorAll('.opt span').forEach((sp, i) => sp.innerHTML = escName((i ? s.b : s.a).after)); right(s.right[0], s.right[1], b, 15); }
+      else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); wrong('Not quite', s.wrong);
+        onGo = () => { wait(); b.classList.remove('wrong'); b.classList.add('out'); b.disabled = true; }; }
+      keepSeen(b);
     }));
   },
   lineup(el, s) {
@@ -752,10 +756,10 @@ const STEPS = {
   },
   flags(el, s) {
     const need = s.traits.filter(t => t[1]).length;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted fsub">Tap the ones you think are red flags.</p>
     <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
-    <p class="muted" id="fx" aria-live="polite">Tap a trait.</p>`;
+    <p class="muted" id="fx" aria-live="polite"></p>`;
     sheetState('', '', '', 'Continue', false);
     let found = 0, miss = 0;
     el.querySelectorAll('.trait').forEach(b => b.addEventListener('click', () => {
@@ -921,7 +925,8 @@ const STEPS = {
     const order = s.opts.map((o, i) => i).sort(() => Math.random() - .5);
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${s.img ? ph(s.img, '', s.ratio) + '</div>' : ''}
     <div class="ans">${order.map(i => `<button class="an" data-i="${i}">${escName(s.opts[i])}</button>`).join('')}</div>`;
-    sheetState('', '', '', 'Check', false);
+    const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };   // Dec 25 polish: tapping answers, so no grey Check bar until then
+    wait();
     let done = false;
     el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
       if (done) return; const i = +b.dataset.i;
@@ -929,7 +934,7 @@ const STEPS = {
       if (i === s.a) { done = true; b.classList.add('right'); right(null, s.why[i], b, 10); }
       else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled = true; wrong('Not quite', s.why[i]);
         /* Dec 21 polish: once read, the wrong pick steps back (tan) instead of staying red beside the right answer */
-        const back = onGo; onGo = () => { back(); b.classList.remove('wrong'); b.classList.add('out'); }; }
+        onGo = () => { wait(); b.classList.remove('wrong'); b.classList.add('out'); }; }
       keepSeen(b);
     }));
   },
