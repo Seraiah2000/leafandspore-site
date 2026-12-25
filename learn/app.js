@@ -779,7 +779,7 @@ const STEPS = {
     <div class="${pics ? 'pick trees multi' : 'ans multi'}">${order.map(i => { const o = s.opts[i]; return pics
       ? `<button class="opt" data-i="${i}" aria-pressed="false"><img src="${o.img}" alt=""><span>${esc(o.name)}</span><i class="mk" aria-hidden="true">✓</i></button>`
       : `<button class="an" data-i="${i}" aria-pressed="false">${esc(o.name)}<i class="mk" aria-hidden="true">✓</i></button>`; }).join('')}</div>`;
-    sheetState('', '', '', 'Check', false);
+    sheetState('', '', '', 'Check', false); sheet.classList.add('idle');   // Dec 25 polish: the Check bar shows once something is picked
     let done = false; const sel = new Set(), btns = [...el.querySelectorAll('.multi button')];
     const check = () => {
       const bad = [...sel].filter(i => !s.opts[i].ok), missed = s.opts.map((o, i) => i).filter(i => s.opts[i].ok && !sel.has(i));
@@ -787,29 +787,31 @@ const STEPS = {
       btns.forEach(b => { const i = +b.dataset.i; if (bad.includes(i)) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); sel.delete(i); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); } });
       const why = bad.map(i => s.opts[i].why).filter(Boolean)[0];
       wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You’re missing ${NUMW[missed.length] || missed.length}. Keep going.`));
-      const back = onGo; onGo = () => { back(); go.disabled = !sel.size; onGo = sel.size ? check : null; };
+      const back = onGo; onGo = () => { back(); go.disabled = !sel.size; sheet.classList.toggle('idle', !sel.size); onGo = sel.size ? check : null; };
     };
     btns.forEach(b => b.addEventListener('click', () => {
       if (done || sheet.classList.contains('no')) return; const i = +b.dataset.i; sfx('flip');
       if (sel.has(i)) sel.delete(i); else sel.add(i);
       b.classList.remove('wrong'); b.classList.toggle('sel', sel.has(i)); b.setAttribute('aria-pressed', sel.has(i));
-      go.disabled = !sel.size; onGo = sel.size ? check : null;
+      go.disabled = !sel.size; sheet.classList.toggle('idle', !sel.size); onGo = sel.size ? check : null;
     }));
   },
   tf(el, s) {
     /* a run of statements, each answered with one of two labels. items: [[text, 1|0, why]] */
     const A = s.labels || ['True', 'Myth']; let i = 0, misses = 0;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
+    /* Dec 25 polish: "True or myth" over "True, or a myth?" said it twice, and the "1 of 8" count sat under the buttons; the count is the kicker now */
+    const norm = x => (x || '').toLowerCase().replace(/\ba\b/g, '').replace(/[^a-z]/g, ''), dup = norm(s.kicker) === norm(s.h);
+    const kick = () => (dup ? '' : s.kicker + ', ') + `${Math.min(i + 1, s.items.length)} of ${s.items.length}`;
+    el.innerHTML = `<p class="kicker" id="tfk">${esc(kick())}</p><h2>${escName(s.h)}</h2>
     <div class="tfcard" id="tfc" aria-live="polite"></div><p class="tfwhy" id="tfw" aria-live="polite"></p>
-    <div class="tfrow"><button class="an tfb" data-a="1">${esc(A[0])}</button><button class="an tfb" data-a="0">${esc(A[1])}</button></div>
-    <p class="muted" id="tfl" style="text-align:center"></p>`;
-    sheetState('', '', '', 'Continue', false);
+    <div class="tfrow"><button class="an tfb" data-a="1">${esc(A[0])}</button><button class="an tfb" data-a="0">${esc(A[1])}</button></div>`;
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');
     const card = $('#tfc'), why = $('#tfw'), btns = [...el.querySelectorAll('.tfb')]; let lock = false;
-    const show = () => { card.textContent = s.items[i][0]; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); $('#tfl').textContent = `${i + 1} of ${s.items.length}`; btns.forEach(b => { b.className = 'an tfb'; b.disabled = false; }); lock = false; };
+    const show = () => { card.textContent = s.items[i][0]; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); $('#tfk').textContent = kick(); btns.forEach(b => { b.className = 'an tfb'; b.disabled = false; }); lock = false; };
     btns.forEach(b => b.addEventListener('click', () => {
       if (lock) return; const it = s.items[i], ok = +b.dataset.a === it[1];
-      const nextI = () => { i++; if (i < s.items.length) { why.textContent = ''; show(); sheetState('', '', '', 'Continue', false); onGo = null; }
-          else { tries++; if (!misses) rights++; el.querySelector('.tfrow').hidden = true; $('#tfl').textContent = ''; card.textContent = s.done ? s.done[1] : 'All done.'; why.textContent = '';
+      const nextI = () => { i++; if (i < s.items.length) { why.textContent = ''; show(); sheetState('', '', '', 'Continue', false); sheet.classList.add('idle'); onGo = null; }
+          else { tries++; if (!misses) rights++; el.querySelector('.tfrow').hidden = true; card.textContent = s.done ? s.done[1] : 'All done.'; why.textContent = '';
             sheetState('ok', misses ? 'Done' : 'All correct', misses ? `${misses} to look at again next time.` : `${s.items.length} out of ${s.items.length}.`, 'Continue'); onGo = null; } };
       if (ok) {
         lock = true; b.classList.add('right'); addXP(5, b); buzz(15); sfx('ok');
@@ -830,7 +832,7 @@ const STEPS = {
     if (order.every((v, i) => v === i)) order.reverse();
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub || 'Tap them in order, first to last.')}</p>
     <ol class="ordone" id="ordone"></ol><p class="tfwhy ordw" id="ordw" aria-live="polite"></p><div class="ordpool">${order.map(i => `<button class="an ordb" data-i="${i}">${esc(s.items[i][0])}</button>`).join('')}</div>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 25 polish: the bar shows when the list is in order
     el.querySelectorAll('.ordb').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i; el.querySelectorAll('.ordb.wrong').forEach(w => w.classList.remove('wrong'));   // red means "not yet", not "never"
       if (i === k) { const li = document.createElement('li'); li.innerHTML = `<b>${esc(s.items[i][0])}</b>${s.items[i][1] ? `<span>${esc(s.items[i][1])}</span>` : ''}`; $('#ordone').append(li); b.remove(); k++; addXP(5, li); buzz(15); sfx('ok'); $('#ordw').textContent = '';
@@ -846,7 +848,7 @@ const STEPS = {
     <p class="muted">Read each tell, then tap to tick it.</p>
     <div class="rv">${s.cards.map((c, i) => `<button class="rc on0" data-i="${i}" aria-label="${esc(c)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt"><span class="rd" style="max-height:none;color:var(--ink)">${esc(c)}</span></span><span class="tick" aria-hidden="true">✓</span></button>`).join('')}</div>
     ${s.where ? `<p class="mnote"><b>Where it grows.</b> ${esc(s.where)}</p>` : ''}${s.under ? `<p class="mnote"><b>Mushrooms to look for.</b> ${esc(s.under)}</p>` : ''}${s.mix ? `<p class="mnote"><b>Don’t mix it up with</b> ${esc(s.mix)}</p>` : ''}`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 25 polish: the bar shows once every tell is ticked
     const seen = new Set();
     el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
       if (seen.has(b.dataset.i)) return; seen.add(b.dataset.i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); addXP(5, b); buzz(12); sfx('flip');
@@ -969,7 +971,10 @@ const STEPS = {
           sheetState('ok', misses ? 'All sorted' : 'All correct', misses ? `${misses} to look at again next time. Best run: ${best} in a row.` : `${DECK.length} out of ${DECK.length}.`, 'Continue'); if (!misses) addXP(10, el.querySelector('h2')); } }, 320);
       } else {
         combo = 0; misses++; missed.add(d); buzz([30, 40, 30]); sfx('no');
-        $('#combo').innerHTML = `<span style="color:var(--coral)">${s.msg ? s.msg[d[1] ? 0 : 1] : d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.'}</span> <span class="muted">${esc(d[2])}</span>`;
+        const mg = s.msg ? s.msg[d[1] ? 0 : 1] : d[1] ? 'Look again. That one is the real thing.' : 'Look again. That one is a look-alike.';
+        /* Dec 25 polish: "That one is a hedgehog." then "Hedgehog: spines underneath." said the name twice; the note drops it */
+        const nm = /^([^:]{3,40}): (.+)$/.exec(d[2]), note = nm && mg.toLowerCase().endsWith(' ' + nm[1].toLowerCase() + '.') ? nm[2].charAt(0).toUpperCase() + nm[2].slice(1) : d[2];
+        $('#combo').innerHTML = `<span style="color:var(--coral)">${esc(mg)}</span> <span class="muted">${esc(note)}</span>`;
         card.style.transition = 'transform .3s'; card.style.transform = ''; card.querySelectorAll('.stamp').forEach(t => t.style.opacity = 0);
         card.animate([{ transform: 'translateX(-10px) rotate(-2deg)' }, { transform: 'translateX(10px) rotate(2deg)' }, { transform: 'none' }], { duration: 320 });
       }
