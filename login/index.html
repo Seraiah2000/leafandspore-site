@@ -94,6 +94,12 @@ input[type=email]::placeholder,input[type=tel]::placeholder,input#cd::placeholde
 /* Dec 21 polish: a field that failed turns red; the code box's sample digits read as a hint, not a typed code */
 input[aria-invalid=true]{border-color:#b3301d!important}input[aria-invalid=true]:focus-visible{outline-color:#b3301d!important}
 input#cd::placeholder{opacity:.45}
+/* Dec 25 polish: the name and the links in the fine print never split across lines; no one-word last line in messages; small phones give
+   the agreement text more width; on phones the "check your email" card stays at the top, where the form was */
+.nw,.fine a{white-space:nowrap}
+#msg,#msg2,.m{text-wrap:pretty}
+@media(max-width:360px){.agree{padding:12px;gap:10px}}
+@media(max-width:600px){main{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -141,7 +147,7 @@ input#cd::placeholder{opacity:.45}
       <p id="msg2" role="status" aria-live="polite"></p>
       <button class="other" id="again" type="button">Use a different email</button>
     </div>
-    <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. Leaf &amp; Spore never tells you a mushroom is safe to eat. Have every find checked in person by someone qualified.</p>
+    <p class="fine">By continuing you agree to the <a href="../terms/">terms</a> and <a href="../privacy/">privacy policy</a>. <span class="nw">Leaf &amp; Spore</span> never tells you a mushroom is safe to eat. Have every find checked in person by someone qualified.</p>
   </div>
 </main>
 <script src="../ls-config.js"></script>
