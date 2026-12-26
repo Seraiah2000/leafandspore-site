@@ -889,7 +889,10 @@ const STEPS = {
     }));
   },
   twin(el, s) {
-    const c = s.c, kick = `${s.retry ? 'One more look' : `Card ${s.n} of ${s.of}`} · ${c.dead ? 'Deadly twin' : /\s/.test(c.lvl) ? `Twin: ${c.lvl.toLowerCase()}` : `${c.lvl} twin`}`;
+    const c = s.c, kick = s.retry ? 'One more look' : `Card ${s.n} of ${s.of}`;
+    /* Dec 26 polish: was "Card 1 of 5 · Twin: makes some people sick" in the kicker; the danger is its own plain line now */
+    const lv = (c.lvl || '').toLowerCase(), lvl = c.dead ? (lv === 'some deadly' ? 'One of the two has deadly kinds.' : 'One of the two is deadly.') : /^makes /.test(lv) ? `One of the two ${lv}.` : lv ? `One of the two is ${lv}.` : '';
+    const lvP = lvl ? `<p class="muted twlvl">${esc(lvl)}</p>` : '';
     const name = k => k === 'sp' ? c.sp : c.tw, img = k => k === 'sp' ? c.spImg : c.twImg;
     const twd = `${c.tell.charAt(0).toLowerCase() + c.tell.slice(1)}${c.vs ? ' ' + c.vs : ''}`, how = `${c.tw}: ${twd}`;
     const isIt = (pre, k) => k === 'tw' ? how : `${c.sp}. ${how}`;   /* Dec 22 polish: was "This one is Western jack-o’-lantern: …" (no article); the name line says it */
@@ -900,26 +903,32 @@ const STEPS = {
     let done = false;
     if (s.mode === 'name') {
       const opts = Math.random() < .5 ? ['sp', 'tw'] : ['tw', 'sp'];
-      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Which one is this?</h2>${ph(img(s.show), 'A mushroom to name', '4/3')}</div>
-      <div class="ans">${opts.map(k => `<button class="an" data-k="${k}">${esc(name(k))}</button>`).join('')}</div>`;
-      sheetState('', '', '', 'Check', false);
+      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Which one is this?</h2>${lvP}${ph(img(s.show), 'A mushroom to name', '4/3')}</div>
+      <div class="ans">${opts.map(k => `<button class="an" data-k="${k}">${escName(name(k))}</button>`).join('')}</div>`;
+      const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };   // Dec 26 polish: tapping answers, so no grey Check bar
+      wait();
       el.querySelectorAll('.an').forEach(b => b.addEventListener('click', () => {
         if (done) return;
         if (b.dataset.k === s.show) { done = true; b.classList.add('right'); hit(b, s.show === 'tw' ? c.tell : how, `${name(s.show)}.`); }
         else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled = true; miss(isIt('This one is', s.show));
           /* Dec 22 polish: like the quiz, the wrong name steps back (tan) after Got it instead of staying red beside the right one */
-          const back = onGo; onGo = () => { if (back) back(); b.classList.remove('wrong'); b.classList.add('out'); }; }
+          onGo = () => { wait(); b.classList.remove('wrong'); b.classList.add('out'); }; }
+        keepSeen(b);
       }));
     } else {
       const side = Math.random() < .5 ? ['sp', 'tw'] : ['tw', 'sp'];
-      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Tap this one</h2><p class="twname">${esc(name(s.show))}</p>
+      el.innerHTML = `<p class="kicker">${esc(kick)}</p><h2>Tap this one</h2><p class="twname">${escName(name(s.show))}</p>${lvP}
       <div class="pick twpick">${side.map((k, i) => `<button class="opt" data-k="${k}"><img src="${img(k)}" alt="Photo ${'AB'[i]}"><span>${'AB'[i]}</span></button>`).join('')}</div>`;
-      sheetState('', '', '', 'Check', false);
-      const label = () => el.querySelectorAll('.opt span').forEach((sp, i) => sp.textContent = name(side[i]));
+      const wait = () => { sheetState('', '', '', 'Check', false); sheet.classList.add('idle'); };
+      wait();
+      const label = () => el.querySelectorAll('.opt span').forEach((sp, i) => sp.innerHTML = escName(name(side[i])));   // Dec 26 polish: keeps "jack-o’-lantern" whole
       el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
-        if (done) return;
+        if (done || b.classList.contains('out')) return;
         if (b.dataset.k === s.show) { done = true; b.classList.add('right'); label(); hit(b, how); }
-        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); miss(isIt('That\u2019s', b.dataset.k)); }
+        else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); miss(isIt('That\u2019s', b.dataset.k));
+          /* Dec 26 polish: like the lesson photo picks, the wrong photo steps back (tan) after Got it and can't be picked again */
+          onGo = () => { wait(); b.classList.remove('wrong'); b.classList.add('out'); b.disabled = true; }; }
+        keepSeen(b);
       }));
     }
   },
