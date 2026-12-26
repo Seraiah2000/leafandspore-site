@@ -126,7 +126,7 @@
     document.body.append(el); setTimeout(() => el.classList.remove('on'), 5200); setTimeout(() => el.remove(), 5800);
   };
   const dockEl = () => document.getElementById('dock');
-  const dmo = new MutationObserver(() => { const d = dockEl(); if (d && !d.hidden) { dmo.disconnect(); setTimeout(tip, 900); } });
+  const dmo = new MutationObserver(() => { const d = dockEl(); if (d && !d.hidden && !document.querySelector('.jshot, .fans, .fres')) { /* not on the Field check: it has no numbered answers */ dmo.disconnect(); setTimeout(tip, 900); } });
   const watchDock = () => { const d = dockEl(); if (d) dmo.observe(d, { attributes: true, attributeFilter: ['hidden'] }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchDock); else watchDock();
 })();

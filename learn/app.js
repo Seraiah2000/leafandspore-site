@@ -1137,7 +1137,7 @@ function award(id) {
 /* the photo buttons: camera, or a photo already on the phone (a capture input alone forces the camera on Android) */
 const CAM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const GAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17l5-5 3.5 3.5L16 13l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></svg>';
-const jPhotoBtns = () => `<div class="jbtns"><label class="jbtn">${CAM_SVG}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" class="sr"></label><label class="jbtn">${GAL_SVG}<span>Pick a photo</span><input type="file" accept="image/*" class="sr"></label></div>`;
+const jPhotoBtns = (again) => `<div class="jbtns"><label class="jbtn">${CAM_SVG}<span>${again ? 'Take another' : 'Take a photo'}</span><input type="file" accept="image/*" capture="environment" class="sr"></label><label class="jbtn">${GAL_SVG}<span>${again ? 'Pick another' : 'Pick a photo'}</span><input type="file" accept="image/*" class="sr"></label></div>`;
 const wirePhotos = (el, fn) => el.querySelectorAll('.jbtns input[type=file]').forEach(i => i.onchange = async e => { const f = e.target.files[0]; if (!f) return; const p = await shrink(f); if (!p) { toast('That photo couldn’t be read. Try another.'); return; } fn(p); });
 
 /* ---------- FIELD JOURNAL: one slot for each species in the learner's region. A slot is stamped "Observed" when
@@ -1274,10 +1274,10 @@ function fieldCheck(id, photo0) {
       /* first, the learner's own photo of the find: the journal stamp needs it */
       el.innerHTML = `<p class="kicker">${esc(l.title)}</p><h2 class="fq">Snap your find</h2>
         <p class="muted" style="margin:0 0 12px">Get the underside and the base of the stem in the shot if you can. Your photo goes on its page in your journal.</p>
-        <div class="jshot${main ? '' : ' empty'}">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns()}${seaNote}
-        <button class="reset jjust" id="jnoph">Go on without a photo (no journal stamp)</button>`;
+        <div class="jshot${main ? '' : ' empty'}">${main ? `<img src="${main}" alt="Your photo">` : `<span>${CAM_SVG}No photo yet</span>`}</div>${jPhotoBtns(!!main)}${seaNote}
+        ${main ? '' : '<button class="reset jjust" id="jnoph">Go on without a photo (no journal stamp)</button>'}`;
       wirePhotos(el, p => { main = p; sfx('ok'); show(); });
-      $('#jnoph').onclick = () => { main = null; k = 0; show(); };
+      const np = $('#jnoph'); if (np) np.onclick = () => { main = null; k = 0; show(); };
       dock.hidden = false; sheetState('', '', '', main ? 'Run the checks' : 'Add a photo first', !!main); onGo = () => { k = 0; show(); };
     } else if (k < checks.length) {
       el.innerHTML = `${k === 0 && photo0 ? seaNote : ''}<p class="kicker">${esc(l.title)}, check ${k + 1} of ${checks.length}</p><h2 class="fq${checks[k].split('|')[0].length > 70 ? ' long' : ''}">${esc(checks[k].split('|')[0])}</h2>${checks[k].includes('|') ? `<p class="muted jdet">${esc(checks[k].split('|')[1])}</p>` : ''}
@@ -1303,7 +1303,7 @@ ${photoBtns()}</div>`}</div>
         : res === 'fail' ? `The ${nth(failAt)} check didn’t match: “${checks[failAt].split('|')[0]}”`
         : `You weren’t sure about the ${nth(failAt)} check. Leave it, or take photos to an ID table and ask.`;
       el.innerHTML = (obs ? `<div class="fres pass jobs"><div class="jpbig sm"><img src="${shot}" alt="Your photo"><span class="jstamp big">Observed</span></div>
-        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for the ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID: have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
+        <h2>${stampOf(id) ? 'Another one for its page' : 'A new page in your journal'}</h2><p>It matched all ${nw} checks for the ${esc(/^(Pacific|Caesar)/.test(l.title) ? l.title : l.title[0].toLowerCase() + l.title.slice(1))}. That’s an observation, not an ID. Have any find confirmed in person by an expert before eating it.</p>${sn && sn.when === 'off' ? seaNote : ''}</div>`
         : `<div class="fres ${res}"><span class="fic">${res === 'pass' ? TICK : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>'}</span>
         <h2>${head}</h2><p>${esc(body)}</p></div>`) + `
         ${!obs && res === 'pass' ? '<p class="fnote" style="text-align:center">Add your own photo next time to stamp it in your journal.</p>' : ''}

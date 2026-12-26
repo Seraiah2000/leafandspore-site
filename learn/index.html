@@ -1405,6 +1405,8 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 /* Dec 26 polish, review screens: the look-alike danger line under the heading (was in the kicker after a " · ") */
 .twlvl{margin:-6px 0 14px;font-size:15px;line-height:1.35}
 .twname+.twlvl{margin-top:-10px}
+/* Dec 26 polish, second run, Field check: on computers your photo shows whole on ink, short enough that the season note clears the answer bar */
+@media (min-width:1000px){.jshot:not(.empty){display:block;height:min(30vh,270px);background:var(--k)}.jshot:not(.empty) img{display:block;object-fit:contain}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
