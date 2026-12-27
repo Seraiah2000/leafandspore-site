@@ -201,6 +201,14 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 .art #safety+ul li:last-child{border-bottom:1px solid var(--ink)}
 .art #safety+ul+.fine{margin-top:16px!important}
 </style>
+<style>
+/* Dec 27 polish, walks page: footer links on their own line under the name (they ran on from it on computers); no empty status line or extra gap before the footer; the sign-up heading the same size and spacing as the page's other h2s; no one-word last lines in body text */
+footer .fco{display:block;margin:0 0 6px}
+footer{margin-top:40px}
+.wkx .wkm:empty{min-height:0;margin:0}
+main .wkx h2{font-size:clamp(28px,4vw,36px)!important;margin-bottom:14px!important}
+.art p,.art li,.wkx p{text-wrap:pretty}
+</style>
 </head>
 <body>
 <header class="mast"><a class="brand" href="/"><img src="/mark.png" alt="">Leaf &amp; Spore</a><nav aria-label="Site"><a class="nl" href="/guides/">Guides</a><a class="nl" href="/mushrooms/">Season guides</a><a class="open" href="/learn/?go">Start the course</a></nav></header>
@@ -219,7 +227,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 <p class="fine">Leaf &amp; Spore may earn a small commission when you book through these links, at no extra cost to you. Guides are independent and we don’t run the walks. Lead walks yourself and want to be listed? Write to <a href="mailto:hello@leafandspore.com?subject=Guide%20listing">hello@leafandspore.com</a>.</p>
 </div></div><section class="wkx" id="weekly"><h2>Know when the season starts near you</h2><p>The weekly email for your region says what’s fruiting now, plus one deadly twin to know. Short, and you can unsubscribe anytime.</p><form class="wkf" data-spot="walks" novalidate><select aria-label="Your region"><option value="">Your region</option><option>Pacific Coast</option><option>Mountain West</option><option>Southwest</option><option>Midwest &amp; Great Lakes</option><option>Northeast</option><option>South &amp; Southeast</option></select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cta" type="submit">Send it</button><p class="wkm" role="status" aria-live="polite"></p></form></section><script src="/weekly.js" defer></script>
 </main>
-<footer><div class="col"><i class="stamp" aria-hidden="true"></i>Leaf &amp; Spore, made by BeanChair LLC. <a href="/look-alikes/">Look-alike pairs</a><a href="/guides/">Beginner guides</a><a href="/mushrooms/">Season guides</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="col"><i class="stamp" aria-hidden="true"></i><span class="fco">Leaf &amp; Spore, made by BeanChair LLC.</span> <a href="/look-alikes/">Look-alike pairs</a><a href="/guides/">Beginner guides</a><a href="/mushrooms/">Season guides</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></footer>
 <script src="/walks/walks-config.js"></script>
 <script>
 {const W=window.LS_WALKS||{};
