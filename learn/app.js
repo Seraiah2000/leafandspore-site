@@ -271,7 +271,7 @@ function loadStates() {
 function pickRegion(first) {
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
   app.innerHTML = `<div class="mscroll rpick">${first ? obTop(1) : ''}
-    <div class="rhead"><img src="img/stickers/chanterelle.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
+    <div class="rhead"><img src="img/stickers/oyster.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
     <p>Mushrooms, trees and seasons change across the country, so each region has its own lessons.</p></div>
     <button class="locbtn" id="loc"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>Use my location</button>
     <p class="locmsg" id="locmsg" aria-live="polite"></p>
@@ -516,14 +516,14 @@ function pickLevel() {
     <p class="draftnote agree">The course teaches you to recognize mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
     sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course'; if (window.lsT) lsT('onboard/level/' + b.dataset.l);
-    b.classList.add('on'); setTimeout(() => start(nextUp()), 180);
+    b.classList.add('on'); setTimeout(() => { const id = nextUp(); if (!safeOk(S.safe) && !safeGet()) safetyGate(() => start(id), () => home()); else start(id); }, 180); /* Not now on the safety sheet goes to the lesson map, not back to this picker */
   });
   obBack(() => pickRegion(true));
 }
 /* ---------- lesson player ---------- */
 let LES = null, step = 0, xp = 0, tries = 0, rights = 0, onGo = null;
 const PRAISE = ['Right.', 'Yes.', 'Correct.', 'That\u2019s it.'];
-function safetyGate(then) {
+function safetyGate(then, no) {
   const old = document.getElementById('safesheet'); if (old) old.remove();
   const wrap = document.createElement('div'); wrap.id = 'safesheet'; wrap.className = 'repwrap';
   wrap.innerHTML = `<div class="repbox safebox" role="dialog" aria-modal="true" aria-labelledby="safeh">
@@ -533,8 +533,9 @@ function safetyGate(then) {
     <div class="repbtns"><button class="reset" id="safeno">Not now</button><button class="repgo" id="safego" disabled>I agree</button></div></div>`;
   document.body.append(wrap);
   const close = () => wrap.remove();
-  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  $('#safeno').onclick = close;
+  const notNow = () => { close(); if (no) no(); };
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') notNow(); });
+  $('#safeno').onclick = notNow;
   $('#safeok').onchange = e => { $('#safego').disabled = !e.target.checked; };
   $('#safego').onclick = () => {
     const s = { v: SAFE_V, at: Date.now() };
