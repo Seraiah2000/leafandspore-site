@@ -22,6 +22,8 @@ const isLatin = (l, s) => l.kind === 'species' || /^[A-Z][a-z]+ and [A-Z][a-z]+$
 const subLine = (l, s) => { s = String(s || ''); if (s.includes(' \u00b7 ')) return andList(s.split(' \u00b7 ').map((x, i) => i ? lcName(x) : x));
   if (l.kind !== 'tree' || !s.includes(', ')) return s; const a = s.split(', ').map((x, i) => i && !/^(American|California|Pacific|Sitka|Monterey|Bishop|Jeffrey|Engelmann|Gambel|Douglas)\b/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
   return / (and|or) /.test(a[a.length - 1]) ? a.join(', ') : andList(a); };
+/* Dec 28 polish, third run: a plain subtitle keeps each tree or item whole at a line end ("California black / oak" split on phones) */
+const subHTML = (l, s) => { const t = subLine(l, s); if (isLatin(l, s)) return esc(t); return t.split(/(, | and )/).map((x, i) => i % 2 || x.length > 30 ? esc(x) : `<span class="nw">${esc(x)}</span>`).join(''); };
 const flameTo = n => { const f = $('#streak'); if (!f || f.textContent === String(n)) return; f.textContent = n; f.parentNode.classList.remove('bump'); void f.offsetWidth; f.parentNode.classList.add('bump'); };
 const nameList = a => { const x = andList(a.map(t => lcName(t).replace(' head and comb', ' head or comb'))); return x.charAt(0).toUpperCase() + x.slice(1); };
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
@@ -679,7 +681,7 @@ const STEPS = {
       : LES.stk ? `<img class="hstk" src="${LES.stk}" alt="">` : `<img class="hround" src="${LES.round || LES.hero}" alt="">`;
     el.innerHTML = `<div class="lhero"><span class="halo"></span>${art}</div>
     <p class="kicker" style="text-align:center">${LES.id === '__review' ? 'From earlier lessons' : LES.kind === 'twins' ? `${String(NUMW[twinCap()] || twinCap()).replace(/^./, c => c.toUpperCase())} cards a day` : esc(U.title)}</p>
-    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin"${isLatin(LES, LES.latin) ? '' : ' style="font-style:normal;text-wrap:balance"'}>${esc(subLine(LES, LES.latin))}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
+    <h1 class="ltitle">${escName(LES.kind === 'review' && LES.id !== '__review' ? 'Unit review' : LES.title)}</h1><p class="llatin"${isLatin(LES, LES.latin) ? '' : ' style="font-style:normal;text-wrap:balance"'}>${subHTML(LES, LES.latin)}</p>${LES.aka ? `<p class="laka">${esc(LES.aka)}</p>` : ''}
     <p class="meta" style="text-align:center">${LES.level === 'Everyone first' || LES.level === 'Review' ? '' : esc(LES.level === 'Bonus' ? 'Bonus lesson' : LES.level) + ', '}${esc(LES.level === 'Everyone first' ? LES.chips[0].charAt(0).toUpperCase() + LES.chips[0].slice(1) : LES.chips[0])}</p>${LES.chips[2] && !/^(Review|Start here|Skill lesson|Expert level|Uses a death cap|Where to look|Tree lesson)$/.test(LES.chips[2]) ? `<p class="meta lwarn${LES.warnchip ? ' w' : ''}">${esc(LES.chips[2])}</p>` : ''}
     <p class="lblurb">${esc(LES.blurb)}</p>`;
     sheetState('', '', '', 'Start', true);
@@ -1026,7 +1028,7 @@ const STEPS = {
     el.innerHTML = `<div class="celebrate"><div class="rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
       <div class="cwrap"><div class="eyebrow">${got === 1 && first ? 'Your first card' : first ? 'New card' : 'Lesson done'}</div>
       <div class="artwrap">${art}</div>
-      <div class="cname">${escName(s.card.name)}</div><div class="clatin"${isLatin(LES, s.card.latin) ? '' : ' style="font-style:normal"'}>${esc(subLine(LES, s.card.latin))}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
+      <div class="cname">${escName(s.card.name)}</div><div class="clatin"${isLatin(LES, s.card.latin) ? '' : ' style="font-style:normal"'}>${subHTML(LES, s.card.latin)}</div>${LES.aka ? `<div class="caka">${esc(LES.aka)}</div>` : ''}
       <div class="ccount"><b>${got}</b> of ${ORDER.length} cards collected</div>
       <div class="medals">
         <div class="medal" style="--m:var(--gold)"><small>Spores</small><b><svg style="color:var(--gold)"><use href="#i-spore"/></svg><span data-n="${xp}">0</span></b></div>
