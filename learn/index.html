@@ -1412,6 +1412,11 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 @media (max-width:360px){.lvcard img{width:48px;height:48px}.lvcard{gap:12px}.rcard img{width:56px;height:56px}}
 /* Dec 27 polish, fourth run, Cards tab: a finished group says “All 5” in ink */
 .bhead small.all{color:var(--k)}
+/* Dec 28 polish, You tab and journal page: "This week", "Badges" and "Your log" are ruled headings like the journal sets (were gold pills), and on computers the streak card's contents sit in the middle of its height */
+.jsh.ysec{margin:28px 0 12px}
+.jsh.ysec+.finds.jlog{border-top:0}
+#you>.jsh.ysec+.wkc{margin-top:4px}
+@media (min-width:1000px){#you>.strk{display:flex;flex-direction:column;justify-content:center}}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

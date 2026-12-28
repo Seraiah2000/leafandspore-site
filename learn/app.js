@@ -1195,7 +1195,7 @@ function journalPage(id) {
     <h2>${esc(l.title)}</h2><p class="jlatin">${esc(l.latin || '')}</p>
     <p class="jmeta">${s ? `First observed ${jDate(s.at)}${s.loc ? ', near ' + esc(s.loc) : ''}` : ''}${sn ? `<br>Most ${esc(regionOf(S.region).name)} records: ${monthSpan(sn.peak)}` : ''}</p></div>
     <p class="jwarn"><b>Observed, not identified.</b> Your find matched every check you were taught. Before eating any wild mushroom, have it confirmed in person by an expert, like a mycological society ID table.</p>
-    <p class="kicker fk">Your log (${mine.length})</p>
+    <div class="jsh ysec"><h3>Your log</h3><span>${mine.length === 1 ? '1 find' : mine.length + ' finds'}</span></div>
     <div class="finds jlog">${mine.map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}</div>
       <div><b>${jDate(f.at)}</b>${f.loc ? `<small>Near ${esc(f.loc)}</small>` : ''}<span class="res ${f.res}">${f.obs ? 'Observed, passed every check' : f.res === 'pass' ? 'Passed every check, no photo' : f.res === 'fail' ? 'A check failed, left it' : 'Not sure, left it'}</span>${f.print ? '<span class="res print">Spore print</span>' : ''}</div></div>`).join('')}</div>
     <button class="btn jagain" id="jagain">Log another</button>`;
@@ -1422,11 +1422,11 @@ function buildYou() {
     <div class="strk"><div class="strkn${S.last === t ? '' : ' cold'}"><svg aria-hidden="true"><use href="#i-fire"/></svg><b>${st}</b><span>day streak${S.best > st ? `<small>Longest: ${S.best} days</small>` : ''}</span></div>
       <div class="wkstrip" aria-hidden="true">${strip}</div>
       <p class="fnote">${st && S.last !== t ? 'Do a lesson or a review today to keep your streak. ' : !st ? 'Finish a lesson to start a streak. ' : ''}${S.frz ? (S.frz === 1 ? 'You have a rain day saved, which covers one missed day.' : `You have ${NUMW[S.frz] || S.frz} rain days saved. Each one covers a missed day.`) : 'Every 7 days in a row earns a rain day, which covers one missed day.'}</p></div>
-    <p class="kicker fk">This week</p>
+    <div class="jsh ysec"><h3>This week</h3></div>
     <div class="wkc"><b>${weekXP().toLocaleString()}</b><span>spores${(S.bwk || 0) > weekXP() ? `<small>Your best week: ${S.bwk.toLocaleString()}</small>` : weekXP() ? '<small>Your best week so far</small>' : '<small>A new week starts every Monday</small>'}</span></div>
     <p class="fnote spnote">Spores come from lessons, daily reviews, look-alike reviews, the weekly challenge and logging what you see outside.</p>
     <div id="board"></div>
-    <p class="kicker fk">Badges (${have} of ${all.length})</p>
+    <div class="jsh ysec"><h3>Badges</h3><span>${have} of ${all.length}</span></div>
     <div class="badges">${all.map(([b, at]) => `<div class="bdg${at ? ' got' : ''}"><span class="bcoin"><img src="${b.stk}" alt=""></span><b>${b.name}</b><small>${at ? 'Earned ' + jDate(at) : escName(b.how)}</small></div>`).join('')}</div>`;
   boardBox();
 }
