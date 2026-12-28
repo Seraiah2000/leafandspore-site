@@ -492,6 +492,10 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 #msg:empty{min-height:0}
 @media (max-width:900px){.join{padding-bottom:48px}}
 </style>
+<style>/* Dec 28 polish, fourth run: home page game. On computers the text column stays put at the top of the card instead of re-centering each time the card grows; the pairs link under the intro breaks in two even lines; the end screen's second pairs link only shows on phones, where the intro's link is out of sight. */
+@media (min-width:901px){.tgrid{align-items:start}.ttxt{padding-top:28px}.qend p.small.qpl{display:none}}
+.ttxt p.qall{text-wrap:balance}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -728,7 +732,7 @@ function show(n){
   qh.replaceChildren(...nwSplit(p.q));
   ask.textContent = 'Pick the one you think it is.';
   pips.forEach((d, k) => d.classList.toggle('now', k === n));
-  const cr = [p.B.cred, p.G.cred].filter(Boolean); qcred.textContent = (cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ' + cr.join('. ') + '.';
+  const cr = (badSide ? [p.G.cred, p.B.cred] : [p.B.cred, p.G.cred]).filter(Boolean);   /* credits in A, B order */ qcred.textContent = (cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ' + cr.join('. ') + '.';
   preload(n + 1);
 }
 function tag(txt, bad){ const t = document.createElement('span'); t.className = 'nm' + (bad ? ' bad' : ''); t.textContent = txt; document.getElementById('qpair').appendChild(t); }
@@ -764,7 +768,7 @@ function finish(){
     ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
     <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="btn share" type="button">Share your score</button><button class="again" type="button">Try again</button></div>
     <div class="qshare" hidden></div>
-    <p class="small" style="margin-top:14px"><a href="look-alikes/">Every look-alike pair, side by side</a></p>
+    <p class="small qpl" style="margin-top:14px"><a href="look-alikes/">Every look-alike pair, side by side</a></p>
     <div class="qsign"><b>Get one deadly twin a week</b><p class="small">Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p>
     <form novalidate><select aria-label="Your region">${document.getElementById('wreg').innerHTML}</select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="btn" type="submit">Send it</button><p class="qm" role="status" aria-live="polite"></p></form></div>`;
   const sf = qend.querySelector('.qsign form');
