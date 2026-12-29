@@ -389,7 +389,7 @@ function twinFinish(el) {
   el.innerHTML = `<div class="celebrate"><div class="confetti" aria-hidden="true"></div><div class="cwrap"><div class="eyebrow">Look-alikes done</div>
     <div class="artwrap"><span class="fan big">${LES.fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (LES.fan.length - 1) / 2) * 16}deg">`).join('')}</span></div>
     <div class="cname">${again.length ? 'Worth another look' : 'Sharp eyes'}</div>
-    <p class="cwhere">${kept.length ? `You told ${kept.length === LES.cards.length ? (kept.length === 1 ? 'the pair' : `all ${NUMW[kept.length] || kept.length} pairs`) : `${NUMW[kept.length] || kept.length} of ${NUMW[LES.cards.length] || LES.cards.length} pairs`} apart.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow:${again.map(c => `<br>${escName(c.sp)} or ${escName(c.tw)}`).join('')}` : ''}</p>
+    <p class="cwhere">${kept.length ? `You told ${kept.length === LES.cards.length ? (kept.length === 1 ? 'the pair' : `all ${NUMW[kept.length] || kept.length} pairs`) : `${NUMW[kept.length] || kept.length} of ${NUMW[LES.cards.length] || LES.cards.length} pairs`} apart.` : ''}${again.length ? `${kept.length ? '<br>' : ''}Back tomorrow:${again.map(c => `<br>${escName(c.sp)} or ${escName(midName(c.tw))}`).join('')}` : ''}</p>
     <div class="medals"><div class="medal" style="--m:var(--gold)"><small>Spores</small><b>${xp}</b></div><div class="medal" style="--m:#ff8a3d"><small>Streak</small><b>${S.streak}</b></div></div>${ups}
     <p class="cnext">${more.left && more.list.length ? `${Math.min(more.left, more.list.length)} more ready today` : 'Next look-alike cards tomorrow'}</p></div></div>`;
   document.body.classList.add('celebrating'); flameTo(S.streak); sfx('win'); buzz([20, 40, 20]);
@@ -532,7 +532,7 @@ function pickLevel() {
 }
 /* ---------- lesson player ---------- */
 let LES = null, step = 0, xp = 0, tries = 0, rights = 0, onGo = null;
-const PRAISE = ['Right.', 'Yes.', 'Correct.', 'That\u2019s it.'];
+const PRAISE = ['Right.', 'Yes.', 'That\u2019s it.'];   /* Dec 29 polish, fourth run: "Correct." dropped, it read like a test */
 function safetyGate(then, no) {
   const old = document.getElementById('safesheet'); if (old) old.remove();
   const wrap = document.createElement('div'); wrap.id = 'safesheet'; wrap.className = 'repwrap';
@@ -631,11 +631,14 @@ function keepSeen(el) {
     if (d > 0) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 }
-const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+/* a note that opens "Yes, right away." doesn't get "Yes." over it as well */
+const praise = (text = '') => { const p = PRAISE.filter(w => !text.startsWith(w.slice(0, -1) + ',')); return p[Math.floor(Math.random() * p.length)]; };
+/* the second name mid-line in lower case ("Golden chanterelle or death cap"); genus names and names after a person keep their capital */
+const midName = n => /^(?:Amanita|Verpa|Pacific)\b|^\S+[\u2019']s\b/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1);
 function right(head, text, el, pts = 10) {
   /* an answer note that starts "Right." or "Yes." gives that word as the heading, so the footer doesn't say "Yes." then "Right." */
   const pm = !head && /^(Right|Yes|Correct)\.\s+/.exec(text || ''); if (pm) { head = pm[1] + '.'; text = text.slice(pm[0].length); }
-  tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(), text, 'Continue'); onGo = null; }
+  tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(text || ''), text, 'Continue'); onGo = null; }
 function wrong(head, text) { if (head && text && text.toLowerCase().startsWith(head.toLowerCase().replace(/[.!]$/, '') + '.')) text = text.slice(head.replace(/[.!]$/, '').length + 1).trim(); if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
 function render() {
   document.body.classList.remove('celebrating');

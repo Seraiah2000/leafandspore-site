@@ -1429,6 +1429,8 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 @media (min-width:360px){.step h2 .swc{white-space:nowrap}}
 @media (max-height:600px) and (max-width:899px){.step:has(>.pdeck)>h2{font-size:23px}}
 .ordone:empty{display:none}
+/* Dec 29 polish, fourth run, review screens: the one-time keyboard tip on computers fades while an answer footer is up (it sat on the footer's heading in look-alike review) */
+body:has(#sheet.ok,#sheet.no) .hs-tip{opacity:0}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
