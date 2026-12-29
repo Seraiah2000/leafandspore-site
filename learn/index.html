@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaf &amp; Spore course</title>
-<meta name="claude:search" content="A draft mushroom-foraging course for the Leaf and Spore app: nine units from foundations to expert Amanitas, with game-style lessons on real photos for chanterelles, boletes, morels, oysters, puffballs, blewits, coccora and more. Each lesson teaches the checks, the look-alikes, the season and the trees, and unlocks a collectible card.">
+<title>Free mushroom foraging course for beginners | Leaf &amp; Spore</title>
+<meta name="description" content="A free mushroom foraging course for the US. Lessons on about 50 wild edibles and the look-alikes that get confused with them, with the trees, ground and season for your region. No account needed.">
+<link rel="canonical" href="https://leafandspore.com/learn/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leaf &amp; Spore"><meta property="og:url" content="https://leafandspore.com/learn/">
+<meta property="og:title" content="Free mushroom foraging course for beginners | Leaf &amp; Spore"><meta property="og:description" content="A free mushroom foraging course for the US. Lessons on about 50 wild edibles and the look-alikes that get confused with them, with the trees, ground and season for your region. No account needed.">
+<meta property="og:image" content="https://leafandspore.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "@id": "https://leafandspore.com/learn/#course", "name": "Leaf & Spore mushroom foraging course", "description": "A free, in-depth mushroom foraging course for beginners in the United States. Each lesson covers one mushroom: the checks that confirm it, the look-alikes it gets confused with, and the trees, ground and months to find it in your region.", "url": "https://leafandspore.com/learn/", "provider": {"@type": "Organization", "@id": "https://leafandspore.com/#org", "name": "Leaf & Spore", "url": "https://leafandspore.com/", "logo": {"@type": "ImageObject", "url": "https://leafandspore.com/icon.png"}, "email": "hello@leafandspore.com", "parentOrganization": {"@type": "Organization", "name": "BeanChair LLC"}}, "inLanguage": "en-US", "isAccessibleForFree": true, "educationalLevel": "Beginner to advanced", "teaches": ["Mushroom identification checks", "Poisonous look-alikes", "Host trees", "Mushroom seasons by US region", "Spore prints", "Safe foraging practice"], "about": ["Mushroom foraging", "Wild edible mushrooms", "Mycology"], "audience": {"@type": "Audience", "audienceType": "Beginner foragers in the United States"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free", "availability": "https://schema.org/InStock"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Leaf & Spore", "item": "https://leafandspore.com/"}, {"@type": "ListItem", "position": 2, "name": "The course", "item": "https://leafandspore.com/learn/"}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4ECDC">
 <link rel="icon" href="img/app-icons/icon-192.png?v=3" type="image/png">
@@ -375,6 +381,11 @@ h2{font:900 25px/1.15 InstrumentSans,system-ui,sans-serif;letter-spacing:-.01em}
 .rb.nope{background:var(--coral);box-shadow:0 1px 0 var(--coraldk)}
 .rb.yes{background:var(--leaf);box-shadow:0 1px 0 var(--leafdk)}
 .pcard{border-radius:22px}
+/* polish Dec 13: cards under the top one read as a stack (plain card edges, not slivers of other photos); steps leave room for the answer footer */
+.pcard:not(:last-child){background:var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.pcard:not(:last-child) img{opacity:0}
+.pcard.next img{opacity:1;transition:opacity .25s}
+.step{padding-bottom:200px}
 .plus{color:var(--golddk);text-shadow:0 2px 0 var(--bg)}
 .meta{color:var(--muted);font-weight:700}.meta .w{color:light-dark(#c8321e,#ff6b55)}
 /* lesson intro */
@@ -421,6 +432,13 @@ h2{font:900 25px/1.15 InstrumentSans,system-ui,sans-serif;letter-spacing:-.01em}
 .node.now .coin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--gold);border-right-color:var(--gold);transform:rotate(-20deg)}
 .bubble{position:absolute;left:50%;bottom:calc(100% + 26px);z-index:2;transform:translateX(-50%);background:var(--card);color:var(--goldink);font:900 15px InstrumentSans;letter-spacing:.08em;padding:9px 14px;border-radius:12px;border:2px solid var(--line);white-space:nowrap;box-shadow:0 1px 0 var(--lip)}
 .bubble::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translate(-50%,-6px) rotate(45deg)}
+/* Dec 12 layout check. Lesson names on the trail wrap instead of running off the screen, and app.js slides one inward (--dx) when it sits near an edge.
+   The NEXT/START tag sits beside its lesson, on the roomier side, so it no longer covers the name of the lesson above. */
+.node .name{white-space:normal;width:max-content;max-width:150px;text-align:center;line-height:1.25;transform:translateX(calc(-50% + var(--dx,0px)))}
+.bubble{left:calc(100% + 12px);bottom:auto;top:58%;transform:translateY(-50%)}
+.bubble::after{left:0;top:50%;transform:translate(-50%,-50%) rotate(135deg)}
+.node.bl .bubble{left:auto;right:calc(100% + 12px)}
+.node.bl .bubble::after{left:100%;transform:translate(-50%,-50%) rotate(-45deg)}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .tabbar{position:relative;z-index:5;display:flex;justify-content:space-around;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
 .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px InstrumentSans;color:var(--muted);padding:6px 18px;border-radius:12px;cursor:pointer;min-width:72px}
@@ -711,7 +729,7 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .ls-desk .hs-btn[hidden],.ls-desk .hs-none .hs-btn{display:none}
 .hs-btn.pv{left:-12px}.hs-btn.nx{right:-12px}
 .hs-btn svg{width:20px;height:20px}
-.hs-tip{bottom:120px;font-weight:700}
+.hs-tip{top:76px;bottom:auto;font-weight:700} /* Dec 13 polish: at the top, clear of the answer footer */
 .hs-tip kbd{font:800 12px/1 InstrumentSans,system-ui,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;margin:0 1px}
 @media (hover:hover) and (pointer:fine){
   .hs-btn:hover{border-color:var(--muted)}
@@ -771,12 +789,95 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .snap:focus-within{outline:2px solid var(--gold);outline-offset:2px}.snapnote{margin:8px 2px 0}
 @media (prefers-reduced-motion:reduce){.up{animation:none}}
 @media (hover:hover) and (min-width:900px){.snap:hover,.mtop button.pill:hover{filter:brightness(1.05)}}
-/* polish Dec 13: cards under the top one read as a stack (plain card edges, not slivers of other photos); steps leave room for the answer footer */
-.pcard:not(:last-child){background:var(--card);box-shadow:0 0 0 1.5px var(--line)}
-.pcard:not(:last-child) img{opacity:0}
-.pcard.next img{opacity:1;transition:opacity .25s}
-.step{padding-bottom:200px}
-
+/* founding member card (pre-sale, Dec 2026) */
+.fcard{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:2px 0 16px;box-shadow:0 1px 0 var(--line)}
+.fcard .kicker{margin:0 0 6px}.fcard p{font:700 15px/1.45 InstrumentSans;color:var(--muted);margin:0}.fcard p b{color:var(--ink);font-weight:900}
+.fcard .frow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.fcard .fgo{background:var(--gold);color:#321b07;text-decoration:none;font:900 15px/1 InstrumentSans;padding:12px 16px;border-radius:10px;box-shadow:0 1px 0 var(--golddk)}
+.fcard .fno{background:none;border:0;color:var(--muted);font:800 15px/1 InstrumentSans;padding:12px 8px;cursor:pointer}
+a.reset.flink{display:block;text-align:center;text-decoration:none}
+/* daily look-alike review (Dec 2026) */
+.twcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid #b5523b;background:light-dark(#fbefe9,#2c1c17);color:var(--ink);border-radius:12px;padding:12px 14px;margin:2px 0 16px;cursor:pointer}
+.twcard:active{transform:translateY(1px)}
+.twcard b{display:block;font:900 17px/1.2 InstrumentSans}.twcard small{display:block;font:700 14px/1.35 InstrumentSans;color:var(--muted);margin-top:2px}
+.twcard.off{cursor:default;border-color:var(--line);background:var(--card)}.twcard.off:active{transform:none}
+.twic{flex:none;width:52px;height:44px;color:var(--muted);display:grid;place-items:center}.twic svg{width:52px;height:44px}
+@media (hover:hover){.twcard:not(.off):hover{filter:brightness(1.04)}}
+.twname{margin:-6px 0 16px;font:900 28px/1.1 Newsreader,serif;color:var(--ink)}
+.twpick .opt img{aspect-ratio:1;object-fit:cover;width:100%}
+.twpick .opt span{display:block;font-size:14.5px;line-height:1.25}
+#mscroll>.twcard:first-child:not(.off){position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+/* safety agreement before the first lesson */
+.safebox .repsub{font-size:16px;line-height:1.5}
+.safeck{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin:14px 0 16px;padding:14px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:15px;line-height:1.5;cursor:pointer}
+.safeck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}
+.safeck a{color:var(--ink);text-underline-offset:3px}
+.safebox .repgo:disabled{opacity:.45;cursor:default}
+/* Field photos: pick from the gallery as well as the camera (Dec 13) */
+.snapalt{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;padding:9px 12px;border:2px dashed var(--line);border-radius:12px;font:800 14.5px/1.2 InstrumentSans;color:var(--muted);cursor:pointer;position:relative}
+.snapalt svg{width:20px;height:20px;flex:none;color:var(--moss)}
+.snapalt:focus-within,.fbtn:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.fslot{position:relative}
+.fpick{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;cursor:default}
+.fpick .cam{height:auto;flex:1}
+.fbtn{display:block;position:relative;text-align:center;padding:8px 6px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font:800 13px/1.15 InstrumentSans;color:var(--ink);cursor:pointer}
+.fchg{position:absolute;right:6px;bottom:6px;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font:800 12px InstrumentSans}
+@media (hover:hover) and (min-width:900px){.snapalt:hover,.fbtn:hover{border-color:var(--muted)}}
+/* field journal: one page per species in the region; a rubber "Observed" stamp when the learner's own photo passed every check */
+.jcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px 14px 14px 16px;margin:0 0 14px;cursor:pointer;font:inherit}
+.jcard .jtxt{flex:1;min-width:0}.jcard .kicker{display:block;margin:0 0 4px}
+.jcard b{display:block;font:900 22px/1.1 Newsreader,serif}.jcard small{display:block;font:700 13.5px/1.35 InstrumentSans;color:var(--muted);margin-top:4px}
+.jbar{display:block;height:8px;border-radius:9px;background:var(--stone);margin-top:10px;overflow:hidden}.jbar i{display:block;height:100%;background:var(--gold);border-radius:9px;min-width:0}
+.jfan{flex:none;display:flex;width:92px;height:84px;position:relative}
+.jfan img{position:absolute;width:58px;height:58px;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.2);top:12px}
+.jfan img:nth-child(1){left:0;transform:rotate(-8deg)}.jfan img:nth-child(2){left:22px;transform:rotate(5deg);top:6px}.jfan img:nth-child(3){left:36px;transform:rotate(-3deg);top:18px}.jfan img:nth-child(4){left:10px;transform:rotate(9deg);top:24px}
+.jfan img.st{object-fit:contain;border:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 2px rgb(0 0 0/.2))}
+.jhead h2{margin:4px 0 2px}.jhead p{margin:0;color:var(--muted);font-weight:700}.jhead p b{color:var(--ink)}
+.jhow{font:600 15px/1.45 InstrumentSans;margin:10px 0 6px;color:var(--muted)}.jhow b{color:var(--ink)}
+.jset{margin-top:22px}.jsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.jsh h3{margin:0;font:900 19px/1.2 Newsreader,serif}.jsh span{font:900 12px InstrumentSans;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.jset.full .jsh span{color:var(--coraldk)}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jslot{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px dashed var(--line);background:none;border-radius:12px;padding:8px 6px 10px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.jslot.got{border-style:solid;background:var(--card)}
+.jpic{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.jpic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.jpic img.st{width:78%;height:78%;object-fit:contain;border-radius:0;filter:grayscale(1) opacity(.3)}
+.jslot.got .jpic img.st{filter:drop-shadow(0 3px 2px rgb(0 0 0/.2))}
+.jslot.got .jpic img:not(.st){border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.18);transform:rotate(-2deg)}
+.jslot.locked .jpic img.st{filter:grayscale(1) opacity(.14)}
+.jlock{position:absolute;width:26px;height:26px;color:var(--muted)}.jlock svg{width:100%;height:100%}
+.jslot b{font:900 12px/1.2 InstrumentSans;text-align:center}.jslot small{font:700 11px/1.2 InstrumentSans;color:var(--muted);text-align:center}
+.jslot.locked b{color:var(--muted)}
+.jstamp{position:absolute;right:-4px;bottom:6px;transform:rotate(-12deg);font:900 10.5px/1 InstrumentSans;letter-spacing:.12em;text-transform:uppercase;color:var(--coraldk);border:2px solid currentColor;border-radius:5px;padding:4px 5px 3px;background:light-dark(rgb(255 250 245/.82),rgb(30 20 18/.8));box-shadow:inset 0 0 0 1.5px light-dark(rgb(255 250 245/.82),rgb(30 20 18/.8)),inset 0 0 0 3px currentColor;opacity:.92}
+@media (prefers-color-scheme:dark){.jstamp{color:#ff9a88}}
+.jstamp.big{font-size:17px;padding:7px 10px 6px;right:8px;bottom:14px;border-width:3px}
+.jpage{text-align:center}.jpage h2{margin:14px 0 0}.jlatin{margin:2px 0 0;font:italic 600 15px Newsreader,serif;color:var(--muted)}
+.jmeta{margin:8px 0 0;font:700 13.5px/1.45 InstrumentSans;color:var(--muted)}
+.jpbig{position:relative;width:min(300px,82%);margin:8px auto 0;aspect-ratio:1}
+.jpbig img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:5px solid #fff;box-shadow:0 4px 14px rgb(0 0 0/.2);transform:rotate(-1.5deg)}
+.jpbig img.st{object-fit:contain;border:0;box-shadow:none;filter:drop-shadow(0 4px 3px rgb(0 0 0/.2))}
+.jpbig.sm{width:min(240px,70%);margin-bottom:12px}
+.jwarn{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--coralbg);font:600 14px/1.45 InstrumentSans}.jwarn b{font-weight:900}
+.jagain{width:100%;margin:18px 0 6px}
+.jsnap{width:120px;margin:4px 0 8px}.jsnap img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:4px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.2);transform:rotate(-2deg)}
+.jjust{display:block;margin:0 0 12px}
+.jshot{border:2px dashed var(--line);border-radius:14px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:var(--card)}
+.jshot img{width:100%;height:100%;object-fit:cover}.jshot span{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font:800 14px InstrumentSans}.jshot svg{width:38px;height:38px}
+.jbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.jbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--card);font:900 15px InstrumentSans;cursor:pointer;padding:6px 10px;text-align:center}
+.jbtn svg{width:24px;height:24px;flex:none;color:var(--moss)}.jbtn:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.jsea{margin:10px 0 4px;font:800 13.5px/1.4 InstrumentSans;padding:8px 12px;border-radius:10px;background:var(--stone);color:var(--ink)}
+.jsea.ok{background:var(--leafbg);color:var(--leafdk)}.jsea.off{background:var(--coralbg);color:var(--coraldk)}
+@media (prefers-color-scheme:dark){.jsea.ok{color:#a1da95}.jsea.off{color:#ff9a88}}
+.jdet{margin:-4px 0 12px;font-weight:700}
+.fres.jobs h2{margin-top:4px}
+@media (hover:hover){.jcard:hover,.jslot:hover,.jbtn:hover{border-color:var(--muted)}}
+.mini.jpick.locked b{font-size:12px}
+@media (min-width:900px){.jgrid{grid-template-columns:repeat(4,1fr)}}
+.chhow{color:var(--muted);font-size:14px}.chal .jbtns{margin:10px 0 0}
+.chpic{display:block;width:120px;aspect-ratio:1;object-fit:cover;border-radius:6px;border:4px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.2);transform:rotate(-2deg);margin:12px 0 4px}
+.chal.done{display:block;text-align:left;height:auto;font:inherit;margin:6px 0 16px}.chal.done p{font-family:InstrumentSans,system-ui,sans-serif}.chal.done .chdone{font-size:16px}.chal.done .chnote{font-size:13px}
 /* polish Dec 15: welcome, pickers and the links under the map */
 .nw{white-space:nowrap;font-style:inherit}
 .wsub,.rhead p,.rpick .draftnote,.acct .draftnote,.locmsg,.wacct{text-wrap:balance}
@@ -787,7 +888,6 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .settings>.reset,.settings>a.reset.flink,#wkbox>.reset{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;margin:0 auto;padding:0 8px;font:800 15px/1.3 InstrumentSans,system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .repbtns .reset{margin:0 8px 0 0}
 .wmail .cmmsg{color:light-dark(#a8321f,#ffb3a3)}
-
 /* polish Dec 15, second run: the You tab and the field journal */
 .rankc .kicker{margin:0 0 4px}
 .wkc{border:0;border-radius:0;background:none;padding:0;margin:0 0 14px}
@@ -799,7 +899,6 @@ html:not(.ls-accounts) .wacct,html.ls-in .wacct{display:none} /* no accounts unt
 .jslot.locked .jpic img.st{filter:grayscale(1) opacity(.24)}
 .res.seen,.res.print{background:light-dark(#efe9dc,#29332c);color:light-dark(#4d4a3c,#d9d3c4)} /* no check was run: not green */
 .brand img{flex:none}@media (max-width:350px){.mtop .brand{font-size:0;gap:0}} /* smallest phones: the logo alone, the name ran into the region button */
-
 /* polish Dec 15, third run: Cards tab, lesson start and card screens */
 .mini .duo{position:relative;width:84px;height:84px;flex:none}
 .mini .duo img:first-child{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
@@ -1185,7 +1284,6 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .pcard:last-child img[style*="contain"],.pcard.next img[style*="contain"]{background:var(--k)!important}
 .ordone:empty{margin:0}
 @media (min-width:900px){.pdeck{width:100%;max-width:560px;margin-left:auto;margin-right:auto}}
-
 /* Dec 22 polish, review screens: on phones a quiz photo is sized so the question, the photo and its answers fit on one screen (a tall photo made the page jump on the first tap) */
 @media (max-width:999px){.step>.ph:has(+ .ans){align-self:center;width:min(100%,calc(max(200px,100dvh - 500px) * var(--ar,1.3333)))}}
 .twpick .opt img[style*="contain"]{background:var(--k)!important} /* a twin photo that doesn't fill its tile sits on ink, like the swipe and red-flag photos */
@@ -1194,58 +1292,6 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .fcap{font:800 12px InstrumentSans;color:var(--muted);margin:5px 0 0;text-align:center}
 @media (max-height:700px){.jpbig.sm{width:min(150px,46%);margin-top:0}.fic{width:64px;height:64px;margin-bottom:8px}.fic svg{width:38px;height:38px}.fres h2{font-size:23px}}
 @media (min-width:1000px){.jshot:not(.empty){aspect-ratio:auto;height:min(44vh,360px)}}
-
-/* Dec 23 polish, welcome and pickers: on computers the settings links, sign-up line and footer links in the side column start on the same edge as the lesson count above them */
-@media (min-width:1000px){.rail>.settings>.reset,.rail #wkbox>.reset,.rail .settings>a.reset.flink{margin:0;padding:0;justify-content:flex-start}.rail .acct,.rail .acct .draftnote,.rail .settings>.draftnote{text-align:left}.rail .cfoot{justify-content:flex-start}}
-@media (max-width:360px){.welcome h1{font-size:35px;max-width:none}} /* 320px: "the" sat alone on a line in "Learn mushrooms the careful way" */
-
-/* Dec 23 polish, third run, Cards tab: card names a little bigger on computers, where the cards are wider */
-@media (min-width:1000px){.binder .mini:not(.locked) b{font-size:13.5px}}
-/* Dec 24 polish, You tab and field journal: spores note under This week; rank marks fit at 320px; journal grid, intro and species page sized for computers */
-#you .spnote{margin:-6px 0 16px;padding:0;border:0;max-width:560px}
-@media (max-width:360px){.rkrow{gap:0}.rkrow span{width:29px;height:29px}.rkrow svg{width:25px;height:25px}}
-@media (min-width:1000px){
-  .jgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
-  .jslot b{font-size:14px}.jslot small{font-size:12.5px}
-  .jhow{max-width:620px}
-  #field:has(> .jpage){max-width:680px;margin:0 auto}
-}
-/* Dec 24 polish, third run, lesson start and card screens: on short phones the start art shrinks so the level and look-alike lines sit above the Start bar; the card's Latin name and "Also called" line get room under the big name */
-@media (max-height:740px){.lhero{height:170px}.lhero .halo{width:146px;height:146px;top:12px}.hstk{width:172px;height:172px}.hround{width:136px;height:136px;margin-top:0}.fan.big{width:220px;height:160px}.fan.big img{width:120px;height:120px}.fan.big img:nth-child(1){margin-left:-52px}.fan.big img:nth-child(3){margin-left:52px}}
-@media (max-height:600px){.lhero{height:132px}.lhero .halo{width:112px;height:112px;top:10px}.hstk{width:134px;height:134px}.hround{width:106px;height:106px}.fan.big{width:180px;height:126px}.fan.big img{width:94px;height:94px}.fan.big img:nth-child(1){margin-left:-42px}.fan.big img:nth-child(3){margin-left:42px}.ltitle{margin-top:6px}}
-.clatin{margin-top:10px;line-height:1.3}
-.caka{margin-top:4px;line-height:1.3}
-.ccount{margin-top:14px}
-/* Dec 25 polish, lesson steps: a wrong photo pick steps back to tan like a wrong quiz answer; Latin names in brackets in italic, kept on one line; the red-flag hint sits under the heading */
-.pick .opt.out{background:var(--tan);color:var(--brown);border-color:var(--brown);box-shadow:none;cursor:default;animation:none}
-.pick .opt.out img{opacity:.6}
-.opt span span{display:inline;padding:0;font:inherit}
-.lt{font-style:italic;white-space:nowrap}
-#fx:empty{display:none}
-/* Dec 26 polish, review screens: the look-alike danger line under the heading (was in the kicker after a " · ") */
-.twlvl{margin:-6px 0 14px;font-size:15px;line-height:1.35}
-.twname+.twlvl{margin-top:-10px}
-/* Dec 26 polish, second run, Field check: on computers your photo shows whole on ink, short enough that the season note clears the answer bar */
-@media (min-width:1000px){.jshot:not(.empty){display:block;height:min(30vh,270px);background:var(--k)}.jshot:not(.empty) img{display:block;object-fit:contain}}
-/* Dec 27 polish, welcome and pickers: lesson names on the map keep the trail's dots clear of their text; smaller stickers on the smallest phones give the picker text room */
-.node .name{margin-top:8px;padding:4px 7px}
-@media (max-width:360px){.lvcard img{width:48px;height:48px}.lvcard{gap:12px}.rcard img{width:56px;height:56px}}
-/* Dec 27 polish, fourth run, Cards tab: a finished group says “All 5” in ink */
-.bhead small.all{color:var(--k)}
-/* Dec 28 polish, You tab and journal page: "This week", "Badges" and "Your log" are ruled headings like the journal sets (were gold pills), and on computers the streak card's contents sit in the middle of its height */
-.jsh.ysec{margin:28px 0 12px}
-.jsh.ysec+.finds.jlog{border-top:0}
-#you>.jsh.ysec+.wkc{margin-top:4px}
-@media (min-width:1000px){#you>.strk{display:flex;flex-direction:column;justify-content:center}}
-/* Dec 28 polish, third run, lesson start and card screens: the Latin name sits under the title and the "Also called" line right under it, as on the card; the card's quest heading is plain type, not a gold pill inside a box; on computers the rank cards, Where/When rows and quest box share one width */
-.step>.llatin{margin-top:-2px}
-.step>.laka{margin-top:-10px}
-.quest .kicker{background:none;border:0;border-radius:0;padding:0;transform:none;font:900 18px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
-.celebrate .ups,.celebrate .cwhere,.celebrate .quest{max-width:400px}
-.celebrate .quest+.cfirst{margin-top:22px}
-/* Dec 29 polish: answer headings break evenly ("Those are the four checks." left "checks." alone); answer text without one-word last lines */
-.msg>div{text-wrap:pretty}.msg b{text-wrap:balance}
-
 /* ===== wide screens: the computer layout (Dec 16 2026) =====
    Phones and tablets are unchanged. From 1000px wide the course stops being a phone column:
    the four sections move to a side menu, the lesson map sits beside its review cards and settings,
@@ -1329,11 +1375,61 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
   .step>.count,.step>.ph+.count+.muted,.step>.cmp+.muted{align-self:center;width:100%;max-width:560px;text-align:center}
   .pick.trees.multi{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
 }
+/* Dec 23 polish, welcome and pickers: on computers the settings links, sign-up line and footer links in the side column start on the same edge as the lesson count above them */
+@media (min-width:1000px){.rail>.settings>.reset,.rail #wkbox>.reset,.rail .settings>a.reset.flink{margin:0;padding:0;justify-content:flex-start}.rail .acct,.rail .acct .draftnote,.rail .settings>.draftnote{text-align:left}.rail .cfoot{justify-content:flex-start}}
+@media (max-width:360px){.welcome h1{font-size:35px;max-width:none}} /* 320px: "the" sat alone on a line in "Learn mushrooms the careful way" */
+
+/* Dec 23 polish, third run, Cards tab: card names a little bigger on computers, where the cards are wider */
+@media (min-width:1000px){.binder .mini:not(.locked) b{font-size:13.5px}}
+/* Dec 24 polish, You tab and field journal: spores note under This week; rank marks fit at 320px; journal grid, intro and species page sized for computers */
+#you .spnote{margin:-6px 0 16px;padding:0;border:0;max-width:560px}
+@media (max-width:360px){.rkrow{gap:0}.rkrow span{width:29px;height:29px}.rkrow svg{width:25px;height:25px}}
+@media (min-width:1000px){
+  .jgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+  .jslot b{font-size:14px}.jslot small{font-size:12.5px}
+  .jhow{max-width:620px}
+  #field:has(> .jpage){max-width:680px;margin:0 auto}
+}
+/* Dec 24 polish, third run, lesson start and card screens: on short phones the start art shrinks so the level and look-alike lines sit above the Start bar; the card's Latin name and "Also called" line get room under the big name */
+@media (max-height:740px){.lhero{height:170px}.lhero .halo{width:146px;height:146px;top:12px}.hstk{width:172px;height:172px}.hround{width:136px;height:136px;margin-top:0}.fan.big{width:220px;height:160px}.fan.big img{width:120px;height:120px}.fan.big img:nth-child(1){margin-left:-52px}.fan.big img:nth-child(3){margin-left:52px}}
+@media (max-height:600px){.lhero{height:132px}.lhero .halo{width:112px;height:112px;top:10px}.hstk{width:134px;height:134px}.hround{width:106px;height:106px}.fan.big{width:180px;height:126px}.fan.big img{width:94px;height:94px}.fan.big img:nth-child(1){margin-left:-42px}.fan.big img:nth-child(3){margin-left:42px}.ltitle{margin-top:6px}}
+.clatin{margin-top:10px;line-height:1.3}
+.caka{margin-top:4px;line-height:1.3}
+.ccount{margin-top:14px}
+/* Dec 25 polish, lesson steps: a wrong photo pick steps back to tan like a wrong quiz answer; Latin names in brackets in italic, kept on one line; the red-flag hint sits under the heading */
+.pick .opt.out{background:var(--tan);color:var(--brown);border-color:var(--brown);box-shadow:none;cursor:default;animation:none}
+.pick .opt.out img{opacity:.6}
+.opt span span{display:inline;padding:0;font:inherit}
+.lt{font-style:italic;white-space:nowrap}
+#fx:empty{display:none}
+/* Dec 26 polish, review screens: the look-alike danger line under the heading (was in the kicker after a " · ") */
+.twlvl{margin:-6px 0 14px;font-size:15px;line-height:1.35}
+.twname+.twlvl{margin-top:-10px}
+/* Dec 26 polish, second run, Field check: on computers your photo shows whole on ink, short enough that the season note clears the answer bar */
+@media (min-width:1000px){.jshot:not(.empty){display:block;height:min(30vh,270px);background:var(--k)}.jshot:not(.empty) img{display:block;object-fit:contain}}
+/* Dec 27 polish, welcome and pickers: lesson names on the map keep the trail's dots clear of their text; smaller stickers on the smallest phones give the picker text room */
+.node .name{margin-top:8px;padding:4px 7px}
+@media (max-width:360px){.lvcard img{width:48px;height:48px}.lvcard{gap:12px}.rcard img{width:56px;height:56px}}
+/* Dec 27 polish, fourth run, Cards tab: a finished group says “All 5” in ink */
+.bhead small.all{color:var(--k)}
+/* Dec 28 polish, You tab and journal page: "This week", "Badges" and "Your log" are ruled headings like the journal sets (were gold pills), and on computers the streak card's contents sit in the middle of its height */
+.jsh.ysec{margin:28px 0 12px}
+.jsh.ysec+.finds.jlog{border-top:0}
+#you>.jsh.ysec+.wkc{margin-top:4px}
+@media (min-width:1000px){#you>.strk{display:flex;flex-direction:column;justify-content:center}}
+/* Dec 28 polish, third run, lesson start and card screens: the Latin name sits under the title and the "Also called" line right under it, as on the card; the card's quest heading is plain type, not a gold pill inside a box; on computers the rank cards, Where/When rows and quest box share one width */
+.step>.llatin{margin-top:-2px}
+.step>.laka{margin-top:-10px}
+.quest .kicker{background:none;border:0;border-radius:0;padding:0;transform:none;font:900 18px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.celebrate .ups,.celebrate .cwhere,.celebrate .quest{max-width:400px}
+.celebrate .quest+.cfirst{margin-top:22px}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
+<script src="/stats.js" defer></script>
 </head>
 <body>
+<noscript><main style="max-width:720px;margin:40px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><h1>Leaf &amp; Spore: a free mushroom foraging course</h1><p>A free, in-depth mushroom foraging course for beginners in the United States. Each lesson covers one mushroom: the checks that confirm it, the look-alikes it gets confused with, and the trees, ground and months to find it in your region. The course needs JavaScript turned on.</p><h2>Units</h2><ol><li><b>Foundations</b> (Everyone first). The rules, the words and the killers. Everyone starts here.</li><li><b>Teeth, trumpets and oddballs</b> (Beginner). No gills to sort through. Good first mushrooms, checked every time.</li><li><b>Field skills</b> (Beginner). How to examine a find, pick it, carry it, stay safe and handle it at home.</li><li><b>Trees: hardwoods and dead wood</b> (Beginner). Sort conifers from hardwoods, meet the hardwoods your mushrooms depend on, and learn to read dead wood.</li><li><b>On wood</b> (Beginner). Shelves and clumps on trees and logs. Learn to read the wood they grow on.</li><li><b>Easy in the open</b> (Beginner). Lawns, fields and road edges. Two mushrooms with simple rules.</li><li><b>Reading the woods</b> (Intermediate). Rain, warmth, slope and water, and the log that makes next year easier.</li><li><b>Trees: conifers</b> (Intermediate). Pine, fir, spruce and hemlock: tell them apart by a single twig.</li><li><b>Chanterelles</b> (Intermediate). Ridges, not gills. Four chanterelles and the look-alikes that fool people.</li><li><b>Boletes</b> (Intermediate). A sponge of pores instead of gills. Learn which pores and bruises mean leave it.</li><li><b>Spring: morels</b> (Intermediate). Honeycomb caps and the impostors that share their season.</li><li><b>Lawns and wood chips</b> (Advanced). Mushrooms of lawns, fields and garden beds, and the poisonous ones that grow beside them.</li><li><b>Milk caps and russulas</b> (Advanced). Brittle mushrooms, some that bleed milk. The milk and the bruising tell them apart.</li><li><b>Gilled edibles</b> (Advanced). Gills are where the deadly look-alikes live. Spore prints, milk and smell settle them.</li><li><b>Amanitas</b> (Expert). The family with the deadliest members. Recognition first, and never eat without an expert.</li><li><b>Medicinal mushrooms</b> (Bonus). Woody mushrooms people use for tea. Learn to recognize them, and leave the medicine to your doctor.</li></ol><h2>Regions</h2><p>Pick your region when you start; lessons, trees and seasons follow it.</p><ul><li><a href="/learn/pacific-coast/">Pacific Coast</a>: California, Oregon, Washington, Alaska</li><li><a href="/learn/mountain-west/">Mountain West</a>: Idaho to Colorado, Utah and Nevada</li><li><a href="/learn/southwest/">Southwest</a>: Arizona, New Mexico, far West Texas</li><li><a href="/learn/midwest-great-lakes/">Midwest and Great Lakes</a>: the Dakotas east to Ohio</li><li><a href="/learn/northeast/">Northeast</a>: New England down to Maryland and D.C.</li><li><a href="/learn/south-southeast/">South and Southeast</a>: Virginia to Florida, west to Texas</li></ul><p>New to foraging? <a href="/guides/learn-to-forage-2027/">Learn to forage in 2027</a> is a month-by-month plan for your first year.</p><p><a href="/mushrooms/">Season guides by region</a> · <a href="/guides/">Beginner guides</a> · <a href="/">Home</a></p></main></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-spore" viewBox="0 0 24 24"><path d="M12 3c5 0 9 3.6 9 7.5H3C3 6.6 7 3 12 3z" fill="currentColor"/><path d="M9.5 11h5l.8 8.2a1.2 1.2 0 0 1-1.2 1.3h-4.2a1.2 1.2 0 0 1-1.2-1.3z" fill="currentColor" opacity=".75"/><circle cx="8" cy="7" r="1.3" fill="#ffffff" opacity=".7"/><circle cx="14" cy="5.6" r="1" fill="#ffffff" opacity=".7"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.6-4.8 3-6 .2 2 1 3 2 3.4C10.6 8 11 5 12 2z" fill="currentColor"/><path d="M12 13c.6 1.8 2.6 2.4 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.6 1.6-2.6 2.6-5z" fill="#ebb36f"/></symbol>
