@@ -1,4 +1,3 @@
-# Leaf & Spore welcomes search engines and AI assistants.
 User-agent: *
 Allow: /
 

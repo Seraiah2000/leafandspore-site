@@ -1,28 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="p:domain_verify" content="9cdcb67bff61f743ecbdbca488763f1e"/>
 <meta name="google-site-verification" content="8Jq04EmKgejCV5fg_brp525b74S1UxknTP-Ncmhg4wo">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#cc3b22">
+<meta name="theme-color" content="#15261a">
 <meta name="description" content="A mushroom foraging course. Each lesson covers one mushroom: how to check it, what it gets mixed up with, and the trees, ground and season to find it in where you live.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Leaf &amp; Spore"><meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://leafandspore.com/">
 <meta property="og:title" content="Leaf &amp; Spore: learn the mushrooms that grow near you">
 <meta property="og:description" content="A free mushroom foraging course, with lessons for your part of the US.">
 <meta property="og:image" content="https://leafandspore.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leaf &amp; Spore: Know what you’re picking. A chanterelle, a king bolete and a morel.">
+<meta property="og:image:alt" content="The Leaf &amp; Spore logo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://leafandspore.com/">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <title>Leaf &amp; Spore: learn the mushrooms that grow near you</title>
-<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:500 900;font-display:swap;src:url(fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Newsreader;font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/newsreader-latin-500-italic.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:100 650;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:651 750;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:InstrumentSans;font-weight:751 1000;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
 
@@ -61,15 +59,6 @@ p+p{margin-top:.9em}
 .brand img{width:44px;height:44px;border-radius:12px}
 .top a.in{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
 .top a.in:hover{border-color:var(--gold)}
-.top a.in.up{border:2px solid currentColor;border-radius:10px;padding:10px 14px}
-.top a.in.up:hover{border-color:var(--gold)}
-.top .tnav a{white-space:nowrap}
-@media (max-width:480px){.top .tnav{gap:12px}.top .tnav a{font-size:15px}.top a.in.up{padding:8px 10px}.top .brand{font-size:19px;gap:7px}.top .brand img{width:34px;height:34px}}
-@media (max-width:400px){.top .tnav{gap:9px;margin-left:10px}.top .tnav a{font-size:14px}.top a.in.up{padding:7px 8px}.top .brand{font-size:17px}.top .brand img{width:30px;height:30px}}
-.tnav{display:flex;align-items:center;gap:24px}
-.top a.lk{font:800 16px/1 var(--body);text-decoration:none;color:var(--cream);padding:12px 4px;border-bottom:2px solid transparent}
-.top a.lk:hover{border-color:var(--gold)}
-@media (max-width:900px){.top .tnav a{text-shadow:0 1px 6px rgba(0,0,0,.5)}}
 html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase keys are in ls-config.js */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hphoto{position:absolute;top:0;right:0;bottom:0;width:54%;margin:0;z-index:-1}
@@ -80,28 +69,20 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .hcopy{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:600px;padding:40px 0 120px}
 .kick{font:900 14px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .hero h1{font-size:clamp(52px,6vw,86px);line-height:.98;color:var(--cream)}
-.hero h1 .g{font-style:italic;font-weight:500;letter-spacing:-.01em}
+.hero h1 .g{color:var(--gold)}
 .lede{font-size:21px;line-height:1.55;max-width:32ch;margin:24px 0 34px;color:#e6eadf}
 .btn.big{font-size:20px;padding:20px 28px;border-radius:10px;align-self:flex-start}
-/* hero button (Dec 12): a plain cream label on the green, not a bright app button */
-.hero .btn.big{background:var(--cream);color:var(--ink);border:0;border-radius:4px;font:700 19px/1 var(--body);letter-spacing:.005em;padding:20px 26px;box-shadow:inset 0 -2px 0 rgba(23,30,25,.14)}
-.hero .btn.big:hover{background:#fff}
-.hero .btn.big:active{background:#e9e5dc;transform:translateY(1px)}
-.hero .btn.big svg{width:20px;height:20px;transition:transform .15s}
-.hero .btn.big svg path{stroke-width:2.25}
-.hero .btn.big:hover svg{transform:translateX(3px)}
-.hero :focus-visible{outline-color:var(--cream)}
 .note{font-size:15px;color:#bbc7bc;margin-top:18px}
 .scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1 var(--body);color:#d0dbd0;text-decoration:none;padding:8px 12px}
 .scrollcue svg{animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(5px)}}
 .hphoto ~ .scrollcue{left:23%}
-.tryit{position:relative;background:var(--cream);color:var(--ink);padding:100px 0 110px;overflow:hidden;border-bottom:1px solid #dcd6cc}
+.tryit{position:relative;background:var(--forest2);color:var(--cream);padding:100px 0 110px;overflow:hidden}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center}
-.ttxt h2{margin-bottom:22px}
-.ttxt p{color:var(--muted);font-size:19px;max-width:36ch}
+.ttxt h2{color:var(--cream);margin-bottom:22px}
+.ttxt p:not(.kick){color:#d7ded4;font-size:19px;max-width:36ch}
 
 /* the quiz */
-.quiz{background:#fff;color:var(--ink);border:1px solid #ddd6ca;border-radius:14px;padding:22px 22px 24px;box-shadow:0 24px 44px -30px rgba(43,27,19,.45)}
+.quiz{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px 22px 24px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
 .quiz h2{font-size:26px;line-height:1.15;padding:4px 6px 0}
 .quiz .ask{font-size:16px;color:var(--muted);padding:6px 6px 16px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -119,55 +100,6 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .verdict li+li{margin-top:4px}
 .verdict .small{font-size:14.5px;color:var(--muted)}
 .qcred{font-size:12.5px;color:var(--muted);margin:12px 6px 0}
-.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 8px;font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.pips{display:flex;gap:6px}
-.pips i{width:22px;height:6px;border-radius:3px;background:#e4ded3;transition:background-color .25s}
-.pips i.now{background:#c9bfae}
-.pips i.ok{background:#3f7a4c}
-.pips i.no{background:#b4452f}
-#qh:focus{outline:none}
-.pick.right{outline:5px solid #3f7a4c;outline-offset:-5px}
-.pick.wrong{outline:5px solid #b4452f;outline-offset:-5px}
-.verdict b.v.ok{color:#2f6a3c}.verdict b.v.no{color:#a03b27}
-.verdict .see{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink)}
-.qnext{margin-top:14px;font-size:17px;padding:14px 22px}
-.qend{text-align:left;padding:4px 6px 0}
-.qend .score{font:600 54px/1 var(--disp);margin:6px 0 4px}
-.qend .score small{font-size:22px;color:var(--muted)}
-.qend p{margin:8px 0;font-size:16.5px;line-height:1.55}
-.qend .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:16px}
-.qend .again{background:none;border:0;padding:6px 2px;font:700 16px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.qend .small{font-size:14px;color:var(--muted)}
-.quiz.fin .qtop .qn,.quiz.fin #qh,.quiz.fin .ask,.quiz.fin .pair,.quiz.fin .verdict{display:none}
-.hpick{margin:0 0 30px}
-@media (max-width:900px){.scrollcue,.hphoto ~ .scrollcue{display:none}}
-.hq{font-size:17px;color:#e6eadf;margin-bottom:12px}.hq b{color:var(--cream)}
-.hpair{display:flex;gap:12px}
-.hp{position:relative;width:118px;height:118px;padding:0;border:2px solid rgba(246,244,239,.55);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;transition:transform .12s,border-color .12s}
-.hp img{width:100%;height:100%!important;object-fit:cover;display:block}
-.hp span{position:absolute;left:7px;bottom:7px;background:var(--cream);color:var(--ink);font:900 13px/1 var(--body);padding:6px 9px;border-radius:8px}
-.hp:hover{transform:translateY(-2px);border-color:var(--gold)}
-.qsign{margin-top:18px;padding-top:16px;border-top:1px solid #e4ded3}
-.qsign b{display:block;font:600 20px/1.25 var(--disp)}
-.qsign form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.qsign select,.qsign input{flex:1 1 160px;min-width:0;font:500 16px/1.2 var(--body);padding:12px;border:1px solid #cfc7b9;border-radius:9px;background:#fff;color:var(--ink)}
-.qsign .btn{font-size:16px;padding:13px 18px}
-.qsign .qm{flex-basis:100%;min-height:1.4em;font-size:15px;color:#2f6a3c;margin:0}
-@media (max-width:520px){.hp{width:96px;height:96px}.hpick{margin-bottom:22px}.hq{font-size:16px}.qsign .btn{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.hp{transition:none}}
-@media (max-width:520px){.qend .row .btn{align-self:stretch;justify-content:center;width:100%}}
-.qend .btn.share{background:none;border-color:var(--ink);color:var(--ink)}
-.qend .btn.share:hover{background:#f1ece2}
-.qend .btn.share[aria-busy=true]{opacity:.6}
-.qshare{margin-top:16px;display:grid;grid-template-columns:150px 1fr;gap:14px 18px;align-items:center}
-.qshare img{width:150px;height:auto!important;border-radius:6px;box-shadow:0 10px 22px -14px rgba(43,27,19,.6)}
-.qshare p{margin:0 0 10px;font-size:15px;color:var(--muted)}
-.qshare .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.qshare a,.qshare button{font:700 16px/1 var(--body);color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.ttxt p.qweek{font-size:15px;margin-top:12px;font-weight:600;color:var(--ink)}
-.ttxt p.qfrom,.qfrom{margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:rgba(246,244,239,.7);font:600 18px/1.4 var(--disp);color:var(--ink);max-width:34ch}
-@media (max-width:520px){.qshare{grid-template-columns:96px 1fr}.qshare img{width:96px}}
-@media (prefers-reduced-motion:reduce){.pips i{transition:none}}
 .credit{font-size:13px;color:#abbaaf;margin-top:16px;text-align:right}
 
 /* ---------- photo: why not a photo app ---------- */
@@ -189,7 +121,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .steps{list-style:none;padding:0;margin:38px 0 40px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:2px dashed #d0c8bb}
 .steps li:last-child{border-bottom:2px dashed #d0c8bb}
-.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;font:italic 500 21px/1 var(--disp)}
+.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--gold);display:grid;place-items:center;font:900 19px/1 var(--disp)}
 .steps b{display:block;font:900 19px/1.3 var(--body)}
 .steps span{color:var(--muted);font-size:16.5px}
 .phones{position:relative;height:640px;width:100%}
@@ -270,13 +202,13 @@ footer nav a{color:var(--cream)}
   .scrollcue,.hphoto ~ .scrollcue{left:50%;bottom:14px}
   .quiz{transform:none}
   .why .wgrid{grid-template-columns:1fr;min-height:0}
-  .why figure{height:44vh;min-height:260px;max-height:420px}
+  .why figure{height:62vh;min-height:380px}
   .why .txt{padding:64px 24px 72px}
   .lesson,.regions,.inside{padding-top:76px}
   .phones{height:500px;width:100%;max-width:520px;margin:0 auto}
   .phones img{width:220px;border-width:6px;border-radius:28px}
   .facts{grid-template-columns:1fr;gap:34px}
-  .rgrid{gap:30px}
+  .rgrid{gap:30px}.rgrid .map{order:-1}
 }
 @media (max-width:520px){
   body{font-size:17px}
@@ -301,174 +233,9 @@ footer nav a{color:var(--cream)}
   .hphoto{height:56svh;max-height:none}
   .hcopy{justify-content:center;padding-bottom:90px}
 }
-
-/* ================= Poster look (Dec 2026): red block, heavy Fraunces, ink outlines, cut-out stickers ================= */
-@font-face{font-family:Fraunces;font-weight:700;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:900;font-display:swap;src:url(fonts/fraunces-latin-900-normal.woff2) format('woff2')}
-:root{--red:#cc3b22;--ink:#1d1714;--cream:#fbf3e2;--paper:#f4ecdc;--sun:#f2c230;--sky:#a7cbea;--muted:#5b4d44;--gold:#f2c230;--golddk:#1d1714;
-  --disp:Fraunces,Georgia,serif;--hard:6px 7px 0 var(--ink)}
-body{background:var(--paper);color:var(--ink);font-weight:600}
-h1,h2,h3{font-family:var(--disp);font-weight:900;letter-spacing:-.025em;line-height:.98}
-h2{font-size:clamp(36px,5.2vw,62px)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
-.btn{background:var(--red);color:#fff8ea;border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);padding:16px 26px;transition:transform .08s,box-shadow .08s,background-color .12s}
-.btn:hover{background:#b9331c}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);background:#b9331c}
-
-/* hero */
-.hero{background:var(--red);color:var(--cream);min-height:100vh;min-height:100svh}
-.hero::before{display:none}
-.top{position:static;padding:22px 0}
-.brand{font:900 24px/1 var(--disp)}
-.top .brand,.top a.in,.top .tnav a{text-shadow:none}
-.top a.in.up{border:0;background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 16px}
-.top a.lk:hover,.top a.in:hover{border-color:var(--cream)}
-.hgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:24px 0 96px}
-.hcopy{max-width:none;padding:0;display:block;margin:0}
-.hero h1{font-size:clamp(60px,8.6vw,132px);line-height:.86;letter-spacing:-.035em;color:var(--cream)}
-.hero h1 .g{font-style:normal;font-weight:900;color:var(--ink);letter-spacing:inherit}
-.lede{font-size:21px;line-height:1.45;max-width:24em;margin:28px 0 30px;color:#fff3e4}
-.hero .btn.big{background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 6px 0 var(--ink);font:800 19px/1 var(--body);padding:19px 28px}
-.hero .btn.big:hover{background:#fff}
-.hero .btn.big:active{background:#fff;transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.note{color:#fff3ee;font-size:15px;margin-top:20px}
-.hcard{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:28px;padding:26px;transform:rotate(2deg);box-shadow:10px 12px 0 var(--ink)}
-.hpick{margin:0}
-.hq{color:var(--ink);font:900 clamp(26px,2.6vw,34px)/1 var(--disp);letter-spacing:-.015em;margin:0}
-.hq b{color:var(--ink);display:inline-block}.hq b::first-letter{text-transform:uppercase}
-.hsub{font-size:16px;color:var(--muted);margin:8px 0 16px}
-.hpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hp{width:auto;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:18px;transition:transform .1s}
-.hp span{left:10px;bottom:10px;width:38px;height:38px;padding:0;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:900 17px/1 var(--disp);background:var(--cream)}
-.hp:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--ink)}
-.hmore{display:inline-block;margin-top:16px;font:800 15.5px/1.2 var(--body);color:var(--ink);text-underline-offset:4px}
-.stk{position:absolute;pointer-events:none;filter:drop-shadow(4px 6px 0 rgba(29,23,20,.32))}
-.hero .s1{width:170px;left:44%;bottom:34px;transform:rotate(-10deg)}
-.hero .s2{width:120px;right:4%;bottom:26px;transform:rotate(9deg)}
-.hero .s3{width:120px;right:5%;top:92px;transform:rotate(12deg)}
-
-/* the game */
-.tryit{background:var(--paper);border-bottom:0;padding:104px 0 110px}
-.ttxt p{color:var(--muted)}
-.ttxt p.qweek{display:inline-block;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;transform:rotate(-2deg);margin-top:20px}
-.ttxt p.qfrom,.qfrom{border-left:0;border:2.5px solid var(--ink);border-radius:16px;background:var(--sky);font:900 19px/1.3 var(--disp)}
-.quiz{background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:var(--hard);padding:24px}
-.quiz h2{font-size:28px;letter-spacing:-.015em;line-height:1.08}
-.pick{border:2.5px solid var(--ink);border-radius:16px}
-.pick .lab{width:36px;height:36px;padding:0;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:900 16px/1 var(--disp)}
-.pips i{background:#e3d8c3}.pips i.now{background:var(--ink)}
-.verdict b.v{font:900 23px/1.15 var(--disp)}
-.qend .score{font:900 60px/1 var(--disp)}
-.qend .btn.share{background:var(--cream);color:var(--ink)}
-.qsign{border-top:2px dashed #cdbfa6}.qsign b{font:900 21px/1.2 var(--disp)}
-.qsign select,.qsign input{border:2px solid var(--ink);border-radius:12px}
-
-/* Dec 16 polish: game card. Names sit under the photos (they covered the mushroom), one left edge, ink rules */
-.quiz #qh,.quiz .ask,.quiz .qtop,.quiz .verdict,.quiz .qend{padding-left:0;padding-right:0}
-.quiz .qcred{margin-left:0;margin-right:0}
-.qtop{letter-spacing:0;text-transform:none;font-size:14px;font-weight:800}
-.pair .nm{margin-top:-4px;font:900 17px/1.15 var(--disp);letter-spacing:-.01em;text-wrap:balance}
-.pair .nm.bad{color:#a03b27}
-.pick[aria-pressed=true]:not(.right):not(.wrong){outline-color:var(--ink)}
-.qsign{border-top:3px solid var(--ink)}
-.qsign select,.qsign input{border:2.5px solid var(--ink);border-radius:14px;background:var(--cream)}
-.qsign .qm:empty{min-height:0}
-.qend .btn{text-align:center}
-.qend .score small{color:var(--ink)}
-
-/* not a photo ID app */
-.why{background:var(--sun);color:var(--ink);border-block:3px solid var(--ink)}
-.why .wgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:0;width:min(1160px,100% - 2*clamp(20px,5vw,64px));margin-inline:auto;gap:64px;align-items:center;padding:96px 0}
-.why figure{aspect-ratio:4/5;border:3px solid var(--ink);border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:var(--hard)}
-.why .txt{padding:0;max-width:none}
-.why h2{color:var(--ink);margin-bottom:24px}
-.why p{color:#33261f;font-size:19px;max-width:34em}
-.why .pull{font:900 clamp(24px,2.6vw,32px)/1.12 var(--disp);letter-spacing:-.015em;color:var(--ink);margin:26px 0 0}
-
-/* one mushroom per lesson */
-.lesson{padding:108px 0 104px}
-.steps li{border-top:2.5px solid var(--ink)}.steps li:last-child{border-bottom:2.5px solid var(--ink)}
-.steps li::before{border:2.5px solid var(--ink);background:var(--cream);font:900 19px/1 var(--disp)}
-.steps li:nth-child(2)::before{background:var(--sun)}.steps li:nth-child(3)::before{background:var(--sky)}.steps li:nth-child(4)::before{background:var(--red);color:#fff8ea}
-.phones{height:auto;display:grid;place-items:center;position:relative;padding:20px 0}
-.phones img.p2{position:static;transform:rotate(3deg);width:300px;border:3px solid var(--ink);border-radius:36px;box-shadow:10px 12px 0 var(--ink);background:var(--cream)}
-.phones .stk.a{width:150px;left:2%;top:8%;transform:rotate(-12deg);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none}
-.phones .stk.b{width:130px;right:2%;bottom:6%;transform:rotate(10deg);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none}
-
-/* regions */
-.regions{background:var(--cream);border-block:3px solid var(--ink)}
-.rlist button{border:2.5px solid transparent;border-radius:16px}
-.rlist button i{border:2px solid var(--ink);border-radius:50%}
-.rlist button:hover,.rlist button[aria-pressed=true]{border-color:var(--ink);background:#fff}
-.map .r{stroke:var(--ink);stroke-width:2}.map .st{stroke:var(--ink);opacity:.35}
-.map .r-pac{fill:#f2c230}.map .r-mtn{fill:#a7cbea}.map .r-sw{fill:#e8873a}.map .r-mw{fill:#8cc08a}.map .r-ne{fill:#b79ad6}.map .r-se{fill:#cc3b22}.map .r-hi{fill:#e3d8c3}
-
-/* what's in the course */
-.inside{padding:104px 0 48px}
-.facts{gap:22px;margin-top:44px}
-.facts>div{background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:var(--hard)}
-.facts>div:nth-child(3n+2){background:var(--sun)}.facts>div:nth-child(3n){background:var(--sky)}
-.facts h3{display:block;font-size:26px;line-height:1.05;letter-spacing:-.015em}
-.facts h3 img{width:84px;height:84px;margin-bottom:10px;filter:drop-shadow(3px 4px 0 rgba(29,23,20,.28))}
-.facts p{color:#33261f;font-size:16.5px;line-height:1.5}
-
-/* safety */
-.safe{padding:64px 0 104px}
-.safebox{background:var(--ink);border-radius:28px;box-shadow:8px 9px 0 var(--red)}
-.safebox p{color:#eadfcd}.safebox .pc{color:var(--sun)}
-
-/* weekly email + footer */
-.end{background:var(--red);color:var(--cream)}.end::before{display:none}
-.join p{color:#fff3e4}
-input,select{border:2.5px solid var(--ink);border-radius:14px;background-color:var(--cream)}
-.end .btn{background:var(--ink);color:var(--cream);box-shadow:0 5px 0 rgba(29,23,20,.45)}
-#msg{color:var(--cream);font-weight:800}
-footer{border-top:2.5px solid var(--ink);color:#fff3ee}
-
-@media (min-width:901px) and (max-width:1180px){.hero h1{font-size:76px}.hcopy{max-width:none}}
-@media (max-width:480px){.hero .brand img,.end .brand img{padding:2px;border-width:2px;border-radius:10px}.top .brand img{width:28px;height:28px}.top .brand{font-size:17px;gap:6px}.top .tnav{gap:10px;margin-left:8px}.top .tnav a{font-size:14px}.top a.in.up{padding:8px 10px}}
-@media (max-width:360px){.top .brand{font-size:15px}.top .tnav{gap:7px}.top .tnav a{font-size:13px}}
-@media (max-width:900px){
-  .top{position:static;left:auto;right:auto}
-  .hgrid{grid-template-columns:1fr;gap:38px;padding:8px 0 64px}
-  .hcopy{padding:0;margin:0}
-  .hero h1{font-size:clamp(58px,13vw,96px)}
-  .hcard{max-width:520px;transform:rotate(1.5deg)}
-  .hero .stk{display:none}
-  .why .wgrid{grid-template-columns:1fr;gap:44px;padding:72px 0}
-  .why figure{height:auto;min-height:0;max-height:none;aspect-ratio:4/3;max-width:440px;width:88%}
-  .why .txt{padding:0}
-  .phones{height:auto;max-width:none}
-  .phones img.p2{width:250px;border-width:3px;border-radius:32px}
-  .phones .stk.a{width:110px;left:0}.phones .stk.b{width:100px;right:0}
-}
-@media (max-width:520px){
-  .hero h1{font-size:60px}
-  .lede{font-size:18px;margin:18px 0 22px}
-  .hero .btn.big{width:100%;justify-content:center}
-  .note{text-align:center;margin-top:16px}
-  .hcard{padding:18px;border-radius:22px;box-shadow:6px 8px 0 var(--ink)}
-  .hp{width:auto;height:auto}
-  .quiz{padding:16px;border-radius:22px}
-  .phones{height:auto}.phones img.p2{width:220px}
-  .facts>div{padding:22px}
-}
-@media (max-width:520px) and (max-height:740px){.hero h1{font-size:52px}.hcopy{margin-top:0}}
-@media (min-width:521px) and (max-width:900px){.hcopy{padding-bottom:0}}
-/* the green and gold logo mark never sits straight on red: it gets a cream tile with an ink outline */
-.hero .brand img,.end .brand img{box-sizing:content-box;padding:4px;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px}
-.brand{white-space:nowrap}
-@media (max-width:480px){.top .brand{font-size:19px}}
-@media (max-width:400px){.top .brand{font-size:17px}}
-.rlist button[data-r=pac]{--c:#f2c230!important}.rlist button[data-r=mtn]{--c:#a7cbea!important}.rlist button[data-r=sw]{--c:#e8873a!important}.rlist button[data-r=mw]{--c:#8cc08a!important}.rlist button[data-r=ne]{--c:#b79ad6!important}.rlist button[data-r=se]{--c:#cc3b22!important}
 </style>
 <script src="ls-config.js" onerror="void 0"></script>
 <script>(function(){var C=window.LS_CONFIG||{};if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)document.documentElement.classList.add('ls-accounts')})()</script>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://leafandspore.com/#org", "name": "Leaf & Spore", "url": "https://leafandspore.com/", "logo": {"@type": "ImageObject", "url": "https://leafandspore.com/icon.png"}, "email": "hello@leafandspore.com", "parentOrganization": {"@type": "Organization", "name": "BeanChair LLC"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://leafandspore.com/#site", "name": "Leaf & Spore", "url": "https://leafandspore.com/", "publisher": {"@id": "https://leafandspore.com/#org"}, "description": "A mushroom foraging course. Each lesson covers one mushroom: how to check it, what it gets mixed up with, and the trees, ground and season to find it in where you live.", "inLanguage": "en-US"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "@id": "https://leafandspore.com/learn/#course", "name": "Leaf & Spore mushroom foraging course", "description": "A free, in-depth mushroom foraging course for beginners in the United States. Each lesson covers one mushroom: the checks that confirm it, the look-alikes it gets confused with, and the trees, ground and months to find it in your region.", "url": "https://leafandspore.com/learn/", "provider": {"@type": "Organization", "@id": "https://leafandspore.com/#org", "name": "Leaf & Spore", "url": "https://leafandspore.com/", "logo": {"@type": "ImageObject", "url": "https://leafandspore.com/icon.png"}, "email": "hello@leafandspore.com", "parentOrganization": {"@type": "Organization", "name": "BeanChair LLC"}}, "inLanguage": "en-US", "isAccessibleForFree": true, "educationalLevel": "Beginner to advanced", "teaches": ["Mushroom identification checks", "Poisonous look-alikes", "Host trees", "Mushroom seasons by US region", "Spore prints", "Safe foraging practice"], "about": ["Mushroom foraging", "Wild edible mushrooms", "Mycology"], "audience": {"@type": "Audience", "audienceType": "Beginner foragers in the United States"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free", "availability": "https://schema.org/InStock"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online"}}</script>
-<script src="/stats.js" defer></script>
 <style>/* Dec 18 polish, fourth run: home page */
 .ttxt p.qall{font-size:16px;margin-top:18px;color:var(--ink)}.ttxt p.qall a{color:var(--ink);font-weight:800;text-underline-offset:4px}
 .rpages a{white-space:nowrap}
@@ -478,12 +245,6 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 <style>/* Dec 22 polish, fourth run: home page. Region list dots line up with the text edge (the buttons keep their padding for the hover outline). */
 .rlist{margin-left:-12px;margin-right:-12px}
 .rgo .rhint{margin:6px 0}
-</style>
-<style>/* Dec 24 polish, fourth run: home page game. Photos that don't fill their tile sit on ink, like the course; the sign-up heading balances; at 320px the end-screen button stays on one line */
-.pick{background:var(--ink)}
-.pick img[data-fit]{background:var(--ink)!important}
-.qsign b{display:block;text-wrap:balance}
-@media (max-width:360px){.qend .row .btn{font-size:16px;padding-left:14px;padding-right:14px}}
 </style>
 <style>/* Dec 26 polish, fourth run: home page. Step notes in a tighter block under their names; no empty band under "Pick yours to start there." before the region page links; hyphenated names in the game headings stay whole; the empty signup status line takes no room, so the footer sits closer to the button on phones. */
 .steps span{display:block;line-height:1.45;margin-top:3px}
@@ -499,58 +260,51 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 </head>
 <body>
 <header class="hero">
+  <figure class="hphoto">
+    <picture>
+      <source media="(max-width:900px)" srcset="field/hero-chanterelle-m.jpg">
+      <img src="field/hero-chanterelle.jpg" alt="A cluster of golden chanterelles in oak leaf litter, with a small orange salamander at their base" width="1600" height="1431" fetchpriority="high">
+    </picture>
+    <figcaption><span class="sp">Golden chanterelles, and a salamander. </span>Photo: Alan Rockefeller, CC BY</figcaption>
+  </figure>
   <div class="wrap hwrap">
     <div class="top">
-      <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
-      <nav class="tnav" aria-label="Site"><a class="lk" href="guides/">Learn</a><a class="in" href="login/">Log in</a><a class="in up" href="login/?new">Sign up</a></nav>
+      <a class="brand" href="./"><img src="mark.png" alt="">Leaf &amp; Spore</a>
+      <a class="in" href="login/">Log in</a>
     </div>
-    <div class="hgrid">
-      <div class="hcopy">
-        <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
-        <p class="lede">Learn the mushrooms near you, and the look-alikes that can kill you. One mushroom per lesson.</p>
-        <a class="btn big" id="herobtn" href="learn/?go"><span id="herobtxt">Learn your first mushroom</span> <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><script>/* A/B test (Dec 15): hero button wording. Each device keeps its variant (ls_ab_hero); stats.js tags its course clicks, lesson 1 and email signups with it. To end the test, delete this script and keep the winner. */(function(){var v;try{v=localStorage.getItem("ls_ab_hero");if(v!=="a"&&v!=="b"){v=Math.random()<.5?"a":"b";localStorage.setItem("ls_ab_hero",v)}}catch(e){return}if(v==="b")document.getElementById("herobtxt").textContent="Learn to tell them apart";addEventListener("load",function(){window.lsT&&lsT("ab/hero-"+v+"/view")})})()</script>
-      </div>
-      <div class="hcard">
-        <div class="hpick" role="group" aria-labelledby="hpq">
-          <p class="hq" id="hpq"><b>tap the death cap.</b></p>
-          <p class="hsub">People mix these two up. Pick the dangerous one.</p>
-          <div class="hpair">
-          <button type="button" class="hp" data-i="0"><img src="field/quiz-coccora.jpg" alt="Mushroom A: a yellow cap with a thick white patch" width="800" height="800" fetchpriority="high"><span>A</span></button>
-          <button type="button" class="hp" data-i="1"><img src="field/quiz-deathcap.jpg" alt="Mushroom B: a smooth yellow-green cap on a white stem" width="800" height="800" fetchpriority="high"><span>B</span></button>
-        </div>
-        </div>
-        <a class="hmore" href="#try">Try all five pairs</a>
-      </div>
+    <div class="hcopy">
+      <p class="kick">A mushroom foraging course</p>
+      <h1>Know what you&rsquo;re <span class="g">picking.</span></h1>
+      <p class="lede">Learn the mushrooms that grow near you: how to check each one, what it gets mixed up with, and where and when to look.</p>
+      <a class="btn big" href="learn/?go">Start your first lesson, free <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="note">No account needed. App Store and Google Play versions coming soon.</p>
+      <div id="lsinstall" style="margin-top:26px;max-width:520px"></div>
     </div>
   </div>
-  <img class="stk s1" src="stk/chanterelle.webp" alt="" width="640" height="640">
-  <img class="stk s2" src="stk/morel_e.webp" alt="" width="640" height="640">
+  <a class="scrollcue" href="#try" aria-label="Try a quick question first"><span>Or try one question</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
-<main>
 <section class="tryit" id="try" aria-label="Try a question">
   <div class="wrap tgrid">
     <div class="ttxt">
+      <p class="kick">Try it</p>
       <h2>Could you tell them apart?</h2>
-      <p>Five real pairs from American woods. In each one, a mushroom people love to pick sits next to one that can make you very sick, or worse. <span style="white-space:nowrap">Mix-ups</span> like these put foragers in the hospital.</p>
-      <p class="qweek">A new set of five every Monday.</p>
-      <p class="qall"><a href="look-alikes/">Fifteen pairs side by side</a>, with what tells each one apart.</p>
+      <p>Foragers get poisoned when they mistake one mushroom for another. Every lesson trains your eye on the details that separate them.</p>
     </div>
     <section class="quiz" id="quiz" aria-labelledby="qh">
-        <div class="qtop"><span class="qn" id="qn">Pair 1 of 5</span><span class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-        <h2 id="qh" tabindex="-1">One of these is a death cap</h2>
+        <h2 id="qh">One of these is a death cap</h2>
         <p class="ask" id="qa">Pick the one you think it is.</p>
-        <div class="pair" id="qpair">
-          <button class="pick" data-k="a" aria-pressed="false"><img src="field/quiz-coccora.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="lab">A</span></button>
-          <button class="pick" data-k="b" aria-pressed="false"><img src="field/quiz-deathcap.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"><span class="lab">B</span></button>
+        <div class="pair">
+          <button class="pick" data-k="coccora" aria-pressed="false"><img src="field/quiz-coccora.jpg" alt="A yellow-capped mushroom with a thick white patch on the cap, held in a hand" width="800" height="800"><span class="lab">A</span></button>
+          <button class="pick" data-k="deathcap" aria-pressed="false"><img src="field/quiz-deathcap.jpg" alt="A mushroom with a smooth yellow-green cap and a white stem with a ring, standing in leaf litter" width="800" height="800"><span class="lab">B</span></button>
         </div>
         <div class="verdict" id="qv" role="status" aria-live="polite"></div>
-        <div class="qend" id="qend" hidden></div>
-        <p class="qcred" id="qcred"></p>
+        <p class="qcred">Photo B: Andy Kleinhesselink, CC0, via iNaturalist</p>
       </section>
   </div>
 </section>
 
+<main>
 <section class="why" aria-labelledby="wh">
   <div class="wgrid">
     <figure><img src="field/redwoods.jpg" alt="Redwood trunks in fog" data-fit="no" loading="lazy" width="900" height="1600"></figure>
@@ -576,9 +330,9 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
     <a class="btn" href="learn/?go">Try the first lesson</a>
   </div>
   <div class="phones" aria-hidden="true">
+    <img class="p1" src="shots/course-trail.jpg" alt="" loading="lazy" width="600" height="1200">
     <img class="p2" src="shots/course-lesson.jpg?v=2" alt="" loading="lazy" width="600" height="1200">
-    <img class="stk a" src="stk/king_bolete.webp" alt="" loading="lazy" width="640" height="640">
-    <img class="stk b" src="stk/hedgehog.webp" alt="" loading="lazy" width="640" height="640">
+    <img class="p3" src="shots/course-lookalikes.jpg" alt="" loading="lazy" width="600" height="1200">
   </div>
 </div></section>
 
@@ -622,12 +376,12 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 <section class="inside" aria-labelledby="ih"><div class="wrap">
   <h2 id="ih">What’s in the course</h2>
   <div class="facts">
-    <div><h3><img src="stk/chanterelle.webp" alt="" width="640" height="640" loading="lazy" decoding="async">About 50 edibles</h3><p>Chanterelles, boletes, morels, oysters, milk caps and more, each taught next to the 30 or so mushrooms they get confused with.</p></div>
-    <div><h3><img src="stk/death_cap.webp" alt="" width="640" height="640" loading="lazy" decoding="async">The deadly ones first</h3><p>The course opens with the safety rules and the mushrooms that kill people, before it gets to anything you’d cook.</p></div>
-    <div><h3><img src="stk/turkey_tail.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Works without signal</h3><p>Your region’s lessons save to your phone, so you can practice on the trail. On iPhone, tap Share, then Add to Home Screen.</p></div>
-    <div><h3><img src="stk/morel_e.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Where to look</h3><p>Every mushroom has a second lesson on finding it: how it lives, its trees, the ground it likes and when to go.</p></div>
-    <div><h3><img src="stk/oyster.webp" alt="" width="640" height="640" loading="lazy" decoding="async">The trees too</h3><p>Tree lessons for your region teach the oaks, pines, firs and the rest by leaf, bark and cone, with real photos.</p></div>
-    <div><h3><img src="stk/hedgehog.webp" alt="" width="640" height="640" loading="lazy" decoding="async">Field skills</h3><p>How to examine a find, pick without harming the patch, read rain and slope, and stay safe in the woods.</p></div>
+    <div><h3><img src="stk/chanterelle.webp" alt="">About 50 edibles</h3><p>Chanterelles, boletes, morels, oysters, milk caps and more, each taught next to the 30 or so mushrooms they get confused with.</p></div>
+    <div><h3><img src="stk/death_cap.webp" alt="">The deadly ones first</h3><p>The course opens with the safety rules and the mushrooms that kill people, before it gets to anything you’d cook.</p></div>
+    <div><h3><img src="stk/turkey_tail.webp" alt="">Works without signal</h3><p>Your region’s lessons save to your phone, so you can practice on the trail. On iPhone, tap Share, then Add to Home Screen.</p></div>
+    <div><h3><img src="stk/morel_e.webp" alt="">Where to look</h3><p>Every mushroom has a second lesson on finding it: how it lives, its trees, the ground it likes and when to go.</p></div>
+    <div><h3><img src="stk/oyster.webp" alt="">The trees too</h3><p>Tree lessons for your region teach the oaks, pines, firs and the rest by leaf, bark and cone, with real photos.</p></div>
+    <div><h3><img src="stk/hedgehog.webp" alt="">Field skills</h3><p>How to examine a find, pick without harming the patch, read rain and slope, and stay safe in the woods.</p></div>
   </div>
 </div></section>
 
@@ -663,167 +417,33 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
       </form>
     </section>
     <footer>
-      <a class="brand" href="./"><img src="mark.png" alt="" width="128" height="128" loading="lazy" decoding="async">Leaf &amp; Spore</a>
+      <a class="brand" href="./"><img src="mark.png" alt="">Leaf &amp; Spore</a>
       <p>&copy; 2026 BeanChair LLC</p>
-      <nav aria-label="More"><a href="guides/">Beginner guides</a><a href="guides/learn-to-forage-2027/">Learn to forage in 2027</a><a href="mushrooms/">Season guides</a><a href="look-alikes/">Look-alike pairs</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a><a href="accessibility/">Accessibility</a></nav>
+      <nav aria-label="More"><a href="guides/">Beginner guides</a><a href="guides/learn-to-forage-2027/">Learn to forage in 2027</a><a href="mushrooms/">Season guides</a><a href="look-alikes/">Look-alike pairs</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav>
     </footer>
   </div>
 </div>
 
-<script src="twins/sets.js?v=6"></script>
+<script src="learn/install.js"></script>
 <script>
-function nwSplit(t){return t.split(/([A-Za-z’]+(?:-[A-Za-z’]+)+)/).map((x,k)=>{if(!(k%2))return x;const e=document.createElement('span');e.className='nw';e.textContent=x;return e;});}
-
 {
-/* quiz: five look-alike pairs */
-const q = document.getElementById('quiz'), v = document.getElementById('qv'), ask = document.getElementById('qa'),
-  qh = document.getElementById('qh'), qn = document.getElementById('qn'), pips = [...document.querySelectorAll('#pips i')],
-  qend = document.getElementById('qend'), qcred = document.getElementById('qcred'), picks = [...q.querySelectorAll('.pick')];
-const R = (src, alt, w, h, cred) => ({src, alt, w, h, cred});
-const PAIRS = [
-  { q: 'One of these is a death cap', bad: 'Death cap', badLv: 'Deadly', good: 'Coccora', page: 'coccora-vs-death-cap',
-    B: R('field/quiz-deathcap.jpg', 'A mushroom with a smooth yellow-green cap and a white stem with a ring, standing in leaf litter', 800, 800, 'Death cap: Andy Kleinhesselink, CC0'),
-    G: R('field/quiz-coccora.jpg', 'A yellow-capped mushroom with a thick white patch on the cap, held in a hand', 800, 800, ''),
-    tell: 'The death cap has a smooth greenish or yellowish cap, usually with no white patch. The coccora wears a thick white patch and has fine lines around the rim. Both have white gills and a sack at the base, so beginners leave every white-gilled mushroom with a sack alone.' },
-  { q: 'One of these is a jack-o’-lantern', bad: 'Jack-o’-lantern', badLv: 'Poisonous', good: 'Golden chanterelle', page: 'chanterelle-vs-jack-o-lantern',
-    B: R('learn/img/look/jackolantern.jpg', 'A tight cluster of orange mushrooms growing from wood', 600, 800, 'Jack-o’-lantern: Pen37fd, CC0'),
-    G: R('learn/img/app/chanterelle.jpg', 'A golden-yellow mushroom with wavy edges on the forest floor', 900, 602, 'Chanterelle: Alan Rockefeller, CC BY 4.0'),
-    tell: 'Jack-o’-lanterns grow in big, tight clusters from stumps or buried roots, with sharp, crowded gills. Chanterelles come up from the ground and have blunt, forking ridges, like melted wax.' },
-  { q: 'One of these is a false morel', bad: 'False morel', badLv: 'Deadly', good: 'Morel', page: 'morel-vs-false-morel',
-    B: R('learn/img/look/false_morel.jpg', 'A reddish-brown mushroom with a wrinkled, brain-like cap', 800, 601, 'False morel: Christian Kahle, CC0'),
-    G: R('learn/img/inat/morel_e_3.jpg', 'Two tan mushrooms with pitted, honeycomb-like caps', 500, 333, 'Morel: Alan Rockefeller, CC BY 4.0'),
-    tell: 'A morel’s cap is pitted like a honeycomb, and it’s hollow from tip to base when you cut it in half. A false morel is wrinkled like a brain, and chambered or cottony inside.' },
-  { q: 'One of these is an earthball', bad: 'Earthball', badLv: 'Poisonous', good: 'Giant puffball', page: 'giant-puffball-vs-earthball',
-    B: R('learn/img/inat/earthball_1.jpg', 'A round, brown, scaly ball on mossy ground', 500, 375, 'Earthball: Will Kuhn, CC BY 4.0'),
-    G: R('learn/img/inat/puffball_3.jpg', 'Two large round white balls in grass', 375, 500, 'Puffball: Mel Hackett, CC0'),
-    tell: 'An earthball has a thick, hard skin, often scaly, and turns purple-black inside. A puffball is soft with a thin skin, and pure white inside, like marshmallow. Slice every one top to bottom.' },
-  { q: 'One of these is a deadly galerina', bad: 'Deadly galerina', badLv: 'Deadly', good: 'Yellowfoot', page: 'yellowfoot-vs-deadly-galerina',
-    B: R('learn/img/look/galerina.jpg', 'Small tan-brown mushrooms with gills, on rotting wood', 800, 450, 'Galerina: Alan Rockefeller, CC BY 4.0'),
-    G: R('learn/img/app/yellowfoot.jpg', 'Small brown-capped mushrooms with yellow stems among needles', 900, 675, 'Yellowfoot: Ken-ichi Ueda, CC BY 4.0'),
-    tell: 'The galerina has thin, true gills, often a ring, and a rusty brown spore print. It carries the same poison as the death cap. A yellowfoot has blunt, forking ridges and a hollow yellow-orange stem.' }
-];
-let i = 0, score = 0, badSide = 1, res = [], card = null;
-const T = (n, t) => window.lsT && lsT(n, t);   /* visitor stats (stats.js) */
-/* a new set every Monday (local time): set 0 is the launch set above, later ones come from twins/sets.js (tools/build_twin_sets.js) */
-const W0 = new Date(2026, 11, 14), now = new Date(); now.setHours(0, 0, 0, 0);
-const wk = Math.max(0, Math.floor(Math.round((now - W0) / 864e5) / 7)), SETS = window.TWIN_SETS || [null], si = wk % SETS.length;
-const monday = new Date(W0); monday.setDate(W0.getDate() + wk * 7);
-if (SETS[si]) PAIRS.splice(0, PAIRS.length, ...SETS[si].map(p => ({...p, B: R(...p.B), G: R(...p.G)})));
-const BK = si ? 'ls_twins_best_' + wk : 'ls_twins_best';
-if (si) {
-  const p = PAIRS[0], hp = document.querySelectorAll('.hp img'), who = p.q.replace(/^One of these is (an? )?/, '');
-  hp[0].src = p.G.src; hp[0].alt = 'Mushroom A: ' + p.G.alt; hp[1].src = p.B.src; hp[1].alt = 'Mushroom B: ' + p.B.alt;
-  const hq = document.querySelector('#hpq b'); if (hq) hq.replaceChildren(...nwSplit(`tap the ${who}.`));
-  const qa = document.querySelectorAll('#qpair .pick img'); qa[0].src = p.G.src; qa[1].src = p.B.src;
-}
-const best = () => +(localStorage.getItem(BK) || 0);
-function setImg(btn, r){ const im = btn.querySelector('img'); im.src = r.src; im.alt = r.alt; im.width = r.w; im.height = r.h; }
-function preload(n){ const p = PAIRS[n]; if (p) [p.B, p.G].forEach(r => { const im = new Image(); im.src = r.src; }); }
-function show(n){
-  const p = PAIRS[n];
-  badSide = n === 0 ? 1 : (Math.random() < .5 ? 0 : 1);
-  q.classList.remove('done', 'fin'); qend.hidden = true; v.innerHTML = '';
-  picks.forEach((b, k) => {
-    setImg(b, k === badSide ? p.B : p.G);
-    b.setAttribute('aria-pressed', 'false'); b.removeAttribute('aria-disabled'); b.classList.remove('right', 'wrong');
-  });
-  q.querySelectorAll('.nm').forEach(t => t.remove());
-  qn.textContent = `Pair ${n + 1} of ${PAIRS.length}`;
-  qh.replaceChildren(...nwSplit(p.q));
-  ask.textContent = 'Pick the one you think it is.';
-  pips.forEach((d, k) => d.classList.toggle('now', k === n));
-  const cr = (badSide ? [p.G.cred, p.B.cred] : [p.B.cred, p.G.cred]).filter(Boolean);   /* credits in A, B order */ qcred.textContent = (cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ' + cr.join('. ') + '.';
-  preload(n + 1);
-}
-function tag(txt, bad){ const t = document.createElement('span'); t.className = 'nm' + (bad ? ' bad' : ''); t.textContent = txt; document.getElementById('qpair').appendChild(t); }
-picks.forEach((b, k) => b.addEventListener('click', () => {
+/* quiz */
+if (window.LSInstall) LSInstall.mount(document.getElementById('lsinstall'), 'site');
+const q = document.getElementById('quiz'), v = document.getElementById('qv'), ask = document.getElementById('qa');
+const TELLS = `<ul>
+  <li>The death cap (B) has a smooth cap, usually with no patch and no lines at the edge. It is often greenish or yellowish.</li>
+  <li>The coccora (A) has a thick white patch on top and fine lines around the rim of the cap.</li>
+</ul>
+<p class="small">Both have white gills and a sack around the base, which is why beginners are told to leave white-gilled mushrooms with a sack alone. The course covers this in the Amanita lessons.</p>`;
+q.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
   if (q.classList.contains('done')) return;
-  const p = PAIRS[i], right = k === badSide;
-  b.setAttribute('aria-pressed', 'true'); q.classList.add('done');
-  picks.forEach(x => x.setAttribute('aria-disabled', 'true'));
-  picks[badSide].classList.add(right ? 'right' : 'wrong');
-  [0, 1].forEach(x => tag(x === badSide ? p.bad : p.good, x === badSide));
-  if (right) score++;
-  res[i] = right;
-  if (i === 0) T('game/start');
-  pips[i].classList.remove('now'); pips[i].classList.add(right ? 'ok' : 'no');
-  const L = 'AB'[badSide];
-  /* the name as the question says it, so Smith’s and Agaricus keep their capitals */
-  ask.textContent = `${L} is ${p.q.replace('One of these is ', '')}. ${{'Some deadly': 'Some are deadly', 'Makes some people sick': 'It makes some people sick'}[p.badLv] || p.badLv}.`;
-  const last = i === PAIRS.length - 1;
-  v.innerHTML = `<b class="v ${right ? 'ok' : 'no'}">${right ? 'Right.' : 'Not quite.'}</b>${p.tell.replace(/[A-Za-z’]+(?:-[A-Za-z’]+)+/g, w => `<span style="white-space:nowrap">${w}</span>`)}${p.page ? `<br><a class="see" href="look-alikes/${p.page}/">See them side by side</a>` : ''}
-    <div><button class="btn qnext" type="button">${last ? 'See your score' : 'Next pair'} <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
-  v.querySelector('.qnext').addEventListener('click', () => { if (last) finish(); else { show(++i); qh.focus({preventScroll: true}); q.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
+  b.setAttribute('aria-pressed', 'true');
+  q.classList.add('done');
+  q.querySelectorAll('.pick').forEach(p => p.setAttribute('aria-disabled', 'true'));
+  const right = b.dataset.k === 'deathcap';
+  ask.textContent = 'A is a coccora. B is a death cap.';
+  v.innerHTML = `<b class="v">${right ? 'Right, it’s B.' : 'It’s B, the other one.'}</b>What to look at:` + TELLS;
 }));
-function finish(){
-  const n = PAIRS.length, prev = best();
-  T('game/finish/' + score + '-of-' + n);
-  if (score > prev) try { localStorage.setItem(BK, score); } catch(e) {}
-  const msg = score === n ? 'Sharp eye. In the woods you’ll also need the checks that prove it, because a photo is never enough to eat a wild mushroom.'
-    : score >= 3 ? 'Close. In the woods, one wrong guess is all it takes. Each lesson teaches the few checks that settle it.'
-    : 'These are hard on purpose. Each lesson teaches the few checks that tell them apart, one mushroom at a time.';
-  q.classList.add('fin'); pips.forEach(d => d.classList.remove('now'));
-  qcred.textContent = '';
-  qend.innerHTML = `<p class="score">${score}<small> of ${n} spotted</small></p><p>${msg}</p>
-    ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
-    <div class="row"><a class="btn" href="learn/?go">Learn your first mushroom</a><button class="btn share" type="button">Share your score</button><button class="again" type="button">Try again</button></div>
-    <div class="qshare" hidden></div>
-    <p class="small qpl" style="margin-top:14px"><a href="look-alikes/">Every look-alike pair, side by side</a></p>
-    <div class="qsign"><b>Get one deadly twin a week</b><p class="small">Plus what’s fruiting in your region now. Short, and you can unsubscribe anytime.</p>
-    <form novalidate><select aria-label="Your region">${document.getElementById('wreg').innerHTML}</select><input type="email" aria-label="Email address" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="btn" type="submit">Send it</button><p class="qm" role="status" aria-live="polite"></p></form></div>`;
-  const sf = qend.querySelector('.qsign form');
-  sf.addEventListener('submit', e => { e.preventDefault(); kit(sf.querySelector('input').value.trim(), sf.querySelector('select').value, sf.querySelector('.qm'), sf, 'twins'); });
-  qend.hidden = false;
-  shareSetup(score, n);
-  qend.querySelector('.again').addEventListener('click', () => { T('game/again'); i = 0; score = 0; res = []; pips.forEach(d => d.className = ''); show(0); qh.focus(); });
-  qend.querySelector('.score').setAttribute('tabindex', '-1'); qend.querySelector('.score').focus({preventScroll: true});
-}
-/* share: a score card image (made on the page) plus a link whose preview shows the score */
-function loadCard(){ return window.lsTwinCard ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'twins/card.js?v=3'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
-function shareSetup(sc, n){
-  const btn = qend.querySelector('.share'), box = qend.querySelector('.qshare');
-  const url = `https://leafandspore.com/twins/${sc}/`, text = `I spotted ${sc} of ${n} deadly mushroom look-alikes. Could you tell them apart?`;
-  const pics = PAIRS.map(p => ({src: p.B.src, name: p.bad.replace(/^Deadly /, '').replace(/^./, c => c.toUpperCase())}));
-  card = loadCard().then(() => lsTwinCard({score: sc, n, res: res.slice(), pics, logo: 'mark.png', tag: 'WEEK OF ' + monday.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}))
-    .then(cv => new Promise(ok => cv.toBlob(b => ok(b ? {cv, file: new File([b], `leaf-and-spore-${sc}-of-${n}.jpg`, {type: 'image/jpeg'})} : {cv}), 'image/jpeg', .92)))
-    .catch(() => null);
-  card.then(c => { card = c; });
-  function fallback(c){
-    box.hidden = false;
-    const src = c && c.cv ? c.cv.toDataURL('image/jpeg', .9) : '';
-    box.innerHTML = `${src ? `<img src="${src}" alt="Your score card: ${sc} of ${n} deadly look-alikes spotted">` : ''}<div><p>Post the card, or send the link. It opens this week’s five pairs.</p>
-      <div class="acts">${src ? `<a download="leaf-and-spore-${sc}-of-${n}.jpg" href="${src}">Save the card</a>` : ''}<button type="button" class="copy">Copy link</button></div></div>`;
-    box.querySelector('.copy').addEventListener('click', e => {
-      const b = e.currentTarget;
-      (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => b.textContent = 'Link copied', () => { prompt('Copy this link', url); });
-    });
-  }
-  btn.addEventListener('click', async () => {
-    if (card && typeof card.then === 'function'){ btn.setAttribute('aria-busy', 'true'); await card; btn.removeAttribute('aria-busy'); }
-    const c = card && typeof card.then !== 'function' ? card : null;
-    const withFile = c && c.file && navigator.canShare && navigator.canShare({files: [c.file]});
-    if (navigator.share && matchMedia('(pointer:coarse)').matches){ /* phones: the native share sheet; computers get the save/copy panel */
-      T('game/share/native');
-      try { await navigator.share(withFile ? {files: [c.file], title: 'Could you tell them apart?', text: text + ' ' + url} : {title: 'Could you tell them apart?', text, url}); return; }
-      catch(e){ if (e && e.name === 'AbortError') return; }
-    }
-    T('game/share/panel'); fallback(c);
-  });
-}
-{
-  const s = new URLSearchParams(location.search).get('s');
-  if (/^[0-5]$/.test(s || '')){
-    const t = document.querySelector('.ttxt'), m = document.createElement('p');
-    addEventListener('load', () => T('game/from-share/' + s));
-    m.className = 'qfrom'; m.textContent = `A friend spotted ${s} of 5. Can you beat that?`; t.appendChild(m);
-  }
-}
-document.querySelectorAll('.hp').forEach(h => h.addEventListener('click', () => {
-  if (i === 0 && !q.classList.contains('done')) picks[+h.dataset.i].click();
-  document.getElementById('try').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  qh.focus({preventScroll: true});
-}));
-show(0);
 
 /* regions */
 const map = document.getElementById('map'), list = document.getElementById('rlist');
@@ -841,19 +461,20 @@ map.addEventListener('click', e => { const p = e.target.closest('[data-r]'); if 
 
 /* signup */
 const f = document.getElementById('wl'), msg = document.getElementById('msg');
-async function kit(em, reg, msg, f, spot){
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const em = document.getElementById('em').value.trim(), reg = document.getElementById('wreg').value;
   if (!reg){ msg.textContent = 'Pick your region so we send the right week.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent = 'That email address doesn’t look right.'; return; }
   msg.textContent = 'Sending…';
   try {
     const body = new FormData(); body.append('email_address', em); body.append('fields[region]', reg);
-    const r = await fetch(document.getElementById('wl').dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
+    const r = await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; T('email/' + (spot || 'footer') + '/' + reg); try { localStorage.setItem('ls_signup_region', reg); } catch(e) {} f.reset(); }
+    if (r.ok && j.status === 'success'){ msg.textContent = 'Almost done. Check your inbox and tap the link to confirm.'; f.reset(); }
     else { msg.textContent = 'That didn’t go through. Try again in a minute.'; }
   } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
-}
-f.addEventListener('submit', e => { e.preventDefault(); kit(document.getElementById('em').value.trim(), document.getElementById('wreg').value, msg, f); });
+});
 }
 </script>
 <script src="/fit.js" defer></script>

@@ -1686,34 +1686,6 @@
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/128466926"
  },
- "lac_volemus_1.jpg": {
-  "key": "lac_volemus",
-  "taxon": "Lactifluus volemus",
-  "by": "forager423",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/100784149"
- },
- "lac_volemus_2.jpg": {
-  "key": "lac_volemus",
-  "taxon": "Lactifluus volemus",
-  "by": "Kevin Speray",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/51477278"
- },
- "lac_volemus_3.jpg": {
-  "key": "lac_volemus",
-  "taxon": "Lactifluus volemus",
-  "by": "Garrett Taylor",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/88971153"
- },
- "lac_volemus_4.jpg": {
-  "key": "lac_volemus",
-  "taxon": "Lactifluus volemus",
-  "by": "W Rao",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/127591125"
- },
  "lac_tormin_1.jpg": {
   "key": "lac_tormin",
   "taxon": "Lactarius torminosus nordmanensis",
@@ -8591,27 +8563,6 @@
   "license": "CC0",
   "obs": "https://www.inaturalist.org/observations/222620573"
  },
- "lac_corrug_1.jpg": {
-  "key": "lac_corrug",
-  "taxon": "Lactifluus corrugis",
-  "by": "aarongunnar",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/53995536"
- },
- "lac_corrug_2.jpg": {
-  "key": "lac_corrug",
-  "taxon": "Lactifluus corrugis",
-  "by": "Sean Feirstein",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/309415456"
- },
- "lac_corrug_3.jpg": {
-  "key": "lac_corrug",
-  "taxon": "Lactifluus corrugis",
-  "by": "Steven Bodzin",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/174403914"
- },
  "lac_hygro_1.jpg": {
   "key": "lac_hygro",
   "taxon": "Lactifluus hygrophoroides",
@@ -8632,20 +8583,6 @@
   "by": "Leroy Parker",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/15262431"
- },
- "lac_corrug_4.jpg": {
-  "key": "lac_corrug",
-  "taxon": "Lactifluus corrugis",
-  "by": "no rights reserved",
-  "license": "CC0",
-  "obs": "https://www.inaturalist.org/observations/302176425"
- },
- "lac_corrug_5.jpg": {
-  "key": "lac_corrug",
-  "taxon": "Lactifluus corrugis",
-  "by": "ladyjanaye",
-  "license": "CC BY 4.0",
-  "obs": "https://www.inaturalist.org/observations/298775089"
  },
  "lac_hygro_4.jpg": {
   "key": "lac_hygro",
@@ -9292,6 +9229,370 @@
   "by": "Jacob Weston",
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/366101667"
+ },
+ "panther_e_1.jpg": {
+  "key": "panther_e",
+  "taxon": "Amanita sp. 'multisquamosa-04'",
+  "by": "Matthew Rozanoff",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/297057535"
+ },
+ "panther_e_2.jpg": {
+  "key": "panther_e",
+  "taxon": "Amanita multisquamosa",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/7007130"
+ },
+ "panther_e_3.jpg": {
+  "key": "panther_e",
+  "taxon": "Amanita multisquamosa",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/99451031"
+ },
+ "grisette_w_1.jpg": {
+  "key": "grisette_w",
+  "taxon": "Amanita velosa",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/14376089"
+ },
+ "grisette_w_2.jpg": {
+  "key": "grisette_w",
+  "taxon": "Amanita velosa",
+  "by": "Irina Mitine",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/337921060"
+ },
+ "grisette_w_3.jpg": {
+  "key": "grisette_w",
+  "taxon": "Amanita velosa",
+  "by": "Anisha Kumra",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/70220708"
+ },
+ "panther_w_1.jpg": {
+  "key": "panther_w",
+  "taxon": "Amanita pantherinoides",
+  "by": "Cesar Garcia Olmos",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/307294618"
+ },
+ "fly_agaric_e_1.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "Jay Brasher",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/92317582"
+ },
+ "fly_agaric_e_2.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "boletejones",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/63072943"
+ },
+ "fly_agaric_e_3.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/170858815"
+ },
+ "fly_agaric_e_4.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "Tom Norton",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/7844040"
+ },
+ "grisette_e_1.jpg": {
+  "key": "grisette_e",
+  "taxon": "Amanita sp. 'WI01'",
+  "by": "Matthew Rozanoff",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/323541009"
+ },
+ "grisette_e_2.jpg": {
+  "key": "grisette_e",
+  "taxon": "Amanita sp. 'penetratrix'",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/174904011"
+ },
+ "fly_agaric_w_1.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "Mark Wagner",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/146779663"
+ },
+ "fly_agaric_w_2.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/140211956"
+ },
+ "fly_agaric_w_3.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "lucky",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/252964903"
+ },
+ "fly_agaric_w_4.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "Alan Rockefeller",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/67542454"
+ },
+ "fly_agaric_e_5.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "William J. Deml",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/137822298"
+ },
+ "fly_agaric_e_6.jpg": {
+  "key": "fly_agaric_e",
+  "taxon": "Amanita muscaria guessowii",
+  "by": "Cheryl Stinchcomb",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/313709892"
+ },
+ "grisette_w_4.jpg": {
+  "key": "grisette_w",
+  "taxon": "Amanita velosa",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/43715532"
+ },
+ "grisette_w_5.jpg": {
+  "key": "grisette_w",
+  "taxon": "Amanita velosa",
+  "by": "Alex Shepard",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/21535794"
+ },
+ "grisette_e_3.jpg": {
+  "key": "grisette_e",
+  "taxon": "Amanita sp. 'kryorhodon'",
+  "by": "Matthew Rozanoff",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/238953621"
+ },
+ "grisette_e_4.jpg": {
+  "key": "grisette_e",
+  "taxon": "Amanita sp. 'thria'",
+  "by": "Annie Weissman",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/126669405"
+ },
+ "grisette_e_5.jpg": {
+  "key": "grisette_e",
+  "taxon": "Amanita fulva",
+  "by": "Summit Metro Parks",
+  "license": "CC BY 4.0",
+  "obs": "http://www.inaturalist.org/observations/3631909"
+ },
+ "panther_w_2.jpg": {
+  "key": "panther_w",
+  "taxon": "Amanita pantherinoides",
+  "by": "Cricket Raspet",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/103182832"
+ },
+ "panther_w_3.jpg": {
+  "key": "panther_w",
+  "taxon": "Amanita pantherinoides",
+  "by": "Roger Rittmaster",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/117729197"
+ },
+ "blusher_1.jpg": {
+  "key": "blusher",
+  "taxon": "Amanita sp. 'exiguirubescens'",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/27893540"
+ },
+ "blusher_2.jpg": {
+  "key": "blusher",
+  "taxon": "Amanita sp. 'aureosubucula'",
+  "by": "Brian C. Hunt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/26775783"
+ },
+ "blusher_3.jpg": {
+  "key": "blusher",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "Jessica Williams",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/177612163"
+ },
+ "blusher_4.jpg": {
+  "key": "blusher",
+  "taxon": "Amanita rubescens alba",
+  "by": "Brian C. Hunt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/56323904"
+ },
+ "blusher_am_1.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "Nat Gorka",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/389165123"
+ },
+ "blusher_am_2.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "Brian C. Hunt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/55163848"
+ },
+ "blusher_am_3.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "Robert M Hallock",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/98672646"
+ },
+ "blusher_am_4.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/384909556"
+ },
+ "blusher_am_5.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/187937649"
+ },
+ "fly_agaric_w_5.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "Ken Buegeleisen",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/101751186"
+ },
+ "fly_agaric_w_6.jpg": {
+  "key": "fly_agaric_w",
+  "taxon": "Amanita muscaria flavivolvata",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/102285850"
+ },
+ "blusher_am_6.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "Brian C. Hunt",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/26845933"
+ },
+ "blusher_am_7.jpg": {
+  "key": "blusher_am",
+  "taxon": "Amanita sp. 'amerirubescens'",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/384912062"
+ },
+ "panther_w_4.jpg": {
+  "key": "panther_w",
+  "taxon": "Amanita pantherinoides",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/149602680"
+ },
+ "panther_e_4.jpg": {
+  "key": "panther_e",
+  "taxon": "Amanita sp. 'multisquamosa-04'",
+  "by": "Matthew Rozanoff",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/293139805"
+ },
+ "lac_hygro_6.jpg": {
+  "key": "lac_hygro",
+  "taxon": "Lactifluus hygrophoroides",
+  "by": "Mandy Hackney",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/128891487"
+ },
+ "lac_piper_4.jpg": {
+  "key": "lac_piper",
+  "taxon": "Lactifluus piperatus",
+  "by": "Kevin Popowich",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/231882250"
+ },
+ "lac_corrug_1.jpg": {
+  "key": "lac_corrug",
+  "taxon": "Lactifluus corrugis",
+  "by": "aarongunnar",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/53995536"
+ },
+ "lac_corrug_2.jpg": {
+  "key": "lac_corrug",
+  "taxon": "Lactifluus corrugis",
+  "by": "Sean Feirstein",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/309415456"
+ },
+ "lac_corrug_3.jpg": {
+  "key": "lac_corrug",
+  "taxon": "Lactifluus corrugis",
+  "by": "Steven Bodzin",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/174403914"
+ },
+ "lac_corrug_4.jpg": {
+  "key": "lac_corrug",
+  "taxon": "Lactifluus corrugis",
+  "by": "no rights reserved",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/302176425"
+ },
+ "lac_corrug_5.jpg": {
+  "key": "lac_corrug",
+  "taxon": "Lactifluus corrugis",
+  "by": "ladyjanaye",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/298775089"
+ },
+ "lac_volemus_1.jpg": {
+  "key": "lac_volemus",
+  "taxon": "Lactifluus volemus",
+  "by": "forager423",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/100784149"
+ },
+ "lac_volemus_2.jpg": {
+  "key": "lac_volemus",
+  "taxon": "Lactifluus volemus",
+  "by": "Kevin Speray",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/51477278"
+ },
+ "lac_volemus_3.jpg": {
+  "key": "lac_volemus",
+  "taxon": "Lactifluus volemus",
+  "by": "Garrett Taylor",
+  "license": "CC0",
+  "obs": "https://www.inaturalist.org/observations/88971153"
+ },
+ "lac_volemus_4.jpg": {
+  "key": "lac_volemus",
+  "taxon": "Lactifluus volemus",
+  "by": "W Rao",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/127591125"
  },
  "cortinarius_x_1.jpg": {
   "key": "cortinarius_x",

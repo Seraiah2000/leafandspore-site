@@ -57,8 +57,8 @@ h3{font:900 20px/1.25 InstrumentSans,sans-serif;margin:0}
 .row .peak{margin:4px 0 12px;font-size:16px}
 .row .peak b{color:var(--goldink);font-weight:900}
 .strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:118px}
-.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px}
-.mo i{display:block;background:var(--gold);opacity:.5;border-radius:5px 5px 0 0}
+.mo{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:6px}
+.mo i{display:block;align-self:end;background:var(--gold);opacity:.5;border-radius:5px 5px 0 0}
 .mo.pk i{opacity:1}
 .mo b{font-weight:400;font-size:12.5px;text-align:center;color:var(--muted);border-top:1.5px solid var(--rule);padding-top:4px}
 .mo.pk b{color:var(--ink);font-weight:900}
@@ -87,7 +87,7 @@ footer .stamp{display:block;width:44px;height:44px;margin:0 0 12px;border-radius
 .card{text-decoration:none;color:var(--ink);display:block}
 .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--rule);box-shadow:none}
 .card h3{margin-top:10px}.card p{margin:2px 0 0;font-size:15px;color:var(--muted)}
-.card .strip{height:44px;gap:3px;margin-top:10px}.card .mo b{font-size:10px}
+.card .strip{height:66px;gap:3px;margin-top:10px}.card .mo b{font-size:10px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:20px}.strip{gap:3px;height:104px}.mo b{font-size:11px}.lede{font-size:17.5px}.cr{top:64px;font-size:11px}}
 @media(max-width:380px){.mo b{font-size:9.5px}}
 

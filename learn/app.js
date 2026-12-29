@@ -13,7 +13,9 @@ const unitOf = id => id === '__review' ? REVIEW_UNIT : id === '__twins' ? TWIN_U
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* names: keep hyphenated words whole at line ends (no "jack-o’-" / "lantern" split) */
-const escName = s => esc(s).replace(/\(((?:[A-Z][a-z]+|[A-Z]\.) [a-z]+)\)/g, '(<i class="lt">$1</i>)').replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
+/* Dec 29 polish: a genus named alone in brackets, "(Gyromitra)" or "(Hydnellum, Sarcodon)", is Latin too, so italic like "(Genus species)" */
+const GENERA = 'Gyromitra|Suillus|Peniophora|Cortinarius|Hydnellum|Sarcodon';
+const escName = s => esc(s).replace(/\(((?:[A-Z][a-z]+|[A-Z]\.) [a-z]+)\)/g, '(<i class="lt">$1</i>)').replace(new RegExp(`\\(((?:${GENERA})(?:, (?:${GENERA}))*)\\)`, 'g'), '(<i class="lt">$1</i>)').replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 /* lesson names inside a sentence: "The golden rules, how mushrooms live and myths that poison people" */
 const lcName = t => /^(Pacific|Western|Eastern|American|Caesar’s|Smith’s|Zeller’s|Douglas|Hygrophorus)\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
@@ -44,7 +46,7 @@ const safeGet = () => { try { const s = JSON.parse(localStorage.getItem(SAFE_KEY
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const REGIONS = C.regions || [{ id: 'pac', name: 'Pacific Coast', units: C.units }];
 const regionOf = id => REGIONS.find(r => r.id === id);
-function setRegion(id) { const r = regionOf(id) || REGIONS[0]; const changed = S.region !== r.id; S.region = r.id; save(); if (changed && window.lsT) lsT('region/' + r.id, r.name); C.units = r.units; ORDER = C.units.flatMap(u => u.lessons); if (changed && typeof saveOffline === 'function' && OFFL.state !== 'off') saveOffline(); }
+function setRegion(id) { const r = regionOf(id) || REGIONS[0]; const changed = S.region !== r.id; S.region = r.id; save(); C.units = r.units; ORDER = C.units.flatMap(u => u.lessons); if (changed && typeof saveOffline === 'function' && OFFL.state !== 'off') saveOffline(); }
 if (S.region) setRegion(S.region); else { C.units = REGIONS[0].units; ORDER = C.units.flatMap(u => u.lessons); }
 /* ---------- works without signal: save the region's lessons and photos on the phone ---------- */
 function regionFiles(r) {
@@ -165,6 +167,7 @@ function home() {
     <div class="settings">${PREVIEW_OK ? `<label class="pv"><input type="checkbox" id="pv" ${S.preview ? 'checked' : ''}> <span><b>Preview: open every lesson</b><br><small>Turn off to play in order, the way learners will.</small></span></label>` : ''}
     <button class="reset" id="chreg">Change region (${esc(regionOf(S.region).name)})</button>
     <div id="wkbox">${S.subbed ? `<p class="draftnote">You signed up for the weekly email.</p>` : `<button class="reset" id="wk">Get the weekly email for your region</button>`}</div>
+    <a class="reset flink" href="../founding/?from=app">Founding member price for Plus</a>
     <button class="reset" id="rs">Reset progress</button>
     <div class="acct" id="acct"></div>
     <p class="draftnote cfoot"><a href="../">Leaf &amp; Spore home</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></p></div>` : `
@@ -182,7 +185,7 @@ function home() {
   app.querySelectorAll('[data-you]').forEach(b => b.onclick = () => { tab = 'you'; sfx('flip'); home(); });
   app.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { tab = b.dataset.t; sfx('flip'); home(); });
   const rc = $('#regchip'); if (rc) rc.onclick = () => pickRegion(); const cr = $('#chreg'); if (cr) cr.onclick = () => pickRegion();
-  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail'), null, 'course-cards-tab'); b.querySelector('#cmem').focus(); };
+  const wk = $('#wk'); if (wk) wk.onclick = () => { const b = $('#wkbox'); b.innerHTML = mailForm(true); wireMail(b.querySelector('#cmail')); b.querySelector('#cmem').focus(); };
   const fx = $('#fdx'); if (fx) fx.onclick = () => { S.fdx = Date.now(); save(); home(); };
   const rg = $('#revgo'); if (rg) rg.onclick = () => { sfx('ok'); startReview(); };
   const tg = $('#twgo'); if (tg) tg.onclick = () => { sfx('ok'); startTwins(); };
@@ -405,7 +408,6 @@ const TWIN_ICON = '<svg viewBox="0 0 48 48"><rect x="6" y="11" width="19" height
 /* ---------- Founding member pre-sale (Dec 2026): a quiet card after a few lessons, linking to /founding/. Nothing is sold in the app
    and nothing in the free course changes. Hidden for 30 days after "Not now", and for good once reserved on this device. ---------- */
 function foundingCard(doneN) {
-  return ''; /* Dec 15 2026: paused. The course is free; no paid offers in the app or on the site. */
   if (doneN < 3 || S.fres || localStorage.getItem('ls_founding') || (S.fdx && Date.now() - S.fdx < 30 * 864e5)) return '';
   return `<div class="fcard"><p class="kicker">Founding members</p>
     <p><b>Keep $29.99 a year for Plus, for good.</b> Plus is the paid layer we’re planning on top of this course. Reserve the founding price now, with no card. Nothing in the free course changes.</p>
@@ -472,7 +474,7 @@ async function shareCard(id) {
 function acctBox() {
   const el = $('#acct'), A = window.__lsAcct; if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; }
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/?new">Sign up</a> or <a href="../login/">log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="draftnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to save your progress across your devices. It\u2019s optional.</p>`; return; }
   el.innerHTML = `<p class="draftnote">Signed in as ${esc(A.user)}. Your progress saves to your account.</p>
     <button class="reset" id="lo">Log out</button><button class="reset" id="del">Delete account</button><p class="draftnote" id="acmsg" role="status"></p>`;
   $('#lo').onclick = () => { $('#lo').textContent = 'Logging out\u2026'; __lsSync.logout(); };
@@ -523,7 +525,7 @@ function pickLevel() {
     <p class="draftnote" style="margin-top:18px">Everyone starts with the same five short lessons, even experts.</p>
     <p class="draftnote agree">The course teaches you to recognize mushrooms. It never tells you one is safe to eat. By starting, you agree to the <a href="../terms/">Terms</a>.</p></div>`;
   app.querySelectorAll('.lvcard').forEach(b => b.onclick = () => {
-    sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course'; if (window.lsT) lsT('onboard/level/' + b.dataset.l);
+    sfx('ok'); S.level = b.dataset.l; S.onb = 1; save(); tab = 'course';
     b.classList.add('on'); setTimeout(() => { const id = nextUp(); if (!safeOk(S.safe) && !safeGet()) safetyGate(() => start(id), () => home()); else start(id); }, 180); /* Not now on the safety sheet goes to the lesson map, not back to this picker */
   });
   obBack(() => pickRegion(true));
@@ -556,7 +558,6 @@ function start(id) {
   if (!safeOk(S.safe)) { const s = safeGet(); if (s) { S.safe = s; save(); } else return safetyGate(() => start(id)); }
   if (!ORDER.includes(id)) { const rg = REGIONS.find(r => r.units.some(u => u.lessons.includes(id))); if (rg) setRegion(rg.id); }
   LES = L[id]; step = 0; xp = 0; tries = rights = 0; app.classList.remove('home');
-  if (window.lsT && !S.done[id]) { if (!doneAny()) lsT('lesson/first-start', LES.title); lsT('lesson/start/' + id, LES.title); }   // visitor stats (stats.js)
   document.title = LES.title + ' · Leaf & Spore course';
   const U = unitOf(id);
   document.documentElement.style.setProperty('--uc', U.color); document.documentElement.style.setProperty('--ucd', U.dark);
@@ -690,7 +691,7 @@ const STEPS = {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
     ${s.spots.map((h, i) => `<button class="dot" style="left:${h.x}%;top:${h.y}%" data-i="${i}" aria-label="Clue ${i + 1}"></button>`).join('')}</div>
     <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the yellow spots.')}</p>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey Continue bar until every clue is found
     const seen = new Set();
     el.querySelectorAll('.dot').forEach(b => b.addEventListener('click', () => {
       if (seen.has(b.dataset.i)) return; const h = s.spots[b.dataset.i]; seen.add(b.dataset.i); b.classList.add('seen');
@@ -704,7 +705,7 @@ const STEPS = {
   reveal(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
     <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${escName(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every card is ticked
     const seen = new Set();
     el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
       if (seen.has(b.dataset.i)) return; seen.add(b.dataset.i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
@@ -731,7 +732,7 @@ const STEPS = {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
     <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${escName(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${escName(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
     <div class="dots" id="lud"${s.looks.length > 1 ? '' : ' hidden'}>${s.looks.map(() => '<i></i>').join('')}</div>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every card is flipped
     const seen = new Set();
     el.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
       if (b.classList.contains('turning')) return; sfx('flip');
@@ -769,7 +770,7 @@ const STEPS = {
     <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
     <p class="muted" id="fx" aria-live="polite"></p>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every red flag is found
     let found = 0, miss = 0;
     el.querySelectorAll('.trait').forEach(b => b.addEventListener('click', () => {
       if (b.classList.contains('red') || b.classList.contains('meh')) return;
@@ -1015,7 +1016,6 @@ const STEPS = {
     if (LES.id === '__twins') { twinFinish(el); return; }
     const acc = tries ? Math.round(rights / tries * 100) : 100, t = today();
     const first = !S.done[LES.id], r0 = rankOf(S.xp);
-    if (window.lsT && first) { if (!doneAny()) lsT('lesson/first-done', LES.title); lsT('lesson/done/' + LES.id, LES.title); }   // visitor stats (stats.js)
     S.done[LES.id] = { at: Date.now(), acc, xp }; if (acc === 100 && tries >= 3) S.clean = 1;
     const ev = earn(xp), ups = upsHTML(r0, ev);
     const got = ORDER.filter(id => S.done[id]).length, nx = ORDER[ORDER.indexOf(LES.id) + 1];
@@ -1043,8 +1043,7 @@ const STEPS = {
       ${!S.subbed && !window.__lsSync && (got === 1 || got === 3) && first ? mailForm() : ''}
       <p class="credits">Photos from iNaturalist: ${cr}.<span class="crev">Not yet reviewed by a mycologist.</span></p></div></div>`;
     const shb = el.querySelector('#cshare'); if (shb) shb.onclick = () => shareCard(LES.id);
-    if (el.querySelector('#cmail') && window.lsT) lsT('email-ask/course-after-lesson-' + got);   // visitor stats: how often the ask is shown
-    wireMail(el.querySelector('#cmail'), null, 'course-after-lesson-' + got);
+    wireMail(el.querySelector('#cmail'));
     document.body.classList.add('celebrating');
     flameTo(S.streak); sfx('win'); buzz([20, 40, 20, 40, 60]);
     el.querySelectorAll('.medal [data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); const f = tt => { const p = Math.min(1, (tt - t0 - 500) / 900); if (p > 0) m.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -1063,7 +1062,7 @@ function mailForm(light) {
     <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
     <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
 }
-function wireMail(cm, done, spot) {
+function wireMail(cm, done) {
   if (!cm) return;
   cm.addEventListener('submit', async e => {
     e.preventDefault(); const em = cm.querySelector('#cmem').value.trim(), msg = cm.querySelector('#cmmsg');
@@ -1074,7 +1073,7 @@ function wireMail(cm, done, spot) {
       body.append('email_address', em); body.append('fields[region]', r0.name);
       const r = await fetch(KIT_FORM, { method: 'POST', headers: { 'Accept': 'application/json' }, body });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); if (window.lsT) lsT('email/' + (spot || 'course') + '/' + r0.name); try { localStorage.setItem('ls_signup_region', r0.name); } catch (e) {} cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
+      if (r.ok && j.status === 'success') { S.subbed = 1; S.subReg = r0.id; save(); cm.innerHTML = '<p class="cmt"><b>Almost done.</b> Check your inbox and tap the link to confirm.</p>'; if (done) done(); }
       else msg.textContent = 'That didn’t go through. Try again in a minute.';
     } catch (err) { msg.textContent = 'That didn’t go through. Check your connection and try again.'; }
   });
@@ -1444,7 +1443,7 @@ function lbPost() {
 async function boardBox() {
   const el = $('#board'), A = window.__lsAcct, reg = regionOf(S.region); if (!el) return;
   if (!A || !A.ready) { el.innerHTML = ''; return; } /* accounts are not switched on */
-  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/?new">Sign up</a> or <a href="../login/">log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
+  if (!A.user || !window.__lsSync) { el.innerHTML = `<p class="lbnote"><a href="../login/?new">Sign up free</a> or <a href="../login/">log in</a> to join the weekly board for the ${esc(reg.name)}. It\u2019s optional.</p>`; return; }
   if (!S.lb || !S.nick) {
     let nm = S.nick || trailName();
     el.innerHTML = `<div class="lbjoin"><b>Join the ${esc(reg.name)} board</b><p>See how your week compares with other learners in your region. You appear under a trail name, never your email.</p>
