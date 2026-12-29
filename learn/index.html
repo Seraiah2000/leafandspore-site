@@ -1425,6 +1425,10 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .celebrate .quest+.cfirst{margin-top:22px}
 /* Dec 29 polish: answer headings break evenly ("Those are the four checks." left "checks." alone); answer text without one-word last lines */
 .msg>div{text-wrap:pretty}.msg b{text-wrap:balance}
+/* Dec 29 polish, second run, other step types: swipe headings keep the clause after the comma together ("left for anything else." no longer splits); on short phones the swipe heading is smaller so the sorting buttons fit; the empty order list leaves no gap */
+@media (min-width:360px){.step h2 .swc{white-space:nowrap}}
+@media (max-height:600px) and (max-width:899px){.step:has(>.pdeck)>h2{font-size:23px}}
+.ordone:empty{display:none}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

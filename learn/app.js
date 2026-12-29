@@ -762,7 +762,7 @@ const STEPS = {
     <span class="ln"></span><span class="lab" style="left:12px">${esc(s.a.label)}</span><span class="lab" style="right:12px;background:var(--coraldk)">${esc(s.b.label)}</span>
     <input type="range" min="0" max="100" value="50" aria-label="Compare the two photos"></div><p class="muted">${esc(s.text)}</p>`;
     const c = $('#cmp'), inp = c.querySelector('input'); let moved = false;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish, second run: no grey Continue bar over the text until the slider moves
     inp.addEventListener('input', () => { c.style.setProperty('--x', inp.value + '%'); if (!moved && Math.abs(inp.value - 50) > 15) { moved = true; addXP(5); sheetState('', '', '', 'Continue', true); } });
   },
   flags(el, s) {
@@ -962,7 +962,9 @@ const STEPS = {
   },
   swipe(el, s) {
     const DECK = s.deck; let i = 0, combo = 0, best = 0, misses = 0;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>
+    /* Dec 29 polish, second run: the clause after the comma stays together ("Swipe right for every hedgehog, / left for anything else."; balance broke it as "left / for anything else.") */
+    const swc = /^(.+), ([^,]{20,})$/.exec(s.h || ''), swh = swc ? `${escName(swc[1])}, <span class="swc">${escName(swc[2])}</span>` : escName(s.h);
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${swh}</h2>
     <div class="pdeck" id="pdeck"></div><p class="combo" id="combo" aria-live="polite"></p>
     <div class="round"><button class="rb nope" data-a="0" aria-label="No"><svg><use href="#i-no"/></svg></button><span class="left" id="left">${DECK.length} left</span><button class="rb yes" data-a="1" aria-label="Yes"><svg><use href="#i-ok"/></svg></button></div>`;
     sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // nothing to continue to yet, so the photo gets the room
