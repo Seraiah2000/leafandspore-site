@@ -13,7 +13,9 @@ const unitOf = id => id === '__review' ? REVIEW_UNIT : id === '__twins' ? TWIN_U
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* names: keep hyphenated words whole at line ends (no "jack-o’-" / "lantern" split) */
-const escName = s => esc(s).replace(/\(((?:[A-Z][a-z]+|[A-Z]\.) [a-z]+)\)/g, '(<i class="lt">$1</i>)').replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
+/* Dec 29 polish: a genus named alone in brackets, "(Gyromitra)" or "(Hydnellum, Sarcodon)", is Latin too, so italic like "(Genus species)" */
+const GENERA = 'Gyromitra|Suillus|Peniophora|Cortinarius|Hydnellum|Sarcodon';
+const escName = s => esc(s).replace(/\(((?:[A-Z][a-z]+|[A-Z]\.) [a-z]+)\)/g, '(<i class="lt">$1</i>)').replace(new RegExp(`\\(((?:${GENERA})(?:, (?:${GENERA}))*)\\)`, 'g'), '(<i class="lt">$1</i>)').replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span style="white-space:nowrap">${m}</span>`);
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 /* lesson names inside a sentence: "The golden rules, how mushrooms live and myths that poison people" */
 const lcName = t => /^(Pacific|Western|Eastern|American|Caesar’s|Smith’s|Zeller’s|Douglas|Hygrophorus)\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
@@ -690,7 +692,7 @@ const STEPS = {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2>${ph(s.img, s.h, s.ratio)}
     ${s.spots.map((h, i) => `<button class="dot" style="left:${h.x}%;top:${h.y}%" data-i="${i}" aria-label="Clue ${i + 1}"></button>`).join('')}</div>
     <div class="count">${s.spots.map(() => '<i></i>').join('')}</div><p class="muted" id="ct">${esc(s.tip || 'Tap the yellow spots.')}</p>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey Continue bar until every clue is found
     const seen = new Set();
     el.querySelectorAll('.dot').forEach(b => b.addEventListener('click', () => {
       if (seen.has(b.dataset.i)) return; const h = s.spots[b.dataset.i]; seen.add(b.dataset.i); b.classList.add('seen');
@@ -704,7 +706,7 @@ const STEPS = {
   reveal(el, s) {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">Read each one, then tap to tick it.</p>
     <div class="rv">${s.cards.map((c, i) => `<button class="rc" data-i="${i}" aria-label="${esc(/^Check \d/.test(c.t) ? '' : c.t + '. ')}${esc(c.d)} Tap to tick."><span class="rn">${i + 1}</span><span class="rt">${/^Check \d/.test(c.t) ? '' : `<b>${esc(c.t)}</b>`}<span class="rd">${escName(c.d)}</span></span><span class="tick" aria-hidden="true">\u2713</span></button>`).join('')}</div>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every card is ticked
     const seen = new Set();
     el.querySelectorAll('.rc').forEach(b => b.addEventListener('click', () => {
       if (seen.has(b.dataset.i)) return; seen.add(b.dataset.i); b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
@@ -731,7 +733,7 @@ const STEPS = {
     el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted">${esc(s.sub)}</p>
     <div class="lineup">${s.looks.map((l, i) => `<button class="flip" data-i="${i}" aria-label="${esc(l.name)}, tap to flip"><span class="fi fr"><img src="${l.img}" alt=""><span class="lv ${l.cls}">${esc(l.lvl)}</span><b>${escName(l.name)}</b><small>Tap to flip</small></span><span class="fi bk"><b>${escName(l.name)}</b><span>${esc(l.tell)}</span>${l.vs ? `<span class="vs">${esc(l.vs)}</span>` : ''}</span></button>`).join('')}</div>
     <div class="dots" id="lud"${s.looks.length > 1 ? '' : ' hidden'}>${s.looks.map(() => '<i></i>').join('')}</div>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every card is flipped
     const seen = new Set();
     el.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
       if (b.classList.contains('turning')) return; sfx('flip');
@@ -769,7 +771,7 @@ const STEPS = {
     <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
     <p class="muted" id="fx" aria-live="polite"></p>`;
-    sheetState('', '', '', 'Continue', false);
+    sheetState('', '', '', 'Continue', false); sheet.classList.add('idle');   // Dec 29 polish: no grey bar until every red flag is found
     let found = 0, miss = 0;
     el.querySelectorAll('.trait').forEach(b => b.addEventListener('click', () => {
       if (b.classList.contains('red') || b.classList.contains('meh')) return;

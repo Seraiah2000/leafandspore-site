@@ -1423,6 +1423,8 @@ dl.cwhere div{border-bottom:3px solid var(--k)}dl.cwhere dt{color:var(--k);font-
 .quest .kicker{background:none;border:0;border-radius:0;padding:0;transform:none;font:900 18px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
 .celebrate .ups,.celebrate .cwhere,.celebrate .quest{max-width:400px}
 .celebrate .quest+.cfirst{margin-top:22px}
+/* Dec 29 polish: answer headings break evenly ("Those are the four checks." left "checks." alone); answer text without one-word last lines */
+.msg>div{text-wrap:pretty}.msg b{text-wrap:balance}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
