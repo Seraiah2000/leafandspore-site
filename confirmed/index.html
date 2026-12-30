@@ -31,7 +31,9 @@ h1,h2{text-wrap:balance}p,li{text-wrap:pretty}
 .nw{white-space:nowrap}
 /* Dec 26 polish, third run: sticker without its empty top and bottom; lead lines even */
 .stk{width:160px;height:104px;object-fit:cover}.lead{text-wrap:balance}
-@media (max-width:480px){main{padding-top:36px}}</style><script src="/stats.js" defer></script>
+@media (max-width:480px){main{padding-top:36px}}
+/* Dec 30 polish: hard ink shadow on the sticker, like the login page */
+.stk{filter:drop-shadow(3px 4px 0 #1d1714)}</style><script src="/stats.js" defer></script>
 <link rel="stylesheet" href="/poster.css?v=1">
 </head><body>
 <header class="top"><a class="brand" href="../"><img src="../mark.png" alt="" width="128" height="128">Leaf &amp; Spore</a><a class="back" href="../">Back to the site</a></header>
@@ -43,7 +45,7 @@ h1,h2{text-wrap:balance}p,li{text-wrap:pretty}
 <div class="expect"><h2>What to expect</h2><ol>
 <li>One short email a week: what’s fruiting near you, where to look, and one <span class="nw">look-alike</span> to know.</li>
 <li>It comes from <span class="nw">hello@leafandspore.com</span>. Add it to your contacts so it doesn’t end up in spam.</li>
-<li>Reply anytime. A real person reads it.</li></ol></div>
+<li>Reply anytime. <span class="nw">A real person reads it.</span></li></ol></div>
 <a class="btn" id="go1" href="../learn/?go">Start lesson 1</a>
 <p class="small" id="regpick">Or start in your region: <a href="../learn/?region=pac">Pacific Coast</a>, <a href="../learn/?region=mtn">Mountain West</a>, <a href="../learn/?region=sw">Southwest</a>, <a href="../learn/?region=mw">Midwest &amp; Great Lakes</a>, <a href="../learn/?region=ne">Northeast</a> or <a href="../learn/?region=se">South &amp; Southeast</a>.</p>
 <script>/* Dec 16: the region picked at signup (saved on this device by the signup form) opens lesson 1 for that region. */
