@@ -1275,7 +1275,9 @@ const rgIn = n => (/Coast$/.test(n) ? 'on the ' : 'in the ') + n;
 function fieldCheck(id, photo0) {
   const l = L[id], ref = (l.steps.find(s => s.t === 'clues') || {}).img || l.hero, w = whereOf(id), sn = seasonNow(id), rg = regionOf(S.region).name;
   /* the species' own checks, then one about the spot, worded for the learner's region */
-  const checks = [...checksOf(l), ...(w.where ? [`Where it grows ${rgIn(rg)}: ${w.where.toLowerCase()}. Does that fit where yours is?${w.detail ? '|' + w.detail : ''}`] : [])];
+  const checks = [...checksOf(l), ...(w.where ? [`Where it grows ${rgIn(rg)}: ${/^Douglas/.test(w.where) ? w.where : w.where[0].toLowerCase() + w.where.slice(1)}.${w.detail ? '|' + w.detail : ''}`] : [])];
+  /* the last check is about the spot: it asks its own question under the photos (Dec 30 polish) */
+  const isWhere = i => !!w.where && i === checks.length - 1;
   const ans = [], photos = []; let main = photo0 || null, k = photo0 ? 0 : -1;
   const seaNote = !sn ? '' : sn.when === 'peak' ? `<p class="jsea ok">In season now ${esc(rgIn(rg))}.</p>` : sn.when === 'edge' ? `<p class="jsea">Early or late ${esc(rgIn(rg))}. Most records: ${monthSpan(sn.peak)}.</p>` : `<p class="jsea off">Unusual for ${MONTH_FULL[new Date().getMonth()]} ${esc(rgIn(rg))}. Most records: ${monthSpan(sn.peak)}. Take extra care.</p>`;
   app.classList.remove('home'); dock.hidden = false; document.body.classList.remove('celebrating');
@@ -1301,8 +1303,8 @@ function fieldCheck(id, photo0) {
         ${photos[k] || main ? `<div class="fmine"><label class="fslot"><img src="${photos[k] || main}" alt="Your photo"><span class="fchg">Change</span><input type="file" accept="image/*" class="sr"></label><p class="fcap">Yours</p></div>`
           : `<div class="fslot fpick"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Add your photo<small>Optional</small></span>
 ${photoBtns()}</div>`}</div>
-        <p class="muted" style="margin:0">Does yours match?</p>
-        <div class="ans fans"><button class="an" data-a="yes">Yes, it matches</button><button class="an" data-a="no">No</button><button class="an" data-a="unsure">Not sure</button></div>`;
+        <p class="muted" style="margin:0">${isWhere(k) ? 'Does that fit where yours is?' : 'Does yours match?'}</p>
+        <div class="ans fans"><button class="an" data-a="yes">${isWhere(k) ? 'Yes, it fits' : 'Yes, it matches'}</button><button class="an" data-a="no">No</button><button class="an" data-a="unsure">Not sure</button></div>`;
       el.querySelectorAll('.fslot input').forEach(i => i.onchange = async e => { const f = e.target.files[0]; if (!f) return; photos[k] = await shrink(f); show(); });
       el.querySelectorAll('.fans .an').forEach(b => b.onclick = () => {
         ans[k] = b.dataset.a; sfx(b.dataset.a === 'yes' ? 'ok' : 'flip'); buzz(15);
