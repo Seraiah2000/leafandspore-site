@@ -9316,5 +9316,13 @@
   "license": "CC BY 4.0",
   "obs": "https://www.inaturalist.org/observations/100832236",
   "added": "2026-12-24 design: young death cap cut top to bottom, photo 168332396, scaled"
+ },
+ "mica_cap_x_1.jpg": {
+  "key": "mica_cap_x",
+  "taxon": "Coprinellus micaceus",
+  "by": "Karen Offereins",
+  "license": "CC BY 4.0",
+  "obs": "https://www.inaturalist.org/observations/104742448",
+  "added": "2026-12-30 design, mica cap on logs for the swipe steps (mica_cap_3 showed them in grass)"
  }
 }

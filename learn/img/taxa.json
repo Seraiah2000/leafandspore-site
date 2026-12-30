@@ -4954,5 +4954,9 @@
  "img/inat/pale_brittlestem_2.jpg": {
   "taxon": "Candolleomyces candolleanus",
   "obs": "https://www.inaturalist.org/observations/366101667"
+ },
+ "img/inat/mica_cap_x_1.jpg": {
+  "taxon": "Coprinellus micaceus",
+  "obs": "https://www.inaturalist.org/observations/104742448"
  }
 }
