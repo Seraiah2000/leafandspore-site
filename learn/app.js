@@ -282,7 +282,7 @@ function pickRegion(first) {
   dock.hidden = true; app.classList.add('home'); document.body.classList.remove('celebrating');
   app.innerHTML = `<div class="mscroll rpick">${first ? obTop(1) : ''}
     <div class="rhead"><img src="img/stickers/oyster.webp" alt=""><h1>${first ? 'Where do you forage?' : 'Change region'}</h1>
-    <p>Mushrooms, trees and seasons change across the country, so each region has its own lessons.</p></div>
+    <p>Each region has its own lessons, with the mushrooms and trees that grow there.</p></div>
     <button class="locbtn" id="loc"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>Use my location</button>
     <p class="locmsg" id="locmsg" aria-live="polite"></p>
     <div class="rlist">${REGIONS.map(r => `<button class="rcard${S.region === r.id ? ' on' : ''}" data-r="${r.id}" style="--ub:${r.color};--ubd:${r.dark};--ut:${inkOn(r.color)}">
@@ -505,7 +505,7 @@ function welcome() {
     <p class="wsub">The mushrooms that grow where you live, and the look-alikes to know.</p>
     <ul class="wlist">
       <li><span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><div>The checks that tell a keeper from a <i class="nw">look-alike</i></div></li>
-      <li><span><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Where to look: the trees, slopes and seasons</li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><path d="M12 19v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Where to look, and in which months</li>
       <li><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8.5 12.5)" fill="currentColor" opacity=".45"/><rect x="9" y="3" width="11" height="15" rx="2.5" fill="currentColor"/></svg></span>A collectible card for every mushroom you learn</li>
     </ul>
     <button class="btn wgo" id="wgo">Get started</button>

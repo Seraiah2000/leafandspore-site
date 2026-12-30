@@ -1434,6 +1434,9 @@ body:has(#sheet.ok,#sheet.no) .hs-tip{opacity:0}
 /* Dec 30 polish, Field check: on short phones the lesson photo and yours are 4:3 instead of square, the shorter checks are 22px and the answer buttons a little lower, so the question and all three answers fit on screen; your photo on the first step is 200px tall so Take another and Pick another sit above the button. On computers the check photos are 4:3 as well, so Not sure isn't below the window */
 @media (max-height:700px){.fcmp:has(.fmine) figure img,.fcmp .fmine .fslot{aspect-ratio:4/3}.fcmp{gap:10px}.fq:not(.long){font-size:22px;line-height:1.15}.fans .an{min-height:50px;padding-block:11px}.jshot:not(.empty){aspect-ratio:auto;height:200px}}
 @media (min-width:1000px){.fcmp figure img,.fcmp .fslot{aspect-ratio:4/3}}
+/* Dec 30 polish, fourth run, welcome and pickers: a lesson name’s paper background starts right under its circle’s shadow and runs a little further below the text (text stays where it was), so no trail dot peeks out half-hidden between them; with no location message yet, the first region card sits 12px under Use my location like the cards under each other (was 36px) */
+.node .name{margin-top:5px;padding:7px 7px 8px}
+.locmsg:empty{min-height:0;margin:0 0 12px}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
