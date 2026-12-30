@@ -496,6 +496,11 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 @media (min-width:901px){.tgrid{align-items:start}.ttxt{padding-top:28px}.qend p.small.qpl{display:none}}
 .ttxt p.qall{text-wrap:balance}
 </style>
+<style>/* Dec 30 polish, third run: home page. On phones the king bolete sticker beside the course screenshot is hidden (the screenshot already shows the same sticker, and only a sliver peeked out); under 360px the hedgehog sticker, also only a sliver there, is hidden too. The hero card's line under the question names no instruction twice and breaks into two even lines. */
+@media (max-width:520px){.phones .stk.a{display:none}}
+@media (max-width:360px){.phones .stk.b{display:none}}
+.hsub{text-wrap:balance}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -513,7 +518,7 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
       <div class="hcard">
         <div class="hpick" role="group" aria-labelledby="hpq">
           <p class="hq" id="hpq"><b>tap the death cap.</b></p>
-          <p class="hsub">People mix these two up. Pick the dangerous one.</p>
+          <p class="hsub">People mix these two up. One of them is dangerous.</p>
           <div class="hpair">
           <button type="button" class="hp" data-i="0"><img src="field/quiz-coccora.jpg" alt="Mushroom A: a yellow cap with a thick white patch" width="800" height="800" fetchpriority="high"><span>A</span></button>
           <button type="button" class="hp" data-i="1"><img src="field/quiz-deathcap.jpg" alt="Mushroom B: a smooth yellow-green cap on a white stem" width="800" height="800" fetchpriority="high"><span>B</span></button>
@@ -644,7 +649,7 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
   <div class="wrap">
     <section class="join" aria-labelledby="jh">
       <div><h2 id="jh">What’s up this week</h2>
-        <p>A short weekly email for your region: what’s fruiting now, where to look, and one look-alike to know before you pick. It’s optional, and the course works without it. Unsubscribe anytime.</p></div>
+        <p>One short email a week about what’s fruiting in your region, with one look-alike to know before you pick. The course works without it, and you can unsubscribe anytime.</p></div>
       <form id="wl" data-endpoint="https://app.kit.com/forms/10290186/subscriptions" novalidate>
         <label for="wreg" class="sr">Your region</label>
         <select id="wreg" required>
