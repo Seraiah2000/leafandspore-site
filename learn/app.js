@@ -1184,7 +1184,7 @@ function buildJournal() {
   const box = $('#field'), learned = id => !!S.done[id] || S.preview, sets = journalSets(), { got, of } = jCount();
   box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field</button>
     <div class="jhead"><h2>Field journal</h2><p>${esc(regionOf(S.region).name)}, <b>${got} of ${of}</b> found</p></div>
-    <p class="jhow">Learn a species, then find one outside. Snap it, run its checks, and its page gets an <b>Observed</b> stamp. Observed means it matched what you learned. It never means it’s safe to eat.</p>
+    <p class="jhow">Learn a species, then find one outside. If your photo of it passes every check, its page gets an <b>Observed</b> stamp. Observed means it matched what you learned. It never means it’s safe to eat.</p>
     ${sets.map(st => { const n = st.ids.filter(stampOf).length, full = n === st.ids.length && st.ids.length > 1;
       return `<section class="jset${full ? ' full' : ''}"><div class="jsh"><h3>${esc(st.name)}</h3><span>${full ? 'Set complete' : `${n} of ${st.ids.length}`}</span></div>
       <div class="jgrid">${st.ids.map(id => { const l = L[id], s = stampOf(id), ph = s && stampPhoto(id), ok = learned(id);
@@ -1202,7 +1202,7 @@ function journalPage(id) {
   box.innerHTML = `<button class="fback" id="fb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Field journal</button>
     <div class="jpage"><div class="jpbig">${stampPhoto(id) ? `<img src="${stampPhoto(id)}" alt="Your photo of what you logged as ${esc(l.title)}">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}${s ? '<span class="jstamp big">Observed</span>' : ''}</div>
     <h2>${esc(l.title)}</h2><p class="jlatin">${esc(l.latin || '')}</p>
-    <p class="jmeta">${s ? `First observed ${jDate(s.at)}${s.loc ? ', near ' + esc(s.loc) : ''}` : ''}${sn ? `<br>Most ${esc(regionOf(S.region).name)} records: ${monthSpan(sn.peak)}` : ''}</p></div>
+    <p class="jmeta">${s ? `First observed ${jDate(s.at)}${s.loc ? ', near ' + esc(s.loc) : ''}` : ''}${sn ? `<br>Most ${esc(regionOf(S.region).name)} records: <span class="nw">${monthSpan(sn.peak)}</span>` : ''}</p></div>
     <p class="jwarn"><b>Observed, not identified.</b> Your find matched every check you were taught. Before eating any wild mushroom, have it confirmed in person by an expert, like a mycological society ID table.</p>
     <div class="jsh ysec"><h3>Your log</h3><span>${mine.length === 1 ? '1 find' : mine.length + ' finds'}</span></div>
     <div class="finds jlog">${mine.map(f => `<div class="find"><div class="fph">${f.photo ? `<img src="${f.photo}" alt="Your photo">` : `<img class="st" src="${l.stk || l.hero}" alt="">`}</div>

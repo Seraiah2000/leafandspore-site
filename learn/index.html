@@ -1437,6 +1437,9 @@ body:has(#sheet.ok,#sheet.no) .hs-tip{opacity:0}
 /* Dec 30 polish, fourth run, welcome and pickers: a lesson name’s paper background starts right under its circle’s shadow and runs a little further below the text (text stays where it was), so no trail dot peeks out half-hidden between them; with no location message yet, the first region card sits 12px under Use my location like the cards under each other (was 36px) */
 .node .name{margin-top:5px;padding:7px 7px 8px}
 .locmsg:empty{min-height:0;margin:0 0 12px}
+/* Dec 31 polish, fourth run, You tab and field journal: the rank description and next-rank line end without a lone word; a journal page’s month span stays on one line */
+.rkd{text-wrap:balance}.rknext{text-wrap:pretty}
+.jmeta .nw{white-space:nowrap}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>
