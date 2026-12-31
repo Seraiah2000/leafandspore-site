@@ -158,6 +158,9 @@ h1,h2,h3,.same b{text-wrap:balance}p,li,td,.c{text-wrap:pretty}.nw{white-space:n
 @media(max-width:620px){body .ahead h1,body .ahead h1:has(.nw){font-size:clamp(28px,9.2vw,44px)!important}}
 .wk .wkm:empty{min-height:0;margin-top:-10px}
 .pl .w{display:inline-block}
+/* Dec 31 polish: index thumbnails a little smaller on computers so names like "Honey mushroom or deadly galerina" take two lines, not three; pair lists at 320px with smaller names so none runs to four or five lines */
+@media(min-width:761px){.big .pl a{grid-template-columns:76px 76px minmax(0,1fr)}.big .pl img{width:76px;height:76px}.big .pl a>span{font-size:21px}}
+@media(max-width:360px){.pl a>span,.big .pl a>span{font-size:17.5px;padding-left:6px}.big .pl a{grid-template-columns:52px 52px minmax(0,1fr)!important}.big .pl img{width:52px!important;height:52px!important}}
 </style>
 <style>
 .wk form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;max-width:680px;margin-top:14px}
