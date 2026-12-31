@@ -167,3 +167,6 @@ main:has(>h1+.date) :is(p,li){text-wrap:pretty}
 .art .steps li{margin-left:0!important}
 .hero:has(img[style*="width: auto"]) figcaption{text-align:center}
 @media(max-width:700px){.hero figcaption{margin:8px 2px 0!important}}
+/* Dec 31 polish, season pages and guides sixth pass: Quick answers questions in ink (the pair-label rule above greyed them), guide subheads without a one-word last line */
+.art .pair.qa>b:first-child{color:var(--ink)!important}
+.art h3{text-wrap:balance}
