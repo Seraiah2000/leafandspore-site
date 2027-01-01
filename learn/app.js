@@ -669,7 +669,8 @@ function fitPhoto(im) {
     requestAnimationFrame(() => {
       const r = im.getBoundingClientRect(); if (!r.width || !r.height) return;
       const ba = r.width / r.height, keep = Math.min(ia / ba, ba / ia);
-      if (keep < .8) { im.style.objectFit = 'contain'; im.style.background = 'var(--cream)'; }
+      /* Jan 1 polish, fourth run: a swipe card shows the whole photo unless it fits almost exactly, since the photographer's name is printed in its corner (a 9% crop cut "Isaac Krone" to "Isaac Kr" on computers) */
+      if (keep < (im.closest('.pcard') ? .97 : .8)) { im.style.objectFit = 'contain'; im.style.background = 'var(--cream)'; }
     });
   };
   if (im.complete) go(); else im.addEventListener('load', go, { once: true });
