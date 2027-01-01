@@ -1443,6 +1443,10 @@ body:has(#sheet.ok,#sheet.no) .hs-tip{opacity:0}
 /* Dec 31 polish, fourth run, You tab and field journal: the rank description and next-rank line end without a lone word; a journal page’s month span stays on one line */
 .rkd{text-wrap:balance}.rknext{text-wrap:pretty}
 .jmeta .nw{white-space:nowrap}
+/* Jan 1 polish, third run, lesson steps: the red-flags photo sits above its name panel instead of under it, so the whole mushroom shows, stem base included (the panel covered its lower part); the keyboard tip on computers fades once a flag’s explanation shows, since the taller card put that line under it */
+.prof{height:auto}.prof img{display:block;height:240px}.prof .pin{position:static}
+@media (max-height:700px){.prof img{height:180px}}
+body:has(#fx:not(:empty)) .hs-tip{opacity:0}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

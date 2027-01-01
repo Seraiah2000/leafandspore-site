@@ -770,7 +770,7 @@ const STEPS = {
   },
   flags(el, s) {
     const need = s.traits.filter(t => t[1]).length;
-    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted fsub">Tap the ones you think are red flags.</p>
+    el.innerHTML = `<p class="kicker">${esc(s.kicker)}</p><h2>${escName(s.h)}</h2><p class="muted fsub">${(w => w[0].toUpperCase() + w.slice(1))(NUMW[s.traits.length - need] || String(s.traits.length - need))} of these won\u2019t help you tell it apart.</p>
     <div class="prof"><img src="${s.img}" alt="${esc(s.name)}"><div class="pin"><b>${escName(s.name)}</b><i>${esc(s.latin)}</i><p>${esc(s.blurb)}</p></div></div>
     <div class="traits">${s.traits.map((f, i) => `<button class="trait" data-i="${i}"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${esc(f[0])}</button>`).join('')}</div>
     <p class="muted" id="fx" aria-live="polite"></p>`;
@@ -800,7 +800,7 @@ const STEPS = {
       if (!bad.length && !missed.length) { done = true; btns.forEach(b => { if (sel.has(+b.dataset.i)) b.classList.add('right'); }); right(s.right[0], s.right[1], btns.find(b => sel.has(+b.dataset.i)), 15); return; }
       btns.forEach(b => { const i = +b.dataset.i; if (bad.includes(i)) { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); sel.delete(i); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); } });
       const why = bad.map(i => s.opts[i].why).filter(Boolean)[0];
-      wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You’re missing ${NUMW[missed.length] || missed.length}. Keep going.`));
+      wrong(bad.length ? 'Not all of those' : 'There’s more', why || (bad.length ? (s.wrong || 'One of those doesn’t fit. It’s been cleared, so try again.') : `You have ${NUMW[need - missed.length] || need - missed.length} of the ${NUMW[need] || need}.`));
       const back = onGo; onGo = () => { back(); go.disabled = !sel.size; sheet.classList.toggle('idle', !sel.size); onGo = sel.size ? check : null; };
     };
     btns.forEach(b => b.addEventListener('click', () => {
