@@ -1447,6 +1447,8 @@ body:has(#sheet.ok,#sheet.no) .hs-tip{opacity:0}
 .prof{height:auto}.prof img{display:block;height:240px}.prof .pin{position:static}
 @media (max-height:700px){.prof img{height:180px}}
 body:has(#fx:not(:empty)) .hs-tip{opacity:0}
+/* Jan 1 polish, fourth run, other step types: on computers the tree photo strip ends at the column edge like the tell cards under it (it ran 30px past it, cutting the next photo off in mid-air) */
+.ls-desk .mstrip{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 </style>
 <script>/* older browsers (Safari before 17.5, Firefox before 120) lack light-dark(): use the light colours */
 if(!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)")))for(const s of document.querySelectorAll("style"))s.textContent=s.textContent.replace(/light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g,"$1");</script>

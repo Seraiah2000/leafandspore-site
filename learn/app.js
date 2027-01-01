@@ -884,7 +884,7 @@ const STEPS = {
       el.querySelectorAll('#mo button').forEach((bb, k) => bb.setAttribute('aria-label', `${full(M[k][0])}: ${M[k][1]} records`));
       $('#src').hidden = false;
       if (s.ok.includes(i)) b.classList.add('hit');
-      if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${full(M[i][0])}: ${M[i][1].toLocaleString()} records.`, b, 10);
+      if (s.ok.includes(i)) right(s.right[0], `${s.right[1]} ${full(M[i][0])} had ${M[i][1].toLocaleString()} records.`, b, 10);   // Jan 1 polish, fourth run: "had", like the wrong answer (was "December: 70 records.")
       else { wrong('Not quite', `${full(M[i][0])} had ${M[i][1].toLocaleString()} records. ${s.wrong}`); onGo = null; }
       keepSeen($('#src'));
     }));
