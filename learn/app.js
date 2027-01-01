@@ -1066,7 +1066,7 @@ const KIT_FORM = 'https://app.kit.com/forms/10290186/subscriptions';
 function mailForm(light) {
   const r = regionOf(S.region) || REGIONS[0];
   return `<form class="cmail${light ? ' wmail' : ''}" id="cmail" novalidate>
-    <p class="kicker">What’s up this week</p><p class="cmt">A short weekly email for the ${esc(r.name)}: what’s fruiting now, where to look, and one look-alike to know. Optional. Unsubscribe anytime.</p>
+    <p class="kicker">What’s up this week</p><p class="cmt">One short email a week about what’s fruiting ${esc(rgIn(r.name))}, with one look-alike to know before you pick. Optional, and you can unsubscribe anytime.</p>
     <div class="cmrow"><label for="cmem" class="sr">Email address</label><input id="cmem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="cmgo" type="submit">Sign me up</button></div>
     <p class="cmmsg" id="cmmsg" role="status" aria-live="polite"></p></form>`;
 }

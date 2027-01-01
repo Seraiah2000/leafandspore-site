@@ -116,17 +116,18 @@
     }
   });
 
-  /* one-time tip the first time a lesson opens on a computer */
+  /* one-time tip on the first step with numbered answers or a swipe deck (Jan 1 polish: it used to show over the start screen, where there's nothing to answer, and stay over the card screen); a swipe deck gets the arrow keys instead */
   const TIP = 'ls_desk_tip_v1';
   const tip = () => {
     if (!desk() || innerWidth < 600) return; /* a narrow window has no room for it: it would cover the question */
     try { if (localStorage.getItem(TIP)) return; localStorage.setItem(TIP, 1); } catch (e) { return; }
     const el = document.createElement('div'); el.className = 'toast hs-tip on'; el.setAttribute('role', 'status');
-    el.innerHTML = 'Keyboard: <kbd>1</kbd>–<kbd>9</kbd> to answer, <kbd>Enter</kbd> to check and continue';
+    el.innerHTML = document.querySelector('#stage .pdeck') ? 'Keyboard: <kbd>←</kbd> <kbd>→</kbd> to sort, <kbd>Enter</kbd> to continue' : 'Keyboard: <kbd>1</kbd>–<kbd>9</kbd> to answer, <kbd>Enter</kbd> to check and continue';
     document.body.append(el); setTimeout(() => el.classList.remove('on'), 5200); setTimeout(() => el.remove(), 5800);
   };
   const dockEl = () => document.getElementById('dock');
-  const dmo = new MutationObserver(() => { const d = dockEl(); if (d && !d.hidden && !document.querySelector('.jshot, .fans, .fres')) { /* not on the Field check: it has no numbered answers */ dmo.disconnect(); setTimeout(tip, 900); } });
-  const watchDock = () => { const d = dockEl(); if (d) dmo.observe(d, { attributes: true, attributeFilter: ['hidden'] }); };
+  const asks = () => { const d = dockEl(), st = document.querySelector('#stage>.step'); return d && !d.hidden && st && st.querySelector(PICK + ',.pdeck') && !document.querySelector('.celebrate, .jshot, .fans, .fres'); };   /* only a step the keys work on: not the start or card screen, a tap-the-photo step or the Field check */
+  const dmo = new MutationObserver(() => { if (asks()) { dmo.disconnect(); setTimeout(() => { if (asks()) tip(); else watchDock(); }, 600); } });
+  const watchDock = () => { dmo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchDock); else watchDock();
 })();
