@@ -138,7 +138,7 @@ html:not(.ls-accounts) .top a.in{display:none} /* no Log in link until Supabase 
 .qend .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:16px}
 .qend .again{background:none;border:0;padding:6px 2px;font:700 16px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .qend .small{font-size:14px;color:var(--muted)}
-.quiz.fin .qtop .qn,.quiz.fin #qh,.quiz.fin .ask,.quiz.fin .pair,.quiz.fin .verdict{display:none}
+.quiz.fin #qh,.quiz.fin .ask,.quiz.fin .pair,.quiz.fin .verdict{display:none}
 .hpick{margin:0 0 30px}
 @media (max-width:900px){.scrollcue,.hphoto ~ .scrollcue{display:none}}
 .hq{font-size:17px;color:#e6eadf;margin-bottom:12px}.hq b{color:var(--cream)}
@@ -501,6 +501,13 @@ footer{border-top:2.5px solid var(--ink);color:#fff3ee}
 @media (max-width:360px){.phones .stk.b{display:none}}
 .hsub{text-wrap:balance}
 </style>
+<style>/* Jan 1 polish, second run: home page game */
+.qshare[hidden]{display:none}
+.qcred .nw{white-space:nowrap}
+@media (min-width:901px){.qend .qsign{margin-top:32px}}
+.quiz.fin .qtop{margin-bottom:6px}
+.quiz.fin .qtop .qn{white-space:nowrap}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -737,7 +744,9 @@ function show(n){
   qh.replaceChildren(...nwSplit(p.q));
   ask.textContent = 'Pick the one you think it is.';
   pips.forEach((d, k) => d.classList.toggle('now', k === n));
-  const cr = (badSide ? [p.G.cred, p.B.cred] : [p.B.cred, p.G.cred]).filter(Boolean);   /* credits in A, B order */ qcred.textContent = (cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ' + cr.join('. ') + '.';
+  const cr = (badSide ? [p.G.cred, p.B.cred] : [p.B.cred, p.G.cred]).filter(Boolean);   /* credits in A, B order */ /* each photographer's name and license stay whole (no "CC BY / 4.0" at a line end) */
+  qcred.replaceChildren((cr.length > 1 ? 'Photos' : 'Photo') + ' via iNaturalist. ', ...cr.flatMap((c, k) => { const m = c.match(/^(.*?: )?(.+), (CC.*|Public domain)$/i), nw = t => { const e = document.createElement('span'); e.className = 'nw'; e.textContent = t; return e; };
+    return m ? [(m[1] || ''), nw(m[2]), ', ', nw(m[3]), k < cr.length - 1 ? '. ' : '.'] : [c + (k < cr.length - 1 ? '. ' : '.')]; }));
   preload(n + 1);
 }
 function tag(txt, bad){ const t = document.createElement('span'); t.className = 'nm' + (bad ? ' bad' : ''); t.textContent = txt; document.getElementById('qpair').appendChild(t); }
@@ -768,6 +777,7 @@ function finish(){
     : score >= 3 ? 'Close. In the woods, one wrong guess is all it takes. Each lesson teaches the few checks that settle it.'
     : 'These are hard on purpose. Each lesson teaches the few checks that tell them apart, one mushroom at a time.';
   q.classList.add('fin'); pips.forEach(d => d.classList.remove('now'));
+  qn.textContent = 'Week of ' + monday.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});   /* the pips on the score screen say which week's five they are */
   qcred.textContent = '';
   qend.innerHTML = `<p class="score">${score}<small> of ${n} spotted</small></p><p>${msg}</p>
     ${prev && score <= prev ? `<p class="small">Your best so far: ${prev} of ${n}.</p>` : ''}
