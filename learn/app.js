@@ -29,6 +29,7 @@ const subHTML = (l, s) => { const t = subLine(l, s); if (isLatin(l, s)) return e
 const flameTo = n => { const f = $('#streak'); if (!f || f.textContent === String(n)) return; f.textContent = n; f.parentNode.classList.remove('bump'); void f.offsetWidth; f.parentNode.classList.add('bump'); };
 const nameList = a => { const x = andList(a.map(t => lcName(t).replace(' head and comb', ' head or comb'))); return x.charAt(0).toUpperCase() + x.slice(1); };
 const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const capW = n => { const w = NUMW[n]; return w ? w[0].toUpperCase() + w.slice(1) : String(n); };   /* Jan 2 polish: "Five cards today", "Three lessons are starting to fade" at the start of a line */
 const KEY = 'ls_course_v1';
 /* Preview mode (every lesson open) is for drafting only: available off leafandspore.com, or with ?preview in the address */
 const PREVIEW_OK = location.hostname !== 'leafandspore.com' || /[?&]preview/.test(location.search);
@@ -344,7 +345,7 @@ function reviewCard() {
   const due = dueList(); if (!due.length) return '';
   const fan = due.slice(0, 3).map(id => [L[id].stk || L[id].round || L[id].hero, !L[id].stk]);
   return `<button class="revcard" id="revgo"><span class="rvfan">${fan.map(([f, ph], j) => `<img${ph ? ' class="ph"' : ''} src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
-    <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${due.length} lessons are`} starting to fade. About two minutes.</small></span></button>`;
+    <span><b>Time for a quick review</b><small>${due.length === 1 ? `${esc(L[due[0]].title)} is` : `${capW(due.length)} lessons are`} starting to fade. ${due.length > 4 ? '<span class="nw">Four today,</span> about two minutes.' : 'About two minutes.'}</small></span></button>`;
 }
 /* ---------- Daily look-alike review (Dec 2026): spaced repetition on each mushroom and its dangerous twin.
    A card is a species lesson the learner has finished plus one Deadly, Harmful or Poisonous look-alike from that lesson's
@@ -401,7 +402,7 @@ function twinCard() {
   if (!n) return q.left ? '' : `<div class="twcard off"><span class="twic" aria-hidden="true">${TWIN_ICON}</span><span><b>Look-alikes done for today</b><small>${twinCap()} more cards tomorrow. The ones you miss come back sooner.</small></span></div>`;
   const fan = [...new Set(q.list.slice(0, n).map(c => c.stk))].slice(0, 3);
   return `<button class="twcard" id="twgo"><span class="rvfan">${fan.map((f, j) => `<img src="${f}" alt="" style="--r:${(j - (fan.length - 1) / 2) * 14}deg">`).join('')}</span>
-    <span><b>Look-alike review</b><small>${n} ${n === 1 ? 'card' : 'cards'} today. Tell each mushroom from its dangerous twin.</small></span></button>`;
+    <span><b>Look-alike review</b><small>${capW(n)} ${n === 1 ? 'card' : 'cards'} today. Tell each mushroom from its dangerous twin.</small></span></button>`;
 }
 const TWIN_ICON = '<svg viewBox="0 0 48 48"><rect x="6" y="11" width="19" height="26" rx="4" transform="rotate(-8 15 24)" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/><rect x="23" y="11" width="19" height="26" rx="4" transform="rotate(8 33 24)" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/><path d="M15 26l2.6 2.6 4.4-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- Founding member pre-sale (Dec 2026): a quiet card after a few lessons, linking to /founding/. Nothing is sold in the app
@@ -639,7 +640,7 @@ function right(head, text, el, pts = 10) {
   /* an answer note that starts "Right." or "Yes." gives that word as the heading, so the footer doesn't say "Yes." then "Right." */
   const pm = !head && /^(Right|Yes|Correct)\.\s+/.exec(text || ''); if (pm) { head = pm[1] + '.'; text = text.slice(pm[0].length); }
   tries++; rights++; addXP(pts, el); buzz(20); sfx('ok'); sheetState('ok', head || praise(text || ''), text, 'Continue'); onGo = null; }
-function wrong(head, text) { if (head && text && text.toLowerCase().startsWith(head.toLowerCase().replace(/[.!]$/, '') + '.')) text = text.slice(head.replace(/[.!]$/, '').length + 1).trim(); if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
+function wrong(head, text) { if (head && text && text.toLowerCase().startsWith(head.toLowerCase().replace(/[.!]$/, '') + '.')) text = text.slice(head.replace(/[.!]$/, '').length + 1).trim(); if (head === 'Not quite' && text && /^No\. +[A-Z0-9]/.test(text)) text = text.replace(/^No\. +/, ''); /* Jan 2 polish: no 'Not quite.' over 'No. Deadly galerina grows on wood.' */ if (LES && LES.id === '__review' && LES.steps[step] && LES.steps[step].src) MISSED.add(LES.steps[step].src); tries++; buzz([30, 40, 30]); sfx('no'); sheetState('no', head, text, 'Got it'); onGo = () => sheetState('', '', '', 'Check', false); }
 function render() {
   document.body.classList.remove('celebrating');
   const n = LES.steps.length;
